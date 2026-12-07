@@ -12,8 +12,46 @@ KOKORO_DIR = os.environ.get("KOKORO_DIR", os.path.join(os.path.dirname(__file__)
 _models = {}
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+        "seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def num_words(n):
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else "-" + _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + num_words(n % 100))
+    return num_words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + num_words(n % 1000))
+
+
+def _time(m):
+    h, mm, ap = int(m.group(1)), int(m.group(2)), (m.group(3) or "").lower()
+    words = num_words(h) + (" o'clock" if mm == 0 else (" oh " + num_words(mm) if mm < 10 else " " + num_words(mm)))
+    if ap.startswith("a"):
+        words += " in the morning"
+    elif ap.startswith("p"):
+        words += " at night" if h >= 8 or h == 12 else " in the afternoon"
+    return words
+
+
+def speakable(text):
+    """Write times and numbers out as words so the voice never reads '3:33' as 'three thousand...'."""
+    text = re.sub(r"\b(\d{1,2}):(\d{2})\s*([ap]\.?\s?m\.?)?", _time, text, flags=re.I)
+    text = re.sub(r"\$(\d+)", lambda m: num_words(int(m.group(1))) + " dollars", text)
+    def _n(m):
+        n = int(m.group(0))
+        if 1100 <= n < 2000:  # years: 1987 -> nineteen eighty-seven
+            return num_words(n // 100) + " " + (num_words(n % 100) if n % 100 >= 10 else "oh " + num_words(n % 100))
+        return num_words(n)
+    text = re.sub(r"\b\d+\b", _n, text)
+    return text
+
+
 def clean(text):
-    return re.sub(r"\s+", " ", text.replace("*", "")).strip()
+    return re.sub(r"\s+", " ", speakable(text.replace("*", ""))).strip()
 
 
 def _resample(x, sr):
