@@ -65,7 +65,7 @@ def next_slot(two_part=False, now=None):
     """First free posting time (local slots from config, at least 30 min away). Returns UTC ISO.
     config "week" says which days are for two-part stories, complete stories, or nothing.
     A two-part story takes a whole day (Part 1 at the first slot, ending later that day);
-    other days can hold one complete story per slot."""
+    other days can hold one complete story per slot ("single_slots", e.g. 10 AM and 5 PM)."""
     tz = ZoneInfo(CONFIG["timezone"])
     now = now or dt.datetime.now(tz)
     booked = _booked()
@@ -78,7 +78,7 @@ def next_slot(two_part=False, now=None):
         info = booked.get(day, {"two_part": False, "times": set()})
         if info["two_part"]:
             continue
-        options = slots[:1] if two_part else slots
+        options = slots[:1] if two_part else CONFIG.get("single_slots", slots)
         if two_part and info["times"]:
             continue
         for hm in options:
@@ -210,7 +210,8 @@ def cmd_sync():
             continue
         st = load_state(fn[:-5])
         p1 = st.get("part1")
-        if not p1 or st.get("ending"):
+        ending = st.get("ending") or {}
+        if not p1 or (ending and not ending.get("single")):
             continue
         due = dt.datetime.strptime(p1["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
         if due <= now:
