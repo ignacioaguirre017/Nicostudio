@@ -92,10 +92,19 @@ def cmd_approve(ep):
         return
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
     due = next_slot()
-    posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due)
-    st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts})
-    save_state(ep, st)
-    log(f"📅 {ep} Part 1 scheduled for {due} (UTC). The winning ending goes out {CONFIG['ending_delay_hours']} h later.")
+    local = dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc) \
+        .astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%A %I:%M %p")
+    if "part1" in story["videos"]:  # two-part story with an A/B vote
+        posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due)
+        st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts})
+        save_state(ep, st)
+        log(f"📅 {ep} Part 1 scheduled for {local}. Reply /ending A or /ending B before the ending goes out "
+            f"{CONFIG['ending_delay_hours']} h later.")
+    else:  # complete story in one video
+        posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), due_at=due)
+        st.update(title=story["title"], part1={"due": due, "posts": posts}, ending={"winner": None, "single": True})
+        save_state(ep, st)
+        log(f"📅 {ep} scheduled for {local}. Nothing else to do for this one.")
 
 
 def count_votes(youtube_post_id):
