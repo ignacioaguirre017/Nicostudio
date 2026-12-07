@@ -837,12 +837,13 @@
    ]
   },
   "endA": {
-   "title": "I answered the radio. It was a mistake (Part 2 · Ending A) #horror #shorts",
+   "title": "I answered the radio. Then someone knocked (Part 2, Ending A) #horror #shorts",
    "description": "You chose A. Nico answered the radio... #horrorstory #animation #scary #creepy",
    "shots": [
     {
      "set": "hallway",
-     "line": "Last time, a voice on the radio warned Nico that someone was coming down from the attic.",
+     "line": "Last time, a voice on the radio said someone was coming down from the attic.",
+     "pad": 0.55,
      "set_kw": {
       "hatch": 0.55,
       "eyes_in_hatch": true
@@ -872,12 +873,12 @@
         "gain": 0.45
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "hallway",
      "line": "Most of you chose *A.*",
+     "pad": 0.55,
      "light": 0.4,
      "set_kw": {
       "hatch": 0.55,
@@ -896,12 +897,11 @@
        ]
       }
      ],
-     "no_caption": true,
-     "pad": 0.55
+     "no_caption": true
     },
     {
      "set": "bedroom",
-     "line": "Nico pressed the button. He didn't say a word. He just *breathed.*",
+     "line": "Nico can't talk. So he pressed the button twice. *Click. Click.*",
      "set_kw": {
       "clock": "3:34",
       "monitor": false,
@@ -910,7 +910,7 @@
      "light": 0.6,
      "cam": {
       "zoom": [
-       1.3,
+       1.4,
        1.9
       ],
       "cx": 330,
@@ -931,26 +931,23 @@
      "sfx": [
       [
        "click",
-       1.0,
+       2.6,
        {
-        "gain": 0.7
+        "gain": 0.8
        }
       ],
       [
-       "breath",
-       2.0,
+       "click",
+       3.1,
        {
-        "d": 2.6,
-        "n": 2,
         "gain": 0.8
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "bedroom",
-     "line": "For a moment, nothing. Then the voice laughed, very softly.",
+     "line": "The man answered right away.",
      "set_kw": {
       "clock": "3:34",
       "monitor": false,
@@ -958,7 +955,7 @@
      },
      "light": 0.55,
      "cam": {
-      "zoom": 2.3,
+      "zoom": 2.2,
       "cx": 340,
       "cy": 820
      },
@@ -971,31 +968,29 @@
        "pose": "hold_up",
        "hold": "walkie",
        "eyes": "scared",
-       "mouth": "o",
-       "shiver": true
+       "mouth": "o"
       }
      ],
      "sfx": [
       [
        "static",
-       2.2,
+       0.6,
        {
-        "d": 1.6,
+        "d": 1.4,
         "gain": 0.35
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "bedroom",
-     "line": "Thank you. That's all I needed.",
+     "line": "Listen to me. Do not open your door. No matter what you hear, stay in your room.",
      "voice": "radio",
-     "light": 0.35,
      "set_kw": {
       "monitor": false,
       "walkie_on_desk": false
      },
+     "light": 0.35,
      "overlay": [
       {
        "type": "walkie_big",
@@ -1010,249 +1005,62 @@
        "static",
        0.0,
        {
-        "d": 3.0,
+        "d": 6.0,
         "gain": 0.22
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "hallway",
-     "line": "The footsteps stopped. The attic hatch closed by itself. The house went *quiet.*",
+     "line": "Then the attic ladder came down. Slow, heavy footsteps walked down the hallway.",
      "set_kw": {
-      "hatch": [
-       0.55,
-       0.0
+      "hatch": 1.0,
+      "ladder": [
+       0.2,
+       1.0
       ]
      },
-     "light": 0.6,
+     "light": 0.55,
      "cam": {
-      "zoom": 1.4,
+      "zoom": [
+       1.5,
+       1.0
+      ],
       "cx": 360,
-      "cy": 360
+      "cy": [
+       420,
+       640
+      ]
      },
      "sfx": [
       [
        "creak",
-       1.6,
-       {
-        "d": 1.8,
-        "f0": 85,
-        "gain": 0.6
-       }
-      ],
-      [
-       "slam",
-       3.4,
-       {
-        "gain": 0.35
-       }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "Nico let out a long breath. Maybe it was over.",
-     "set_kw": {
-      "clock": "3:35",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.6,
-     "cam": {
-      "zoom": [
-       1.2,
-       1.4
-      ],
-      "cx": 330,
-      "cy": 860
-     },
-     "actors": [
-      {
-       "who": "nico",
-       "x": 330,
-       "y": 1120,
-       "face": 1,
-       "pose": "hold",
-       "hold": "walkie",
-       "eyes": "sleepy",
-       "prop_kw": {
-        "on": false
-       }
-      }
-     ],
-     "sfx": [
-      [
-       "breath",
        0.2,
        {
-        "d": 2.0,
-        "n": 1,
+        "d": 1.6,
+        "f0": 90,
         "gain": 0.6
-       }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "Then his phone buzzed. A voice message, from an *unknown number.*",
-     "set_kw": {
-      "clock": "3:36",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.5,
-     "actors": [
-      {
-       "who": "nico",
-       "x": 330,
-       "y": 1120,
-       "face": 1,
-       "pose": "hold_up",
-       "hold": "phone",
-       "eyes": "wide"
-      }
-     ],
-     "overlay": [
-      {
-       "type": "phone_big",
-       "x": 360,
-       "y": 640,
-       "s": 4.6,
-       "text": "Unknown number. Voice message 0:07",
-       "from": 0.25
-      }
-     ],
-     "sfx": [
-      [
-       "buzz",
-       0.2,
-       {
-        "n": 2,
-        "gain": 0.8
-       }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "He pressed play. It was his own breathing. Every breath, recorded *perfectly.*",
-     "set_kw": {
-      "clock": "3:36",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.5,
-     "cam": {
-      "zoom": [
-       1.8,
-       2.3
-      ],
-      "cx": 340,
-      "cy": 820
-     },
-     "actors": [
-      {
-       "who": "nico",
-       "x": 330,
-       "y": 1120,
-       "face": 1,
-       "pose": "hold_up",
-       "hold": "phone",
-       "eyes": "scared",
-       "mouth": "o",
-       "sweat": true
-      }
-     ],
-     "sfx": [
-      [
-       "click",
-       0.5,
-       {
-        "gain": 0.5
        }
       ],
       [
-       "breath",
-       1.2,
+       "footsteps",
+       2.0,
        {
-        "d": 3.2,
-        "n": 3,
-        "gain": 0.6
+        "n": 5,
+        "gap": 0.8,
+        "heavy": 1.0,
+        "gain": 0.9
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
-     "set": "bedroom",
-     "line": "And then a whisper, in a voice Nico had never heard before. Because Nico has never spoken.",
+     "set": "bedroom_door",
+     "line": "They stopped right outside Nico's door. *Knock. Knock.*",
      "set_kw": {
-      "clock": "3:36",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.45,
-     "cam": {
-      "zoom": 2.6,
-      "cx": 340,
-      "cy": 800
-     },
-     "actors": [
-      {
-       "who": "nico",
-       "x": 330,
-       "y": 1120,
-       "face": 1,
-       "pose": "hold_up",
-       "hold": "phone",
-       "eyes": "scared",
-       "mouth": "wobble",
-       "shiver": true
-      }
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "Now I know how you sound.",
-     "voice": "phone",
-     "light": 0.3,
-     "set_kw": {
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "overlay": [
-      {
-       "type": "phone_big",
-       "x": 360,
-       "y": 640,
-       "s": 4.6,
-       "text": "Voice message. Playing..."
-      }
-     ],
-     "sfx": [
-      [
-       "sting",
-       0.1,
-       {
-        "d": 2.0,
-        "gain": 0.3
-       }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "front_door",
-     "line": "Downstairs, three slow knocks hit the front door.",
-     "set_kw": {
-      "knock": 0.0,
-      "feet": false
+      "feet": true,
+      "knock": 0.0
      },
      "light": 0.6,
      "cam": {
@@ -1261,65 +1069,98 @@
        1.2
       ],
       "cx": 360,
-      "cy": 680
+      "cy": 760
      },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 600,
+       "y": 1160,
+       "face": -1,
+       "pose": "hold",
+       "hold": "walkie",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
      "changes": [
       {
-       "at": 0.45,
+       "at": 0.6,
        "set": {
         "knock": 1.0
-       }
-      },
-      {
-       "at": 0.85,
-       "set": {
-        "knock": 0.0
        }
       }
      ],
      "sfx": [
       [
        "knock",
-       1.6,
+       2.6,
        {
-        "n": 3,
-        "gap": 0.75,
+        "n": 2,
+        "gap": 0.8,
         "gain": 0.9
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
-     "set": "front_door",
-     "line": "Nico crept to the hallway. Under the door, in the thin line of porch light, he saw the shadows of *two feet.*",
+     "set": "bedroom_door",
+     "line": "Hey, buddy. It's me, your landlord. I just need to check that radio.",
+     "voice": "old",
+     "set_kw": {
+      "feet": true
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 360,
+      "cy": 780
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 600,
+       "y": 1160,
+       "face": -1,
+       "pose": "hold",
+       "hold": "walkie",
+       "eyes": "wide"
+      }
+     ]
+    },
+    {
+     "set": "bedroom_door",
+     "line": "Nico reached for the handle. Then the radio crackled again.",
      "set_kw": {
       "feet": true
      },
      "light": 0.6,
      "cam": {
       "zoom": [
-       1.1,
-       2.4
+       1.2,
+       1.6
       ],
       "cx": [
        420,
-       360
+       460
       ],
       "cy": [
-       800,
-       990
+       780,
+       760
       ]
      },
      "actors": [
       {
        "who": "nico",
-       "x": 640,
-       "y": 1170,
+       "x": [
+        600,
+        520
+       ],
+       "y": 1160,
        "face": -1,
-       "pose": "scared",
-       "eyes": "scared",
-       "mouth": "o",
+       "pose": "give",
+       "hold": "walkie",
+       "eyes": "wide",
        "walk": [
         0.6,
         0.0
@@ -1328,98 +1169,180 @@
      ],
      "sfx": [
       [
-       "heartbeat",
-       1.0,
+       "static",
+       3.0,
        {
-        "n": 6,
-        "bpm": 110,
-        "gain": 0.6
+        "d": 1.6,
+        "gain": 0.4
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
-     "set": "front_door",
-     "line": "And from the other side, he heard breathing. *His* breathing.",
+     "set": "bedroom_door",
+     "line": "Kid, the landlord died in this house ten years ago. That's why the rent is so cheap.",
+     "voice": "radio",
      "set_kw": {
       "feet": true
      },
-     "light": 0.5,
+     "light": 0.35,
+     "overlay": [
+      {
+       "type": "walkie_big",
+       "x": 360,
+       "y": 700,
+       "s": 4.2,
+       "on": true
+      }
+     ],
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 6.0,
+        "gain": 0.22
+       }
+      ]
+     ]
+    },
+    {
+     "set": "house_ext",
+     "line": "Nico thought about the old man who gave him the keys. And the way he *smiled.*",
+     "light": 0.45,
+     "cam": {
+      "zoom": [
+       1.9,
+       2.3
+      ],
+      "cx": 260,
+      "cy": 830
+     },
+     "actors": [
+      {
+       "who": "landlord",
+       "x": 250,
+       "y": 1110,
+       "pose": "give",
+       "hold": "keys",
+       "face": 1,
+       "eyes": "wide",
+       "mouth": "smile"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": -1
+      }
+     ],
+     "sfx": [
+      [
+       "riser",
+       1.0,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bedroom_door",
+     "line": "Outside, the knocking stopped. And very slowly, the handle *began to turn.*",
+     "set_kw": {
+      "feet": true,
+      "handle": [
+       0.0,
+       1.0
+      ]
+     },
+     "light": 0.55,
      "flicker": true,
      "cam": {
       "zoom": [
-       1.6,
-       2.0
+       1.4,
+       2.2
       ],
-      "cx": 360,
-      "cy": 760
+      "cx": [
+       420,
+       440
+      ],
+      "cy": [
+       760,
+       700
+      ]
      },
      "actors": [
       {
        "who": "nico",
-       "x": 640,
-       "y": 1170,
+       "x": 560,
+       "y": 1160,
        "face": -1,
-       "pose": "cover",
+       "pose": "scared",
        "eyes": "scared",
+       "mouth": "o",
        "shiver": true
       }
      ],
      "sfx": [
       [
-       "breath",
-       1.6,
+       "creak",
+       1.5,
        {
-        "d": 3.0,
-        "n": 3,
-        "gain": 0.7
+        "d": 2.6,
+        "f0": 150,
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.6
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
-     "set": "front_door",
-     "line": "*Nico was warned.*",
-     "min": 3.5,
+     "set": "bedroom_door",
+     "line": "You found my radio.",
+     "voice": "old",
+     "min": 2.8,
+     "pad": 1.0,
      "set_kw": {
-      "feet": true
+      "feet": true,
+      "handle": 1.0
      },
-     "light": [
-      0.5,
-      0.0
-     ],
-     "overlay": [
-      {
-       "type": "title",
-       "text": "NICO WAS WARNED",
-       "y": 640,
-       "px": 70,
-       "from": 0.3
-      }
-     ],
-     "no_caption": true,
+     "light": 0.4,
+     "cam": {
+      "zoom": 2.6,
+      "cx": 440,
+      "cy": 720,
+      "shake": 2.0
+     },
      "sfx": [
       [
        "sting",
        0.0,
        {
-        "gain": 0.6
+        "gain": 0.7
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     }
    ]
   },
   "endB": {
-   "title": "I went up to the attic. The chair was waiting (Part 2 · Ending B) #horror #shorts",
+   "title": "I went up to the attic. Something was waiting (Part 2, Ending B) #horror #shorts",
    "description": "You chose B. Nico climbed into the attic... #horrorstory #animation #scary #creepy",
    "shots": [
     {
      "set": "hallway",
-     "line": "Last time, a voice on the radio warned Nico that someone was coming down from the attic.",
+     "line": "Last time, a voice on the radio said someone was coming down from the attic.",
+     "pad": 0.55,
      "set_kw": {
       "hatch": 0.55,
       "eyes_in_hatch": true
@@ -1449,12 +1372,12 @@
         "gain": 0.45
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "hallway",
      "line": "Most of you chose *B.*",
+     "pad": 0.55,
      "light": 0.4,
      "set_kw": {
       "hatch": 0.55,
@@ -1473,12 +1396,11 @@
        ]
       }
      ],
-     "no_caption": true,
-     "pad": 0.55
+     "no_caption": true
     },
     {
      "set": "hallway",
-     "line": "Nico grabbed his phone, turned on the flashlight, and climbed the ladder.",
+     "line": "Nico grabbed his phone, turned on the flashlight, and climbed the attic ladder.",
      "set_kw": {
       "hatch": 1.0,
       "ladder": 1.0
@@ -1542,12 +1464,11 @@
         "gain": 0.7
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "The attic was empty. Dust everywhere. *No footprints.* Nobody had been up here in years.",
+     "line": "The attic was empty. Thick dust everywhere, and *no footprints.* No one had been up here in years.",
      "set_kw": {
       "chair": false,
       "walkie_floor": false
@@ -1588,22 +1509,12 @@
         "n": 2,
         "gain": 0.5
        }
-      ],
-      [
-       "creak",
-       2.5,
-       {
-        "d": 1.2,
-        "f0": 110,
-        "gain": 0.3
-       }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "But in the middle of the floor sat a second walkie-talkie. Switched on. *Channel six.*",
+     "line": "But in the middle of the floor sat *a second radio.* Switched on. Channel six.",
      "set_kw": {
       "chair": false,
       "walkie_floor": true
@@ -1632,12 +1543,11 @@
         "gain": 0.3
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "And next to it, an old chair, facing the hatch. As if someone had sat there every night, *waiting.*",
+     "line": "Next to it was an old chair, facing the hatch. Like someone had been sitting there, *waiting.*",
      "set_kw": {
       "chair": true,
       "walkie_floor": true
@@ -1681,12 +1591,11 @@
         "gain": 0.35
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "Nico's radio crackled in his pocket. The voice was calm now.",
+     "line": "Then the radio in Nico's pocket crackled. It was the same voice. But now it was calm.",
      "set_kw": {
       "chair": true,
       "walkie_floor": true
@@ -1725,12 +1634,11 @@
         "gain": 0.4
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "You came up. Good.",
+     "line": "Thank you for coming up. I was stuck in this attic for ten years. I could only leave if someone took my place.",
      "voice": "radio",
      "light": 0.4,
      "set_kw": {
@@ -1751,96 +1659,11 @@
        "static",
        0.0,
        {
-        "d": 2.4,
+        "d": 8.0,
         "gain": 0.22
        }
       ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "But the voice wasn't coming from the attic. It was coming from downstairs. *From his room.*",
-     "set_kw": {
-      "clock": "3:41",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.4,
-     "cam": {
-      "zoom": [
-       1.0,
-       1.3
-      ],
-      "cx": 360,
-      "cy": [
-       640,
-       720
-      ]
-     },
-     "actors": [
-      {
-       "who": "shadow",
-       "x": 380,
-       "y": 1150,
-       "s": 1.05,
-       "eyes": true
-      }
-     ],
-     "sfx": [
-      [
-       "sting",
-       1.2,
-       {
-        "d": 2.0,
-        "gain": 0.3
-       }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "bedroom",
-     "line": "Now the house is mine.",
-     "voice": "radio",
-     "set_kw": {
-      "clock": "3:41",
-      "monitor": false,
-      "walkie_on_desk": false
-     },
-     "light": 0.35,
-     "cam": {
-      "zoom": [
-       1.8,
-       2.3
-      ],
-      "cx": 400,
-      "cy": 820
-     },
-     "actors": [
-      {
-       "who": "shadow",
-       "x": 380,
-       "y": 1150,
-       "s": 1.05,
-       "eyes": true,
-       "grin": [
-        0.0,
-        1.0
-       ]
-      }
-     ],
-     "sfx": [
-      [
-       "static",
-       0.0,
-       {
-        "d": 2.2,
-        "gain": 0.22
-       }
-      ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
@@ -1899,12 +1722,11 @@
         "gain": 0.9
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "attic",
-     "line": "He pulled. He pushed. *It wouldn't move.*",
+     "line": "He pulled. He pushed. *It wouldn't open.*",
      "set_kw": {
       "chair": true,
       "walkie_floor": true,
@@ -1946,28 +1768,33 @@
         "gain": 0.6
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
      "set": "bedroom_bed",
-     "line": "Below him, slow footsteps crossed his room. The bed creaked as someone lay down.",
+     "line": "Downstairs, slow footsteps walked into Nico's bedroom. And someone *climbed into his bed.*",
      "set_kw": {
       "clock": "3:42",
       "monitor": false,
       "walkie_on_desk": false
      },
-     "light": 0.4,
+     "light": 0.45,
      "actors": [
       {
        "who": "shadow",
        "x": [
-        250,
-        560
+        200,
+        440
        ],
        "y": 1150,
        "s": 1.05,
-       "until": 0.8
+       "until": 0.7
+      },
+      {
+       "who": "shadow_bed",
+       "x": 646,
+       "y": 850,
+       "from": 0.72
       }
      ],
      "sfx": [
@@ -1982,31 +1809,38 @@
       ],
       [
        "springs",
-       4.0,
+       4.2,
        {
         "gain": 0.6
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     },
     {
-     "set": "attic",
+     "set": "bedroom_bed",
      "line": "Goodnight, Nico.",
      "voice": "radio",
-     "light": 0.4,
+     "min": 2.8,
+     "pad": 1.0,
      "set_kw": {
-      "chair": true,
-      "walkie_floor": true,
-      "hatch_closed": true
+      "clock": "3:42",
+      "monitor": false,
+      "walkie_on_desk": false
      },
-     "overlay": [
+     "light": 0.4,
+     "cam": {
+      "zoom": [
+       2.2,
+       2.8
+      ],
+      "cx": 640,
+      "cy": 800
+     },
+     "actors": [
       {
-       "type": "walkie_big",
-       "x": 360,
-       "y": 700,
-       "s": 4.2,
-       "on": true
+       "who": "shadow_bed",
+       "x": 646,
+       "y": 850
       }
      ],
      "sfx": [
@@ -2015,48 +1849,20 @@
        0.0,
        {
         "d": 2.0,
-        "gain": 0.22
+        "gain": 0.25
        }
-      ]
-     ],
-     "pad": 0.55
-    },
-    {
-     "set": "attic",
-     "line": "*Nico was warned.*",
-     "min": 3.5,
-     "set_kw": {
-      "chair": true,
-      "walkie_floor": true,
-      "hatch_closed": true
-     },
-     "light": [
-      0.5,
-      0.0
-     ],
-     "overlay": [
-      {
-       "type": "title",
-       "text": "NICO WAS WARNED",
-       "y": 640,
-       "px": 70,
-       "from": 0.3
-      }
-     ],
-     "no_caption": true,
-     "sfx": [
+      ],
       [
        "sting",
-       0.0,
+       0.4,
        {
         "gain": 0.6
        }
       ]
-     ],
-     "pad": 0.55
+     ]
     }
    ]
   }
  },
- "version": 5
+ "version": 6
 }

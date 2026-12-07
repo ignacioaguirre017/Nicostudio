@@ -45,6 +45,8 @@ def draw_actor(d, c, a, t, p):
         ch.landlord(d, c, x, y, t, **a)
     elif who == "nico_bed":
         ch.nico_in_bed(d, c, x, y, t, **a)
+    elif who == "shadow_bed":
+        ch.shadow_in_bed(d, c, x, y, t, **a)
     elif who == "shadow":
         ch.shadow_figure(d, c, x, y, t, **a)
 

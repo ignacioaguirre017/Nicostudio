@@ -69,7 +69,7 @@ def _narrator(text):
         from chatterbox.tts import ChatterboxTTS
         _models["cb"] = ChatterboxTTS.from_pretrained(device="cpu")
     m = _models["cb"]
-    w = m.generate(text, exaggeration=0.4, cfg_weight=0.5)
+    w = m.generate(text, exaggeration=0.25, cfg_weight=0.5)
     return _resample(w.squeeze(0).numpy().astype(np.float64), m.sr)
 
 
@@ -92,7 +92,7 @@ def speak(text, voice="narrator"):
     """Returns mono float audio at SR for the line."""
     text = clean(text)
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{voice}|v2|{text}".encode()).hexdigest()[:16]
     path = os.path.join(CACHE, key + ".wav")
     if os.path.exists(path):
         x, _ = sf.read(path)

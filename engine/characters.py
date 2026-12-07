@@ -217,3 +217,15 @@ def shadow_figure(d, c, x, y, t=0.0, s=1.0, eyes=True, grin=0.0, col=(4, 5, 9), 
             ell(d, c, hx + ex * s, hy - 6 * s, 7 * s, 4.5 * s, fill=(255, 236, 170), w=0)
     if grin > 0:
         arc(d, c, hx, hy + 6 * s, 30 * s * grin, 15, 165, w=3 * s, fill=(255, 236, 170))
+
+
+def shadow_in_bed(d, c, x, y, t=0.0, eyes=True):
+    """The shadow lying in Nico's bed: dark head on the pillow, glowing eyes. Draw before the blanket."""
+    ell(d, c, x, y - 30, 44, 40, fill=(4, 5, 9), w=0)
+    if eyes:
+        blink = (t % 3.7) < 0.12
+        for ex in (-14, 14):
+            if blink:
+                line(d, c, [(x + ex - 6, y - 34), (x + ex + 6, y - 34)], w=2, fill=(255, 236, 170))
+            else:
+                ell(d, c, x + ex, y - 34, 6, 4, fill=(255, 236, 170), w=0)

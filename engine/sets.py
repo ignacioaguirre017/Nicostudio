@@ -265,7 +265,7 @@ def attic_front(d, c, t=0.0, **_):
 
 
 # ------------------------------------------------------------------ front door
-def front_door(d, c, t=0.0, knock=0.0, feet=False, porch=True, **_):
+def front_door(d, c, t=0.0, knock=0.0, feet=False, porch=True, room=False, handle=0.0, **_):
     _ceiling(d, c, y1=200)
     _wall(d, c, y0=200, col=WALL2)
     sh = math.sin(t * 60) * 3 * knock
@@ -273,9 +273,25 @@ def front_door(d, c, t=0.0, knock=0.0, feet=False, porch=True, **_):
     rect(d, c, 246 + sh, 376, 474 + sh, 996, fill=(110, 80, 58), w=3)
     for yy in (420, 700):
         rect(d, c, 270 + sh, yy, 450 + sh, yy + 220, fill=None, outline=shade((110, 80, 58), 0.7), w=3)
-    circ(d, c, 440 + sh, 700, 9, fill=(210, 190, 120), w=2)
-    circ(d, c, 360 + sh, 460, 6, fill=(20, 20, 26), w=2)  # peephole
-    line(d, c, [(440 + sh, 600), (470, 640)], w=3, fill=(180, 180, 190))  # chain
+    # door handle (lever) that can turn
+    import math as _m
+    ang = _m.radians(-handle * 50)
+    circ(d, c, 440 + sh, 700, 10, fill=(210, 190, 120), w=2)
+    line(d, c, [(440 + sh, 700), (440 + sh - 34 * _m.cos(ang), 700 - 34 * _m.sin(ang))], w=9, fill=OUT)
+    line(d, c, [(440 + sh, 700), (440 + sh - 34 * _m.cos(ang), 700 - 34 * _m.sin(ang))], w=5, fill=(210, 190, 120))
+    if not room:
+        circ(d, c, 360 + sh, 460, 6, fill=(20, 20, 26), w=2)  # peephole
+        line(d, c, [(440 + sh, 600), (470, 640)], w=3, fill=(180, 180, 190))  # chain
+    else:  # bedroom side of the door: poster + hoodie hook
+        rect(d, c, 300 + sh, 430, 420 + sh, 590, fill=(26, 28, 36), w=3)
+        poly(d, c, [(360 + sh, 460), (392 + sh, 540), (328 + sh, 540)], (230, 90, 60), w=2)
+        _wall_bits(d, c, t)
+        _floor(d, c)
+        rect(d, c, 250, 996, 470, 1004, fill=(150, 140, 110), w=0)
+        if feet:
+            rect(d, c, 300, 996, 340, 1004, fill=(10, 10, 12), w=0)
+            rect(d, c, 380, 996, 420, 1004, fill=(10, 10, 12), w=0)
+        return
     # frosted side window
     rect(d, c, 520, 420, 600, 860, fill=(78, 86, 108), w=3)
     rect(d, c, 530, 430, 590, 850, fill=(60, 66, 90) if not porch else (110, 104, 80), w=0)
@@ -297,6 +313,16 @@ def front_door(d, c, t=0.0, knock=0.0, feet=False, porch=True, **_):
             rect(d, c, 300, 996, 340, 1004, fill=(10, 10, 12), w=0)
             rect(d, c, 380, 996, 420, 1004, fill=(10, 10, 12), w=0)
     rect(d, c, 220, 1006, 500, 1040, fill=(110, 46, 50), w=3)  # doormat
+
+
+def _wall_bits(d, c, t):
+    """Bedroom-side details next to the door: light switch, backpack, sneakers."""
+    rrect(d, c, 520, 640, 548, 690, 4, fill=(220, 220, 214), w=2)
+    rect(d, c, 530, 652, 538, 668, fill=(180, 180, 174), w=1)
+    rrect(d, c, 100, 780, 200, 960, 18, fill=(60, 90, 70), w=3)  # backpack
+    rrect(d, c, 116, 840, 184, 920, 10, fill=(50, 76, 60), w=2)
+    line(d, c, [(120, 790), (110, 740), (190, 740), (180, 790)], w=4)
+    line(d, c, [(-400, 966), (W + 400, 966)], w=1, fill=TRIM, round_caps=False)
 
 
 # ------------------------------------------------------------------ house exterior
@@ -340,5 +366,6 @@ def house_ext(d, c, t=0.0, **_):
         line(d, c, [(x, y), (x - 4, y - 14)], w=2, fill=(36, 50, 40))
 
 
-SETS = {"bedroom": (bedroom, None), "bedroom_bed": (bedroom, bed_front), "hallway": (hallway, None),
+SETS = {"bedroom_door": (lambda d, c, t=0.0, **k: front_door(d, c, t, room=True, **k), None),
+        "bedroom": (bedroom, None), "bedroom_bed": (bedroom, bed_front), "hallway": (hallway, None),
         "attic": (attic, attic_front), "front_door": (front_door, None), "house_ext": (house_ext, None)}
