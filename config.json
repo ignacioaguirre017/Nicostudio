@@ -15,7 +15,7 @@
     "wednesday": "two_part",
     "thursday": "single",
     "friday": "two_part",
-    "saturday": "off",
+    "saturday": "single",
     "sunday": "off"
   }
 }
