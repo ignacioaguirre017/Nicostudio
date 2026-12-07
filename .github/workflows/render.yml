@@ -36,8 +36,7 @@ jobs:
 
       - name: Python packages
         run: |
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
-          pip install kokoro-onnx soundfile scipy pillow numpy
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
       - name: Model cache
         uses: actions/cache@v4

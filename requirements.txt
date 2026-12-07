@@ -1,0 +1,6 @@
+chatterbox-tts
+kokoro-onnx
+soundfile
+scipy
+pillow
+numpy
