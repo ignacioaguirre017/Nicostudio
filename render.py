@@ -34,9 +34,16 @@ def plan_video(video):
         plan.append(dict(shot=shot, start=t, dur=dur, voice=voice, vdur=vdur, lead=lead))
         t += dur
     total = t
-    if total < MIN_LEN:  # stretch the final hold so the video passes 1 minute
-        plan[-1]["dur"] += MIN_LEN - total
-        total = MIN_LEN
+    if total < MIN_LEN:  # spread extra breathing room across shots so the video passes 1 minute
+        extra = MIN_LEN - total
+        each = min(1.2, extra / len(plan))
+        t = 0.0
+        for p in plan:
+            p["start"] = t
+            p["dur"] += each
+            t += p["dur"]
+        plan[-1]["dur"] += max(0.0, MIN_LEN - t)
+        total = max(MIN_LEN, t)
     return plan, total
 
 
