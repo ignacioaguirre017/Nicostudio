@@ -166,7 +166,9 @@ def whoosh(d=0.7):
 def ladder(n=4, gap=0.45):
     out = np.zeros(int((n * gap + 0.5) * SR))
     for i in range(n):
-        s = creak(0.35, 140 + i * 6) * 0.6 + step(0.6)[: int(0.35 * SR)]
+        s = creak(0.35, 140 + i * 6) * 0.6
+        st = step(0.6)
+        s[: len(st)] += st[: len(s)]
         i0 = int(i * gap * SR)
         out[i0:i0 + len(s)] += s
     return norm(out, 0.6)
