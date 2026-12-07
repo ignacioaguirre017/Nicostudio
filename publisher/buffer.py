@@ -1,4 +1,4 @@
-"""Tiny client for Buffer's API (https://developers.buffer.com).
+"""Tiny client for Buffer's API (https://developers.buffer.com) — v2.
 
 Uses the personal key stored in the BUFFER_API_KEY secret.
 """
