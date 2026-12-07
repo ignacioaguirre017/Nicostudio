@@ -52,6 +52,16 @@ def next_slot(now=None):
     return slot.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def video_meta(ep, story, name):
+    """Title/description: meta/<ep>.json if present (editable without re-rendering), else the story."""
+    p = os.path.join(ROOT, "meta", f"{ep}.json")
+    if os.path.exists(p):
+        m = json.load(open(p)).get(name)
+        if m:
+            return m
+    return story["videos"][name]
+
+
 def post_everywhere(ep, video_name, meta, due_at=None):
     org = buffer.organization_id()
     chans = buffer.channel_ids(org)
@@ -82,7 +92,7 @@ def cmd_approve(ep):
         return
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
     due = next_slot()
-    posts = post_everywhere(ep, "part1", story["videos"]["part1"], due_at=due)
+    posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due)
     st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts})
     save_state(ep, st)
     log(f"📅 {ep} Part 1 scheduled for {due} (UTC). The winning ending goes out {CONFIG['ending_delay_hours']} h later.")
@@ -138,7 +148,7 @@ def cmd_vote():
         log(f"🗳️ {ep}: votes {votes} → ending {winner}")
         story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
         name = "end" + winner
-        posts = post_everywhere(ep, name, story["videos"][name])
+        posts = post_everywhere(ep, name, video_meta(ep, story, name))
         st["ending"] = {"winner": winner, "votes": votes, "posts": posts, "at": now.isoformat()}
         save_state(ep, st)
 
