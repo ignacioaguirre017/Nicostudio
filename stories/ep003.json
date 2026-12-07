@@ -1,0 +1,1215 @@
+{
+ "id": "ep003",
+ "title": "The Elevator Game",
+ "for_date": "2026-12-08",
+ "videos": {
+  "full": {
+   "title": "He played the elevator game at midnight... someone got on at floor 5",
+   "description": "Never look at the woman from floor five. \ud83d\uded7 Follow for more. #horrorstory #scary #animation #urbanlegend",
+   "shots": [
+    {
+     "set": "elevator",
+     "line": "The elevator game has one rule. *Never look at the woman* from floor five.",
+     "lead": 0.15,
+     "set_kw": {
+      "floor": "5",
+      "doors": 0.0
+     },
+     "light": 0.8,
+     "flicker": true,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       560
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "hum",
+       0.5,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "Nico found the rules online. Ride alone after midnight. Press *4, 2, 6, 2, 10,* then *5.*",
+     "set_kw": {
+      "doors": 1.0,
+      "clock": "12:05"
+     },
+     "light": 0.35,
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "closed"
+      },
+      {
+       "who": "nico",
+       "x": 380,
+       "y": 1110,
+       "face": -1,
+       "pose": "hold",
+       "hold": "phone"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "phone_post",
+       "head": "THE ELEVATOR GAME",
+       "x": 360,
+       "y": 800,
+       "s": 1.0,
+       "lines": [
+        "1. Ride alone after midnight.",
+        "2. Press 4, 2, 6, 2, 10, then 5.",
+        "3. A woman gets on at 5. Don't look at her.",
+        "4. Don't talk to her.",
+        "5. Press 1. If you go UP, it worked."
+       ],
+       "k": [
+        0.2,
+        0.5
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       0.1,
+       {
+        "d": 0.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "A woman gets on at five. Don't look at her. Don't talk to her. Press one. If it goes *up,* you're in.",
+     "set_kw": {
+      "doors": 1.0,
+      "clock": "12:06"
+     },
+     "light": 0.35,
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "closed"
+      },
+      {
+       "who": "nico",
+       "x": 380,
+       "y": 1110,
+       "face": -1,
+       "pose": "hold",
+       "hold": "phone"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "phone_post",
+       "head": "THE ELEVATOR GAME",
+       "x": 360,
+       "y": 800,
+       "s": 1.0,
+       "lines": [
+        "1. Ride alone after midnight.",
+        "2. Press 4, 2, 6, 2, 10, then 5.",
+        "3. A woman gets on at 5. Don't look at her.",
+        "4. Don't talk to her.",
+        "5. Press 1. If you go UP, it worked."
+       ],
+       "k": [
+        0.5,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "At 12:07 a.m., with the doorman asleep, Nico stepped into the elevator *alone.*",
+     "set_kw": {
+      "doors": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.6,
+        0.95
+       ]
+      },
+      "clock": "12:07"
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.2
+      ],
+      "cx": [
+       400,
+       300
+      ],
+      "cy": [
+       700,
+       760
+      ]
+     },
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "closed"
+      },
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         380,
+         150
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "y": {
+        "ab": [
+         1110,
+         1000
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "s": {
+        "ab": [
+         1.0,
+         0.85
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "face": -1,
+       "walk": 1.0
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.5,
+       "actor": 1,
+       "set": {
+        "face": 0,
+        "walk": 0.0
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "footsteps",
+       0.3,
+       {
+        "n": 3,
+        "gap": 0.5,
+        "heavy": 0.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "slide",
+       3.0,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "*Four. Two. Six. Two. Ten.* Up and down, floor by floor.",
+     "set_kw": {
+      "floor": "1",
+      "doors": 0.0
+     },
+     "light": 0.35,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "pose": "give"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "buttons_big",
+       "seq": [
+        4,
+        2,
+        6,
+        2,
+        10
+       ],
+       "k": {
+        "ab": [
+         1.0,
+         5.99
+        ],
+        "t": [
+         0.05,
+         0.6
+        ]
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "click",
+       0.4,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "click",
+       1.0,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "click",
+       1.6,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "click",
+       2.2,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "click",
+       2.8,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "hum",
+       3.0,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Then five. The doors slid open. *Nobody was there.*",
+     "set_kw": {
+      "floor": "5",
+      "doors": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.15,
+        0.5
+       ]
+      },
+      "outside": "hall",
+      "lit": []
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       680
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": -1,
+       "eyes": "wide"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.75,
+       "actor": 0,
+       "set": {
+        "eyes": "normal",
+        "mouth": "smile"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "ding",
+       0.1,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slide",
+       0.6,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Nico laughed. He let the doors close and pressed *one.*",
+     "set_kw": {
+      "floor": "5",
+      "doors": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.2,
+        0.6
+       ]
+      },
+      "outside": "hall",
+      "lit": []
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.3
+      ],
+      "cx": [
+       380,
+       480
+      ],
+      "cy": [
+       700,
+       760
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "mouth": "smile"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.65,
+       "actor": 0,
+       "set": {
+        "pose": "give"
+       }
+      },
+      {
+       "at": 0.72,
+       "set": {
+        "lit": [
+         1
+        ],
+        "panel_glow": 1
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "slide",
+       0.8,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "click",
+       2.9,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Then, right behind him, he heard *bare feet* on the floor.",
+     "set_kw": {
+      "floor": "5",
+      "doors": 0.0,
+      "lit": [
+       1
+      ]
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.5,
+       1.8
+      ],
+      "cx": [
+       380,
+       400
+      ],
+      "cy": 780
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "eyes": "wide",
+       "sweat": true,
+       "pose": "give"
+      }
+     ],
+     "sfx": [
+      [
+       "footsteps",
+       1.6,
+       {
+        "n": 2,
+        "gap": 0.6,
+        "heavy": 0.25,
+        "gain": 0.4
+       }
+      ],
+      [
+       "riser",
+       0.5,
+       {
+        "d": 3.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "He didn't turn around. He just *stared at the buttons.*",
+     "set_kw": {
+      "floor": "5",
+      "doors": 0.0,
+      "lit": [
+       1
+      ]
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": 360,
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "wobble",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 5,
+        "bpm": 100,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "The elevator didn't go down. It went *up.* Six. Seven. Eight. Nine. *Ten.*",
+     "set_kw": {
+      "floor": {
+       "ab": [
+        5,
+        10
+       ],
+       "t": [
+        0.35,
+        0.95
+       ]
+      },
+      "arrow": 1,
+      "doors": 0.0,
+      "lit": [
+       1
+      ]
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.35
+      ],
+      "cx": 360,
+      "cy": 600,
+      "shake": 1.5
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "hum",
+       0.2,
+       {
+        "d": 6.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "riser",
+       3.0,
+       {
+        "d": 3.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Floor ten looked like his building. But every door was open, and the window glowed *red.*",
+     "set_kw": {
+      "floor": "10",
+      "doors": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.08,
+        0.4
+       ]
+      },
+      "outside": "other",
+      "red": true,
+      "lit": [
+       1
+      ]
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.35
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       620
+      ]
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": -1,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "ding",
+       0.05,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slide",
+       0.3,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "riser",
+       2.0,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Nico jabbed the button for one, again and again, until the doors *finally* closed.",
+     "set_kw": {
+      "floor": "10",
+      "doors": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.6,
+        0.95
+       ]
+      },
+      "outside": "other",
+      "red": true,
+      "lit": [
+       1
+      ],
+      "panel_glow": 1
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.1
+      ],
+      "cx": [
+       420,
+       380
+      ],
+      "cy": 720
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden"
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "teeth",
+       "pose": "give",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "click",
+       0.5,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "click",
+       1.3,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "click",
+       2.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "slide",
+       3.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Where are you going?",
+     "voice": "woman",
+     "min": 2.6,
+     "set_kw": {
+      "floor": "10",
+      "doors": 0.0,
+      "red": true,
+      "lit": [
+       1
+      ]
+     },
+     "light": 0.6,
+     "flicker": true,
+     "cam": {
+      "zoom": [
+       2.2,
+       2.5
+      ],
+      "cx": 270,
+      "cy": 740
+     },
+     "actors": [
+      {
+       "who": "woman",
+       "x": 255,
+       "y": 1120,
+       "look": "hidden",
+       "tilt": 0.6
+      },
+      {
+       "who": "nico",
+       "x": 470,
+       "y": 1120,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "Nico didn't answer. On the way down, in the shiny steel doors, he saw *her reflection.*",
+     "set_kw": {
+      "floor": {
+       "ab": [
+        9,
+        2
+       ],
+       "t": [
+        0.1,
+        0.95
+       ]
+      },
+      "arrow": -1,
+      "doors": 0.0,
+      "red": true,
+      "lit": [
+       1
+      ],
+      "reflect": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.55,
+        0.9
+       ]
+      }
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": [
+       1.2,
+       1.6
+      ],
+      "cx": [
+       360,
+       320
+      ],
+      "cy": [
+       620,
+       650
+      ]
+     },
+     "sfx": [
+      [
+       "hum",
+       0.2,
+       {
+        "d": 5.0,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "elevator",
+     "line": "The rules said don't look at her. They never said anything about *reflections.* She *smiled.*",
+     "set_kw": {
+      "floor": "2",
+      "arrow": -1,
+      "doors": 0.0,
+      "red": true,
+      "lit": [
+       1
+      ],
+      "reflect": 1.0,
+      "reflect_smile": false
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": [
+       1.8,
+       2.4
+      ],
+      "cx": 305,
+      "cy": [
+       700,
+       640
+      ]
+     },
+     "changes": [
+      {
+       "at": 0.72,
+       "set": {
+        "reflect_smile": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 5,
+        "bpm": 110,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       4.6,
+       {
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "Ding. The lobby. Bright and normal. Nico *ran out.*",
+     "set_kw": {
+      "doors": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.05,
+        0.3
+       ]
+      },
+      "clock": "12:19"
+     },
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.0
+      ],
+      "cx": [
+       300,
+       380
+      ],
+      "cy": 720
+     },
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "closed"
+      },
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         150,
+         380
+        ],
+        "t": [
+         0.35,
+         0.8
+        ]
+       },
+       "y": {
+        "ab": [
+         1000,
+         1110
+        ],
+        "t": [
+         0.35,
+         0.8
+        ]
+       },
+       "s": {
+        "ab": [
+         0.85,
+         1.0
+        ],
+        "t": [
+         0.35,
+         0.8
+        ]
+       },
+       "face": 1,
+       "eyes": "scared",
+       "walk": 1.0
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.82,
+       "actor": 1,
+       "set": {
+        "walk": 0.0,
+        "sweat": true
+       }
+      },
+      {
+       "at": 0.86,
+       "actor": 0,
+       "set": {
+        "eyes": "sleepy"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "ding",
+       0.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slide",
+       0.2,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "footsteps",
+       1.8,
+       {
+        "n": 4,
+        "gap": 0.3,
+        "heavy": 0.6,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "Late night, kid? And who's your friend?",
+     "voice": "old",
+     "set_kw": {
+      "doors": 1.0,
+      "clock": "12:19"
+     },
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.45
+      ],
+      "cx": 500,
+      "cy": 820
+     },
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "normal",
+       "mouth": "smile",
+       "look": -0.6
+      },
+      {
+       "who": "nico",
+       "x": 380,
+       "y": 1110,
+       "face": 1,
+       "eyes": "wide",
+       "sweat": true
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.55,
+       "actor": 0,
+       "set": {
+        "look": -1.0,
+        "eyes": "wide",
+        "mouth": "flat"
+       }
+      }
+     ]
+    },
+    {
+     "set": "lobby",
+     "line": "Which floor do you live on?",
+     "voice": "woman",
+     "min": 3.2,
+     "pad": 1.0,
+     "set_kw": {
+      "doors": 1.0,
+      "clock": "12:19"
+     },
+     "light": 0.8,
+     "flicker": true,
+     "cam": {
+      "zoom": [
+       1.4,
+       2.0
+      ],
+      "cx": [
+       330,
+       290
+      ],
+      "cy": [
+       800,
+       740
+      ]
+     },
+     "actors": [
+      {
+       "who": "doorman",
+       "x": 610,
+       "y": 1060,
+       "face": -1,
+       "eyes": "wide",
+       "mouth": "o"
+      },
+      {
+       "who": "woman",
+       "x": 250,
+       "y": 1100,
+       "look": "hidden",
+       "tilt": 0.4
+      },
+      {
+       "who": "nico",
+       "x": 390,
+       "y": 1110,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.45,
+       "actor": 1,
+       "set": {
+        "look": "smile"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.6,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "version": 1
+}

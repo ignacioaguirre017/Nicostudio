@@ -201,6 +201,57 @@ def phone_fx(x):
     return norm(y, 0.8)
 
 
+def ding(d=1.6):
+    """Elevator arrival chime."""
+    t = _t(d)
+    x = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((1318.5, 1.0), (2637, 0.25), (3956, 0.08)))
+    return norm(x * np.minimum(1, t / 0.003) * np.exp(-t * 2.6), 0.55)
+
+
+def hum(d=3.0):
+    """Elevator motor: low hum with a slow rumble."""
+    t = _t(d)
+    x = np.sin(2 * np.pi * 62 * t) + 0.5 * np.sin(2 * np.pi * 124 * t + 0.3) + lowpass(_rng.normal(0, 1, len(t)), 220) * 2
+    e = np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.3)
+    return norm(x * e, 0.5)
+
+
+def slide(d=1.1):
+    """Elevator doors sliding."""
+    t = _t(d)
+    x = bandpass(_rng.normal(0, 1, len(t)), 200, 1400) * np.sin(np.pi * t / d) ** 1.5
+    thud = np.sin(2 * np.pi * 70 * t) * np.exp(-np.maximum(0, t - d * 0.92) * 40) * (t > d * 0.92)
+    return norm(x + thud * 0.8, 0.45)
+
+
+def typing(n=8, gap=0.13):
+    out = np.zeros(int((n * gap + 0.2) * SR))
+    for i in range(n):
+        m = int(0.03 * SR)
+        tt = np.arange(m) / SR
+        k = bandpass(_rng.normal(0, 1, m), 1500, 7000) * np.exp(-tt * 260)
+        i0 = int((i * gap + _rng.random() * 0.04) * SR)
+        out[i0:i0 + m] += k
+    return norm(out, 0.4)
+
+
+def pop():
+    """Chat message notification."""
+    t = _t(0.25)
+    f = 700 + 500 * (t / 0.25)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18)
+    return norm(x, 0.4)
+
+
+def engine_idle(d=3.0):
+    t = _t(d)
+    x = signal.sawtooth(2 * np.pi * 28 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t))
+    x = lowpass(x + _rng.normal(0, 0.3, len(t)), 300)
+    e = np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.4)
+    return norm(x * e, 0.5)
+
+
 SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
-       "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs}
+       "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
+       "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle}

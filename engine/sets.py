@@ -366,6 +366,387 @@ def house_ext(d, c, t=0.0, **_):
         line(d, c, [(x, y), (x - 4, y - 14)], w=2, fill=(36, 50, 40))
 
 
+
+# ------------------------------------------------------------------ gas station (outside)
+STORE_WALL = (96, 112, 104)
+
+
+def _stars(d, c, n, y1, seed=5, t=0.0):
+    rnd = random.Random(seed)
+    for i in range(n):
+        tw = 0.6 + 0.4 * math.sin(t * 2 + i)
+        circ(d, c, rnd.random() * W, rnd.random() * y1, 1.6, fill=shade((210, 210, 240), tw), w=0)
+
+
+def gas_ext(d, c, t=0.0, dome=False, nico_inside=True, **_):
+    rect(d, c, -400, -400, W + 400, H + 400, fill=(12, 16, 32), w=0)
+    _stars(d, c, 34, 520, 4, t)
+    circ(d, c, 120, 150, 46, fill=(28, 36, 62), w=0)
+    circ(d, c, 120, 150, 32, fill=(236, 234, 212), w=0)
+    # far hills + highway
+    poly(d, c, [(-400, 900), (-100, 840), (200, 880), (520, 820), (900, 870), (1120, 850), (1120, 960), (-400, 960)],
+         (14, 18, 26), w=0)
+    rect(d, c, -400, 930, W + 400, 1000, fill=(26, 28, 34), w=0)
+    for i in range(-4, 12):
+        rect(d, c, i * 90, 962, i * 90 + 44, 968, fill=(200, 170, 60), w=0)
+    # tall price sign
+    line(d, c, [(90, 1000), (90, 400)], w=12, fill=(50, 50, 56))
+    rect(d, c, 30, 290, 150, 410, fill=(190, 40, 40), w=4)
+    props.fit_text(d, c, "GAS", 38, 298, 142, 340, color=(255, 255, 255), max_px=34)
+    rect(d, c, 42, 346, 138, 400, fill=(20, 24, 30), w=2)
+    props.fit_text(d, c, "2.99", 46, 350, 134, 396, color=(120, 230, 140), max_px=30)
+    # store building (left)
+    rect(d, c, 80, 640, 340, 1000, fill=(72, 74, 84), w=4)
+    rect(d, c, 70, 620, 350, 690, fill=(180, 40, 40), w=4)
+    props.fit_text(d, c, "GAS & GO 24/7", 80, 628, 340, 682, color=(255, 255, 255), max_px=30)
+    rect(d, c, 100, 720, 320, 900, fill=(214, 224, 196), w=4)
+    for i in range(3):  # shelves inside
+        rect(d, c, 112, 740 + i * 34, 170, 752 + i * 34, fill=(150, 120, 90), w=0)
+    rect(d, c, 220, 846, 320, 900, fill=(150, 60, 50), w=0)  # counter seen through the glass
+    rect(d, c, 250, 820, 290, 846, fill=(40, 40, 46), w=0)  # register
+    rect(d, c, 96, 900, 324, 1000, fill=(72, 74, 84), w=0)
+    line(d, c, [(100, 900), (320, 900)], w=4)
+    line(d, c, [(210, 720), (210, 900)], w=4, fill=(90, 94, 110))
+    on = (t * 3) % 1 < 0.85
+    props.fit_text(d, c, "OPEN", 250, 730, 314, 760, color=(255, 70, 80) if on else (110, 50, 60), max_px=22)
+    # ground
+    rect(d, c, -400, 1000, W + 400, H + 400, fill=(30, 32, 38), w=0)
+    # canopy + its light pool
+    poly(d, c, [(330, 1000), (760, 1000), (900, 1280), (240, 1280)], (52, 54, 58), w=0)
+    for x in (390, 690):
+        rect(d, c, x - 12, 560, x + 12, 1000, fill=(200, 200, 205), w=3)
+    rect(d, c, 300, 500, 780, 560, fill=(236, 236, 236), w=4)
+    rect(d, c, 300, 536, 780, 552, fill=(190, 40, 40), w=0)
+    for x in (360, 470, 580, 690):
+        rect(d, c, x - 30, 560, x + 30, 568, fill=(255, 255, 230), w=2)
+    rnd = random.Random(int(t * 6))
+    for i in range(6):  # moths around the lights
+        mx = 360 + (i * 110) % 340 + math.sin(t * 7 + i) * 18
+        circ(d, c, mx, 590 + math.cos(t * 5 + i * 2) * 14, 2, fill=(230, 230, 210), w=0)
+    props.pump(d, c, 450, 1000, s=0.9, num="3")
+    props.pump(d, c, 640, 1000, s=0.9, num="4")
+    for x in (450, 640):  # pump islands
+        rect(d, c, x - 60, 1000, x + 60, 1014, fill=(120, 120, 126), w=2)
+    # parking lines
+    for x in (-200, 0, 200):
+        line(d, c, [(x, 1100), (x - 40, 1280)], w=4, fill=(200, 200, 200))
+    props.car(d, c, 600, 1110, s=0.9, t=t, dome=dome)
+
+
+# ------------------------------------------------------------------ gas station (inside, behind the counter)
+def store(d, c, t=0.0, clock="2:14", rr_open=0.0, rr_light=False, rr_feet=False, rr_phone=False, key=False,
+          tube_flicker=False, **_):
+    _ceiling(d, c)
+    for x in (140, 420):  # fluorescent tubes
+        on = not tube_flicker or (t * 7) % 1 < 0.8
+        rect(d, c, x, 120, x + 180, 140, fill=(240, 250, 240) if on else (120, 126, 120), w=3)
+    _wall(d, c, col=STORE_WALL, stripes=False)
+    for yy in range(200, 960, 60):  # wall tiles
+        line(d, c, [(-400, yy), (W + 400, yy)], w=1, fill=shade(STORE_WALL, 0.9), round_caps=False)
+    # security camera dome
+    rect(d, c, 640, 170, 660, 190, fill=(60, 60, 66), w=2)
+    ell(d, c, 650, 196, 22, 14, fill=(30, 30, 36), w=3)
+    on = (t * 1.2) % 1 < 0.5
+    circ(d, c, 662, 198, 3, fill=(255, 50, 40) if on else (90, 30, 30), w=0)
+    # restroom door (back left)
+    rect(d, c, 30, 540, 210, 1000, fill=(60, 62, 66), w=3)
+    rect(d, c, 50, 500, 190, 534, fill=(230, 230, 220), w=2)
+    props.fit_text(d, c, "RESTROOM", 54, 502, 186, 532, color=(40, 40, 50), max_px=20)
+    dx0, dx1, dy0 = 40, 200, 552
+    if rr_open > 0:
+        rect(d, c, dx0, dy0, dx1, 1000, fill=(4, 4, 6), w=0)
+        if rr_phone:
+            px, py = 168, 770
+            ell(d, c, px, py, 30, 64, fill=(14, 22, 40), w=0)
+            ell(d, c, px, py, 22, 44, fill=(24, 36, 64), w=0)
+            for ex in (157, 179):  # eyes catching the glow
+                ell(d, c, ex, 694, 5, 3.5, fill=(230, 230, 210), w=0)
+            rrect(d, c, px - 14, py - 24, px + 14, py + 24, 4, fill=(120, 175, 255), w=2)
+            rect(d, c, px - 10, py - 18, px + 10, py + 2, fill=(150, 160, 150), w=0)
+            circ(d, c, px, py - 6, 6, fill=(250, 250, 250), w=0)
+            rect(d, c, px - 8, py - 1, px + 8, py + 2, fill=(226, 98, 42), w=0)
+            circ(d, c, px - 7, py - 15, 2, fill=(255, 40, 40), w=0)
+            for i in range(3):
+                rect(d, c, px - 10, py + 6 + i * 5, px + 6 - i * 4, py + 8 + i * 5, fill=(240, 240, 240), w=0)
+            for fy in (py - 6, py + 4, py + 14):  # pale fingers around it
+                rrect(d, c, px + 10, fy - 3, px + 22, fy + 3, 3, fill=(200, 200, 204), w=1.5)
+        leaf = dx0 + (dx1 - dx0) * (1 - 0.8 * rr_open)
+        poly(d, c, [(dx0, dy0), (leaf, dy0 + 14 * rr_open), (leaf, 1000 - 10 * rr_open), (dx0, 1000)], (70, 96, 110), w=3)
+        rect(d, c, dx1, dy0 - 12, 210, 1000, fill=(60, 62, 66), w=0)
+        rect(d, c, 30, dy0 - 12, 210, dy0, fill=(60, 62, 66), w=0)
+        line(d, c, [(dx1, dy0), (dx1, 1000)], w=3)
+    else:
+        rect(d, c, dx0, dy0, dx1, 1000, fill=(70, 96, 110), w=3)
+        rect(d, c, dx0 + 20, dy0 + 30, dx1 - 20, dy0 + 200, fill=None, outline=shade((70, 96, 110), 0.75), w=2)
+        circ(d, c, dx1 - 18, 790, 7, fill=(200, 200, 200), w=2)
+        rect(d, c, dx1 - 26, 810, dx1 - 10, 822, fill=(180, 180, 180), w=1.5)  # lock
+    # restroom key board
+    rect(d, c, 236, 560, 316, 640, fill=(150, 120, 90), w=3)
+    props.fit_text(d, c, "KEY", 240, 564, 312, 586, color=(30, 20, 10), max_px=16)
+    line(d, c, [(276, 600), (276, 612), (284, 616)], w=3, fill=(200, 200, 200))
+    if key:
+        rect(d, c, 270, 612, 282, 640, fill=(220, 190, 80), w=2)
+        rrect(d, c, 256, 640, 296, 720, 8, fill=(140, 90, 50), w=3)  # big wooden key paddle
+    # shelves behind the counter
+    rect(d, c, 340, 420, 710, 820, fill=(60, 50, 44), w=3)
+    rnd = random.Random(21)
+    cols = [(200, 60, 50), (60, 120, 200), (240, 200, 60), (80, 170, 90), (230, 230, 230), (150, 80, 160)]
+    for r_i, yy in enumerate((440, 540, 640, 740)):
+        rect(d, c, 340, yy + 74, 710, yy + 82, fill=(90, 76, 64), w=2)
+        x = 352
+        while x < 690:
+            wdt = 18 + rnd.random() * 16
+            hgt = 40 + rnd.random() * 30
+            rect(d, c, x, yy + 74 - hgt, x + wdt, yy + 74, fill=rnd.choice(cols), w=2)
+            x += wdt + 6
+    # digital clock
+    rrect(d, c, 440, 290, 610, 370, 8, fill=(18, 18, 22), w=4)
+    props.fit_text(d, c, clock, 450, 298, 600, 362, color=(255, 50, 40), max_px=52)
+    # posters
+    rect(d, c, 236, 300, 316, 420, fill=(240, 220, 90), w=3)
+    props.fit_text(d, c, "HOT DOG 2 FOR 3", 242, 310, 310, 410, color=(180, 30, 30), max_px=20)
+    _floor(d, c, col=(120, 120, 116))
+    if rr_light and rr_open <= 0:  # light spilling from under the restroom door
+        rect(d, c, dx0 + 4, 986, dx1 - 4, 1000, fill=(255, 230, 150), w=0)
+        poly(d, c, [(dx0 + 4, 1003), (dx1 - 4, 1003), (dx1 + 30, 1060), (dx0 - 20, 1060)],
+             mix((120, 120, 116), (255, 230, 150), 0.35), w=0)
+        if rr_feet:
+            for fx0 in (78, 126):
+                rect(d, c, fx0, 986, fx0 + 34, 1000, fill=(8, 8, 10), w=0)
+                poly(d, c, [(fx0, 1003), (fx0 + 34, 1003), (fx0 + 44, 1060), (fx0 - 6, 1060)], (60, 60, 60), w=0)
+
+
+def store_counter(d, c, t=0.0, phone_stand=True, **_):
+    """Counter in front of Nico (covers him from the waist down)."""
+    rect(d, c, 230, 975, 800, H + 400, fill=(150, 60, 50), w=4)
+    for x in range(260, 800, 90):
+        line(d, c, [(x, 990), (x, 1280)], w=2, fill=(126, 48, 40))
+    rect(d, c, 220, 948, 810, 978, fill=(200, 200, 196), w=4)
+    rect(d, c, 300, 1030, 440, 1110, fill=(240, 240, 230), w=3)
+    props.fit_text(d, c, "WE ID UNDER 21", 306, 1036, 434, 1104, color=(180, 30, 30), max_px=22)
+    # cash register
+    rect(d, c, 600, 890, 720, 950, fill=(40, 40, 46), w=3)
+    rect(d, c, 620, 830, 700, 884, fill=(30, 30, 36), w=3)
+    rect(d, c, 628, 838, 692, 876, fill=(60, 140, 90), w=0)
+    rect(d, c, 640, 884, 680, 892, fill=(50, 50, 56), w=2)
+    rect(d, c, 548, 912, 584, 950, fill=(200, 220, 230), w=2)  # tip jar
+    props.fit_text(d, c, "TIPS", 550, 920, 582, 940, color=(40, 40, 50), max_px=12)
+    if phone_stand:
+        props.phone_stand(d, c, 290, 950, s=1.0, t=t)
+
+
+# ------------------------------------------------------------------ gas station (inside, front window)
+def store_window(d, c, t=0.0, dome=False, **_):
+    _ceiling(d, c)
+    rect(d, c, 140, 120, 320, 140, fill=(240, 250, 240), w=3)
+    _wall(d, c, col=STORE_WALL, stripes=False)
+    # glass door (left) and big window (right): the night outside
+    for (x0, y0, x1, y1) in ((60, 380, 280, 1000), (320, 380, 700, 880)):
+        rect(d, c, x0, y0, x1, y1, fill=(12, 16, 32), w=0)
+    # what is outside the window: canopy, light pool, pump 4 and the car
+    rect(d, c, 330, 390, 690, 430, fill=(220, 220, 214), w=2)
+    rect(d, c, 330, 420, 690, 428, fill=(190, 40, 40), w=0)
+    poly(d, c, [(330, 700), (690, 700), (690, 870), (330, 870)], (40, 42, 48), w=0)
+    poly(d, c, [(380, 700), (680, 700), (690, 870), (340, 870)], (60, 62, 66), w=0)
+    line(d, c, [(470, 430), (470, 700)], w=8, fill=(200, 200, 205))
+    props.pump(d, c, 400, 790, s=0.6, num="4")
+    props.car(d, c, 530, 860, s=0.68, t=t, dome=dome)
+    rect(d, c, 70, 700, 270, 1000, fill=(28, 30, 36), w=0)  # asphalt through the door
+    # frames + push bar
+    rect(d, c, 60, 380, 280, 1000, fill=None, outline=(150, 154, 160), w=10)
+    rect(d, c, 320, 380, 700, 880, fill=None, outline=(150, 154, 160), w=10)
+    line(d, c, [(510, 380), (510, 880)], w=8, fill=(150, 154, 160), round_caps=False)
+    rect(d, c, 80, 690, 260, 708, fill=(170, 174, 180), w=3)
+    rect(d, c, 150, 560, 200, 610, fill=(240, 240, 230), w=2)
+    props.fit_text(d, c, "PULL", 154, 566, 196, 604, color=(40, 40, 50), max_px=14)
+    # glass reflections
+    for (x0, y0, x1, y1) in ((100, 520, 150, 440), (110, 560, 180, 460), (360, 640, 420, 560), (540, 820, 610, 720)):
+        line(d, c, [(x0, y0), (x1, y1)], w=3, fill=(90, 100, 130))
+    # snack rack under the window
+    rect(d, c, 330, 890, 700, 1000, fill=(80, 70, 60), w=3)
+    rnd = random.Random(8)
+    for i in range(9):
+        x = 342 + i * 40
+        poly(d, c, [(x, 990), (x + 32, 990), (x + 30, 920 + rnd.random() * 10), (x + 2, 916)],
+             rnd.choice([(230, 190, 50), (200, 60, 50), (60, 120, 200), (80, 170, 90)]), w=2)
+    _floor(d, c, col=(120, 120, 116))
+
+
+# ------------------------------------------------------------------ elevator (inside)
+STEEL = (150, 154, 164)
+LEAF = (172, 176, 186)
+
+
+def _corridor(d, c, kind, t, num="5"):
+    """Apartment corridor seen through the open elevator doors (x 200..520, y 340..1000)."""
+    if kind == "lobby":
+        rect(d, c, 200, 340, 520, 1000, fill=(214, 200, 170), w=0)
+        rect(d, c, 200, 820, 520, 1000, fill=(206, 200, 190), w=0)
+        for x in (240, 320, 400, 480):
+            line(d, c, [(x, 820), (x - 20, 1000)], w=2, fill=(176, 170, 160))
+        rect(d, c, 250, 420, 470, 470, fill=(120, 90, 50), w=3)
+        props.fit_text(d, c, "LOBBY", 256, 424, 464, 466, color=(240, 220, 160), max_px=30)
+        circ(d, c, 450, 650, 50, fill=(60, 110, 60), w=3)  # plant
+        rect(d, c, 430, 690, 470, 760, fill=(150, 80, 50), w=3)
+        return
+    if kind == "black":
+        rect(d, c, 200, 340, 520, 1000, fill=(2, 2, 4), w=0)
+        return
+    other = kind == "other"
+    wall = (90, 22, 22) if other else (120, 104, 84)
+    wall_d = shade(wall, 0.75)
+    ceil = (40, 8, 8) if other else (86, 76, 64)
+    flo = (50, 14, 14) if other else (96, 60, 50)
+    vx0, vx1, vy0, vy1 = 320, 400, 560, 680
+    poly(d, c, [(200, 340), (520, 340), (vx1, vy0), (vx0, vy0)], ceil, w=0)
+    poly(d, c, [(200, 1000), (520, 1000), (vx1, vy1), (vx0, vy1)], flo, w=0)
+    poly(d, c, [(200, 340), (vx0, vy0), (vx0, vy1), (200, 1000)], wall, w=0)
+    poly(d, c, [(520, 340), (vx1, vy0), (vx1, vy1), (520, 1000)], wall_d, w=0)
+    # end window
+    rect(d, c, vx0, vy0, vx1, vy1, fill=wall, w=0)
+    rect(d, c, vx0 + 14, vy0 + 16, vx1 - 14, vy1 - 40, fill=(200, 30, 20) if other else (16, 24, 46), w=2)
+    if other:
+        circ(d, c, vx0 + 40, vy0 + 40, 10, fill=(20, 4, 4), w=0)  # black sun
+    # side doors along both walls
+    for side in (-1, 1):
+        for (u0, u1) in ((0.12, 0.42), (0.6, 0.78)):
+            def wallpt(u, v):
+                x = 200 + (vx0 - 200) * u if side < 0 else 520 - (520 - vx1) * u
+                top = 340 + (vy0 - 340) * u
+                bot = 1000 - (1000 - vy1) * u
+                return (x, bot - (bot - top) * v)
+            q = [wallpt(u0, 0.0), wallpt(u1, 0.0), wallpt(u1, 0.7), wallpt(u0, 0.7)]
+            if other:
+                poly(d, c, q, (4, 2, 2), w=2)
+            else:
+                poly(d, c, q, (100, 70, 50), w=2)
+                hx, hy = wallpt(u1 - (u1 - u0) * 0.15, 0.35)
+                circ(d, c, hx, hy, 3 * (1 - u0 * 0.6), fill=(210, 190, 120), w=0)
+    # ceiling lights
+    for u in (0.2, 0.6):
+        y = 340 + (vy0 - 340) * u
+        w2 = (1 - u) * 50
+        rect(d, c, 360 - w2, y + 6, 360 + w2, y + 12, fill=(255, 60, 40) if other else (255, 240, 200), w=0)
+    if not other:
+        props.fit_text(d, c, num, 214, 400, 274, 470,
+                       color=(230, 220, 190), max_px=60)
+
+
+def elevator(d, c, t=0.0, doors=0.0, floor="1", arrow=0, outside="hall", lit=(), reflect=0.0,
+             reflect_smile=False, red=False, panel_glow=None, **_):
+    if isinstance(floor, float):
+        floor = str(int(round(floor)))
+    # ceiling with light panel
+    rect(d, c, -400, -400, W + 400, 200, fill=(70, 72, 80), w=0)
+    rect(d, c, 140, 90, 580, 150, fill=(255, 120, 100) if red else (250, 246, 226), w=4)
+    for x in range(160, 580, 40):
+        line(d, c, [(x, 92), (x, 148)], w=2, fill=(220, 210, 190) if not red else (220, 90, 80))
+    rect(d, c, -400, 190, W + 400, 204, fill=(110, 112, 120), w=0)
+    # back (door) wall: brushed steel
+    rect(d, c, -400, 200, W + 400, 1000, fill=STEEL, w=0)
+    for x in range(-400, W + 400, 22):
+        line(d, c, [(x, 204), (x, 996)], w=1, fill=shade(STEEL, 0.95), round_caps=False)
+    # side walls in perspective
+    poly(d, c, [(-400, -400), (60, 200), (60, 1000), (-400, H + 400)], shade(STEEL, 0.8), w=3)
+    poly(d, c, [(W + 400, -400), (660, 200), (660, 1000), (W + 400, H + 400)], shade(STEEL, 0.8), w=3)
+    for x0, x1 in ((60, 190), (530, 660)):  # handrails
+        line(d, c, [(x0, 770), (x1, 770)], w=10, fill=OUT)
+        line(d, c, [(x0, 770), (x1, 770)], w=6, fill=(210, 200, 170))
+    # door opening + what is outside
+    rect(d, c, 186, 326, 534, 1000, fill=(110, 114, 122), w=4)
+    if doors > 0.01:
+        _corridor(d, c, outside, t, num=str(floor))
+    gap = 160 * max(0.0, min(1.0, doors))
+    for (x0, x1) in ((200, 360 - gap), (360 + gap, 520)):
+        if x1 - x0 > 1:
+            rect(d, c, x0, 340, x1, 1000, fill=LEAF, w=3)
+            for x in range(int(x0) + 10, int(x1), 26):
+                line(d, c, [(x, 344), (x, 996)], w=1, fill=shade(LEAF, 0.94), round_caps=False)
+    if doors < 0.02 and reflect > 0:
+        from . import characters as ch
+        col = mix(LEAF, (70, 72, 84), 0.42 * reflect)
+        ch.woman(d, c, 300, 990, t, s=0.95, look="smile" if reflect_smile else "hidden", alpha_col=col)
+        if reflect_smile:  # the eye glints in the reflection
+            ell(d, c, 300 + 10 * 0.95, 990 - 404 * 0.95, 8, 10, fill=mix(LEAF, (255, 255, 255), 0.5), w=0)
+            circ(d, c, 300 + 10 * 0.95, 990 - 404 * 0.95, 2.2, fill=(30, 30, 36), w=0)
+    line(d, c, [(186, 1000), (534, 1000)], w=4)
+    # floor indicator
+    props.floor_display(d, c, 290, 240, 430, 310, floor, arrow=arrow, red=red)
+    # button panel
+    props.elevator_buttons(d, c, 566, 600, 636, 900, lit=lit, pressed=panel_glow)
+    # floor: rubber with diamond plate dots
+    rect(d, c, -400, 1000, W + 400, H + 400, fill=(54, 54, 60), w=0)
+    rect(d, c, 186, 1000, 534, 1014, fill=(180, 180, 186), w=2)
+    for yy in range(1030, 1280, 34):
+        for xx in range(0, 720, 34):
+            line(d, c, [(xx + (yy // 34 % 2) * 17, yy), (xx + 10 + (yy // 34 % 2) * 17, yy - 6)], w=2,
+                 fill=(70, 70, 78))
+
+
+# ------------------------------------------------------------------ apartment lobby
+def lobby(d, c, t=0.0, doors=1.0, clock="12:07", floor="1", **_):
+    rect(d, c, -400, -400, W + 400, 170, fill=(150, 130, 100), w=0)
+    for x in (200, 520):  # ceiling lamps
+        line(d, c, [(x, 0), (x, 100)], w=3)
+        poly(d, c, [(x - 40, 140), (x + 40, 140), (x + 20, 100), (x - 20, 100)], (240, 220, 160), w=3)
+    _wall(d, c, col=(196, 178, 140), stripes=True)
+    # elevator (left): frame, display, cab interior
+    rect(d, c, 30, 540, 270, 1000, fill=(120, 110, 96), w=4)
+    rect(d, c, 44, 556, 256, 1000, fill=(150, 154, 164), w=3)  # cab back wall
+    for x in range(50, 256, 20):
+        line(d, c, [(x, 560), (x, 996)], w=1, fill=(140, 144, 154), round_caps=False)
+    rect(d, c, 44, 556, 256, 576, fill=(250, 246, 226), w=0)  # cab light
+    props.floor_display(d, c, 100, 480, 200, 530, floor, arrow=0)
+    rrect(d, c, 286, 740, 306, 790, 4, fill=(170, 170, 176), w=2)  # call button
+    circ(d, c, 296, 765, 6, fill=(255, 200, 90), w=1.5)
+    # mailboxes
+    rect(d, c, 330, 560, 450, 780, fill=(150, 120, 60), w=3)
+    for i in range(4):
+        for j in range(3):
+            rect(d, c, 338 + j * 38, 568 + i * 52, 370 + j * 38, 612 + i * 52, fill=(176, 146, 80), w=2)
+    # clock + key cabinet behind the desk
+    circ(d, c, 600, 400, 50, fill=(240, 236, 220), w=4)
+    hh, mm = (int(v) for v in clock.split(":"))
+    a_m = math.radians(mm * 6 - 90)
+    a_h = math.radians((hh % 12 + mm / 60) * 30 - 90)
+    line(d, c, [(600, 400), (600 + 38 * math.cos(a_m), 400 + 38 * math.sin(a_m))], w=4)
+    line(d, c, [(600, 400), (600 + 24 * math.cos(a_h), 400 + 24 * math.sin(a_h))], w=6)
+    rect(d, c, 640, 560, 712, 700, fill=(110, 80, 56), w=3)
+    for i in range(3):
+        for j in range(2):
+            circ(d, c, 658 + j * 34, 590 + i * 40, 4, fill=(220, 190, 80), w=1)
+    # glass entrance far right? night outside through a small window
+    rect(d, c, 480, 300, 540, 470, fill=(16, 24, 46), w=4)
+    # floor: marble tiles
+    _floor(d, c, col=(200, 194, 182))
+    rnd = random.Random(4)
+    for i in range(10):
+        x, y = rnd.random() * W, 1010 + rnd.random() * 260
+        line(d, c, [(x, y), (x + 30, y + 8), (x + 50, y + 4)], w=1, fill=(170, 164, 152))
+    # potted plant
+    rect(d, c, 452, 920, 500, 1000, fill=(150, 80, 50), w=3)
+    for a in (-0.9, -0.4, 0.1, 0.6, 1.1):
+        line(d, c, [(476, 920), (476 + math.sin(a) * 60, 920 - math.cos(a) * 90)], w=12, fill=OUT)
+        line(d, c, [(476, 920), (476 + math.sin(a) * 60, 920 - math.cos(a) * 90)], w=8, fill=(60, 120, 60))
+
+
+def lobby_front(d, c, t=0.0, doors=1.0, desk=True, **_):
+    gap = 106 * max(0.0, min(1.0, doors))
+    for (x0, x1) in ((44, 150 - gap), (150 + gap, 256)):
+        if x1 - x0 > 1:
+            rect(d, c, x0, 556, x1, 1000, fill=LEAF, w=3)
+    if desk:
+        rect(d, c, 500, 900, 760, 1080, fill=(110, 76, 52), w=4)
+        rect(d, c, 490, 884, 770, 906, fill=(140, 100, 70), w=4)
+        for x in (540, 620, 700):
+            rect(d, c, x - 26, 930, x + 26, 1050, fill=None, outline=(90, 62, 42), w=3)
+        # lamp + logbook
+        line(d, c, [(530, 884), (530, 830)], w=4)
+        poly(d, c, [(506, 836), (554, 836), (544, 808), (516, 808)], (60, 110, 70), w=3)
+        poly(d, c, [(690, 884), (750, 884), (744, 872), (696, 872)], (220, 220, 210), w=2)
+
 SETS = {"bedroom_door": (lambda d, c, t=0.0, **k: front_door(d, c, t, room=True, **k), None),
         "bedroom": (bedroom, None), "bedroom_bed": (bedroom, bed_front), "hallway": (hallway, None),
-        "attic": (attic, attic_front), "front_door": (front_door, None), "house_ext": (house_ext, None)}
+        "attic": (attic, attic_front), "front_door": (front_door, None), "house_ext": (house_ext, None),
+        "gas_ext": (gas_ext, None), "store": (store, store_counter), "store_window": (store_window, None),
+        "elevator": (elevator, None), "lobby": (lobby, lobby_front)}

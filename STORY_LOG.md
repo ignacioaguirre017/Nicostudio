@@ -1,0 +1,9 @@
+# Story log
+
+One line per story so new stories never repeat a premise, horror type, location, threat or twist.
+
+id | date | title | horror type | location | threat | twist
+---|---|---|---|---|---|---
+ep001 | 2026-12-07 | The Radio in the Closet | ghost / haunting, found object | rented house: bedroom, hallway, attic (night) | voice on an old walkie-talkie, something in the attic | the landlord who gave the keys died years ago / the helper wanted to take Nico's place
+ep002 | 2026-12-08 | NightDriver | creepy stranger / intruder (implied), livestream | gas station night shift, Route 9 | anonymous viewer in the stream chat | he's not in the car outside: he's been in the restroom behind Nico all along, watching the stream
+ep003 | 2026-12-08 | The Elevator Game | urban legend with rules, otherworldly entity | apartment building elevator + lobby (midnight) | the woman who gets on at floor five | he never looked at her, only her reflection; she followed him out and the doorman can see her

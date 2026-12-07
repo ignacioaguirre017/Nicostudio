@@ -1,0 +1,1370 @@
+{
+ "id": "ep002",
+ "title": "NightDriver",
+ "for_date": "2026-12-08",
+ "videos": {
+  "full": {
+   "title": "A stranger joined his livestream at 2 AM... he wasn't watching from home",
+   "description": "He could see things the camera couldn't. \ud83d\udcf1 Follow for more. #horrorstory #scary #animation #creepy",
+   "shots": [
+    {
+     "set": "gas_ext",
+     "line": "Nico's livestream had five viewers. One of them *wasn't watching from home.*",
+     "lead": 0.15,
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": [
+       360,
+       430
+      ],
+      "cy": [
+       640,
+       800
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "engine",
+       0.5,
+       {
+        "d": 4.0,
+        "gain": 0.25
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Nico worked nights at a gas station on Route 9. To stay awake, he *streamed his shift.*",
+     "set_kw": {
+      "clock": "1:52"
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": 400,
+      "cy": [
+       640,
+       760
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "sleepy"
+      }
+     ],
+     "sfx": [
+      [
+       "buzz",
+       0.2,
+       {
+        "n": 2,
+        "gain": 0.15
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Same four viewers every night. Bad jokes. *Nothing ever happened.*",
+     "set_kw": {
+      "clock": "1:52"
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "sleepy"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0.05
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0.25
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0.45
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0.65
+        ]
+       ],
+       "viewers": 4,
+       "preview": {
+        "eyes": "sleepy"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0.3,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       1.2,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       2.1,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       3.0,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "At 2:14 a.m., a new viewer joined. *NightDriver.* His first message: *nice shoes.*",
+     "set_kw": {
+      "clock": "2:14"
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "sleepy"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0.25
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0.72
+        ]
+       ],
+       "viewers": 4,
+       "preview": {}
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.25,
+       "overlay": 0,
+       "set": {
+        "viewers": 5
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       1.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       3.4,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Nico looked down. White sneakers, red soles. But the camera only showed his face. *Nobody could see his feet.*",
+     "set_kw": {
+      "clock": "2:14"
+     },
+     "light": 0.8,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.9
+      ],
+      "cx": [
+       400,
+       380
+      ],
+      "cy": [
+       800,
+       880
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "wide",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       1.5,
+       {
+        "n": 4,
+        "bpm": 90,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Then another message. *Look outside. Pump four.*",
+     "set_kw": {
+      "clock": "2:15"
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "wide",
+       "mouth": "o"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "look outside. pump 4",
+         [
+          255,
+          70,
+          60
+         ],
+         0.3
+        ]
+       ],
+       "viewers": 5,
+       "preview": {
+        "eyes": "wide",
+        "mouth": "o"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0.9,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store_window",
+     "line": "A dark car sat at pump four. Headlights off. Engine running. It had been there *for an hour.*",
+     "light": 0.8,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": [
+       360,
+       400
+      ],
+      "cy": [
+       700,
+       740
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 190,
+       "y": 1150,
+       "face": 1,
+       "eyes": "scared"
+      }
+     ],
+     "sfx": [
+      [
+       "engine",
+       0.3,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Nico's hands were shaking. He typed: *Who are you?*",
+     "set_kw": {
+      "clock": "2:16"
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "wobble"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "look outside. pump 4",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "nico_nightshift",
+         "who are you?",
+         [
+          226,
+          98,
+          42
+         ],
+         0.62
+        ]
+       ],
+       "viewers": 5,
+       "preview": {
+        "eyes": "scared",
+        "mouth": "o"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "typing",
+       1.0,
+       {
+        "n": 10,
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.7,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "The answer came right away. *Relax. I'm not in the car.*",
+     "set_kw": {
+      "clock": "2:16"
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "look outside. pump 4",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "nico_nightshift",
+         "who are you?",
+         [
+          226,
+          98,
+          42
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "relax. im not in the car",
+         [
+          255,
+          70,
+          60
+         ],
+         0.3
+        ]
+       ],
+       "viewers": 5,
+       "preview": {
+        "eyes": "scared",
+        "mouth": "o"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       1.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "gas_ext",
+     "line": "Inside the car, a little light *clicked on.* The seats were *empty.*",
+     "set_kw": {
+      "dome": false
+     },
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       2.0,
+       2.4
+      ],
+      "cx": 610,
+      "cy": 1000
+     },
+     "changes": [
+      {
+       "at": 0.32,
+       "set": {
+        "dome": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "click",
+       1.25,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Then Nico remembered. An hour ago, a man borrowed the *restroom key.* He never brought it back.",
+     "set_kw": {
+      "clock": "2:17",
+      "key": false
+     },
+     "light": 0.8,
+     "cam": {
+      "zoom": [
+       2.2,
+       2.6
+      ],
+      "cx": 276,
+      "cy": 640
+     },
+     "sfx": [
+      [
+       "riser",
+       1.5,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Under the restroom door, the light was on. Then two *shadows* stepped into it.",
+     "set_kw": {
+      "clock": "2:17",
+      "rr_light": true,
+      "rr_feet": false
+     },
+     "light": 0.8,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.7
+      ],
+      "cx": [
+       360,
+       220
+      ],
+      "cy": [
+       760,
+       900
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "flat"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.68,
+       "set": {
+        "rr_feet": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "footsteps",
+       3.0,
+       {
+        "n": 2,
+        "gap": 0.6,
+        "heavy": 0.5,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "The chat exploded. Everyone was typing *the same thing.*",
+     "set_kw": {
+      "clock": "2:17",
+      "rr_light": true,
+      "rr_feet": true
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "look outside. pump 4",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "nico_nightshift",
+         "who are you?",
+         [
+          226,
+          98,
+          42
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "relax. im not in the car",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "jayden_07",
+         "BRO",
+         [
+          80,
+          180,
+          255
+         ],
+         0.15
+        ],
+        [
+         "mia.exe",
+         "BEHIND YOU",
+         [
+          255,
+          120,
+          200
+         ],
+         0.32
+        ],
+        [
+         "tacoTuesday",
+         "NICO RUN",
+         [
+          120,
+          220,
+          120
+         ],
+         0.49
+        ],
+        [
+         "lil_vic",
+         "THE DOOR BEHIND U",
+         [
+          255,
+          190,
+          80
+         ],
+         0.66
+        ]
+       ],
+       "viewers": 5,
+       "preview": {
+        "eyes": "scared",
+        "mouth": "o",
+        "door_light": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0.5,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       1.1,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       1.7,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.3,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Then NightDriver sent one last message. *Don't turn around. You'll ruin the stream.*",
+     "set_kw": {
+      "clock": "2:18",
+      "rr_light": true,
+      "rr_feet": true
+     },
+     "light": 0.4,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "chat",
+       "msgs": [
+        [
+         "jayden_07",
+         "yo nico",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "show the slushies lol",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "this is so boring",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "go to sleep bro",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "joined the stream",
+         [
+          150,
+          150,
+          160
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "nice shoes",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "look outside. pump 4",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "nico_nightshift",
+         "who are you?",
+         [
+          226,
+          98,
+          42
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "relax. im not in the car",
+         [
+          255,
+          70,
+          60
+         ],
+         0
+        ],
+        [
+         "jayden_07",
+         "BRO",
+         [
+          80,
+          180,
+          255
+         ],
+         0
+        ],
+        [
+         "mia.exe",
+         "BEHIND YOU",
+         [
+          255,
+          120,
+          200
+         ],
+         0
+        ],
+        [
+         "tacoTuesday",
+         "NICO RUN",
+         [
+          120,
+          220,
+          120
+         ],
+         0
+        ],
+        [
+         "lil_vic",
+         "THE DOOR BEHIND U",
+         [
+          255,
+          190,
+          80
+         ],
+         0
+        ],
+        [
+         "NightDriver",
+         "dont turn around. youll ruin the stream",
+         [
+          255,
+          70,
+          60
+         ],
+         0.35
+        ]
+       ],
+       "viewers": 5,
+       "preview": {
+        "eyes": "scared",
+        "mouth": "o",
+        "door": {
+         "ab": [
+          0.0,
+          0.3
+         ],
+         "t": [
+          0.5,
+          1.0
+         ]
+        }
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       1.4,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "creak",
+       3.0,
+       {
+        "d": 1.8,
+        "f0": 110,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "Behind Nico, very slowly, the restroom door *creaked open.*",
+     "set_kw": {
+      "clock": "2:18",
+      "rr_open": {
+       "ab": [
+        0.0,
+        0.55
+       ],
+       "t": [
+        0.1,
+        0.9
+       ]
+      },
+      "tube_flicker": true
+     },
+     "light": 0.7,
+     "flicker": true,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.5
+      ],
+      "cx": [
+       330,
+       260
+      ],
+      "cy": [
+       760,
+       800
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 430,
+       "y": 1120,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "sfx": [
+      [
+       "creak",
+       0.4,
+       {
+        "d": 3.0,
+        "f0": 90,
+        "gain": 0.7
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 5,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "store",
+     "line": "In the dark, a phone screen was glowing. It was *watching Nico's stream.*",
+     "min": 3.0,
+     "pad": 1.0,
+     "set_kw": {
+      "clock": "2:18",
+      "rr_open": 0.55,
+      "rr_phone": true,
+      "tube_flicker": true
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": [
+       2.0,
+       2.8
+      ],
+      "cx": [
+       190,
+       170
+      ],
+      "cy": [
+       760,
+       740
+      ],
+      "shake": 1.0
+     },
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       3.4,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "version": 1
+}

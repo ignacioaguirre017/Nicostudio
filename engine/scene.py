@@ -8,6 +8,9 @@ def val(v, p):
     """A value can be a scalar or [start, end] interpolated over the shot (0..1)."""
     if isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v):
         return lerp(v[0], v[1], ease(p))
+    if isinstance(v, dict) and "ab" in v:  # {"ab": [a, b], "t": [t0, t1]}: move only inside that window
+        t0, t1 = v.get("t", [0.0, 1.0])
+        return lerp(v["ab"][0], v["ab"][1], ease((p - t0) / max(1e-6, t1 - t0)))
     return v
 
 
@@ -49,6 +52,10 @@ def draw_actor(d, c, a, t, p):
         ch.shadow_in_bed(d, c, x, y, t, **a)
     elif who == "shadow":
         ch.shadow_figure(d, c, x, y, t, **a)
+    elif who == "doorman":
+        ch.doorman(d, c, x, y, t, **a)
+    elif who == "woman":
+        ch.woman(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -68,6 +75,25 @@ def draw_overlay(d, c, o, t, p):
         from .draw import rrect
         rrect(d, c, 160, 520, 560, 760, 24, fill=(18, 18, 22), w=6)
         props.fit_text(d, c, o.get("text", "3:33"), 180, 540, 540, 740, color=(255, 50, 40), max_px=170)
+    elif typ == "chat":
+        msgs = [m for m in o.get("msgs", []) if (m[3] if len(m) > 3 else 0) <= p]
+        last = o.get("msgs", [])[len(msgs) - 1] if msgs else None
+        nk = ease((p - (last[3] if last and len(last) > 3 else 0)) / 0.06) if last else 1.0
+        props.chat_panel(d, c, o.get("x0", 90), o.get("y0", 420), o.get("x1", 630), o.get("y1", 1220),
+                         [(m[0], m[1], m[2]) for m in msgs], viewers=int(o.get("viewers", 5)), t=t,
+                         preview=resolve(o.get("preview", {}), p), new_k=nk)
+    elif typ == "phone_post":
+        props.phone_post(d, c, o.get("x", 360), o.get("y", 760), o["head"], o["lines"], s=o.get("s", 1.0),
+                         k=o.get("k", 1.0))
+    elif typ == "buttons_big":
+        from .draw import rrect
+        k = o.get("k", 0)
+        seq = o.get("seq", [])
+        upto = int(k) if isinstance(k, (int, float)) else 0
+        pressed = seq[upto - 1] if 0 < upto <= len(seq) else None
+        rrect(d, c, 130, 420, 590, 1180, 30, fill=(120, 124, 132), w=6)
+        props.floor_display(d, c, 230, 450, 490, 560, o.get("floor", pressed or 1), arrow=o.get("arrow", 0))
+        props.elevator_buttons(d, c, 190, 600, 530, 1150, lit=[pressed] if pressed else [], pressed=pressed, w=5)
     elif typ == "title":
         props.fit_text(d, c, o["text"], 60, o.get("y", 260) - 60, 660, o.get("y", 260) + 60,
                        color=tuple(o.get("color", (255, 255, 255))), max_px=o.get("px", 60))

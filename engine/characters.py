@@ -229,3 +229,82 @@ def shadow_in_bed(d, c, x, y, t=0.0, eyes=True):
                 line(d, c, [(x + ex - 6, y - 34), (x + ex + 6, y - 34)], w=2, fill=(255, 236, 170))
             else:
                 ell(d, c, x + ex, y - 34, 6, 4, fill=(255, 236, 170), w=0)
+
+
+DOORMAN = dict(hair=(190, 190, 196), cap=None, top=(40, 52, 96), top_d=(30, 40, 76),
+               legs=(34, 36, 46), shoe=(30, 26, 24), sole=(14, 12, 10), badge=False, style="old")
+
+
+def doorman(d, c, x, y, t=0.0, **kw):
+    """Night doorman in a navy uniform (old style: glasses, moustache) with a peaked cap."""
+    kw.setdefault("s", 1.05)
+    r = person(d, c, x, y, t, style=DOORMAN, **kw)
+    s = kw["s"]
+    hx, hy = r["head"]
+    f = kw.get("face", 1) or 1
+    # peaked cap
+    poly(d, c, [(hx - 56 * s, hy - 30 * s), (hx - 50 * s, hy - 64 * s), (hx + 50 * s, hy - 64 * s),
+                (hx + 56 * s, hy - 30 * s)], (30, 38, 70), w=3 * s)
+    rect(d, c, hx - 56 * s, hy - 38 * s, hx + 56 * s, hy - 28 * s, fill=(210, 180, 80), w=2 * s)
+    poly(d, c, [(hx - 50 * s, hy - 30 * s), (hx + 50 * s, hy - 30 * s), (hx + f * 70 * s, hy - 18 * s),
+                (hx - 40 * s * f, hy - 22 * s)], (20, 24, 40), w=2 * s)
+    return r
+
+
+def woman(d, c, x, y, t=0.0, s=1.0, look="hidden", tilt=0.0, step=0.0, alpha_col=None):
+    """The woman from floor five: tall, white dress, long black hair over the face.
+    look: 'hidden' (face covered) or 'smile' (hair parted: one eye and a too-wide smile).
+    alpha_col: draw as a single flat colour (used for reflections)."""
+    dress = alpha_col or (222, 222, 214)
+    hairc = alpha_col and shade(alpha_col, 0.6) or (8, 8, 10)
+    skin = alpha_col or (222, 226, 232)
+    sway = math.sin(t * 1.3) * 2 * s
+    hx, hy = x + tilt * 18 * s + sway, y - 400 * s
+    # bare feet + legs under the dress
+    for side in (-1, 1):
+        fx = x + side * 16 * s + (step * 14 * s if side > 0 else 0)
+        line(d, c, [(x + side * 14 * s, y - 60 * s), (fx, y - 10 * s)], w=10 * s, fill=OUT)
+        line(d, c, [(x + side * 14 * s, y - 60 * s), (fx, y - 10 * s)], w=6 * s, fill=skin)
+        ell(d, c, fx + 4 * s, y - 6 * s, 12 * s, 6 * s, fill=skin, w=2.5 * s)
+    # long dress
+    poly(d, c, [(x - 34 * s + sway, y - 330 * s), (x + 34 * s + sway, y - 330 * s), (x + 62 * s, y - 50 * s),
+                (x + 40 * s, y - 40 * s), (x + 10 * s, y - 52 * s), (x - 24 * s, y - 42 * s), (x - 60 * s, y - 50 * s)],
+         dress, w=3 * s)
+    for k in (-20, 4, 24):
+        line(d, c, [(x + k * 0.5 * s + sway, y - 300 * s), (x + k * s, y - 60 * s)], w=2 * s,
+             fill=shade(dress, 0.82))
+    # thin arms hanging straight down
+    for side in (-1, 1):
+        a0 = (x + side * 36 * s + sway, y - 320 * s)
+        a1 = (x + side * 46 * s, y - 170 * s)
+        line(d, c, [a0, a1], w=11 * s, fill=OUT)
+        line(d, c, [a0, a1], w=7 * s, fill=skin)
+        line(d, c, [a1, (a1[0] + side * 2 * s, a1[1] + 26 * s)], w=5 * s, fill=OUT)  # long fingers
+    # head
+    ell(d, c, hx, hy, 44 * s, 54 * s, fill=skin, w=3 * s)
+    # hair: a black curtain from the crown down past the shoulders
+    if look == "hidden":
+        poly(d, c, [(hx - 50 * s, hy - 30 * s), (hx - 20 * s, hy - 58 * s), (hx + 20 * s, hy - 58 * s),
+                    (hx + 50 * s, hy - 30 * s), (hx + 58 * s, hy + 150 * s), (hx + 30 * s, hy + 140 * s),
+                    (hx + 10 * s, hy + 156 * s), (hx - 14 * s, hy + 142 * s), (hx - 36 * s, hy + 158 * s),
+                    (hx - 58 * s, hy + 146 * s)], hairc, w=2 * s)
+    else:
+        # parted hair: two curtains with a gap over one eye and the mouth
+        poly(d, c, [(hx - 50 * s, hy - 30 * s), (hx - 20 * s, hy - 58 * s), (hx + 2 * s, hy - 56 * s),
+                    (hx - 8 * s, hy - 10 * s), (hx - 16 * s, hy + 60 * s), (hx - 24 * s, hy + 146 * s),
+                    (hx - 58 * s, hy + 150 * s)], hairc, w=2 * s)
+        poly(d, c, [(hx + 2 * s, hy - 56 * s), (hx + 22 * s, hy - 58 * s), (hx + 50 * s, hy - 30 * s),
+                    (hx + 58 * s, hy + 150 * s), (hx + 30 * s, hy + 146 * s), (hx + 34 * s, hy + 40 * s),
+                    (hx + 28 * s, hy - 10 * s)], hairc, w=2 * s)
+        if not alpha_col:  # one staring eye in a dark socket
+            ell(d, c, hx + 10 * s, hy - 4 * s, 14 * s, 15 * s, fill=(150, 150, 166), w=0)
+            ell(d, c, hx + 10 * s, hy - 4 * s, 9 * s, 11 * s, fill=(255, 255, 255), w=2.5 * s)
+            circ(d, c, hx + 10 * s, hy - 4 * s, 2.2 * s, fill=OUT, w=0)
+        # a too-wide grin
+        mc = OUT if not alpha_col else shade(alpha_col, 0.35)
+        poly(d, c, [(hx - 12 * s, hy + 22 * s), (hx + 2 * s, hy + 36 * s), (hx + 18 * s, hy + 38 * s),
+                    (hx + 32 * s, hy + 26 * s), (hx + 34 * s, hy + 18 * s), (hx + 16 * s, hy + 30 * s),
+                    (hx + 2 * s, hy + 28 * s)], mc, w=0)
+        for k in range(4):
+            tx = hx + (4 + k * 7) * s
+            line(d, c, [(tx, hy + 29 * s), (tx, hy + 34 * s)], w=1.5 * s, fill=(230, 230, 230) if not alpha_col else alpha_col)
