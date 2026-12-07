@@ -92,7 +92,8 @@ jobs:
 
           1. Watch **Part 1**, **Ending A** and **Ending B** in the draft release **$id**: https://github.com/${{ github.repository }}/releases
           2. If you like them, reply to this issue with **/approve**
-          3. Part 1 is then scheduled on YouTube + TikTok, and the winning ending is posted 5 hours later.
+          3. Part 1 is then scheduled on YouTube + TikTok, and an ending is posted 5 hours later.
+          4. To pick the ending yourself (after reading the A/B comments), reply **/ending A** or **/ending B** before then.
           EOT
             existing=$(gh issue list --search "[$id] in:title" --state open --json number -q '.[0].number')
             if [ -n "$existing" ]; then gh issue comment "$existing" --body-file body.md;

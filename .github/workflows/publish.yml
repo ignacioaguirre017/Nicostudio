@@ -63,6 +63,31 @@ jobs:
           if [ -s result.txt ]; then body="$(cat result.txt)"; else body="❌ Something failed. Open the Actions tab to see why."; fi
           gh issue comment "${{ github.event.issue.number }}" --body "$body"
 
+  ending:
+    if: >
+      github.event_name == 'issue_comment' &&
+      startsWith(github.event.comment.body, '/ending') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Choose the ending
+        run: |
+          ep=$(echo '${{ github.event.issue.title }}' | grep -oE 'ep[0-9]+' | head -1)
+          letter=$(echo '${{ github.event.comment.body }}' | grep -oiE '\b[AB]\b' | head -1)
+          python -m publisher.publish ending "$ep" "$letter" | tee result.txt
+      - name: Save state
+        run: |
+          git config user.name "nicostudio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/ && git commit -m "Choose ending" && git push || true
+      - name: Reply on the issue
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue comment "${{ github.event.issue.number }}" --body "$(cat result.txt 2>/dev/null || echo 'Something failed.')"
+
   vote:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest

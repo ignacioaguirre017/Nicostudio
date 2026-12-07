@@ -122,13 +122,16 @@ def cmd_vote():
         due = dt.datetime.strptime(st["part1"]["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
         if now < due + dt.timedelta(hours=CONFIG["ending_delay_hours"]):
             continue
+        forced = st.get("forced_ending")
         votes = None
         try:
             votes = count_votes(st["part1"]["posts"].get("youtube"))
         except Exception as e:  # never block the ending because of the vote count
             log(f"⚠️ Could not count votes: {e}")
         default = st.get("choice", {}).get("default", "B")
-        if votes and votes["A"] != votes["B"]:
+        if forced in ("A", "B"):
+            winner = forced
+        elif votes and votes["A"] != votes["B"]:
             winner = "A" if votes["A"] > votes["B"] else "B"
         else:
             winner = default
@@ -140,6 +143,19 @@ def cmd_vote():
         save_state(ep, st)
 
 
+def cmd_ending(ep, letter):
+    letter = letter.upper()
+    if letter not in ("A", "B"):
+        raise ValueError("Use /ending A or /ending B")
+    st = load_state(ep)
+    if st.get("ending"):
+        log(f"The ending for {ep} was already posted ({st['ending']['winner']}).")
+        return
+    st["forced_ending"] = letter
+    save_state(ep, st)
+    log(f"👍 Got it: {ep} will end with **{letter}**.")
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "check":
@@ -148,6 +164,8 @@ def main():
         cmd_approve(sys.argv[2])
     elif cmd == "vote":
         cmd_vote()
+    elif cmd == "ending":
+        cmd_ending(sys.argv[2], sys.argv[3])
 
 
 if __name__ == "__main__":
