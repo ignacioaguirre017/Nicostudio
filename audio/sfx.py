@@ -1,0 +1,204 @@
+"""Sound effects synthesised from scratch (no licences to worry about)."""
+import numpy as np
+from scipy import signal
+
+SR = 44100
+_rng = np.random.default_rng(7)
+
+
+def _t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def env(n, a=0.005, r=None, hold=None):
+    t = np.arange(n) / SR
+    e = np.minimum(1.0, t / max(a, 1e-4))
+    if r:
+        e = e * np.exp(-t / r)
+    return e
+
+
+def bandpass(x, lo, hi, order=3):
+    b, a = signal.butter(order, [lo / (SR / 2), hi / (SR / 2)], btype="band")
+    return signal.lfilter(b, a, x)
+
+
+def lowpass(x, f, order=3):
+    b, a = signal.butter(order, f / (SR / 2), btype="low")
+    return signal.lfilter(b, a, x)
+
+
+def norm(x, peak=0.9):
+    m = np.max(np.abs(x)) or 1.0
+    return x / m * peak
+
+
+def static(d=1.0):
+    n = int(d * SR)
+    x = bandpass(_rng.normal(0, 1, n), 800, 6000)
+    crack = (_rng.random(n) > 0.9993) * _rng.normal(0, 6, n)
+    am = 0.6 + 0.4 * np.sin(2 * np.pi * 3.1 * _t(d)) * np.sin(2 * np.pi * 0.7 * _t(d))
+    e = np.minimum(1, _t(d) / 0.05) * np.minimum(1, (d - _t(d)) / 0.1)
+    return norm((x * am + crack) * e, 0.5)
+
+
+def creak(d=1.2, f0=95):
+    t = _t(d)
+    f = f0 + 25 * np.sin(2 * np.pi * 0.9 * t) + _rng.normal(0, 4, len(t)).cumsum() * 0.02
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    saw = signal.sawtooth(ph) * (0.6 + 0.4 * (np.sin(2 * np.pi * 13 * t) > 0))
+    x = bandpass(saw, 150, 2500)
+    e = np.sin(np.pi * t / d) ** 0.6
+    return norm(x * e, 0.6)
+
+
+def step(heavy=1.0):
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (60 + 40 * np.exp(-t * 30)) * t) * np.exp(-t * 18)
+    scuff = lowpass(_rng.normal(0, 1, n), 1500) * np.exp(-t * 40) * 0.4
+    return norm(thump + scuff, 0.8 * heavy)
+
+
+def footsteps(n=4, gap=0.7, heavy=1.0, above=False):
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        s = step(heavy)
+        if above:
+            s = lowpass(s, 400)
+        i0 = int(i * gap * SR)
+        out[i0:i0 + len(s)] += s
+    return norm(out, 0.7 * heavy)
+
+
+def knock(n=3, gap=0.55):
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        m = int(0.18 * SR)
+        t = np.arange(m) / SR
+        k = (np.sin(2 * np.pi * 110 * t) + 0.5 * np.sin(2 * np.pi * 230 * t)) * np.exp(-t * 35)
+        k += bandpass(_rng.normal(0, 1, m), 300, 3000) * np.exp(-t * 60) * 0.6
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += k
+    return norm(out, 0.9)
+
+
+def slam():
+    n = int(1.2 * SR)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 50 * t) * np.exp(-t * 6) + lowpass(_rng.normal(0, 1, n), 900) * np.exp(-t * 12)
+    return norm(x, 1.0)
+
+
+def breath(d=2.4, n=2, fast=False):
+    """Nico breathing (he never speaks)."""
+    out = np.zeros(int(d * SR))
+    seg = d / n
+    for i in range(n):
+        m = int(seg * SR * 0.8)
+        t = np.arange(m) / SR
+        x = bandpass(_rng.normal(0, 1, m), 400, 2500 if not fast else 3500)
+        e = np.sin(np.pi * t / (m / SR)) ** 2
+        i0 = int(i * seg * SR)
+        out[i0:i0 + m] += x * e * (1.0 if i % 2 == 0 else 0.7)
+    return norm(out, 0.35)
+
+
+def gasp():
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = bandpass(_rng.normal(0, 1, n), 700, 4000) * np.exp(-((t - 0.12) ** 2) / 0.004)
+    return norm(x, 0.55)
+
+
+def heartbeat(n=4, bpm=90):
+    gap = 60 / bpm
+    out = np.zeros(int((n * gap + 0.5) * SR))
+    for i in range(n):
+        for off, a in ((0, 1.0), (0.22, 0.7)):
+            m = int(0.2 * SR)
+            t = np.arange(m) / SR
+            b = np.sin(2 * np.pi * 48 * t) * np.exp(-t * 22) * a
+            i0 = int((i * gap + off) * SR)
+            out[i0:i0 + m] += b
+    return norm(out, 0.9)
+
+
+def buzz(n=2):
+    out = np.zeros(int((n * 0.7 + 0.2) * SR))
+    for i in range(n):
+        m = int(0.4 * SR)
+        t = np.arange(m) / SR
+        b = np.sin(2 * np.pi * 170 * t) * (signal.square(2 * np.pi * 28 * t) > 0)
+        i0 = int(i * 0.7 * SR)
+        out[i0:i0 + m] += lowpass(b, 800)
+    return norm(out, 0.45)
+
+
+def click():
+    n = int(0.06 * SR)
+    t = np.arange(n) / SR
+    return norm(_rng.normal(0, 1, n) * np.exp(-t * 200), 0.5)
+
+
+def sting(d=2.5, low=True):
+    t = _t(d)
+    fs = (55, 58.3, 82.4, 116.5) if low else (220, 233, 311)
+    x = sum(np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * 0.3 * t)) for f in fs)
+    x += bandpass(_rng.normal(0, 1, len(t)), 2000, 8000) * 0.2
+    e = np.minimum(1, t / 0.01) * np.exp(-t * 1.3)
+    return norm(x * e, 0.9)
+
+
+def riser(d=3.0):
+    t = _t(d)
+    f = 120 + 900 * (t / d) ** 2
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + bandpass(_rng.normal(0, 1, len(t)), 1000, 7000) * 0.4
+    return norm(x * (t / d) ** 1.5, 0.6)
+
+
+def whoosh(d=0.7):
+    t = _t(d)
+    x = bandpass(_rng.normal(0, 1, len(t)), 300, 3000) * np.sin(np.pi * t / d) ** 2
+    return norm(x, 0.5)
+
+
+def ladder(n=4, gap=0.45):
+    out = np.zeros(int((n * gap + 0.5) * SR))
+    for i in range(n):
+        s = creak(0.35, 140 + i * 6) * 0.6 + step(0.6)[: int(0.35 * SR)]
+        i0 = int(i * gap * SR)
+        out[i0:i0 + len(s)] += s
+    return norm(out, 0.6)
+
+
+def springs():
+    t = _t(1.0)
+    x = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 4) for f in (900, 1310, 1740))
+    return norm(bandpass(x + _rng.normal(0, 0.2, len(t)), 500, 4000), 0.4)
+
+
+def drone(d, dark=1.0):
+    t = _t(d)
+    x = (np.sin(2 * np.pi * 41.2 * t) + 0.7 * np.sin(2 * np.pi * 41.7 * t) + 0.35 * np.sin(2 * np.pi * 61.7 * t)
+         + 0.2 * np.sin(2 * np.pi * 98 * t + np.sin(2 * np.pi * 0.2 * t)))
+    wind = lowpass(_rng.normal(0, 1, len(t)), 500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t)) * 0.6
+    return norm(x * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t)) + wind * dark, 0.25)
+
+
+def radio_fx(x):
+    """Make a voice sound like it comes out of a walkie-talkie."""
+    y = bandpass(x, 400, 3200, order=4)
+    y = np.tanh(y * 3) / 1.2
+    hiss = bandpass(_rng.normal(0, 1, len(y)), 1000, 6000) * 0.05
+    return norm(y + hiss, 0.8)
+
+
+def phone_fx(x):
+    y = bandpass(x, 300, 3400, order=4)
+    return norm(y, 0.8)
+
+
+SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
+       "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
+       "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs}

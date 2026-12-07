@@ -1,2 +1,51 @@
 # Nicostudio
-This is Nicos's studio
+
+The factory behind **Nico Was Warned** — animated horror shorts starring Nico,
+a stick figure who always gets warned and never listens.
+
+Everything here runs for free on GitHub Actions: no laptop needed.
+
+## How it works
+
+```
+stories/epXXX.json  ──►  render.yml (GitHub Actions)  ──►  private draft release
+   (written by Claude)       voice · animation ·             part1.mp4, endA.mp4,
+                             captions · sound                endB.mp4 + meta.json
+                                                                   │
+                                     you approve on your phone ◄───┘
+                                                                   │
+                                Buffer publishes Part 1 ──► votes (A/B) ──► winning ending
+```
+
+## Pieces
+
+| Folder | What it does |
+|---|---|
+| `engine/` | Drawing engine: characters (Nico, landlord, shadow figure), sets (bedroom, hallway, attic, front door, house), props, camera, lighting, captions |
+| `audio/` | Narrator voice (Chatterbox, MIT), radio/phone/old-man voices (Kokoro, Apache-2.0), synthesized sound effects and ambience |
+| `stories/` | One JSON file per episode: three videos (Part 1, Ending A, Ending B), each a list of shots |
+| `render.py` | Turns a story JSON into finished 1080×1920 videos |
+
+## Rules every video follows
+
+- Characters never pass through objects: sets have a back layer and a front layer (blankets, floor edges) drawn over characters.
+- Text inside phones, notes and signs is auto-fitted to its box.
+- Nico never speaks — only breathing, gasps and other sounds. A calm narrator tells the story.
+- Each video lasts more than 1 minute (TikTok Creator Rewards requirement).
+- Horror through suspense, never gore (keeps the channel ad-friendly).
+
+## Render locally
+
+```
+pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts kokoro-onnx soundfile scipy pillow
+python render.py stories/ep001.json            # all three videos → out/ep001/
+python render.py stories/ep001.json --only part1 --preview   # fast low-res check
+```
+
+## Roadmap
+
+- [x] Animation engine, voices, sound, Episode 1
+- [x] Cloud rendering (GitHub Actions)
+- [ ] Approval from the phone (GitHub issue per episode)
+- [ ] Publishing through Buffer's API + A/B vote counting on YouTube comments
+- [ ] Weekly story writing by a Claude scheduled task
