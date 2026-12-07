@@ -153,6 +153,25 @@ def cmd_vote():
         save_state(ep, st)
 
 
+def cmd_sync():
+    """Make Buffer match the Part 1 times saved in state/ (used when a time is changed)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    sdir = os.path.join(ROOT, "state")
+    for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
+        if not fn.endswith(".json"):
+            continue
+        st = load_state(fn[:-5])
+        p1 = st.get("part1")
+        if not p1 or st.get("ending"):
+            continue
+        due = dt.datetime.strptime(p1["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
+        if due <= now:
+            continue
+        for service, pid in p1["posts"].items():
+            post = buffer.reschedule(pid, p1["due"])
+            log(f"🕔 {st['id']} Part 1 on {service} now due {post.get('dueAt')}")
+
+
 def cmd_ending(ep, letter):
     letter = letter.upper()
     if letter not in ("A", "B"):
@@ -174,6 +193,8 @@ def main():
         cmd_approve(sys.argv[2])
     elif cmd == "vote":
         cmd_vote()
+    elif cmd == "sync":
+        cmd_sync()
     elif cmd == "ending":
         cmd_ending(sys.argv[2], sys.argv[3])
 

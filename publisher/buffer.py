@@ -108,3 +108,20 @@ def create_video_post(channel_id, service, asset_id, text, title, due_at=None, a
 def post_link(post_id):
     d = gql("query($i: PostId!) { post(input: {id: $i}) { id status externalLink sentAt } }", {"i": post_id})
     return d["post"]
+
+
+EDIT = """
+mutation($input: EditPostInput!) {
+  editPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id status dueAt } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def reschedule(post_id, due_at):
+    d = gql(EDIT, {"input": {"id": post_id, "mode": "customScheduled", "dueAt": due_at}})["editPost"]
+    if "post" not in d:
+        raise BufferError(d.get("message") or str(d))
+    return d["post"]

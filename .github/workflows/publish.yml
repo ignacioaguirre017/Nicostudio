@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["publisher/**", ".github/workflows/publish.yml"]
+    paths: ["publisher/**", "state/**", ".github/workflows/publish.yml"]
 
 permissions:
   contents: write
@@ -30,6 +30,11 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python -m publisher.publish check
+      - name: Apply changed posting times
+        if: github.actor != 'github-actions[bot]'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish sync
 
   approve:
     if: >
