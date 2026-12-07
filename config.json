@@ -1,0 +1,6 @@
+{
+  "timezone": "America/Chicago",
+  "part1_time": "18:00",
+  "ending_delay_hours": 5,
+  "ai_label": {"youtube": false, "tiktok": true}
+}

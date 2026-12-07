@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: render-${{ github.ref }}
@@ -85,4 +86,15 @@ jobs:
             gh release create "$id" out/$id/*.mp4 out/$id/meta.json --draft \
               --title "$id — ready for review (private draft)" \
               --notes "Watch the videos below and approve them in the issue for $id."
+            title=$(python -c "import json; print(json.load(open('$f'))['title'])")
+            cat > body.md <<EOT
+          🎬 **$title** is ready to review.
+
+          1. Watch **Part 1**, **Ending A** and **Ending B** in the draft release **$id**: https://github.com/${{ github.repository }}/releases
+          2. If you like them, reply to this issue with **/approve**
+          3. Part 1 is then scheduled on YouTube + TikTok, and the winning ending is posted 5 hours later.
+          EOT
+            existing=$(gh issue list --search "[$id] in:title" --state open --json number -q '.[0].number')
+            if [ -n "$existing" ]; then gh issue comment "$existing" --body-file body.md;
+            else gh issue create --title "[$id] Ready for review: $title" --body-file body.md; fi
           done

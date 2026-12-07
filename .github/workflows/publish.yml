@@ -1,0 +1,82 @@
+name: Publish
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "17 * * * *"   # every hour: post winning endings when their time comes
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["publisher/**", ".github/workflows/publish.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Test Buffer connection (posts nothing)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish check
+
+  approve:
+    if: >
+      github.event_name == 'issue_comment' &&
+      startsWith(github.event.comment.body, '/approve') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Episode id
+        id: ep
+        run: echo "id=$(echo '${{ github.event.issue.title }}' | grep -oE 'ep[0-9]+' | head -1)" >> $GITHUB_OUTPUT
+      - name: Make the videos downloadable for Buffer
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release edit "${{ steps.ep.outputs.id }}" --draft=false --title "${{ steps.ep.outputs.id }} — approved"
+      - name: Schedule Part 1
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish approve "${{ steps.ep.outputs.id }}" | tee result.txt
+      - name: Save state
+        run: |
+          git config user.name "nicostudio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/ && git commit -m "Approve ${{ steps.ep.outputs.id }}" && git push || true
+      - name: Reply on the issue
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -s result.txt ]; then body="$(cat result.txt)"; else body="❌ Something failed. Open the Actions tab to see why."; fi
+          gh issue comment "${{ github.event.issue.number }}" --body "$body"
+
+  vote:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Post winning endings that are due
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python -m publisher.publish vote
+      - name: Save state
+        run: |
+          git config user.name "nicostudio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/ 2>/dev/null && git commit -m "Post winning endings" && git push || true

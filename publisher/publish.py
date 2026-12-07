@@ -1,0 +1,150 @@
+"""Publishing brain.
+
+    python -m publisher.publish check            # test the Buffer connection (posts nothing)
+    python -m publisher.publish approve ep001    # schedule Part 1 on YouTube + TikTok
+    python -m publisher.publish vote             # after the wait, count A/B and post the winning ending
+
+State for each episode lives in state/<id>.json so every step knows what already happened.
+"""
+import datetime as dt, json, os, re, sys, urllib.request
+from zoneinfo import ZoneInfo
+
+from . import buffer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
+REPO = os.environ.get("GITHUB_REPOSITORY", "ignacioaguirre017/Nicostudio")
+
+
+def log(msg):
+    print(msg, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(msg + "\n\n")
+
+
+def state_path(ep):
+    return os.path.join(ROOT, "state", f"{ep}.json")
+
+
+def load_state(ep):
+    p = state_path(ep)
+    return json.load(open(p)) if os.path.exists(p) else {"id": ep}
+
+
+def save_state(ep, st):
+    os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
+    json.dump(st, open(state_path(ep), "w"), indent=2)
+
+
+def video_url(ep, name):
+    return f"https://github.com/{REPO}/releases/download/{ep}/{name}.mp4"
+
+
+def next_slot(now=None):
+    """Next posting time from config (local time), at least 30 minutes away. Returns UTC ISO."""
+    tz = ZoneInfo(CONFIG["timezone"])
+    now = now or dt.datetime.now(tz)
+    hh, mm = map(int, CONFIG["part1_time"].split(":"))
+    slot = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if slot < now + dt.timedelta(minutes=30):
+        slot += dt.timedelta(days=1)
+    return slot.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def post_everywhere(ep, video_name, meta, due_at=None):
+    org = buffer.organization_id()
+    chans = buffer.channel_ids(org)
+    asset = buffer.upload_video(video_url(ep, video_name), f"{ep}_{video_name}.mp4", org)
+    posts = {}
+    for service in ("youtube", "tiktok"):
+        if service not in chans:
+            log(f"⚠️ {service} is not connected in Buffer, skipped")
+            continue
+        p = buffer.create_video_post(chans[service], service, asset, meta["description"], meta["title"],
+                                     due_at=due_at, ai_label=CONFIG["ai_label"].get(service, False))
+        posts[service] = p["id"]
+        log(f"✅ {video_name} → {service} ({'scheduled ' + due_at if due_at else 'posting now'})")
+    return posts
+
+
+def cmd_check():
+    org = buffer.organization_id()
+    log(f"Buffer organization: {org}")
+    for ch in buffer.channels(org):
+        log(f"- {ch['service']}: {ch.get('displayName') or ch['name']} (paused: {ch['isQueuePaused']})")
+
+
+def cmd_approve(ep):
+    st = load_state(ep)
+    if st.get("part1"):
+        log(f"{ep} was already approved; nothing to do.")
+        return
+    story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+    due = next_slot()
+    posts = post_everywhere(ep, "part1", story["videos"]["part1"], due_at=due)
+    st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts})
+    save_state(ep, st)
+    log(f"📅 {ep} Part 1 scheduled for {due} (UTC). The winning ending goes out {CONFIG['ending_delay_hours']} h later.")
+
+
+def count_votes(youtube_post_id):
+    """Count comments that vote A or B on the YouTube Part 1."""
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not youtube_post_id:
+        return None
+    info = buffer.post_link(youtube_post_id)
+    link = info.get("externalLink") or ""
+    m = re.search(r"(?:shorts/|v=|youtu\.be/)([\w-]{11})", link)
+    if not m:
+        return None
+    url = (f"https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&maxResults=100"
+           f"&videoId={m.group(1)}&key={key}&textFormat=plainText")
+    votes = {"A": 0, "B": 0}
+    with urllib.request.urlopen(url, timeout=60) as r:
+        data = json.loads(r.read())
+    for item in data.get("items", []):
+        text = item["snippet"]["topLevelComment"]["snippet"]["textDisplay"].upper()
+        a, b = bool(re.search(r"\bA\b", text)), bool(re.search(r"\bB\b", text))
+        if a != b:
+            votes["A" if a else "B"] += 1
+    return votes
+
+
+def cmd_vote():
+    now = dt.datetime.now(dt.timezone.utc)
+    sdir = os.path.join(ROOT, "state")
+    for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
+        ep = fn[:-5]
+        st = load_state(ep)
+        if not st.get("part1") or st.get("ending"):
+            continue
+        due = dt.datetime.strptime(st["part1"]["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
+        if now < due + dt.timedelta(hours=CONFIG["ending_delay_hours"]):
+            continue
+        votes = None
+        try:
+            votes = count_votes(st["part1"]["posts"].get("youtube"))
+        except Exception as e:  # never block the ending because of the vote count
+            log(f"⚠️ Could not count votes: {e}")
+        default = st.get("choice", {}).get("default", "B")
+        if votes and votes["A"] != votes["B"]:
+            winner = "A" if votes["A"] > votes["B"] else "B"
+        else:
+            winner = default
+        log(f"🗳️ {ep}: votes {votes} → ending {winner}")
+        story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+        name = "end" + winner
+        posts = post_everywhere(ep, name, story["videos"][name])
+        st["ending"] = {"winner": winner, "votes": votes, "posts": posts, "at": now.isoformat()}
+        save_state(ep, st)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "check":
+        cmd_check()
+    elif cmd == "approve":
+        cmd_approve(sys.argv[2])
+    elif cmd == "vote":
+        cmd_vote()
