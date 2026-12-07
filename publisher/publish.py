@@ -41,15 +41,50 @@ def video_url(ep, name):
     return f"https://github.com/{REPO}/releases/download/{ep}/{name}.mp4"
 
 
-def next_slot(now=None):
-    """Next posting time from config (local time), at least 30 minutes away. Returns UTC ISO."""
+def _booked():
+    """Times already taken by approved stories: {date: {"two_part": bool, "times": set of HH:MM}}."""
+    tz = ZoneInfo(CONFIG["timezone"])
+    days = {}
+    d = os.path.join(ROOT, "state")
+    for f in os.listdir(d) if os.path.isdir(d) else []:
+        if not f.endswith(".json"):
+            continue
+        st = json.load(open(os.path.join(d, f)))
+        due = (st.get("part1") or {}).get("due")
+        if not due:
+            continue
+        t = dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc).astimezone(tz)
+        day = days.setdefault(t.date(), {"two_part": False, "times": set()})
+        day["times"].add(t.strftime("%H:%M"))
+        if not (st.get("ending") or {}).get("single"):
+            day["two_part"] = True
+    return days
+
+
+def next_slot(two_part=False, now=None):
+    """First free posting time (local slots from config, at least 30 min away). Returns UTC ISO.
+    A two-part story takes a whole day (Part 1 at the first slot, ending later that day);
+    other days can hold one complete story per slot."""
     tz = ZoneInfo(CONFIG["timezone"])
     now = now or dt.datetime.now(tz)
-    hh, mm = map(int, CONFIG["part1_time"].split(":"))
-    slot = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    if slot < now + dt.timedelta(minutes=30):
-        slot += dt.timedelta(days=1)
-    return slot.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    booked = _booked()
+    slots = CONFIG["slots"]
+    for add in range(60):
+        day = (now + dt.timedelta(days=add)).date()
+        info = booked.get(day, {"two_part": False, "times": set()})
+        if info["two_part"]:
+            continue
+        options = slots[:1] if two_part else slots
+        if two_part and info["times"]:
+            continue
+        for hm in options:
+            if hm in info["times"]:
+                continue
+            hh, mm = map(int, hm.split(":"))
+            slot = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
+            if slot >= now + dt.timedelta(minutes=30):
+                return slot.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    raise RuntimeError("No free slot in the next 60 days")
 
 
 def video_meta(ep, story, name):
@@ -91,7 +126,7 @@ def cmd_approve(ep):
         log(f"{ep} was already approved; nothing to do.")
         return
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
-    due = next_slot()
+    due = next_slot(two_part="part1" in story["videos"])
     local = dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc) \
         .astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%A %I:%M %p")
     if "part1" in story["videos"]:  # two-part story with an A/B vote

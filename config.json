@@ -1,9 +1,12 @@
 {
   "timezone": "America/Chicago",
-  "part1_time": "17:00",
   "ending_delay_hours": 5,
   "ai_label": {
     "youtube": false,
     "tiktok": true
-  }
+  },
+  "slots": [
+    "17:00",
+    "22:00"
+  ]
 }
