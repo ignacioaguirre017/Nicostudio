@@ -1,0 +1,16 @@
+{
+  "id": "ep001",
+  "title": "The Radio in the Closet",
+  "choice": {
+    "A": "Answer the radio",
+    "B": "Go into the attic",
+    "default": "B"
+  },
+  "part1": {
+    "due": "2026-12-08T00:00:00.000Z",
+    "posts": {
+      "youtube": "6b16d6b8c3f06892294d2877",
+      "tiktok": "6b16d6b84eb18e4ff9646766"
+    }
+  }
+}
