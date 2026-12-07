@@ -140,7 +140,7 @@ def cmd_vote():
         save_state(ep, st)
 
 
-if __name__ == "__main__":
+def main():
     cmd = sys.argv[1]
     if cmd == "check":
         cmd_check()
@@ -148,3 +148,13 @@ if __name__ == "__main__":
         cmd_approve(sys.argv[2])
     elif cmd == "vote":
         cmd_vote()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        msg = f"{type(e).__name__}: {e}"
+        print(f"::error title=Publisher failed::{msg[:900]}")
+        log(f"❌ {msg}")
+        sys.exit(1)
