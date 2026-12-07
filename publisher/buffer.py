@@ -13,7 +13,7 @@ class BufferError(RuntimeError):
 
 
 def _req(url, body, extra_headers=None):
-    key = os.environ.get("BUFFER_API_KEY")
+    key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     if not key:
         raise BufferError("BUFFER_API_KEY is not set")
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
