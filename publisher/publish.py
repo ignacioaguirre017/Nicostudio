@@ -63,6 +63,7 @@ def _booked():
 
 def next_slot(two_part=False, now=None):
     """First free posting time (local slots from config, at least 30 min away). Returns UTC ISO.
+    config "week" says which days are for two-part stories, complete stories, or nothing.
     A two-part story takes a whole day (Part 1 at the first slot, ending later that day);
     other days can hold one complete story per slot."""
     tz = ZoneInfo(CONFIG["timezone"])
@@ -71,6 +72,9 @@ def next_slot(two_part=False, now=None):
     slots = CONFIG["slots"]
     for add in range(60):
         day = (now + dt.timedelta(days=add)).date()
+        kind = CONFIG.get("week", {}).get(day.strftime("%A").lower(), "any")
+        if kind == "off" or (kind == "two_part" and not two_part) or (kind == "single" and two_part):
+            continue
         info = booked.get(day, {"two_part": False, "times": set()})
         if info["two_part"]:
             continue

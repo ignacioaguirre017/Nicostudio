@@ -8,5 +8,14 @@
   "slots": [
     "17:00",
     "22:00"
-  ]
+  ],
+  "week": {
+    "monday": "two_part",
+    "tuesday": "single",
+    "wednesday": "two_part",
+    "thursday": "single",
+    "friday": "two_part",
+    "saturday": "off",
+    "sunday": "off"
+  }
 }
