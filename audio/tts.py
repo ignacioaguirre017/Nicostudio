@@ -25,6 +25,9 @@ def _resample(x, sr):
 
 def _narrator(text):
     if "cb" not in _models:
+        import perth
+        if getattr(perth, "PerthImplicitWatermarker", None) is None:  # optional dependency missing
+            perth.PerthImplicitWatermarker = perth.DummyWatermarker
         from chatterbox.tts import ChatterboxTTS
         _models["cb"] = ChatterboxTTS.from_pretrained(device="cpu")
     m = _models["cb"]
