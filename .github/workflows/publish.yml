@@ -40,6 +40,7 @@ jobs:
     if: >
       github.event_name == 'issue_comment' &&
       startsWith(github.event.comment.body, '/approve') &&
+      !contains(github.event.comment.body, 'ending') &&
       github.event.comment.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
@@ -71,7 +72,8 @@ jobs:
   ending:
     if: >
       github.event_name == 'issue_comment' &&
-      startsWith(github.event.comment.body, '/ending') &&
+      startsWith(github.event.comment.body, '/') &&
+      contains(github.event.comment.body, 'ending') &&
       github.event.comment.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
