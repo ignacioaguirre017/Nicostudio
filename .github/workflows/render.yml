@@ -94,7 +94,7 @@ jobs:
 
           1. Mira **Part 1**, **Ending A** y **Ending B** aquí (ábrelo en Safari si no carga en la app): $url
           2. Si te gustan, responde a este aviso con **/approve**
-          3. El día que sale, lee los comentarios y responde **/ending A** o **/ending B** antes de las 10 PM (se programa al momento para las 10 PM exactas). Si no eliges, sale el final por defecto.
+          3. El día que sale, lee los comentarios y responde **/ending A** o **/ending B** antes de las 9 PM (se programa al momento para las 9 PM exactas). Si no eliges, sale el final por defecto.
           EOT
             else
             cat > body.md <<EOT
