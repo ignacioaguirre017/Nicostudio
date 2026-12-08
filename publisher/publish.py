@@ -231,7 +231,21 @@ def cmd_ending(ep, letter):
         return
     st["forced_ending"] = letter
     save_state(ep, st)
-    log(f"👍 Got it: {ep} will end with **{letter}**.")
+    if not st.get("part1"):
+        log(f"👍 Got it: {ep} will end with **{letter}**.")
+        return
+    # Schedule the chosen ending in Buffer right away, at the exact ending time.
+    now = dt.datetime.now(dt.timezone.utc)
+    due = dt.datetime.strptime(st["part1"]["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
+    at = due + dt.timedelta(hours=CONFIG["ending_delay_hours"])
+    due_at = at.strftime("%Y-%m-%dT%H:%M:%S.000Z") if at > now + dt.timedelta(minutes=5) else None
+    story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+    name = "end" + letter
+    posts = post_everywhere(ep, name, video_meta(ep, story, name), due_at=due_at)
+    st["ending"] = {"winner": letter, "votes": None, "posts": posts, "at": due_at or now.isoformat()}
+    save_state(ep, st)
+    local = at.astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%I:%M %p")
+    log(f"👍 Ending **{letter}** for {ep} " + (f"scheduled for {local}." if due_at else "is posting now."))
 
 
 def main():
