@@ -93,3 +93,30 @@ def arc(d, c, x, y, r, a0, a1, w=3, fill=OUT):
     X, Y = c.p(x, y)
     R = c.s(r)
     d.arc([X - R, Y - R, X + R, Y + R], a0, a1, fill=fill, width=max(1, int(c.s(w))))
+
+
+def glow(d, c, pts=None, col=(255, 255, 255), alpha=0.4, blur=0.0, circle=None):
+    """Translucent shape (light beams, haze, glass glare) blended onto the frame.
+    pts: polygon points, or circle=(x, y, r). blur in logical px softens the edge."""
+    from PIL import Image, ImageDraw, ImageFilter
+    img = d._image
+    if circle:
+        x, y, r = circle
+        pts = [(x - r, y - r), (x + r, y + r)]
+    sp = [c.p(*q) for q in pts]
+    pad = c.s(blur) * 2 + 4
+    x0 = int(max(0, min(p[0] for p in sp) - pad)); x1 = int(min(img.size[0], max(p[0] for p in sp) + pad))
+    y0 = int(max(0, min(p[1] for p in sp) - pad)); y1 = int(min(img.size[1], max(p[1] for p in sp) + pad))
+    if x1 <= x0 or y1 <= y0 or alpha <= 0:
+        return
+    m = Image.new("L", (x1 - x0, y1 - y0), 0)
+    md = ImageDraw.Draw(m)
+    loc = [(p[0] - x0, p[1] - y0) for p in sp]
+    a = int(255 * max(0.0, min(1.0, alpha)))
+    if circle:
+        md.ellipse(loc, fill=a)
+    else:
+        md.polygon(loc, fill=a)
+    if blur > 0:
+        m = m.filter(ImageFilter.GaussianBlur(c.s(blur)))
+    img.paste(col, (x0, y0, x1, y1), m)

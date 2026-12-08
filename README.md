@@ -21,7 +21,7 @@ stories/epXXX.json  ──►  render.yml (GitHub Actions)  ──►  private d
 
 | Folder | What it does |
 |---|---|
-| `engine/` | Drawing engine: characters (Nico, landlord, shadow figure, doorman, the woman from floor five), sets (bedroom, hallway, attic, front door, house, gas station outside/inside/window, elevator, apartment lobby), props, overlays (notes, walkie, livestream chat, phone post, elevator buttons), camera, lighting, captions |
+| `engine/` | Drawing engine: characters (Nico, landlord, shadow figure, doorman, the woman from floor five, Nico's copy, Mrs. Ortiz), sets (bedroom, hallway, attic, front door, house, gas station outside/inside/window, elevator, apartment lobby, Old Mill Road, inside the car, cornfield + crop circle, sunny street), props, overlays (notes, walkie, livestream chat, phone post, elevator buttons), camera, lighting, captions |
 | `audio/` | Narrator voice (Chatterbox, MIT), radio/phone/old-man voices (Kokoro, Apache-2.0), synthesized sound effects and ambience |
 | `stories/` | One JSON file per episode: three videos (Part 1, Ending A, Ending B), each a list of shots |
 | `render.py` | Turns a story JSON into finished 1080×1920 videos |

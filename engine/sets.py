@@ -3,7 +3,7 @@ something must cover characters (a blanket, a floor lip), front().
 Floor line for interiors is y = 1000; characters stand around y = 1060-1150.
 """
 import math, random
-from .draw import OUT, W, H, rect, rrect, poly, circ, ell, line, arc, shade, mix
+from .draw import OUT, W, H, rect, rrect, poly, circ, ell, line, arc, shade, mix, glow
 from . import props
 
 WALL = (44, 52, 74)
@@ -745,8 +745,397 @@ def lobby_front(d, c, t=0.0, doors=1.0, desk=True, **_):
         poly(d, c, [(506, 836), (554, 836), (544, 808), (516, 808)], (60, 110, 70), w=3)
         poly(d, c, [(690, 884), (750, 884), (744, 872), (696, 872)], (220, 220, 210), w=2)
 
+
+# ------------------------------------------------------------------ Old Mill Road (night drive through cornfields)
+SKY_N = (10, 14, 30)
+CORN = (46, 70, 40)
+PAINT = (44, 50, 66)
+
+
+def _sky(d, c, t, dawn=0.0, y1=1000, seed=11, moon=(590, 190)):
+    """Night sky with stars and moon; dawn 0..1 warms it into a sunrise gradient."""
+    if dawn > 0:
+        top, hor = mix((20, 28, 60), (120, 160, 210), dawn), mix((40, 46, 80), (250, 184, 130), dawn)
+        n = 48
+        for i in range(n):
+            ya = -400 + (y1 + 400) * i / n
+            rect(d, c, -400, ya, W + 400, ya + (y1 + 400) / n + 2, fill=mix(top, hor, (i / (n - 1)) ** 1.6), w=0)
+        glow(d, c, circle=(170, y1 - 40, 160), col=(255, 226, 160), alpha=0.5 * dawn, blur=60)
+        return
+    rect(d, c, -400, -400, W + 400, y1, fill=SKY_N, w=0)
+    rect(d, c, -400, y1 - 220, W + 400, y1, fill=mix(SKY_N, (30, 38, 66), 0.5), w=0)
+    rnd = random.Random(seed)
+    for i in range(46):
+        tw = 0.55 + 0.45 * math.sin(t * 2.3 + i * 1.7)
+        circ(d, c, -100 + rnd.random() * (W + 200), -200 + rnd.random() * (y1 - 160), 1.5 + (i % 3) * 0.4,
+             fill=shade((215, 215, 245), tw), w=0)
+    if moon:
+        mx, my = moon
+        glow(d, c, circle=(mx, my, 80), col=(120, 130, 170), alpha=0.25, blur=30)
+        circ(d, c, mx, my, 34, fill=(236, 234, 212), w=0)
+        circ(d, c, mx - 9, my - 6, 6, fill=(214, 212, 190), w=0)
+        circ(d, c, mx + 10, my + 9, 4, fill=(214, 212, 190), w=0)
+
+
+def _stalk(d, c, x, y, h, s=1.0, col=CORN, sway=0.0, ear=False):
+    """One corn stalk standing at (x, y), h tall, with leaves and a tassel."""
+    mid, top = (x + sway * 0.4, y - h * 0.55), (x + sway, y - h)
+    line(d, c, [(x, y), mid, top], w=6 * s + 3, fill=OUT)
+    line(d, c, [(x, y), mid, top], w=6 * s, fill=col)
+    for fy, side in ((0.28, 1), (0.44, -1), (0.6, 1), (0.76, -1), (0.88, 1)):
+        bx, by = x + sway * fy, y - h * fy
+        pts = [(bx, by), (bx + side * 34 * s + sway * 0.2, by - 30 * s), (bx + side * 64 * s + sway * 0.4, by + 6 * s)]
+        line(d, c, pts, w=5 * s + 3, fill=OUT)
+        line(d, c, pts, w=5 * s, fill=shade(col, 1.12 if side > 0 else 0.92))
+    if ear:
+        ex, ey = x + sway * 0.5 - 9 * s, y - h * 0.5
+        ell(d, c, ex, ey, 7 * s, 18 * s, fill=(170, 160, 80), w=2.5 * s)
+        line(d, c, [(ex, ey - 18 * s), (ex - 4 * s, ey - 28 * s)], w=2 * s, fill=(150, 110, 60))
+    for dx in (-9, 0, 9):
+        line(d, c, [top, (top[0] + dx * s, top[1] - 22 * s + abs(dx) * 0.6 * s)], w=2.5 * s, fill=(176, 154, 86))
+
+
+def _row(d, c, t, y, h, s, spacing, col, off=0.0, seed=1, rustle=0.0, rustle_x=(9999, 9999), ears=False):
+    rnd = random.Random(seed)
+    span = W + 2 * spacing + 200
+    n = int(span / spacing) + 1
+    for i in range(n):
+        jx, jh = rnd.random() * spacing * 0.4, rnd.random()
+        x = (i * spacing + jx + off) % span - spacing - 100
+        sway = math.sin(t * 1.1 + i * 0.9) * 6 * s
+        if rustle > 0 and rustle_x[0] <= x <= rustle_x[1]:
+            sway += math.sin(t * 23 + i * 2.1) * 16 * s * rustle
+        _stalk(d, c, x, y + jh * 8, h * (0.9 + 0.18 * jh), s, col, sway, ear=ears and i % 2 == 0)
+
+
+def _ufo(d, c, x, y, t, n_on=3, k=1.0, s=1.0):
+    """Three white lights in a triangle on a barely visible dark craft. n_on: how many lights are on."""
+    poly(d, c, [(x - 96 * s, y + 22 * s), (x + 96 * s, y + 22 * s), (x, y - 56 * s)], (8, 10, 20), outline=(26, 30, 48), w=2)
+    pulse = 0.85 + 0.15 * math.sin(t * 6)
+    for i, (lx, ly) in enumerate(((x - 72 * s, y + 12 * s), (x + 72 * s, y + 12 * s), (x, y - 36 * s))):
+        if i >= n_on:
+            circ(d, c, lx, ly, 8 * s, fill=(30, 32, 44), w=0)
+            continue
+        glow(d, c, circle=(lx, ly, 46 * s), col=(230, 240, 255), alpha=0.42 * k * pulse, blur=16 * s)
+        circ(d, c, lx, ly, 10 * s, fill=mix(SKY_N, (255, 255, 250), k), w=0)
+
+
+def _beam(d, c, x, y, gx, gy, k=1.0, top_w=40, bot_w=170):
+    glow(d, c, [(x - top_w, y), (x + top_w, y), (gx + bot_w, gy), (gx - bot_w, gy)], col=(214, 232, 255),
+         alpha=0.34 * k, blur=12)
+    glow(d, c, [(x - top_w * 0.4, y), (x + top_w * 0.4, y), (gx + bot_w * 0.45, gy), (gx - bot_w * 0.45, gy)],
+         col=(255, 255, 255), alpha=0.22 * k, blur=8)
+    glow(d, c, circle=(gx, gy, bot_w), col=(225, 238, 255), alpha=0.3 * k, blur=20)
+
+
+def _road_car(d, c, x, y, s, t, headlights=1.0, driver=True, exhaust=True):
+    """The sedan (props.car, facing left) with a small driver silhouette and working headlights."""
+    if headlights > 0:  # light cone on the road in front of the car
+        fx_, fy_ = x - 172 * s, y - 63 * s
+        glow(d, c, [(fx_, fy_ - 6), (fx_ - 560, fy_ - 60), (fx_ - 560, y + 30), (fx_, fy_ + 10)],
+             col=(255, 240, 190), alpha=0.28 * headlights, blur=14)
+    props.car(d, c, x, y, s=s, t=t, exhaust=exhaust)
+    if driver:
+        hx, hy = x - 14 * s, y - 106 * s
+        circ(d, c, hx, hy, 11 * s, fill=(44, 48, 62), w=0)
+        poly(d, c, [(hx - 12 * s, hy - 4 * s), (hx - 9 * s, hy - 12 * s), (hx + 2 * s, hy - 15 * s),
+                    (hx + 12 * s, hy - 8 * s), (hx + 12 * s, hy - 2 * s)], (6, 6, 8), w=0)
+        poly(d, c, [(hx - 11 * s, hy - 7 * s), (hx - 24 * s, hy - 5 * s), (hx - 22 * s, hy - 1 * s),
+                    (hx - 10 * s, hy - 3 * s)], (6, 6, 8), w=0)
+    if headlights > 0:
+        circ(d, c, x - 166 * s, y - 63 * s, 9 * s, fill=mix((60, 60, 64), (255, 248, 210), headlights), w=0)
+        glow(d, c, circle=(x - 166 * s, y - 63 * s, 26 * s), col=(255, 246, 210), alpha=0.5 * headlights, blur=8)
+        glow(d, c, circle=(x + 170 * s, y - 68 * s, 22 * s), col=(255, 40, 30), alpha=0.35 * headlights, blur=8)
+
+
+def road(d, c, t=0.0, moving=0.0, car=True, car_x=360, car_s=1.25, headlights=1.0, driver=True, engine=True,
+         ufo=0.0, ufo_x=360, ufo_y=300, ufo_n=3, beam=0.0, beam_x=None, sign=False, sign_x=560, dawn=0.0, **_):
+    """Old Mill Road at night, side view. moving: scroll speed of the world (keep it constant inside a shot);
+    the car faces left, so the world scrolls to the right. Road surface y 960..1110, car wheels on y 1080."""
+    off = moving * t * 420.0
+    _sky(d, c, t, dawn=dawn, y1=960, moon=None if dawn else (130, 170))
+    # far tree line + farm silhouette
+    hill = mix((12, 18, 26), (70, 70, 80), dawn)
+    poly(d, c, [(-400, 800), (-120, 780), (60, 790), (240, 770), (420, 786), (620, 768), (1120, 790), (1120, 900), (-400, 900)],
+         hill, w=0)
+    bx = (500 + off * 0.15) % 1400 - 300
+    rect(d, c, bx, 720, bx + 60, 800, fill=hill, w=0)  # silo
+    ell(d, c, bx + 30, 720, 30, 14, fill=hill, w=0)
+    poly(d, c, [(bx + 80, 800), (bx + 80, 750), (bx + 120, 724), (bx + 160, 750), (bx + 160, 800)], hill, w=0)  # barn
+    if not dawn:
+        rect(d, c, bx + 112, 760, bx + 126, 774, fill=(255, 210, 120), w=0)  # one lit window far away
+    if ufo > 0:
+        _ufo(d, c, ufo_x, ufo_y, t, n_on=int(round(ufo_n)), k=ufo)
+    # power poles (behind the corn)
+    for i in range(4):
+        px = (i * 520 + off * 0.6) % 2080 - 300
+        line(d, c, [(px, 940), (px, 520)], w=10, fill=mix((20, 18, 18), (90, 70, 60), dawn))
+        line(d, c, [(px - 50, 548), (px + 50, 548)], w=7, fill=mix((20, 18, 18), (90, 70, 60), dawn))
+    for wy in (552, 566):
+        line(d, c, [(-400, wy + 30), (W + 400, wy + 30)], w=2, fill=mix((26, 26, 30), (80, 70, 70), dawn))
+    corn = mix((30, 46, 30), (78, 110, 60), dawn)
+    _row(d, c, t, 900, 190, 0.6, 34, shade(corn, 0.8), off * 0.5, seed=3)
+    _row(d, c, t, 962, 250, 0.75, 46, corn, off * 0.8, seed=4)
+    # fence posts on the far side of the road
+    for i in range(9):
+        fx_ = (i * 120 + off) % 1080 - 180
+        rect(d, c, fx_ - 6, 920, fx_ + 6, 968, fill=mix((40, 32, 26), (110, 84, 60), dawn), w=2)
+    line(d, c, [(-400, 934), (W + 400, 934)], w=2, fill=(60, 60, 64))
+    # road
+    asphalt = mix((34, 36, 42), (96, 94, 96), dawn)
+    rect(d, c, -400, 962, W + 400, 1110, fill=asphalt, w=0)
+    line(d, c, [(-400, 972), (W + 400, 972)], w=3, fill=(170, 170, 160), round_caps=False)
+    line(d, c, [(-400, 1100), (W + 400, 1100)], w=3, fill=(170, 170, 160), round_caps=False)
+    for i in range(10):
+        dx = (i * 160 + off) % 1600 - 400
+        rect(d, c, dx, 1032, dx + 80, 1040, fill=(210, 176, 60), w=0)
+    rnd = random.Random(12)
+    for i in range(14):  # cracks
+        cx_ = (rnd.random() * 1600 + off) % 1600 - 400
+        cy_ = 985 + rnd.random() * 100
+        line(d, c, [(cx_, cy_), (cx_ + 14, cy_ + 4), (cx_ + 22, cy_ + 2)], w=2, fill=shade(asphalt, 0.7))
+    # near shoulder: grass + the warning sign
+    grass = mix((20, 30, 22), (90, 130, 70), dawn)
+    rect(d, c, -400, 1110, W + 400, H + 400, fill=grass, w=0)
+    rnd = random.Random(13)
+    for i in range(60):
+        gx = (rnd.random() * 1600 + off) % 1600 - 400
+        gy = 1120 + rnd.random() * 170
+        line(d, c, [(gx, gy), (gx - 5, gy - 16)], w=2, fill=shade(grass, 1.5))
+        line(d, c, [(gx + 4, gy), (gx + 8, gy - 12)], w=2, fill=shade(grass, 1.3))
+    if beam > 0:
+        bxx = car_x if beam_x is None else beam_x
+        _beam(d, c, ufo_x, ufo_y + 20, bxx, 1090, beam, bot_w=200)
+    if car:
+        _road_car(d, c, car_x, 1080, car_s, t, headlights=headlights, driver=driver, exhaust=engine)
+    if sign:
+        sx = sign_x + off
+        line(d, c, [(sx - 70, 1200), (sx - 70, 1010)], w=10, fill=(90, 70, 50))
+        line(d, c, [(sx + 70, 1200), (sx + 70, 1010)], w=10, fill=(90, 70, 50))
+        poly(d, c, [(sx - 130, 1000), (sx + 126, 992), (sx + 132, 1108), (sx - 126, 1114)], (226, 220, 196), w=4)
+        for k in range(3):  # wood grain
+            line(d, c, [(sx - 120, 1030 + k * 30), (sx + 120, 1026 + k * 30)], w=1, fill=(196, 188, 160))
+        props.fit_text(d, c, "IF THE LIGHTS FOLLOW YOU, DON'T STOP", sx - 116, 1004, sx + 116, 1104,
+                       color=(170, 30, 30), max_px=30)
+
+
+def road_front(d, c, t=0.0, fingers=0.0, finger_x=360, **_):
+    """Long grey fingers reaching down from the light (in front of everything)."""
+    if fingers <= 0:
+        return
+    tip = -80 + 560 * fingers
+    for i, dx in enumerate((-54, -18, 18, 54)):
+        x = finger_x + dx
+        curl = math.sin(t * 2 + i) * 6
+        pts = [(x * 0.6 + finger_x * 0.4, -120), (x + curl, tip - 220), (x + dx * 0.25 + curl, tip - 90),
+               (x + dx * 0.4 + curl * 1.5, tip)]
+        line(d, c, pts, w=19, fill=OUT)
+        line(d, c, pts, w=13, fill=(150, 158, 172))
+        for q in pts[1:3]:
+            line(d, c, [(q[0] - 5, q[1]), (q[0] + 5, q[1])], w=2, fill=(110, 116, 130))
+
+
+# ------------------------------------------------------------------ inside Nico's car (seen through the driver window)
+CAR_WIN = [(190, 470), (600, 470), (600, 800), (90, 800)]
+CAR_BODY = [(1120, 396), (184, 396), (150, 410), (10, 800), (-400, 830), (-400, 1180), (1120, 1180)]
+
+
+def car_side(d, c, t=0.0, ufo=0.0, ufo_n=3, glow_k=0.0, dash=1.0, clock="1:12", **_):
+    """Close-up of the driver's side: Nico sits at x=320, y=960 (pose 'drive') and is seen through the window.
+    The car body is the front layer, so he is always clipped by the door and the pillars."""
+    _sky(d, c, t, y1=1180, seed=21, moon=(640, 150))
+    _row(d, c, t, 420, 190, 0.6, 36, (28, 42, 28), 0, seed=8)
+    rect(d, c, -400, 1180, W + 400, H + 400, fill=(34, 36, 42), w=0)
+    line(d, c, [(-400, 1220), (W + 400, 1220)], w=3, fill=(150, 150, 140), round_caps=False)
+    # interior (only the window shows it)
+    rect(d, c, -100, 440, 760, 840, fill=(16, 18, 26), w=0)
+    rect(d, c, -100, 440, 760, 500, fill=(30, 32, 40), w=0)  # roof liner
+    poly(d, c, [(230, 508), (590, 508), (590, 650), (170, 650)], (22, 30, 54), w=3)  # far window
+    for i in range(9):
+        _stalk(d, c, 190 + i * 48, 652, 70, 0.32, (18, 28, 20), 0)
+    if ufo > 0:
+        _ufo(d, c, 470, 560, t, n_on=int(round(ufo_n)), k=ufo, s=0.38)
+    rect(d, c, -100, 650, 760, 840, fill=(26, 28, 36), w=0)  # far door panel
+    line(d, c, [(170, 690), (590, 690)], w=3, fill=(40, 42, 52))
+    # dashboard with a glowing clock
+    poly(d, c, [(-100, 700), (150, 690), (186, 740), (186, 840), (-100, 840)], (22, 22, 28), w=3)
+    rrect(d, c, 122, 748, 180, 780, 6, fill=(6, 10, 8), w=2)
+    if dash > 0:
+        props.fit_text(d, c, clock, 126, 750, 176, 778, color=mix((20, 40, 24), (110, 255, 150), dash), max_px=24)
+    # rear-view mirror
+    line(d, c, [(240, 500), (236, 524)], w=5, fill=(40, 40, 48))
+    rrect(d, c, 184, 520, 276, 548, 8, fill=(40, 42, 50), w=3)
+    rect(d, c, 192, 526, 268, 542, fill=(60, 70, 96), w=0)
+    # driver seat behind Nico
+    poly(d, c, [(356, 640), (440, 620), (470, 840), (360, 840)], (52, 40, 36), w=3)
+    rrect(d, c, 372, 560, 446, 618, 16, fill=(58, 44, 40), w=3)
+    line(d, c, [(400, 618), (400, 640)], w=6, fill=(90, 90, 96))
+
+
+def car_side_front(d, c, t=0.0, grip=True, glow_k=0.0, **_):
+    from PIL import Image, ImageDraw
+    # steering wheel (edge-on) in front of Nico, his hand gripping the rim
+    ell(d, c, 204, 766, 24, 64, fill=None, outline=OUT, w=13)
+    ell(d, c, 204, 766, 24, 64, fill=None, outline=(88, 90, 102), w=7)
+    line(d, c, [(204, 766), (168, 800)], w=10, fill=(30, 30, 36))
+    if grip:
+        circ(d, c, 210, 708, 11, fill=(250, 250, 250), w=3)
+    # car body with the window cut out
+    img = d._image
+    layer = Image.new("RGB", img.size, PAINT)
+    ld = ImageDraw.Draw(layer)
+    poly(ld, c, [(-400, 1000), (1120, 1000), (1120, 1180), (-400, 1180)], shade(PAINT, 0.8), w=0)
+    line(ld, c, [(-400, 902), (1120, 890)], w=3, fill=shade(PAINT, 0.65), round_caps=False)  # body crease
+    line(ld, c, [(-400, 906), (1120, 894)], w=2, fill=shade(PAINT, 1.4), round_caps=False)
+    line(ld, c, [(640, 800), (640, 1180)], w=4, fill=(14, 14, 18), round_caps=False)  # door seam
+    line(ld, c, [(640, 470), (640, 800)], w=4, fill=(14, 14, 18), round_caps=False)
+    rect(ld, c, 602, 470, 660, 806, fill=(18, 18, 22), w=0)  # B-pillar
+    rect(ld, c, 660, 470, 1120, 800, fill=(14, 16, 24), w=0)  # tinted rear window
+    rrect(ld, c, 500, 860, 590, 884, 10, fill=shade(PAINT, 1.25), w=3)  # handle
+    rect(ld, c, 520, 866, 572, 878, fill=(16, 16, 20), w=0)
+    mask = Image.new("L", img.size, 0)
+    md = ImageDraw.Draw(mask)
+    md.polygon([c.p(*q) for q in CAR_BODY], fill=255)
+    md.polygon([c.p(*q) for q in CAR_WIN], fill=0)
+    img.paste(layer, (0, 0), mask)
+    line(d, c, [(184, 396), (1120, 396)], w=4, fill=OUT, round_caps=False)
+    line(d, c, [(184, 396), (150, 410), (10, 800), (-400, 830)], w=4, fill=OUT)
+    line(d, c, CAR_WIN + [CAR_WIN[0]], w=9, fill=(10, 10, 14))
+    line(d, c, [(80, 812), (620, 812)], w=8, fill=(150, 156, 168), round_caps=False)  # chrome sill
+    # side mirror
+    poly(d, c, [(10, 760), (96, 744), (110, 800), (20, 812)], PAINT, w=3)
+    poly(d, c, [(22, 768), (90, 756), (100, 794), (30, 804)], (60, 70, 96), w=2)
+    # front wheel
+    circ(d, c, 30, 1250, 150, fill=(10, 10, 12), w=3)
+    circ(d, c, 30, 1250, 70, fill=(90, 92, 100), w=3)
+    # glass glare
+    glow(d, c, [(330, 470), (380, 470), (250, 800), (200, 800)], col=(200, 215, 240), alpha=0.07)
+    glow(d, c, [(400, 470), (414, 470), (284, 800), (270, 800)], col=(200, 215, 240), alpha=0.06)
+    if glow_k > 0:  # white light pouring from above
+        glow(d, c, [(-400, -400), (1120, -400), (1120, 900), (-400, 900)], col=(225, 235, 255), alpha=0.32 * glow_k,
+             blur=0)
+
+
+# ------------------------------------------------------------------ the cornfield
+def cornfield(d, c, t=0.0, moving=0.0, rustle=0.0, peek=0.0, peek_x=520, clearing=False, glow_k=0.0, dawn=0.0,
+              ufo=0.0, **_):
+    """Deep in the corn at night. moving scrolls the rows left (Nico running right; keep constant in a shot).
+    clearing=True: a perfect circle of flattened corn. Characters stand on y 1080..1200."""
+    off = -moving * t * 380.0
+    _sky(d, c, t, dawn=dawn, y1=800, seed=31, moon=(560, 160) if not clearing else (140, 150))
+    if ufo > 0:
+        _ufo(d, c, 360, 150, t, k=ufo, s=1.2)
+    rect(d, c, -400, 760, W + 400, H + 400, fill=(30, 26, 22), w=0)
+    if not clearing:
+        _row(d, c, t, 800, 300, 0.6, 40, (26, 40, 26), off * 0.4, seed=5)
+        if peek > 0:  # the copy's face between the stalks
+            import engine.characters as ch
+            ch._head(d, c, peek_x, 600 + (1 - peek) * 60, 58 * 0.75, 0.75, -1, -1, 0.0, "blank", "grin", ch.NICO, t)
+        _row(d, c, t, 900, 470, 0.85, 72, (38, 58, 34), off * 0.7, seed=6, rustle=rustle, rustle_x=(430, 760))
+        for i in range(8):  # furrows
+            y = 920 + i * 26
+            line(d, c, [(-400, y), (W + 400, y)], w=2, fill=(24, 20, 18), round_caps=False)
+        _row(d, c, t, 1010, 640, 1.1, 150, (46, 70, 40), off, seed=7, ears=True)
+    else:
+        _row(d, c, t, 820, 300, 0.6, 34, (26, 40, 26), 0, seed=5)
+        _row(d, c, t, 900, 440, 0.85, 56, (38, 58, 34), 0, seed=9)
+        straw = mix((62, 66, 42), (150, 150, 100), glow_k)
+        ell(d, c, 360, 1110, 560, 210, fill=straw, w=0)
+        for r in range(6):  # the swirl pressed into the corn
+            arc(d, c, 360, 1110 + r * 6, 80 + r * 80, 190 + r * 9, 350 - r * 4, w=3, fill=shade(straw, 0.75))
+        rnd = random.Random(4)
+        for i in range(30):  # flattened stalks
+            a = rnd.random() * math.pi * 2
+            rr = 60 + rnd.random() * 380
+            x, y = 360 + math.cos(a) * rr, 1110 + math.sin(a) * rr * 0.36
+            line(d, c, [(x, y), (x + math.sin(a) * 40, y - math.cos(a) * 14)], w=3, fill=shade(straw, 0.85))
+    if glow_k > 0:
+        _beam(d, c, 360, 150, 360, 1110, glow_k, top_w=70, bot_w=320)
+
+
+def cornfield_front(d, c, t=0.0, clearing=False, moving=0.0, **_):
+    off = -moving * t * 380.0 * 1.3
+    if clearing:
+        for x, a in ((40, 0.3), (130, -0.2), (600, 0.25), (690, -0.35)):
+            line(d, c, [(x, 1290), (x + 120 * a, 1220), (x + 220 * a, 1200)], w=9, fill=OUT)
+            line(d, c, [(x, 1290), (x + 120 * a, 1220), (x + 220 * a, 1200)], w=6, fill=(90, 96, 60))
+        return
+    for i in range(6):  # big corn leaves right in front of the camera
+        x = (i * 190 + off) % 1140 - 210
+        sway = math.sin(t * 1.4 + i) * 8
+        side = 1 if i % 2 else -1
+        tipx = x + side * 170 + sway
+        poly(d, c, [(x - 10, 1330), (x + side * 40 + sway * 0.5, 1214), (tipx, 1190),
+                    (x + side * 70 + sway * 0.5, 1236), (x + 14, 1330)], (30, 48, 28), w=3)
+        line(d, c, [(x + 2, 1320), (x + side * 50 + sway * 0.5, 1222), (tipx - side * 10, 1194)], w=2,
+             fill=(44, 66, 40))
+
+
+# ------------------------------------------------------------------ a sunny street the next morning
+def street_day(d, c, t=0.0, car=True, **_):
+    """Morning on Nico's street: his house and car on the left, Mrs. Ortiz's porch on the right
+    (porch floor y = 950). Ground y = 1000 onwards."""
+    for i in range(40):
+        ya = -400 + 1400 * i / 40
+        rect(d, c, -400, ya, W + 400, ya + 1400 / 40 + 2, fill=mix((110, 170, 230), (250, 220, 180), (i / 39) ** 1.5), w=0)
+    glow(d, c, circle=(600, 300, 140), col=(255, 240, 190), alpha=0.45, blur=50)
+    circ(d, c, 600, 300, 46, fill=(255, 246, 210), w=0)
+    for cx_, cy_ in ((140, 200), (400, 140)):  # clouds
+        drift = math.sin(t * 0.1) * 10
+        for dx, r in ((-40, 30), (0, 42), (44, 32)):
+            circ(d, c, cx_ + dx + drift, cy_, r, fill=(250, 250, 255), w=0)
+    for i in range(3):  # birds
+        bx = (i * 230 + t * 40) % 900 - 100
+        by = 360 + i * 40 + math.sin(t * 3 + i) * 8
+        line(d, c, [(bx - 12, by - 6), (bx, by), (bx + 12, by - 6)], w=3, fill=(40, 40, 50))
+    # Nico's house (left)
+    poly(d, c, [(-120, 560), (150, 380), (420, 560)], (150, 70, 60), w=4)
+    rect(d, c, -100, 560, 400, 1000, fill=(226, 206, 160), w=4)
+    for yy in range(590, 1000, 30):
+        line(d, c, [(-100, yy), (400, yy)], w=2, fill=(206, 186, 140), round_caps=False)
+    rect(d, c, 20, 640, 120, 740, fill=(150, 190, 220), w=4)
+    line(d, c, [(70, 640), (70, 740)], w=3, fill=(240, 240, 240))
+    rect(d, c, 60, 800, 380, 1000, fill=(236, 230, 214), w=4)  # garage door
+    for yy in (850, 900, 950):
+        line(d, c, [(60, yy), (380, yy)], w=3, fill=(196, 190, 176), round_caps=False)
+    # neighbour's house (right) with porch
+    poly(d, c, [(400, 600), (600, 470), (820, 600)], (70, 80, 100), w=4)
+    rect(d, c, 420, 600, 800, 950, fill=(170, 200, 210), w=4)
+    rect(d, c, 640, 700, 720, 940, fill=(120, 80, 60), w=4)  # door
+    circ(d, c, 706, 830, 5, fill=(220, 200, 120), w=2)
+    rect(d, c, 470, 680, 580, 780, fill=(150, 190, 220), w=4)
+    line(d, c, [(525, 680), (525, 780)], w=3, fill=(240, 240, 240))
+    rect(d, c, 440, 950, 800, 1000, fill=(150, 120, 96), w=4)  # porch floor
+    for i in range(3):
+        rect(d, c, 440, 960 + i * 14, 800, 966 + i * 14, fill=(130, 102, 80), w=0)
+    for px in (450, 790):
+        rect(d, c, px - 8, 640, px + 8, 950, fill=(236, 236, 236), w=3)
+    rect(d, c, 420, 620, 800, 640, fill=(236, 236, 236), w=3)
+    rrect(d, c, 740, 900, 784, 950, 6, fill=(170, 90, 60), w=3)  # flower pot
+    for k in range(3):
+        circ(d, c, 750 + k * 12, 890 - (k % 2) * 8, 8, fill=(230, 90, 110), w=2)
+    # ground: driveway, sidewalk, lawn
+    rect(d, c, -400, 1000, W + 400, H + 400, fill=(96, 156, 82), w=0)
+    poly(d, c, [(40, 1000), (400, 1000), (440, 1280), (-40, 1280)], (176, 176, 172), w=3)
+    rect(d, c, -400, 1150, W + 400, 1190, fill=(206, 206, 200), w=0)
+    rnd = random.Random(17)
+    for i in range(40):
+        gx, gy = 420 + rnd.random() * 320, 1010 + rnd.random() * 260
+        if 1145 < gy < 1195:
+            continue
+        line(d, c, [(gx, gy), (gx - 4, gy - 12)], w=2, fill=(70, 126, 62))
+    # mailbox
+    line(d, c, [(680, 1250), (680, 1150)], w=8, fill=(90, 70, 50))
+    rrect(d, c, 640, 1106, 720, 1150, 14, fill=(60, 70, 90), w=3)
+    rect(d, c, 712, 1100, 718, 1128, fill=(220, 50, 40), w=0)
+    if car:
+        props.car(d, c, 220, 1110, s=0.95, t=t, exhaust=False)
+
+
 SETS = {"bedroom_door": (lambda d, c, t=0.0, **k: front_door(d, c, t, room=True, **k), None),
         "bedroom": (bedroom, None), "bedroom_bed": (bedroom, bed_front), "hallway": (hallway, None),
         "attic": (attic, attic_front), "front_door": (front_door, None), "house_ext": (house_ext, None),
         "gas_ext": (gas_ext, None), "store": (store, store_counter), "store_window": (store_window, None),
-        "elevator": (elevator, None), "lobby": (lobby, lobby_front)}
+        "elevator": (elevator, None), "lobby": (lobby, lobby_front),
+        "road": (road, road_front), "car_side": (car_side, car_side_front), "cornfield": (cornfield, cornfield_front),
+        "street_day": (street_day, None)}

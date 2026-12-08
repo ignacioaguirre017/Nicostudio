@@ -251,7 +251,56 @@ def engine_idle(d=3.0):
     return norm(x * e, 0.5)
 
 
+def ufo(d=4.0):
+    """The lights: a deep pulsing throb with a thin, high shimmer on top."""
+    t = _t(d)
+    x = np.sin(2 * np.pi * 38 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.5 * t))
+    x += 0.5 * np.sin(2 * np.pi * 76.4 * t + 0.5 * np.sin(2 * np.pi * 0.4 * t))
+    x += 0.12 * np.sin(2 * np.pi * (2400 + 60 * np.sin(2 * np.pi * 5 * t)) * t)
+    e = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.6)
+    return norm(x * e, 0.6)
+
+
+def sputter(d=2.2):
+    """A car engine coughing and dying."""
+    t = _t(d)
+    rate = 28 * np.maximum(0.15, 1 - t / d)
+    ph = 2 * np.pi * np.cumsum(rate) / SR
+    x = signal.sawtooth(ph) * (np.sin(2 * np.pi * 5 * t) > -0.3 + 0.8 * t / d)
+    x = lowpass(x + _rng.normal(0, 0.3, len(t)), 320)
+    return norm(x * np.maximum(0, 1 - t / d) ** 0.7, 0.6)
+
+
+def crickets(d=4.0):
+    t = _t(d)
+    chirp = (np.sin(2 * np.pi * 4.2 * t) > 0.6) * (np.sin(2 * np.pi * 0.5 * t) > -0.4)
+    x = np.sin(2 * np.pi * 4300 * t) * chirp + 0.6 * np.sin(2 * np.pi * 3900 * t) * (np.sin(2 * np.pi * 3.1 * t + 1) > 0.7)
+    e = np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.3)
+    return norm(lowpass(x, 6000) * e, 0.18)
+
+
+def rustle(d=1.5):
+    """Corn leaves brushing against something moving."""
+    t = _t(d)
+    x = bandpass(_rng.normal(0, 1, len(t)), 1500, 7000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 3.3 * t)))
+    return norm(x * np.sin(np.pi * t / d), 0.4)
+
+
+def birds(d=4.0):
+    out = np.zeros(int(d * SR))
+    for k in range(int(d * 2)):
+        m = int(0.16 * SR)
+        tt = np.arange(m) / SR
+        f = 2800 + 1400 * np.sin(np.pi * tt / 0.16) + _rng.random() * 600
+        tw = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.16)
+        i0 = int(_rng.random() * (d - 0.2) * SR)
+        out[i0:i0 + m] += tw
+    return norm(out, 0.25)
+
+
 SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
-       "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle}
+       "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle,
+       "ufo": ufo, "sputter": sputter, "crickets": crickets, "rustle": rustle, "birds": birds,
+       "run": lambda n=6, gap=0.3, **k: footsteps(n=n, gap=gap, heavy=0.6, **k)}

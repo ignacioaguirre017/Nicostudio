@@ -56,6 +56,10 @@ def draw_actor(d, c, a, t, p):
         ch.doorman(d, c, x, y, t, **a)
     elif who == "woman":
         ch.woman(d, c, x, y, t, **a)
+    elif who == "copy":
+        ch.copy(d, c, x, y, t, **a)
+    elif who == "ortiz":
+        ch.ortiz(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):

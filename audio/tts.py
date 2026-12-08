@@ -125,6 +125,8 @@ def speak(text, voice="narrator"):
         x = _kokoro(text, "bm_george", 0.88)
     elif voice == "woman":  # soft, breathy whisper for the woman from floor five
         x = _kokoro(text, "af_nicole", 0.82)
+    elif voice == "copy":  # Nico's double: the voice Nico never uses, a little too slow and too friendly
+        x = _kokoro(text, "am_puck", 0.84)
     elif voice == "phone":
         x = phone_fx(_kokoro(text, "am_puck", 0.9)) * 0.9
     else:

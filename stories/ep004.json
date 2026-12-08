@@ -1,0 +1,2746 @@
+{
+ "id": "ep004",
+ "title": "Old Mill Road",
+ "for_date": "2026-12-09",
+ "version": 1,
+ "choice": {
+  "A": "Open the door",
+  "B": "Run into the corn",
+  "default": "B"
+ },
+ "videos": {
+  "part1": {
+   "title": "His car died at 1:12 AM... then HE knocked on the window (Part 1)",
+   "description": "Never stop on Old Mill Road. 🛸 A: open the door. B: run into the corn. Comment A or B 👇 #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "road",
+     "line": "If lights follow your car on Old Mill Road, *never stop.*",
+     "lead": 0.15,
+     "set_kw": {
+      "moving": 1.0
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.35,
+       1.15
+      ],
+      "cx": 360,
+      "cy": 900
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "engine",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Someone even painted it on a sign. Nico always thought it was *a joke.*",
+     "set_kw": {
+      "sign": true,
+      "sign_x": 470,
+      "car_x": [
+       980,
+       -320
+      ]
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": 1.35,
+      "cx": 420,
+      "cy": 1000
+     },
+     "sfx": [
+      [
+       "engine",
+       0.8,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "crickets",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "At *1:12 a.m.*, he was driving home alone through the cornfields.",
+     "set_kw": {
+      "clock": "1:12"
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.2,
+       1.45
+      ],
+      "cx": [
+       340,
+       300
+      ],
+      "cy": [
+       700,
+       680
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": -1,
+       "pose": "drive"
+      }
+     ],
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Then three white lights appeared over the corn. Perfectly still. *No sound.*",
+     "set_kw": {
+      "moving": 1.0,
+      "ufo": [
+       0.0,
+       1.0
+      ],
+      "ufo_x": 470,
+      "ufo_y": 222
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cx": 400,
+      "cy": [
+       700,
+       640
+      ]
+     },
+     "sfx": [
+      [
+       "ufo",
+       1.0,
+       {
+        "d": 4.0,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Nico told himself it was just *a plane.*",
+     "set_kw": {
+      "ufo": 1.0,
+      "grip": false
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": 1.5,
+      "cx": 345,
+      "cy": 640
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "idle",
+       "eyes": "up",
+       "mouth": "flat"
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "He sped up. The lights *sped up with him.*",
+     "set_kw": {
+      "moving": 1.7,
+      "ufo": 1.0,
+      "ufo_x": 400,
+      "ufo_y": [
+       240,
+       200
+      ]
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": 1.0,
+      "cx": 380,
+      "cy": 700,
+      "shake": 1.0
+     },
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "The headlights flickered. The dashboard went dark. Then the engine *died.*",
+     "set_kw": {
+      "dash": [
+       1.0,
+       0.0
+      ],
+      "ufo": 1.0
+     },
+     "light": 0.6,
+     "flicker": true,
+     "cam": {
+      "zoom": [
+       1.4,
+       1.7
+      ],
+      "cx": 290,
+      "cy": 680
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": -1,
+       "pose": "drive",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "sputter",
+       3.2,
+       {
+        "gain": 0.7
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "The car rolled to a stop in the middle of the road.",
+     "set_kw": {
+      "car_x": [
+       520,
+       380
+      ],
+      "headlights": 0.0,
+      "engine": false,
+      "ufo": 1.0,
+      "ufo_x": 380,
+      "ufo_y": 340
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": 1.1,
+      "cx": 380,
+      "cy": 780
+     },
+     "sfx": [
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Nico never stopped. *The car did.*",
+     "set_kw": {
+      "dash": 0.0,
+      "ufo": 1.0
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": 1.9,
+      "cx": 300,
+      "cy": 660,
+      "shake": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": -1,
+       "pose": "drive",
+       "eyes": "scared",
+       "mouth": "wobble",
+       "sweat": true,
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 4,
+        "bpm": 110,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "No signal. And the clock on his phone was frozen at *1:12.*",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.35,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": -1,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "scared"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "phone_big",
+       "x": 360,
+       "y": 700,
+       "s": 7.0,
+       "text": "1:12 NO SIGNAL"
+      }
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       0.1,
+       {
+        "d": 0.5,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Then the lights went out. *One by one.*",
+     "set_kw": {
+      "car_x": 380,
+      "headlights": 0.0,
+      "engine": false,
+      "ufo": 1.0,
+      "ufo_x": 380,
+      "ufo_y": 340,
+      "ufo_n": [
+       3.4,
+       0.0
+      ]
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": 1.6,
+      "cx": 380,
+      "cy": 640
+     },
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Silence. Nico let out a long breath. Maybe it was over.",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": [
+       1.5,
+       1.6
+      ],
+      "cx": 320,
+      "cy": 660
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": -1,
+       "pose": "idle",
+       "eyes": "closed",
+       "mouth": "flat"
+      }
+     ],
+     "sfx": [
+      [
+       "breath",
+       1.0,
+       {
+        "d": 2.4,
+        "n": 2,
+        "gain": 0.6
+       }
+      ],
+      [
+       "crickets",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "*Knock. Knock.* Someone was tapping on the glass.",
+     "lead": 1.0,
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": 1.5,
+      "cx": 330,
+      "cy": 680,
+      "shake": [
+       3.0,
+       0.5
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "sfx": [
+      [
+       "knock",
+       0.05,
+       {
+        "n": 2,
+        "gap": 0.45,
+        "gain": 1.0
+       }
+      ],
+      [
+       "gasp",
+       0.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Standing outside was a boy in a black cap and an orange hoodie.",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": [
+       1.5,
+       1.15
+      ],
+      "cx": [
+       330,
+       450
+      ],
+      "cy": [
+       680,
+       760
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.7,
+       "actor": 0,
+       "set": {
+        "eyes": "wide"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "riser",
+       0.5,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "It was *Nico.* Same face. Same cap. Same hoodie.",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.6,
+     "cam": {
+      "zoom": [
+       2.0,
+       2.3
+      ],
+      "cx": 570,
+      "cy": 680
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.7
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Open the door, Nico. It's my turn to go home.",
+     "voice": "copy",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.5,
+     "cam": {
+      "zoom": 2.4,
+      "cx": 570,
+      "cy": 670,
+      "shake": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Nico has never said a word in his life. But *this one* could.",
+     "set_kw": {
+      "dash": 0.0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.5
+      ],
+      "cx": 420,
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "wobble",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 5,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "*A.* Open the door and let it in.",
+     "no_caption": true,
+     "overlay": [
+      {
+       "type": "title",
+       "text": "A: OPEN THE DOOR",
+       "y": 300,
+       "px": 46,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "d": 1.5,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "cam": {
+      "zoom": 1.1,
+      "cx": 420,
+      "cy": 760
+     },
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.35
+    },
+    {
+     "set": "car_side",
+     "line": "*B.* Get out the other side and run into the corn.",
+     "no_caption": true,
+     "overlay": [
+      {
+       "type": "title",
+       "text": "A: OPEN THE DOOR",
+       "y": 300,
+       "px": 46,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      },
+      {
+       "type": "title",
+       "text": "B: RUN TO THE CORN",
+       "y": 420,
+       "px": 46,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "cam": {
+      "zoom": 1.1,
+      "cx": 420,
+      "cy": 760
+     },
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.35
+    },
+    {
+     "set": "car_side",
+     "line": "What should Nico do? Comment *A* or *B.*",
+     "no_caption": true,
+     "min": 3.0,
+     "overlay": [
+      {
+       "type": "title",
+       "text": "A: OPEN THE DOOR",
+       "y": 300,
+       "px": 46,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      },
+      {
+       "type": "title",
+       "text": "B: RUN TO THE CORN",
+       "y": 420,
+       "px": 46,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      },
+      {
+       "type": "title",
+       "text": "COMMENT A OR B",
+       "y": 1060,
+       "px": 56
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.45
+       }
+      ]
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "cam": {
+      "zoom": 1.1,
+      "cx": 420,
+      "cy": 760
+     },
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.35
+    }
+   ]
+  },
+  "endA": {
+   "title": "He opened the door... and something else came home (Part 2, Ending A)",
+   "description": "You chose A. 🚗 Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "car_side",
+     "line": "Last time, Nico's car died on Old Mill Road, and something with his face knocked on the window.",
+     "overlay": [
+      {
+       "type": "title",
+       "text": "PART 2",
+       "y": 1190,
+       "px": 54
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.45
+       }
+      ]
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.3
+      ],
+      "cx": 440,
+      "cy": 740
+     }
+    },
+    {
+     "set": "car_side",
+     "line": "Most of you chose *A.*",
+     "no_caption": true,
+     "overlay": [
+      {
+       "type": "title",
+       "text": "A",
+       "y": 640,
+       "px": 220,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.3,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 440,
+      "cy": 740
+     }
+    },
+    {
+     "set": "car_side",
+     "line": "With a shaking hand, Nico pulled the lock. *Click.*",
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": [
+       1.4,
+       1.7
+      ],
+      "cx": [
+       360,
+       400
+      ],
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "give",
+       "eyes": "scared",
+       "mouth": "wobble",
+       "shiver": true
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "sfx": [
+      [
+       "click",
+       2.6,
+       {
+        "gain": 0.9
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "car_side",
+     "line": "Thank you.",
+     "voice": "copy",
+     "min": 2.2,
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.5,
+     "cam": {
+      "zoom": 2.4,
+      "cx": 570,
+      "cy": 670
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "give",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Right above the car, the three lights *came back on.*",
+     "set_kw": {
+      "car_x": 380,
+      "headlights": 0,
+      "engine": false,
+      "ufo": [
+       0.3,
+       1.0
+      ],
+      "ufo_x": 380,
+      "ufo_y": 220,
+      "beam": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.5,
+        0.8
+       ]
+      }
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": 1.0,
+      "cx": 380,
+      "cy": 700
+     },
+     "sfx": [
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "A cold white light pulled Nico out of the car, and his feet *left the ground.*",
+     "set_kw": {
+      "car_x": 520,
+      "headlights": 0,
+      "engine": false,
+      "ufo": 1.0,
+      "ufo_x": 250,
+      "ufo_y": 220,
+      "beam": 1.0,
+      "beam_x": 250
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1150,
+       "face": -1
+      },
+      {
+       "who": "nico",
+       "x": 250,
+       "y": [
+        1130,
+        900
+       ],
+       "face": 0,
+       "pose": "hands_up",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "gasp",
+       0.6,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "He couldn't scream. Above him, long grey fingers *reached down.*",
+     "set_kw": {
+      "car_x": 520,
+      "headlights": 0,
+      "engine": false,
+      "ufo": 1.0,
+      "ufo_x": 250,
+      "ufo_y": 220,
+      "beam": 1.0,
+      "beam_x": 250,
+      "fingers": [
+       0.0,
+       0.72
+      ],
+      "finger_x": 250
+     },
+     "light": 0.75,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 280,
+      "cy": 600
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 250,
+       "y": [
+        900,
+        830
+       ],
+       "face": 0,
+       "pose": "hands_up",
+       "eyes": "scared",
+       "mouth": "teeth",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "riser",
+       0.5,
+       {
+        "d": 3.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Then the light went out. Old Mill Road was empty again. *Almost.*",
+     "set_kw": {
+      "car_x": 520,
+      "headlights": 0,
+      "engine": false,
+      "ufo": [
+       1.0,
+       0.0
+      ],
+      "ufo_x": 250,
+      "ufo_y": 220,
+      "beam": {
+       "ab": [
+        1,
+        0
+       ],
+       "t": [
+        0,
+        0.3
+       ]
+      }
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": [
+       360,
+       460
+      ],
+      "cy": [
+       700,
+       880
+      ]
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1150,
+       "face": -1
+      }
+     ],
+     "sfx": [
+      [
+       "crickets",
+       1.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "The other Nico got behind the wheel. The engine started *on the first try.*",
+     "set_kw": {
+      "car_x": {
+       "ab": [
+        520,
+        -320
+       ],
+       "t": [
+        0.45,
+        1.0
+       ]
+      },
+      "headlights": 1.0,
+      "engine": true
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": 1.1,
+      "cx": 360,
+      "cy": 820
+     },
+     "sfx": [
+      [
+       "engine",
+       0.4,
+       {
+        "d": 4.5,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "The next morning, Nico's car pulled into the driveway right on time.",
+     "light": 1.0,
+     "cam": {
+      "zoom": [
+       1.2,
+       1.0
+      ],
+      "cx": 360,
+      "cy": [
+       760,
+       680
+      ]
+     },
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold",
+       "hold": "mug"
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 1
+      }
+     ],
+     "sfx": [
+      [
+       "birds",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "Mrs. Ortiz waved from her porch, like she did every morning.",
+     "light": 1.0,
+     "cam": {
+      "zoom": 1.5,
+      "cx": 560,
+      "cy": 730
+     },
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold_up",
+       "hold": "mug",
+       "mouth": "smile"
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 1
+      }
+     ],
+     "sfx": [
+      [
+       "birds",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "Good morning, Mrs. Ortiz!",
+     "voice": "copy",
+     "min": 2.4,
+     "light": 1.0,
+     "cam": {
+      "zoom": 2.0,
+      "cx": 480,
+      "cy": 660
+     },
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold_up",
+       "hold": "mug",
+       "mouth": "smile"
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 1,
+       "pose": "wave"
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "Mrs. Ortiz froze. She had known Nico since the day he was born.",
+     "light": 1.0,
+     "cam": {
+      "zoom": [
+       1.8,
+       2.2
+      ],
+      "cx": 600,
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold",
+       "hold": "mug",
+       "eyes": "wide",
+       "mouth": "o"
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 1,
+       "pose": "wave"
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 4,
+        "bpm": 90,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "And she had *never* heard him speak.",
+     "light": 0.9,
+     "cam": {
+      "zoom": [
+       1.6,
+       2.2
+      ],
+      "cx": [
+       540,
+       480
+      ],
+      "cy": [
+       720,
+       670
+      ]
+     },
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold",
+       "hold": "mug",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 1
+      }
+     ],
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "street_day",
+     "line": "Get used to it.",
+     "voice": "copy",
+     "min": 2.8,
+     "pad": 1.0,
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       2.4,
+       2.9
+      ],
+      "cx": 440,
+      "cy": 740
+     },
+     "vignette": 0.75,
+     "actors": [
+      {
+       "who": "ortiz",
+       "x": 600,
+       "y": 952,
+       "face": -1,
+       "pose": "hold",
+       "hold": "mug",
+       "eyes": "scared",
+       "mouth": "o"
+      },
+      {
+       "who": "copy",
+       "x": 470,
+       "y": 1130,
+       "face": 0
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "endB": {
+   "title": "He ran into the corn... every one of them was him (Part 2, Ending B)",
+   "description": "You chose B. 🌽 Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "car_side",
+     "line": "Last time, Nico's car died on Old Mill Road, and something with his face knocked on the window.",
+     "overlay": [
+      {
+       "type": "title",
+       "text": "PART 2",
+       "y": 1190,
+       "px": 54
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.45
+       }
+      ]
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": [
+       1.1,
+       1.3
+      ],
+      "cx": 440,
+      "cy": 740
+     }
+    },
+    {
+     "set": "car_side",
+     "line": "Most of you chose *B.*",
+     "no_caption": true,
+     "overlay": [
+      {
+       "type": "title",
+       "text": "B",
+       "y": 640,
+       "px": 220,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "pad": 0.55,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 320,
+       "y": 960,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.3,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 440,
+      "cy": 740
+     }
+    },
+    {
+     "set": "car_side",
+     "line": "Nico threw himself across the seat, shoved open the other door, and *ran.*",
+     "set_kw": {
+      "dash": 0,
+      "grip": false
+     },
+     "light": 0.55,
+     "cam": {
+      "zoom": 1.2,
+      "cx": 420,
+      "cy": 740
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         320,
+         790
+        ],
+        "t": [
+         0.35,
+         0.8
+        ]
+       },
+       "y": {
+        "ab": [
+         960,
+         1040
+        ],
+        "t": [
+         0.35,
+         0.8
+        ]
+       },
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "copy",
+       "x": 590,
+       "y": 1214,
+       "s": 1.6,
+       "face": -1,
+       "pose": "reach_up"
+      }
+     ],
+     "sfx": [
+      [
+       "slam",
+       2.8,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "The corn was taller than him. In seconds, the road was *gone.*",
+     "set_kw": {
+      "moving": 1.0
+     },
+     "light": 0.7,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 360,
+      "cy": 880
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1120,
+       "s": 0.9,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o",
+       "walk": 1.0,
+       "pose": "scared"
+      }
+     ],
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 12,
+        "gap": 0.3,
+        "gain": 0.6
+       }
+      ],
+      [
+       "rustle",
+       0.5,
+       {
+        "d": 3.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "He stopped to catch his breath. In the next row, something else *stopped too.*",
+     "set_kw": {
+      "rustle": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.55,
+        0.8
+       ]
+      }
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": [
+       1.2,
+       1.4
+      ],
+      "cx": 400,
+      "cy": 820
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1120,
+       "s": 0.9,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "wobble",
+       "sweat": true
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.75,
+       "actor": 0,
+       "set": {
+        "eyes": "wide",
+        "mouth": "o"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 2.4,
+        "n": 2,
+        "fast": true,
+        "gain": 0.6
+       }
+      ],
+      [
+       "rustle",
+       2.6,
+       {
+        "d": 1.2,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "When he ran, it ran. When he stopped, *it stopped.*",
+     "set_kw": {
+      "moving": 1.0,
+      "rustle": 1.0
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": 1.3,
+      "cx": 360,
+      "cy": 880,
+      "shake": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1120,
+       "s": 0.9,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o",
+       "walk": 1.0,
+       "pose": "scared"
+      }
+     ],
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 8,
+        "gap": 0.3,
+        "gain": 0.6
+       }
+      ],
+      [
+       "rustle",
+       0.0,
+       {
+        "d": 2.6,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "You're going the wrong way, Nico.",
+     "voice": "copy",
+     "min": 2.6,
+     "set_kw": {
+      "peek": [
+       0.0,
+       1.0
+      ],
+      "peek_x": 540
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.6
+      ],
+      "cx": [
+       400,
+       450
+      ],
+      "cy": [
+       820,
+       760
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1120,
+       "s": 0.9,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "rustle",
+       0.0,
+       {
+        "d": 1.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "Nico ran faster than he ever had, until the corn suddenly *ended.*",
+     "set_kw": {
+      "moving": 1.4
+     },
+     "light": 0.65,
+     "cam": {
+      "zoom": [
+       1.2,
+       1.4
+      ],
+      "cx": 360,
+      "cy": 880
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1120,
+       "s": 0.9,
+       "face": 1,
+       "eyes": "scared",
+       "mouth": "teeth",
+       "walk": 1.0,
+       "pose": "scared"
+      }
+     ],
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 12,
+        "gap": 0.26,
+        "gain": 0.7
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "In front of him was a perfect circle of flattened corn. And people standing in a ring. *Perfectly still.*",
+     "set_kw": {
+      "clearing": true
+     },
+     "light": 0.3,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.0
+      ],
+      "cx": 360,
+      "cy": [
+       1000,
+       860
+      ]
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 230,
+       "y": 1000,
+       "s": 0.52,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 490,
+       "y": 1000,
+       "s": 0.52,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 90,
+       "y": 1050,
+       "s": 0.62,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 630,
+       "y": 1050,
+       "s": 0.62,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 175,
+       "y": 1160,
+       "s": 0.78,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 545,
+       "y": 1160,
+       "s": 0.78,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1210,
+       "s": 0.85,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "crickets",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "Then the light came on. Every one of them was *Nico.*",
+     "set_kw": {
+      "clearing": true,
+      "glow_k": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      },
+      "ufo": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      }
+     },
+     "light": {
+      "ab": [
+       0.3,
+       0.85
+      ],
+      "t": [
+       0.0,
+       0.3
+      ]
+     },
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 860
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 230,
+       "y": 1000,
+       "s": 0.52,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 490,
+       "y": 1000,
+       "s": 0.52,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 90,
+       "y": 1050,
+       "s": 0.62,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 630,
+       "y": 1050,
+       "s": 0.62,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 175,
+       "y": 1160,
+       "s": 0.78,
+       "face": 1,
+       "silhouette": true
+      },
+      {
+       "who": "copy",
+       "x": 545,
+       "y": 1160,
+       "s": 0.78,
+       "face": -1,
+       "silhouette": true
+      },
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1210,
+       "s": 0.85,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "changes": [
+      {
+       "at": 0.12,
+       "actor": 0,
+       "set": {
+        "silhouette": false
+       }
+      },
+      {
+       "at": 0.12,
+       "actor": 1,
+       "set": {
+        "silhouette": false
+       }
+      },
+      {
+       "at": 0.12,
+       "actor": 2,
+       "set": {
+        "silhouette": false
+       }
+      },
+      {
+       "at": 0.12,
+       "actor": 3,
+       "set": {
+        "silhouette": false
+       }
+      },
+      {
+       "at": 0.12,
+       "actor": 4,
+       "set": {
+        "silhouette": false
+       }
+      },
+      {
+       "at": 0.12,
+       "actor": 5,
+       "set": {
+        "silhouette": false
+       }
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "They all turned their heads at the same time.",
+     "set_kw": {
+      "clearing": true,
+      "glow_k": 1.0,
+      "ufo": 1.0
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": 360,
+      "cy": [
+       860,
+       900
+      ]
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 230,
+       "y": 1000,
+       "s": 0.52,
+       "face": 1
+      },
+      {
+       "who": "copy",
+       "x": 490,
+       "y": 1000,
+       "s": 0.52,
+       "face": -1
+      },
+      {
+       "who": "copy",
+       "x": 90,
+       "y": 1050,
+       "s": 0.62,
+       "face": 1
+      },
+      {
+       "who": "copy",
+       "x": 630,
+       "y": 1050,
+       "s": 0.62,
+       "face": -1
+      },
+      {
+       "who": "copy",
+       "x": 175,
+       "y": 1160,
+       "s": 0.78,
+       "face": 1
+      },
+      {
+       "who": "copy",
+       "x": 545,
+       "y": 1160,
+       "s": 0.78,
+       "face": -1
+      },
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1210,
+       "s": 0.85,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.5,
+       "actor": 0,
+       "set": {
+        "face": 0
+       }
+      },
+      {
+       "at": 0.5,
+       "actor": 1,
+       "set": {
+        "face": 0
+       }
+      },
+      {
+       "at": 0.5,
+       "actor": 2,
+       "set": {
+        "face": 0
+       }
+      },
+      {
+       "at": 0.5,
+       "actor": 3,
+       "set": {
+        "face": 0
+       }
+      },
+      {
+       "at": 0.5,
+       "actor": 4,
+       "set": {
+        "face": 0
+       }
+      },
+      {
+       "at": 0.5,
+       "actor": 5,
+       "set": {
+        "face": 0
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       1.4,
+       {
+        "d": 0.5,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "You're late.",
+     "voice": "copy",
+     "min": 2.4,
+     "set_kw": {
+      "clearing": true,
+      "glow_k": 1.0,
+      "ufo": 1.0
+     },
+     "light": 0.85,
+     "cam": {
+      "zoom": 1.6,
+      "cx": 360,
+      "cy": 900,
+      "shake": 1.0
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": 230,
+       "y": 1000,
+       "s": 0.52,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": 490,
+       "y": 1000,
+       "s": 0.52,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": 90,
+       "y": 1050,
+       "s": 0.62,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": 630,
+       "y": 1050,
+       "s": 0.62,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": 175,
+       "y": 1160,
+       "s": 0.78,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": 545,
+       "y": 1160,
+       "s": 0.78,
+       "face": 0
+      },
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1210,
+       "s": 0.85,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "cornfield",
+     "line": "The ring closed in around him. And the light grew *brighter, and brighter.*",
+     "set_kw": {
+      "clearing": true,
+      "glow_k": [
+       1.0,
+       1.8
+      ],
+      "ufo": 1.0
+     },
+     "light": [
+      0.85,
+      1.0
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": 360,
+      "cy": 920
+     },
+     "actors": [
+      {
+       "who": "copy",
+       "x": [
+        230,
+        288.5
+       ],
+       "y": 1000,
+       "s": 0.52,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": [
+        490,
+        431.5
+       ],
+       "y": 1000,
+       "s": 0.52,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": [
+        90,
+        211.5
+       ],
+       "y": 1050,
+       "s": 0.62,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": [
+        630,
+        508.5
+       ],
+       "y": 1050,
+       "s": 0.62,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": [
+        175,
+        258.25
+       ],
+       "y": 1160,
+       "s": 0.78,
+       "face": 0
+      },
+      {
+       "who": "copy",
+       "x": [
+        545,
+        461.75
+       ],
+       "y": 1160,
+       "s": 0.78,
+       "face": 0
+      },
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1210,
+       "s": 0.85,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "teeth",
+       "pose": "scared",
+       "shiver": true
+      }
+     ],
+     "sfx": [
+      [
+       "riser",
+       0.3,
+       {
+        "d": 3.5,
+        "gain": 0.6
+       }
+      ],
+      [
+       "ufo",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.6
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "At sunrise, a boy in an orange hoodie walked out of the corn onto Old Mill Road.",
+     "set_kw": {
+      "car": false,
+      "dawn": 1.0
+     },
+     "light": 1.0,
+     "cam": {
+      "zoom": 1.1,
+      "cx": 400,
+      "cy": 860
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": [
+        600,
+        380
+       ],
+       "y": 1060,
+       "face": -1,
+       "walk": [
+        1.0,
+        0.0
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "birds",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "footsteps",
+       0.2,
+       {
+        "n": 5,
+        "gap": 0.6,
+        "heavy": 0.4,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Only *one* Nico came out of that field.",
+     "set_kw": {
+      "car": false,
+      "dawn": 1.0
+     },
+     "light": 1.0,
+     "cam": {
+      "zoom": [
+       1.5,
+       1.9
+      ],
+      "cx": 380,
+      "cy": 760
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 380,
+       "y": 1060,
+       "face": -1
+      }
+     ],
+     "pad": 0.55
+    },
+    {
+     "set": "road",
+     "line": "Nobody knows *which one.*",
+     "min": 2.8,
+     "pad": 1.0,
+     "set_kw": {
+      "car": false,
+      "dawn": 1.0
+     },
+     "light": 1.0,
+     "cam": {
+      "zoom": [
+       2.2,
+       2.8
+      ],
+      "cx": 380,
+      "cy": 700
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 380,
+       "y": 1060,
+       "face": -1
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.5,
+       "actor": 0,
+       "set": {
+        "who": "copy",
+        "face": 0
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       1.0,
+       {
+        "gain": 0.75
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

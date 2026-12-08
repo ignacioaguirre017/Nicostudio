@@ -26,6 +26,8 @@ POSES = {
     "push_up": ((-22, -112), (22, -112)),
     "give": ((-26, 80), (70, 6)),
     "cover": ((-14, -38), (14, -38)),
+    "drive": ((26, 80), (66, -60)),  # front hand on a steering wheel (car_side set)
+    "wave": ((-26, 80), (40, -96)),
 }
 
 
@@ -138,6 +140,13 @@ def _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t):
                     (hx + bx * 96 * s, hy - 16 * s), (hx + bx * 50 * s, hy - 18 * s)], (70, 70, 80), w=3 * s)
         circ(d, c, hx - 8 * s, hy - 70 * s, 5 * s, fill=(70, 70, 80), w=2 * s)
         ey = hy + 14 * s
+    elif style["style"] == "lady":
+        # grey hair: a bun on top and soft curls over the ears
+        circ(d, c, hx + 6 * s, hy - 62 * s, 24 * s, fill=hair, w=3 * s)
+        for side in (-1, 1):
+            ell(d, c, hx + side * 52 * s, hy - 6 * s, 16 * s, 26 * s, fill=hair, w=2.5 * s)
+        arc(d, c, hx, hy + 6 * s, 60 * s, 200, 340, w=10 * s, fill=hair)
+        ey = hy + 4 * s
     else:
         # grey tufts, glasses, moustache
         for side in (-1, 1):
@@ -150,25 +159,29 @@ def _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t):
         if eyes == "closed":
             arc(d, c, ex, ey - 4 * s, 12 * s, 20, 160, w=4 * s)
             continue
-        big = eyes in ("scared", "wide")
+        big = eyes in ("scared", "wide", "blank", "up")
         rx, ry = (17 if big else 14) * s, (23 if big else 19) * s
         if eyes == "sleepy":
             ry *= 0.55
         ell(d, c, ex, ey, rx, ry, fill=(255, 255, 255), w=4 * s)
+        if eyes == "blank":  # the copy: white, empty eyes with a pin-prick pupil that never moves
+            circ(d, c, ex, ey, 2.2 * s, fill=OUT, w=0)
+            continue
         pr = (4 if eyes == "scared" else 7) * s
-        circ(d, c, ex + look * 6 * s, ey + 2 * s, pr, fill=OUT, w=0)
+        circ(d, c, ex + look * 6 * s, ey + (-10 if eyes == "up" else 2) * s, pr, fill=OUT, w=0)
         if eyes == "sleepy":
             line(d, c, [(ex - rx, ey - ry * 0.4), (ex + rx, ey - ry * 0.4)], w=4 * s)
     if eyes == "scared":
         line(d, c, [(hx - 36 * s, ey - 30 * s), (hx - 10 * s, ey - 24 * s)], w=4 * s)
         line(d, c, [(hx + 38 * s, ey - 30 * s), (hx + 12 * s, ey - 24 * s)], w=4 * s)
-    if style["style"] == "old":
+    if style["style"] in ("old", "lady"):
         for ex in (hx - 20 * s, hx + 22 * s):
             circ(d, c, ex, ey, 21 * s, fill=None, w=3 * s)
         line(d, c, [(hx - 1 * s, ey), (hx + 3 * s, ey)], w=3 * s)
+    if style["style"] == "old":
         poly(d, c, [(hx - 22 * s, hy + 30 * s), (hx + 24 * s, hy + 30 * s), (hx + 16 * s, hy + 40 * s),
                     (hx - 14 * s, hy + 40 * s)], (210, 210, 215), w=2 * s)
-    my = hy + 40 * s if style["style"] == "nico" else hy + 46 * s
+    my = hy + 40 * s if style["style"] != "old" else hy + 46 * s
     if mouth == "flat":
         line(d, c, [(hx - 10 * s, my), (hx + 12 * s, my)], w=4 * s)
     elif mouth == "o":
@@ -180,6 +193,12 @@ def _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t):
     elif mouth == "wobble":
         pts = [(hx - 14 * s + i * 4 * s, my + math.sin(i * 1.7 + t * 20) * 2.5 * s) for i in range(8)]
         line(d, c, pts, w=3.5 * s)
+    elif mouth == "grin":  # too wide, too happy
+        poly(d, c, [(hx - 30 * s, my - 8 * s), (hx + 32 * s, my - 8 * s), (hx + 22 * s, my + 8 * s),
+                    (hx, my + 13 * s), (hx - 20 * s, my + 8 * s)], (255, 255, 255), w=3.5 * s)
+        line(d, c, [(hx - 26 * s, my - 2 * s), (hx + 28 * s, my - 2 * s)], w=2 * s, round_caps=False)
+        for k in (-14, -2, 10, 20):
+            line(d, c, [(hx + k * s, my - 8 * s), (hx + k * s, my + 6 * s)], w=1.5 * s, round_caps=False)
     elif mouth == "teeth":
         rect(d, c, hx - 16 * s, my - 7 * s, hx + 16 * s, my + 8 * s, fill=(255, 255, 255), w=3 * s)
         line(d, c, [(hx - 16 * s, my), (hx + 16 * s, my)], w=2 * s, round_caps=False)
@@ -308,3 +327,29 @@ def woman(d, c, x, y, t=0.0, s=1.0, look="hidden", tilt=0.0, step=0.0, alpha_col
         for k in range(4):
             tx = hx + (4 + k * 7) * s
             line(d, c, [(tx, hy + 29 * s), (tx, hy + 34 * s)], w=1.5 * s, fill=(230, 230, 230) if not alpha_col else alpha_col)
+
+
+def copy(d, c, x, y, t=0.0, **kw):
+    """The copy: Nico's exact double, except for the empty eyes and the grin. It never blinks or breathes."""
+    kw.setdefault("eyes", "blank")
+    kw.setdefault("mouth", "grin")
+    kw.setdefault("bob", False)
+    if kw.pop("silhouette", False):  # unlit: the same outline, filled solid black
+        from PIL import ImageDraw, ImageChops
+        img = d._image
+        layer = img.copy()
+        r = person(ImageDraw.Draw(layer), c, x, y, t, style=NICO, **kw)
+        m = ImageChops.difference(layer, img).convert("L").point(lambda v: 255 if v > 0 else 0)
+        img.paste((5, 6, 10), (0, 0), m)
+        return r
+    return person(d, c, x, y, t, style=NICO, **kw)
+
+
+ORTIZ = dict(hair=(200, 200, 206), cap=None, top=(128, 76, 138), top_d=(100, 58, 110),
+             legs=(60, 62, 84), shoe=(120, 70, 60), sole=(60, 40, 30), badge=False, style="lady")
+
+
+def ortiz(d, c, x, y, t=0.0, **kw):
+    """Mrs. Ortiz, the neighbour: grey bun, glasses, purple cardigan."""
+    kw.setdefault("s", 0.98)
+    return person(d, c, x, y, t, style=ORTIZ, **kw)

@@ -1,7 +1,7 @@
 """Props, and text that always fits inside its box."""
 import math
 from PIL import ImageFont
-from .draw import OUT, rect, rrect, poly, circ, ell, line, shade
+from .draw import OUT, rect, rrect, poly, circ, ell, line, shade, arc
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -86,6 +86,13 @@ def held(d, c, name, x, y, s, f, t, **kw):
         phone(d, c, x + f * 2 * s, y - 26 * s, s=1.1 * s, t=t, screen=kw.get("screen"), light=kw.get("light", True))
     elif name == "flashlight":
         flashlight(d, c, x, y - 14 * s, s=1.15 * s, f=f)
+    elif name == "mug":
+        rrect(d, c, x - 12 * s, y - 30 * s, x + 14 * s, y + 2 * s, 3 * s, fill=(236, 236, 230), w=3 * s)
+        arc(d, c, x + 16 * s, y - 14 * s, 9 * s, -80, 80, w=3 * s)
+        if kw.get("steam", True):
+            k = (t * 0.8) % 1.0
+            line(d, c, [(x - 2 * s, y - 36 * s - k * 20 * s), (x + 4 * s, y - 46 * s - k * 20 * s),
+                        (x - 2 * s, y - 56 * s - k * 20 * s)], w=2 * s, fill=(200, 200, 210))
     elif name == "keys":
         circ(d, c, x + f * 8 * s, y + 14 * s, 8 * s, fill=None, w=3 * s)
         for i in range(2):
