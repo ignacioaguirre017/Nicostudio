@@ -1,0 +1,16 @@
+{
+  "id": "ep004",
+  "title": "Old Mill Road",
+  "choice": {
+    "A": "Open the door",
+    "B": "Run into the corn",
+    "default": "B"
+  },
+  "part1": {
+    "due": "2026-12-09T22:00:00.000Z",
+    "posts": {
+      "youtube": "6b185b9948e88e8dcd91ba2a",
+      "tiktok": "6b185b991199022a16b3ffcf"
+    }
+  }
+}
