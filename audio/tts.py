@@ -1,4 +1,4 @@
-"""Voices. Narrator = Chatterbox (MIT, calm style). The radio/phone voice in the
+"""Voices. Narrator = Chatterbox (MIT) cloning a soft American reference voice (audio/voices/). The radio/phone voice in the
 stories = Kokoro (Apache-2.0) passed through a walkie-talkie filter.
 Generated audio is cached by text so re-renders are fast.
 """
@@ -61,6 +61,25 @@ def _resample(x, sr):
     return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x)
 
 
+# Narrator voice "2A - Americana suave (mezcla)", chosen by the owner on Dec 7, 2026:
+# Chatterbox cloning a Kokoro blend of am_onyx + am_michael, then played 8% faster.
+NARRATOR = {"ref": os.path.join(os.path.dirname(__file__), "voices", "narrator_ref.wav"),
+            "exaggeration": 0.3, "cfg_weight": 0.55, "tempo": 1.08}
+
+
+def _tempo(x, factor):
+    """Speed up without changing pitch (ffmpeg atempo)."""
+    if abs(factor - 1) < 1e-3:
+        return x
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, x, SR)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a, "-af", f"atempo={factor}", b], check=True)
+        y, _ = sf.read(b)
+    return y
+
+
 def _narrator(text):
     if "cb" not in _models:
         import perth
@@ -69,8 +88,9 @@ def _narrator(text):
         from chatterbox.tts import ChatterboxTTS
         _models["cb"] = ChatterboxTTS.from_pretrained(device="cpu")
     m = _models["cb"]
-    w = m.generate(text, exaggeration=0.25, cfg_weight=0.5)
-    return _resample(w.squeeze(0).numpy().astype(np.float64), m.sr)
+    w = m.generate(text, audio_prompt_path=NARRATOR["ref"], exaggeration=NARRATOR["exaggeration"],
+                   cfg_weight=NARRATOR["cfg_weight"])
+    return _tempo(_resample(w.squeeze(0).numpy().astype(np.float64), m.sr), NARRATOR["tempo"])
 
 
 def _kokoro(text, voice="am_onyx", speed=0.95):
@@ -92,7 +112,7 @@ def speak(text, voice="narrator"):
     """Returns mono float audio at SR for the line."""
     text = clean(text)
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(f"{voice}|v2|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{voice}|v3|{text}".encode()).hexdigest()[:16]
     path = os.path.join(CACHE, key + ".wav")
     if os.path.exists(path):
         x, _ = sf.read(path)
