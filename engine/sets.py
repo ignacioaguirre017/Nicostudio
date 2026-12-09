@@ -1692,15 +1692,29 @@ def ice_down(d, c, t=0.0, hand=0.0, hand_x=250, hand_y=760, hand_s=1.0, face=0.0
     _g(d, c, circle=(light_x, light_y, 420), col=(60, 100, 120), alpha=0.6, blur=120)
     _g(d, c, circle=(light_x, light_y, 200), col=(150, 170, 150), alpha=0.25, blur=80)
     img = d._image
-    layer = img.copy()
-    ld = ImageDraw.Draw(layer)
+    from PIL import Image as _Im
+    from .draw import ease as _ease
+    def _rise(k_):
+        """0..1 -> (scale, depth fog, blur): far below = small, dark and blurry; 1 = pressed flat on the ice."""
+        e = _ease(k_)
+        squash = 1.0 + 0.06 * math.sin(min(1.0, max(0.0, (k_ - 0.85) / 0.15)) * math.pi)  # it presses, then settles
+        return (0.42 + 0.58 * e) * squash, (1 - e) * 0.85, 1.6 + (1 - e) * 10
+    parts = []
     for k_, hx_, hy_, hs_, mir in ((hand, hand_x, hand_y, hand_s, 1), (hand2, hand2_x, hand2_y, hand_s * 0.9, -1)):
         if k_ > 0:
-            _under_hand(ld, c, hx_, hy_, hs_, k_, mir)
+            parts.append((k_, lambda dd, sc, hx_=hx_, hy_=hy_, hs_=hs_, mir=mir, k_=k_:
+                           _under_hand(dd, c, hx_, hy_ + (1 - sc) * 160, hs_ * sc, 1.0, mir)))
     if face > 0:
-        ch.drowned_face(ld, c, face_x, face_y, s=face_s, t=t, smile=smile, k=face)
-    layer = layer.filter(ImageFilter.GaussianBlur(c.s(1.6)))
-    img.paste(layer)
+        parts.append((face, lambda dd, sc: ch.drowned_face(dd, c, face_x, face_y + (1 - sc) * 120, s=face_s * sc, t=t,
+                                                           smile=smile, k=1.0)))
+    for k_, fn in parts:
+        sc, fog, blur = _rise(k_)
+        layer = img.copy()
+        fn(ImageDraw.Draw(layer), sc)
+        layer = layer.filter(ImageFilter.GaussianBlur(c.s(blur)))
+        if fog > 0:
+            layer = _Im.blend(layer, img, fog)  # still deep: mostly lost in the dark water
+        img.paste(layer)
     d = ImageDraw.Draw(img)
     # the ice itself: tint, bubbles, cracks, frost
     _g(d, c, [(-400, -400), (W + 400, -400), (W + 400, H + 400), (-400, H + 400)], col=(120, 170, 200), alpha=0.14)

@@ -29,6 +29,9 @@ def plan_video(video):
         voice = None
         if shot.get("line"):
             voice = tts.speak(shot["line"], shot.get("voice", "narrator"))
+            pace = shot.get("pace", 1.0)  # narrator rhythm for this shot: >1 faster (chases), <1 slower (dread)
+            if abs(pace - 1.0) > 0.01:
+                voice = tts._tempo(voice, pace)
         vdur = len(voice) / SR if voice is not None else 0.0
         dur = max(shot.get("min", 1.6), lead + vdur + shot.get("pad", 0.35))
         plan.append(dict(shot=shot, start=t, dur=dur, voice=voice, vdur=vdur, lead=lead))

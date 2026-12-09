@@ -5,7 +5,7 @@
  "videos": {
   "full": {
    "title": "Something knocked under the ice... and he knocked back",
-   "description": "Grandpa had one rule: never knock back. 🧊 Follow for more. #horrorstory #scary #animation #creepy",
+   "description": "Grandpa had one rule: never knock back. \ud83e\uddca Follow for more. #horrorstory #scary #animation #creepy",
    "shots": [
     {
      "set": "lake_under",
@@ -85,7 +85,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.92
     },
     {
      "set": "lake",
@@ -195,7 +196,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "lake",
@@ -301,7 +303,8 @@
         "gain": 0.9
        }
       ]
-     ]
+     ],
+     "pace": 0.95
     },
     {
      "set": "lake",
@@ -383,7 +386,11 @@
         "gain": 0.5
        }
       ]
-     ]
+     ],
+     "pulse": {
+      "bpm": 90,
+      "k": 0.5
+     }
     },
     {
      "set": "lake_under",
@@ -433,6 +440,10 @@
       "cy": [
        760,
        680
+      ],
+      "tilt": [
+       0,
+       4
       ]
      },
      "sfx": [
@@ -452,7 +463,8 @@
         "gain": 0.4
        }
       ]
-     ]
+     ],
+     "pace": 0.92
     },
     {
      "set": "ice_down",
@@ -465,8 +477,8 @@
         1.0
        ],
        "t": [
-        0.45,
-        0.7
+        0.3,
+        0.75
        ]
       },
       "hand_x": 250,
@@ -481,7 +493,8 @@
       "cy": [
        760,
        720
-      ]
+      ],
+      "sway": 0.8
      },
      "sfx": [
       [
@@ -498,7 +511,9 @@
         "gain": 0.6
        }
       ]
-     ]
+     ],
+     "trans": "blink",
+     "pace": 0.92
     },
     {
      "set": "ice_down",
@@ -515,7 +530,7 @@
        ],
        "t": [
         0.05,
-        0.4
+        0.6
        ]
       },
       "face_x": 450,
@@ -534,7 +549,8 @@
       "cy": [
        720,
        580
-      ]
+      ],
+      "sway": 0.8
      },
      "sfx": [
       [
@@ -554,7 +570,12 @@
         "gain": 0.4
        }
       ]
-     ]
+     ],
+     "pulse": {
+      "bpm": 110,
+      "k": 0.8
+     },
+     "pace": 0.9
     },
     {
      "set": "lake",
@@ -692,7 +713,8 @@
         "gain": 0.6
        }
       ]
-     ]
+     ],
+     "pace": 0.95
     },
     {
      "set": "lake_under",
@@ -724,7 +746,9 @@
         170
        ],
        "y": 604,
-       "s": 0.6
+       "s": 0.6,
+       "swim": 1.0,
+       "face": -1
       }
      ],
      "cam": {
@@ -760,7 +784,9 @@
         "gain": 0.5
        }
       ]
-     ]
+     ],
+     "pace": 1.15,
+     "trans": "whip_left"
     },
     {
      "set": "lake",
@@ -815,7 +841,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.95
     },
     {
      "set": "lake",
@@ -856,6 +883,10 @@
       "cy": [
        880,
        850
+      ],
+      "tilt": [
+       0,
+       3
       ]
      },
      "sfx": [
@@ -875,7 +906,8 @@
         "gain": 0.4
        }
       ]
-     ]
+     ],
+     "pace": 0.92
     },
     {
      "set": "lake",
@@ -942,7 +974,8 @@
         "gain": 0.8
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "lake",
@@ -995,7 +1028,17 @@
       "cy": [
        820,
        770
-      ]
+      ],
+      "tilt": {
+       "ab": [
+        0,
+        -6
+       ],
+       "t": [
+        0.45,
+        0.8
+       ]
+      }
      },
      "sfx": [
       [
@@ -1016,7 +1059,8 @@
         "gain": 0.5
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "lake",
@@ -1096,7 +1140,8 @@
         "gain": 0.8
        }
       ]
-     ]
+     ],
+     "pace": 1.15
     },
     {
      "set": "ice_down",
@@ -1202,5 +1247,5 @@
    ]
   }
  },
- "version": 1
+ "version": 2
 }

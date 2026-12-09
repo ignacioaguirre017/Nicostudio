@@ -5,7 +5,7 @@
  "videos": {
   "full": {
    "title": "The mall Santa was still in his chair at 2 AM... but Santa called in sick",
-   "description": "He wasn't blinking. He wasn't breathing. 🎅 Follow for more. #horrorstory #scary #animation #christmas",
+   "description": "He wasn't blinking. He wasn't breathing. \ud83c\udf85 Follow for more. #horrorstory #scary #animation #christmas",
    "shots": [
     {
      "set": "mall",
@@ -52,7 +52,8 @@
         "gain": 0.45
        }
       ]
-     ]
+     ],
+     "pace": 0.92
     },
     {
      "set": "mall",
@@ -79,7 +80,8 @@
        "face": -1,
        "pose": "mop",
        "hold": "mop",
-       "eyes": "sleepy"
+       "eyes": "sleepy",
+       "walk": 0.5
       }
      ],
      "cam": {
@@ -204,7 +206,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.95
     },
     {
      "set": "mall",
@@ -391,7 +394,11 @@
        1.8
       ],
       "cx": 600,
-      "cy": 840
+      "cy": 840,
+      "tilt": [
+       0,
+       3
+      ]
      },
      "overlay": [
       {
@@ -422,7 +429,8 @@
         "gain": 0.35
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "mall",
@@ -484,7 +492,17 @@
       },
       "hits": [
        0.5
-      ]
+      ],
+      "tilt": {
+       "ab": [
+        0,
+        5
+       ],
+       "t": [
+        0.38,
+        0.6
+       ]
+      }
      },
      "sfx": [
       [
@@ -601,7 +619,8 @@
         "gain": 0.8
        }
       ]
-     ]
+     ],
+     "pace": 1.05
     },
     {
      "set": "mall_doors",
@@ -632,6 +651,10 @@
       "cy": [
        760,
        800
+      ],
+      "tilt": [
+       -3,
+       3
       ]
      },
      "sfx": [
@@ -659,7 +682,9 @@
         "gain": 0.5
        }
       ]
-     ]
+     ],
+     "trans": "whip",
+     "pace": 1.15
     },
     {
      "set": "mall",
@@ -683,6 +708,10 @@
       "cy": [
        760,
        940
+      ],
+      "tilt": [
+       0,
+       -4
       ]
      },
      "sfx": [
@@ -704,7 +733,8 @@
         "gain": 0.55
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "booth",
@@ -734,7 +764,8 @@
       "cy": [
        760,
        820
-      ]
+      ],
+      "sway": 0.6
      },
      "sfx": [
       [
@@ -756,7 +787,12 @@
         "gain": 0.6
        }
       ]
-     ]
+     ],
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "trans": "whip_left"
     },
     {
      "set": "booth",
@@ -784,7 +820,8 @@
       "cy": [
        860,
        850
-      ]
+      ],
+      "sway": 0.6
      },
      "sfx": [
       [
@@ -796,7 +833,11 @@
         "gain": 0.35
        }
       ]
-     ]
+     ],
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     }
     },
     {
      "set": "booth",
@@ -820,7 +861,8 @@
        2.75
       ],
       "cx": 500,
-      "cy": 850
+      "cy": 850,
+      "sway": 0.6
      },
      "sfx": [
       [
@@ -832,7 +874,12 @@
         "gain": 0.6
        }
       ]
-     ]
+     ],
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "pace": 0.9
     },
     {
      "set": "booth",
@@ -894,7 +941,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.9
     },
     {
      "set": "booth",
@@ -958,6 +1006,10 @@
       ],
       "hits": [
        0.12
+      ],
+      "tilt": [
+       -4,
+       0
       ]
      },
      "sfx": [
@@ -1044,6 +1096,10 @@
       "cy": [
        200,
        190
+      ],
+      "tilt": [
+       0,
+       -6
       ]
      },
      "sfx": [
@@ -1064,7 +1120,8 @@
         "gain": 0.3
        }
       ]
-     ]
+     ],
+     "pace": 0.88
     },
     {
      "set": "booth",
@@ -1209,5 +1266,5 @@
    ]
   }
  },
- "version": 1
+ "version": 2
 }

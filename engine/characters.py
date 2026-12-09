@@ -420,15 +420,24 @@ def santa(d, c, x, y, t=0.0, s=1.0, sit=1.0, tall=0.0, look=0.0, smile=0.0, eyes
     hx, hy = sh_x + tilt * 40 * s + look * 4 * s, sh_y - 62 * s - neck
     if neck > 2:
         limb(d, c, (sh_x, sh_y), (hx, hy + 40 * s), 18 * s, SANTA_SKIN)
-    circ(d, c, hx, hy, 58 * s, fill=SANTA_SKIN, w=4 * s)
     fx_ = hx + look * 18 * s
-    # beard (scalloped cloud) over the chin and chest
+    # the grin stretches the whole lower face: cheeks and jaw widen so the mouth always stays ON the face
+    mw_g = (18 + smile * 120) * s if smile > 0 else 0.0
+    stretch = max(1.0, (mw_g + 26 * s) / (58 * s))
+    if stretch > 1.0:
+        jaw = [(fx_ + math.cos(math.pi * i / 20) * 58 * s * (1 + (stretch - 1) * math.sin(math.pi * i / 20) ** 0.5),
+                hy + 4 * s + math.sin(math.pi * i / 20) * (62 + 26 * smile) * s) for i in range(21)]
+        poly(d, c, jaw, SANTA_SKIN, w=4 * s)
+    circ(d, c, hx, hy, 58 * s, fill=SANTA_SKIN, w=4 * s)
+    if stretch > 1.0:  # repaint the jaw over the lower circle edge so there is no seam
+        poly(d, c, jaw[2:-2], SANTA_SKIN, w=0)
+    # beard (scalloped cloud) over the chin and chest, widening with the stretched jaw
     bpts = []
     for i in range(15):
         a = math.pi * (0.05 + 0.9 * i / 14)
         r = (62 + (10 if i % 2 else 0)) * s
-        bpts.append((fx_ + math.cos(a) * r * 1.05, hy + 6 * s + math.sin(a) * r * 1.5))
-    poly(d, c, [(fx_ + 58 * s, hy - 2 * s)] + bpts + [(fx_ - 58 * s, hy - 2 * s)], FUR, w=3 * s)
+        bpts.append((fx_ + math.cos(a) * r * 1.05 * stretch, hy + 6 * s + math.sin(a) * r * 1.5))
+    poly(d, c, [(fx_ + 58 * s * stretch, hy - 2 * s)] + bpts + [(fx_ - 58 * s * stretch, hy - 2 * s)], FUR, w=3 * s)
     for k in (-30, 0, 30):
         line(d, c, [(fx_ + k * s, hy + 40 * s), (fx_ + k * 1.2 * s, hy + 80 * s)], w=2 * s, fill=(206, 204, 198))
     # cheeks, nose, eyes, brows
@@ -453,10 +462,11 @@ def santa(d, c, x, y, t=0.0, s=1.0, sit=1.0, tall=0.0, look=0.0, smile=0.0, eyes
     for side in (-1, 1):
         poly(d, c, [(fx_, hy + 20 * s), (fx_ + side * 22 * s, hy + 16 * s), (fx_ + side * 40 * s, hy + 26 * s),
                     (fx_ + side * 24 * s, hy + 34 * s), (fx_ + side * 4 * s, hy + 30 * s)], FUR, w=2.5 * s)
-    if smile > 0:  # the grin: a dark crescent that keeps opening past the beard and past the ears
-        mw = (18 + smile * 120) * s
+    if smile > 0:  # the grin: a dark crescent that keeps opening, splitting the stretched face from side to side
+        mw = mw_g
         my = hy + 40 * s
         dip = (10 + smile * 30) * s
+        my = hy + (40 + 6 * smile) * s
         mouth = [(fx_ - mw, my - smile * 22 * s)]
         for i in range(1, 12):
             u = i / 12
@@ -582,7 +592,7 @@ def _drowned_head(d, c, hx, hy, s, look=0.0, smile=1.0, eyes="wide", hair_up=Fal
 
 
 def drowned(d, c, x, y, t=0.0, s=1.0, mode="stand", k=1.0, look=0.0, tilt=0.0, smile=1.0, hole_r=26, face=1,
-            reach=0.0):
+            reach=0.0, swim=0.0, walk=0.0):
     """The thing under the ice: far too tall and thin, pale, soaked, in an old fisherman's parka.
     mode 'stand': feet at (x, y). tilt 0..1 bends the head over sideways (1 = lying on its shoulder).
     mode 'under': floating upright under the ice, arms up, palms flat on the ice at y (the underside), hair floating.
@@ -662,15 +672,23 @@ def drowned(d, c, x, y, t=0.0, s=1.0, mode="stand", k=1.0, look=0.0, tilt=0.0, s
     hip_y = y - leg if not under else y + 470 * s
     sh_y = hip_y - 210 * s
     if not under:
-        for side in (-1, 1):  # long bare legs and feet
-            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 22 * s, y - 8 * s)], w=19 * s, fill=OUT)
-            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 22 * s, y - 8 * s)], w=13 * s, fill=(34, 40, 44))
-            ell(d, c, x + side * 30 * s, y - 6 * s, 24 * s, 8 * s, fill=PALE, w=3 * s)
+        for side in (-1, 1):  # long bare legs and feet (stiff, jerky stride when it walks)
+            ph = t * 5.0 + (0 if side < 0 else math.pi)
+            stride = math.sin(ph) * 40 * s * walk
+            lift = max(0.0, math.cos(ph)) * 18 * s * walk
+            fx3, fy3 = x + side * 22 * s + face * stride, y - 8 * s - lift
+            knee = ((x + side * 16 * s + fx3) / 2 + face * 10 * s * walk, (hip_y + fy3) / 2)
+            line(d, c, [(x + side * 16 * s, hip_y), knee, (fx3, fy3)], w=19 * s, fill=OUT)
+            line(d, c, [(x + side * 16 * s, hip_y), knee, (fx3, fy3)], w=13 * s, fill=(34, 40, 44))
+            ell(d, c, fx3 + side * 8 * s, fy3 + 2 * s, 24 * s, 8 * s, fill=PALE, w=3 * s)
     else:
         sw = math.sin(t * 1.1) * 14 * s
-        for side in (-1, 1):  # legs trailing down into the dark
-            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 24 * s + sw, hip_y + 220 * s)], w=19 * s, fill=OUT)
-            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 24 * s + sw, hip_y + 220 * s)], w=13 * s, fill=(34, 40, 44))
+        for side in (-1, 1):  # legs trailing down into the dark (kicking hard when it swims)
+            kick = math.sin(t * 9 + side * 1.6) * 34 * s * swim
+            foot = (x + side * 24 * s + sw + kick, hip_y + 220 * s - abs(kick) * 0.3)
+            knee = (x + side * 22 * s + kick * 0.4, hip_y + 110 * s)
+            line(d, c, [(x + side * 16 * s, hip_y), knee, foot], w=19 * s, fill=OUT)
+            line(d, c, [(x + side * 16 * s, hip_y), knee, foot], w=13 * s, fill=(34, 40, 44))
     # torn parka
     poly(d, c, [(x - 44 * s, sh_y), (x + 44 * s, sh_y), (x + 50 * s, hip_y + 30 * s), (x + 30 * s, hip_y + 18 * s),
                 (x + 12 * s, hip_y + 40 * s), (x - 10 * s, hip_y + 22 * s), (x - 30 * s, hip_y + 44 * s),
@@ -688,9 +706,11 @@ def drowned(d, c, x, y, t=0.0, s=1.0, mode="stand", k=1.0, look=0.0, tilt=0.0, s
     # arms: hanging far below the knees, or raised to the ice
     for side in (-1, 1):
         shp = (x + side * 42 * s, sh_y + 12 * s)
-        if under:
-            end = (x + side * 70 * s, y + 8 * s)
-            elb = (x + side * 90 * s, (shp[1] + end[1]) / 2)
+        if under:  # palms on the ice; when swimming they pull hand over hand along the underside
+            ph = t * 4.5 + (0 if side < 0 else math.pi)
+            pull = math.sin(ph) * 46 * s * swim
+            end = (x + side * 70 * s + face * pull, y + 8 * s + max(0.0, math.cos(ph)) * 22 * s * swim)
+            elb = (x + side * 90 * s + face * pull * 0.5, (shp[1] + end[1]) / 2)
         else:
             rk = reach if side == face else 0.0
             end = (shp[0] + side * 26 * s + face * rk * 260 * s, shp[1] + 360 * s - rk * 300 * s)

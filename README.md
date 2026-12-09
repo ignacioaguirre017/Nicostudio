@@ -68,3 +68,5 @@ Every new story should use these, smoothly and with purpose (example: `tests/ep0
 - **Two-part endings**: the last shot of Part 1 freezes time: `"freeze": {"from": 0.0}` + overlay
   `{"type": "choice_clock", "a": "...", "b": "...", "a_from": 0.3, "b_from": 0.52, "clock_from": 0.08,
   "seconds": 10, "cta": "COMMENT A OR B", "cta_from": 0.84}` + sfx `timestop` and `tick`.
+- **Narrator rhythm**: `"pace"` per shot time-stretches the narration without changing the pitch
+  (about 0.88-0.95 for slow dread and reveals, 1.1-1.2 for chases and panic). The voice must follow the picture.
