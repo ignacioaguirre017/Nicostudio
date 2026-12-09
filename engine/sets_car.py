@@ -62,29 +62,28 @@ def _road_ahead(d, c, t, hy=560, vx=360, moving=1.0, headlights=1.0, ufo=0.0, uf
     if tail:
         glow(d, c, [(vx - 200, Y(1.6)), (vx + 200, Y(1.6)), (vx + 520, Y(0.7)), (vx - 520, Y(0.7))], col=(200, 30, 24),
              alpha=0.18, blur=40)
-    # corn walls: stalks at fixed spots along the road, drawn far -> near
+    # corn walls: stalks at fixed spots along the road, drawn far -> near. Each stalk travels smoothly
+    # in depth; it is born far away (fading in out of the dark) and leaves the picture well outside the
+    # frame, so nothing ever pops in or jumps, whichever way the car is going.
     rnd = random.Random(seed)
-    stalks = []
-    for side in (-1, 1):
-        for i in range(60):
-            base = 0.6 + i * 0.24 + rnd.random() * 0.16
-            off = 395 + rnd.random() * 90
-            stalks.append((side, base, off, rnd.random()))
-    span = 60 * 0.24
+    z_near, z_far = 0.32, 16.0
+    span = z_far - z_near
     items = []
-    for side, base, off, r in stalks:
-        z = (base - 0.6 - t * moving * 0.9) % span + 0.6
-        if z > zmax:
-            continue
-        items.append((z, side, off, r))
+    for side in (-1, 1):
+        for i in range(70):
+            base = i * span / 70 + rnd.random() * 0.12
+            off = 400 + rnd.random() * 60
+            z = z_near + (base - t * moving * 0.9) % span
+            items.append((z, side, off, rnd.random()))
     for z, side, off, r in sorted(items, reverse=True):
         x = vx + side * off / z
-        if x < x_span[0] - 200 or x > x_span[1] + 200:
+        if z > zmax or x < x_span[0] - 600 or x > x_span[1] + 600:
             continue
+        fade = min(1.0, (zmax - z) / 3.0)  # far stalks melt out of the darkness
         lit = min(1.0, (1.8 / z) ** 1.2) * headlights
-        col = mix((22, 34, 24), (120, 150, 80), lit * 0.8)
+        col = mix((16, 22, 20), mix((22, 34, 24), (120, 150, 80), lit * 0.8), fade)
         s = 1.25 / z
-        sway = math.sin(t * 1.2 + r * 9) * 8 * s
+        sway = math.sin(t * 0.8 + r * 9) * 4 * min(s, 1.5)  # slow, gentle breeze
         _stalk(d, c, x, Y(z) + 4 / z, (520 + 80 * r) / z, s, col, sway)
     return Y
 

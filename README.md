@@ -49,3 +49,22 @@ python render.py stories/ep001.json --only part1 --preview   # fast low-res chec
 - [ ] Approval from the phone (GitHub issue per episode)
 - [ ] Publishing through Buffer's API + A/B vote counting on YouTube comments
 - [ ] Weekly story writing by a Claude scheduled task
+
+## Camera toolkit (Dec 9, 2026)
+
+Every new story should use these, smoothly and with purpose (example: `tests/ep004_cam.json`):
+
+- **Several angles per location.** Driving: `car_side`, `car_front` (Nico through the windshield, actor
+  `nico` x=470 y=1060 s=1.3 face=0 pose=`wheel`), `car_rear` (back seat: back of his head, road ahead,
+  rear-view `mirror` = eyes/scared/closed/copy/empty, `copy_window`), `pov_drive` (first person: his hands on
+  the wheel, `shake`, `phone`, pan `cam.cx` to about -380 to look out of the driver window, `copy`,
+  `copy_close`, `copy_knock`). Build the same kind of multi-angle coverage for every new location.
+- **First person shots** for sensations: `"trans": "blink"`, `cam.sway` (breathing / handheld),
+  `"pulse": {"bpm": 120, "k": 1}` (picture throbs with the heartbeat; pair it with the `heartbeat` sfx).
+- **Camera moves**: any cam value can be `[start, end]` (smootherstep eased) or
+  `{"ab": [a, b], "t": [t0, t1]}` (move only inside that part of the shot: a quick pan / whip).
+  `cam.tilt` = dutch angle in degrees. `cam.hits` = short violent shakes. Transitions: `"trans"` =
+  `blink`, `whip`, `whip_left`, `fade`.
+- **Two-part endings**: the last shot of Part 1 freezes time: `"freeze": {"from": 0.0}` + overlay
+  `{"type": "choice_clock", "a": "...", "b": "...", "a_from": 0.3, "b_from": 0.52, "clock_from": 0.08,
+  "seconds": 10, "cta": "COMMENT A OR B", "cta_from": 0.84}` + sfx `timestop` and `tick`.

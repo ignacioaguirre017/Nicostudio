@@ -152,7 +152,7 @@ def _narrator(text):
             sc = _take_score(x, words)
             if sc > best_score:
                 best, best_score = x, sc
-            if sc > -0.3:  # good enough, no need for more takes
+            if sc > -0.8:  # good enough, no need for more takes
                 break
         x = _trim(best, 0.02)
         x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.12  # same loudness for every sentence

@@ -28,8 +28,9 @@ class Cam:
 
 
 def ease(t):
+    """Smootherstep: starts and stops even more gently than smoothstep (no visible jolt)."""
     t = max(0.0, min(1.0, t))
-    return t * t * (3 - 2 * t)
+    return t * t * t * (t * (6 * t - 15) + 10)
 
 
 def lerp(a, b, t):
