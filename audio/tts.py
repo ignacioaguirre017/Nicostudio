@@ -63,8 +63,11 @@ def _resample(x, sr):
 
 # Narrator voice "2A - Americana suave (mezcla)", chosen by the owner on Dec 7, 2026:
 # Chatterbox cloning a Kokoro blend of am_onyx + am_michael, then played 8% faster.
+# Dec 9: owner asked for clear, steady delivery (no mumbled/faded sentence endings, no pitch jumps)
+# and a bit more energy -> sentence-by-sentence generation, lower temperature, best of up to 3 takes,
+# and a leveler that keeps the end of every sentence as loud as the start.
 NARRATOR = {"ref": os.path.join(os.path.dirname(__file__), "voices", "narrator_ref.wav"),
-            "exaggeration": 0.3, "cfg_weight": 0.55, "tempo": 1.08}
+            "exaggeration": 0.42, "cfg_weight": 0.5, "temperature": 0.6, "tempo": 1.08, "takes": 3}
 
 
 def _tempo(x, factor):
@@ -80,6 +83,52 @@ def _tempo(x, factor):
     return y
 
 
+def _frames_rms(x, win=0.05):
+    n = max(1, int(win * SR))
+    k = len(x) // n
+    if k == 0:
+        return np.array([np.sqrt(np.mean(x ** 2) + 1e-12)])
+    return np.sqrt(np.mean(x[:k * n].reshape(k, n) ** 2, axis=1) + 1e-12)
+
+
+def _take_score(x, words):
+    """Higher is better. Penalises faded endings, odd speed (babbling / swallowed words) and long gaps."""
+    x = _trim(x, 0.02)
+    r = _frames_rms(x)
+    voiced = r[r > 0.08 * r.max()]
+    if len(voiced) < 4:
+        return -99.0
+    med = np.median(voiced)
+    tail = r[-6:]  # last ~0.3 s of speech
+    tail_ratio = float(np.max(tail) / med)
+    spw = len(x) / SR / max(words, 1)  # seconds per word, before tempo
+    gaps = np.sum(r < 0.05 * r.max()) * 0.05
+    score = 0.0
+    score -= max(0.0, 0.55 - tail_ratio) * 6  # sentence ends fading out / mumbled
+    score -= abs(spw - 0.36) * 4  # too slow = babbling, too fast = swallowed words
+    score -= max(0.0, gaps - 0.6) * 2  # strange silences inside the sentence
+    return score
+
+
+def _level(x):
+    """Gentle leveler: lifts quiet syllables (sentence endings) toward the average loudness, no pumping."""
+    n = int(0.03 * SR)
+    r = _frames_rms(x, 0.03)
+    if len(r) < 3:
+        return x
+    target = np.median(r[r > 0.1 * r.max()])
+    g = np.clip((target / r) ** 0.5, 0.8, 2.2)
+    g[r < 0.04 * r.max()] = 1.0  # leave silence alone
+    g = np.convolve(g, np.ones(5) / 5, mode="same")
+    gain = np.interp(np.arange(len(x)), np.arange(len(g)) * n + n / 2, g)
+    return np.tanh(x * gain * 1.1) / np.tanh(1.1)
+
+
+def _sentences(text):
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    return [p for p in parts if p]
+
+
 def _narrator(text):
     if "cb" not in _models:
         import perth
@@ -87,10 +136,29 @@ def _narrator(text):
             perth.PerthImplicitWatermarker = perth.DummyWatermarker
         from chatterbox.tts import ChatterboxTTS
         _models["cb"] = ChatterboxTTS.from_pretrained(device="cpu")
+    import torch
     m = _models["cb"]
-    w = m.generate(text, audio_prompt_path=NARRATOR["ref"], exaggeration=NARRATOR["exaggeration"],
-                   cfg_weight=NARRATOR["cfg_weight"])
-    return _tempo(_resample(w.squeeze(0).numpy().astype(np.float64), m.sr), NARRATOR["tempo"])
+    pieces = []
+    for sent in _sentences(text):
+        if sent[-1] not in ".!?":
+            sent += "."
+        words = len(sent.split())
+        best, best_score = None, -1e9
+        for take in range(NARRATOR["takes"]):
+            torch.manual_seed(int(hashlib.sha1(f"{sent}|{take}".encode()).hexdigest()[:8], 16))
+            w = m.generate(sent, audio_prompt_path=NARRATOR["ref"], exaggeration=NARRATOR["exaggeration"],
+                           cfg_weight=NARRATOR["cfg_weight"], temperature=NARRATOR["temperature"])
+            x = _resample(w.squeeze(0).numpy().astype(np.float64), m.sr)
+            sc = _take_score(x, words)
+            if sc > best_score:
+                best, best_score = x, sc
+            if sc > -0.3:  # good enough, no need for more takes
+                break
+        x = _trim(best, 0.02)
+        x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.12  # same loudness for every sentence
+        pieces += [_level(x), np.zeros(int(0.16 * SR))]
+    out = np.concatenate(pieces[:-1]) if pieces else np.zeros(1)
+    return _tempo(out, NARRATOR["tempo"])
 
 
 def _kokoro(text, voice="am_onyx", speed=0.95):
@@ -112,7 +180,7 @@ def speak(text, voice="narrator"):
     """Returns mono float audio at SR for the line."""
     text = clean(text)
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(f"{voice}|v3|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{voice}|v4|{text}".encode()).hexdigest()[:16]
     path = os.path.join(CACHE, key + ".wav")
     if os.path.exists(path):
         x, _ = sf.read(path)
