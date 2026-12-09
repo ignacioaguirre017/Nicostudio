@@ -414,6 +414,36 @@ def chain():
     return norm(out, 0.55)
 
 
+def tick(n=6, gap=1.0, tock=True):
+    """Clock ticks: a short bright click, alternating tick / tock."""
+    out = np.zeros(int((n * gap + 0.3) * SR))
+    for i in range(n):
+        m = int(0.05 * SR)
+        t = np.arange(m) / SR
+        f = 2600 if (i % 2 == 0 or not tock) else 2000
+        b = np.sin(2 * np.pi * f * t) * np.exp(-t * 160) + _rng.normal(0, 1, m) * np.exp(-t * 400) * 0.4
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += b
+    return norm(out, 0.6)
+
+
+def timestop(d=1.4):
+    """Time stopping: a whoosh that is sucked backwards, a falling pitch and a deep hit."""
+    t = _t(d)
+    swell = bandpass(_rng.normal(0, 1, len(t)), 400, 6000) * (t / d) ** 3  # reversed-cymbal swell
+    f = 900 * np.exp(-t * 3.2) + 40
+    fall = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.2) * 0.5
+    x = np.concatenate([swell * 0.7, np.zeros(int(0.02 * SR))])
+    hit_t = _t(1.6)
+    hit = (np.sin(2 * np.pi * 42 * hit_t) * np.exp(-hit_t * 2.6) + lowpass(_rng.normal(0, 1, len(hit_t)), 300)
+           * np.exp(-hit_t * 6) * 0.6)
+    out = np.zeros(len(x) + len(hit_t))
+    out[:len(x)] += x
+    out[len(swell):len(swell) + len(hit_t)] += hit
+    out[len(swell):len(swell) + len(fall)] += fall
+    return norm(out, 0.9)
+
+
 SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
@@ -421,4 +451,5 @@ SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": 
        "ufo": ufo, "sputter": sputter, "crickets": crickets, "rustle": rustle, "birds": birds,
        "run": lambda n=6, gap=0.3, **k: footsteps(n=n, gap=gap, heavy=0.6, **k),
        "bells": bells, "musicbox": musicbox, "flash": flash, "printer": printer, "ice_knock": ice_knock,
-       "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain}
+       "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain, "tick": tick,
+       "timestop": timestop}

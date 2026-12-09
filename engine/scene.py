@@ -1,7 +1,9 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, characters as ch, props, fx
+from . import sets, sets_car, characters as ch, props, fx
+
+sets.SETS.update(sets_car.SETS)
 
 
 def val(v, p):
@@ -126,13 +128,86 @@ def draw_overlay(d, c, o, t, p):
                        color=tuple(o.get("color", (255, 255, 255))), max_px=o.get("px", 60))
 
 
-def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
+def _beat(t, bpm):
+    """Heartbeat envelope 0..1 (lub-dub) for the camera pulse."""
+    ph = (t * bpm / 60.0) % 1.0
+    import math as _m
+    return _m.exp(-ph * 14) + 0.6 * _m.exp(-max(0.0, ph - 0.22) * 16) * (ph > 0.22)
+
+
+def choice_clock(d, o, t_live, p):
+    """Time-freeze A/B card: A above, a ticking clock in the middle, B below."""
+    import math as _m
+    from .draw import rrect, circ, line, ell, poly, OUT
+    c = Cam(1.0)
+    k_a = ease((p - o.get("a_from", 0.05)) / 0.08)
+    k_b = ease((p - o.get("b_from", 0.3)) / 0.08)
+    k_c = ease((p - o.get("clock_from", 0.0)) / 0.06)
+    yellow = (255, 214, 60)
+    # clock
+    if k_c > 0:
+        cx, cy, r = 360, o.get("clock_y", 640), 118 * (0.6 + 0.4 * k_c)
+        circ(d, c, cx, cy, r + 14, fill=(20, 20, 26), w=6)
+        circ(d, c, cx, cy, r, fill=(242, 240, 232), w=5)
+        total = o.get("seconds", 10)
+        el = max(0.0, t_live - o.get("_t0", 0.0))
+        left = max(0.0, 1.0 - el / total)
+        # red countdown wedge
+        from PIL import ImageDraw as _ID
+        bx = [c.p(cx - r * 0.86, cy - r * 0.86), c.p(cx + r * 0.86, cy + r * 0.86)]
+        d.pieslice([bx[0], bx[1]], -90, -90 + 360 * left, fill=(232, 70, 60))
+        for i in range(12):
+            a = _m.radians(i * 30)
+            r0 = r * (0.78 if i % 3 else 0.7)
+            line(d, c, [(cx + _m.sin(a) * r0, cy - _m.cos(a) * r0), (cx + _m.sin(a) * r * 0.92, cy - _m.cos(a) * r * 0.92)],
+                 w=6 if i % 3 == 0 else 4)
+        a = _m.radians(int(el) * 36)  # the hand jumps once per second (10 ticks = one turn)
+        line(d, c, [(cx, cy), (cx + _m.sin(a) * r * 0.8, cy - _m.cos(a) * r * 0.8)], w=8)
+        circ(d, c, cx, cy, 12, fill=OUT, w=0)
+        for sx in (-1, 1):  # bells on top
+            circ(d, c, cx + sx * r * 0.62, cy - r * 0.95, 26, fill=(20, 20, 26), w=5)
+    def card(y, letter, text, k, from_left):
+        if k <= 0:
+            return
+        x_off = (1 - k) * (-520 if from_left else 520)
+        x0, x1 = 50 + x_off, 670 + x_off
+        rrect(d, c, x0, y - 74, x1, y + 74, 26, fill=(14, 14, 20), w=6)
+        rrect(d, c, x0 + 6, y - 68, x1 - 6, y + 68, 22, fill=None, outline=yellow, w=3)
+        circ(d, c, x0 + 78, y, 48, fill=yellow, w=5)
+        props.fit_text(d, c, letter, x0 + 40, y - 40, x0 + 116, y + 40, color=(14, 14, 20), max_px=64)
+        props.fit_text(d, c, text, x0 + 140, y - 56, x1 - 26, y + 56, color=(255, 255, 255), max_px=44)
+    card(o.get("a_y", 330), "A", o["a"], k_a, True)
+    card(o.get("b_y", 950), "B", o["b"], k_b, False)
+    k_t = ease((p - o.get("cta_from", 0.6)) / 0.08)
+    if k_t > 0 and o.get("cta"):
+        props.fit_text(d, c, o["cta"], 60, 1110, 660, 1200, color=yellow, max_px=58)
+
+
+def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None):
+    t_live = t
+    fr = spec.get("freeze")  # {"from": p}: from that point the world stops (time freezes)
+    frozen_k = 0.0
+    if fr is not None and lt is not None and dur:
+        f0 = fr.get("from", 0.0)
+        if p >= f0:
+            t = t - (lt - f0 * dur)
+            frozen_k = ease((p - f0) / max(1e-6, fr.get("ramp", 0.08)))
     cam = resolve(spec.get("cam", {}), p)
     shake = cam.get("shake", 0.0)
     for at in spec.get("cam", {}).get("hits", []):  # short violent shakes (a knock, a lunge)
         if 0 <= p - at < 0.08:
             shake += 16.0 * (1 - (p - at) / 0.08)
-    c = Cam(zoom=cam.get("zoom", 1.0), cx=cam.get("cx", W / 2), cy=cam.get("cy", H / 2), shake=shake, t=t)
+    import math as _m
+    sway = cam.get("sway", 0.0)  # handheld / breathing (first-person shots)
+    cx = cam.get("cx", W / 2) + _m.sin(t * 1.3) * 9 * sway + _m.sin(t * 3.1) * 3 * sway
+    cy = cam.get("cy", H / 2) + _m.sin(t * 0.9 + 1) * 7 * sway
+    zoom = cam.get("zoom", 1.0)
+    pulse = spec.get("pulse")  # {"bpm": 120, "k": 1}: the picture throbs with the heartbeat
+    beat = 0.0
+    if pulse:
+        beat = _beat(t, pulse.get("bpm", 110)) * pulse.get("k", 1.0)
+        zoom *= 1.0 + 0.035 * beat
+    c = Cam(zoom=zoom, cx=cx, cy=cy, shake=shake, t=t)
     img = Image.new("RGB", (W * SS, H * SS), (0, 0, 0))
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
@@ -162,7 +237,24 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
         fl = resolve(fl, p)
         sx, sy = c.p(fl["x"], fl["y"])
         img = fx.flashlight(img, sx / SS, sy / SS, r=fl.get("r", 260) * c.z, darkness=fl.get("dark", 0.85))
-    img = fx.vignette(img, spec.get("vignette", 0.55))
+    img = fx.vignette(img, spec.get("vignette", 0.55) + 0.25 * beat)
+    if frozen_k > 0:  # frozen time: colour drains to a cold blue-grey
+        from PIL import ImageOps
+        g = ImageOps.grayscale(img).convert("RGB")
+        g = Image.blend(g, Image.new("RGB", g.size, (40, 60, 110)), 0.18)
+        img = Image.blend(img, g, 0.85 * frozen_k)
+        img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 0.3 * frozen_k)  # cards stay readable
+        img = fx.vignette(img, 0.35 * frozen_k)
+    tilt = cam.get("tilt", 0.0)  # dutch angle in degrees
+    if abs(tilt) > 0.01:
+        sc = 1.0 + abs(_m.sin(_m.radians(tilt))) * 1.9
+        big = img.resize((int(img.size[0] * sc), int(img.size[1] * sc)))
+        big = big.rotate(tilt, resample=Image.BICUBIC)
+        ox, oy = (big.size[0] - img.size[0]) // 2, (big.size[1] - img.size[1]) // 2
+        img = big.crop((ox, oy, ox + img.size[0], oy + img.size[1]))
+    trans = spec.get("trans")
+    if trans and lt is not None:
+        img = _transition(img, trans, lt)
     fl_a = 0.0
     for at in spec.get("flash_at", []):  # camera-flash: full white that fades out fast
         if p >= at:
@@ -172,8 +264,37 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
     d = ImageDraw.Draw(img)
     ov = Cam(1.0)  # overlays ignore the scene camera
     for o in overlays:
+        if o.get("type") == "choice_clock":
+            o = dict(o)
+            o["_t0"] = t_live - (lt or 0.0) + o.get("clock_from", 0.0) * (dur or 0.0)
+            choice_clock(d, o, t_live, p)
+            continue
         draw_overlay(d, ov, o, t, p)
     if caption_text:
         fx.caption(d, caption_text, caption_k)
     img = fx.grain(img, t, amount=8)
+    return img
+
+
+def _transition(img, kind, lt):
+    """Shot entrances. blink: eyelids open (first person); whip: fast sideways blur; fade: from black."""
+    from PIL import ImageFilter, ImageDraw as _ID
+    if kind == "blink" and lt < 0.45:
+        k = ease(lt / 0.45)
+        w, h = img.size
+        lid = int(h * 0.5 * (1 - k))
+        d = _ID.Draw(img)
+        d.rectangle([0, 0, w, lid], fill=(0, 0, 0))
+        d.rectangle([0, h - lid, w, h], fill=(0, 0, 0))
+        return img.filter(ImageFilter.GaussianBlur(10 * (1 - k))) if k < 1 else img
+    if kind in ("whip", "whip_left") and lt < 0.22:
+        k = 1 - lt / 0.22
+        w, h = img.size
+        shift = int(w * 0.35 * k) * (1 if kind == "whip" else -1)
+        small = img.resize((max(1, w // 8), h)).resize((w, h))  # horizontal smear
+        moved = Image.new("RGB", img.size)
+        moved.paste(small, (shift, 0))
+        return Image.blend(img, moved, k)
+    if kind == "fade" and lt < 0.4:
+        return Image.blend(Image.new("RGB", img.size, (0, 0, 0)), img, ease(lt / 0.4))
     return img

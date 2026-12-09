@@ -26,7 +26,8 @@ POSES = {
     "push_up": ((-22, -112), (22, -112)),
     "give": ((-26, 80), (70, 6)),
     "cover": ((-14, -38), (14, -38)),
-    "drive": ((26, 80), (66, -60)),  # front hand on a steering wheel (car_side set)
+    "drive": ((26, 80), (66, -60)),
+    "wheel": ((-10, 35), (10, 35)),  # seen from the front, both hands on the wheel (car_front set)  # front hand on a steering wheel (car_side set)
     "wave": ((-26, 80), (40, -96)),
     "tap": ((-26, 80), (62, 64)),  # front hand low and forward (tapping the ice with a rod)
     "mop": ((30, 70), (50, 40)),  # both hands on a mop handle in front of him

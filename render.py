@@ -120,7 +120,7 @@ def render_video(video, out_dir, name, preview=False):
         lt = t - p["start"]
         prog = min(1.0, lt / p["dur"])
         cap, k = caption_at(p, lt)
-        img = render_frame(p["shot"], t, prog, cap, k)
+        img = render_frame(p["shot"], t, prog, cap, k, lt=lt, dur=p["dur"])
         proc.stdin.write(img.resize(size, Image.LANCZOS).tobytes())
     proc.stdin.close()
     proc.wait()
