@@ -1,0 +1,1213 @@
+{
+ "id": "ep005",
+ "title": "Say Cheese",
+ "for_date": "2026-12-10",
+ "videos": {
+  "full": {
+   "title": "The mall Santa was still in his chair at 2 AM... but Santa called in sick",
+   "description": "He wasn't blinking. He wasn't breathing. 🎅 Follow for more. #horrorstory #scary #animation #christmas",
+   "shots": [
+    {
+     "set": "mall",
+     "line": "The mall closed at 9. At 2 a.m., *Santa was still in his chair.*",
+     "lead": 0.15,
+     "light": 0.38,
+     "vignette": 0.7,
+     "set_kw": {
+      "tree": 0.5,
+      "spot": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint",
+       "smile": 0.07
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.5,
+       2.7
+      ],
+      "cx": 360,
+      "cy": [
+       700,
+       560
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "musicbox",
+       0.2,
+       {
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "Nico mopped the mall every night. Santa *always* left at 9.",
+     "light": 0.6,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint"
+      },
+      {
+       "who": "nico",
+       "x": [
+        560,
+        500
+       ],
+       "y": 1170,
+       "face": -1,
+       "pose": "mop",
+       "hold": "mop",
+       "eyes": "sleepy"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.12
+      ],
+      "cx": 400,
+      "cy": [
+       740,
+       770
+      ]
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.2,
+       {
+        "n": 3,
+        "gain": 0.12
+       }
+      ],
+      [
+       "rustle",
+       0.6,
+       {
+        "d": 3.0,
+        "gain": 0.15
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "He wasn't blinking. He wasn't *breathing.* Nico waved. *Nothing.*",
+     "light": 0.6,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint"
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": -1,
+       "pose": "mop",
+       "hold": "mop"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.6,
+       "actor": 1,
+       "set": {
+        "pose": "mop_wave",
+        "eyes": "wide"
+       }
+      },
+      {
+       "at": 0.9,
+       "actor": 1,
+       "set": {
+        "pose": "mop",
+        "eyes": "scared",
+        "mouth": "frown"
+       }
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        2.7,
+        1.35
+       ],
+       "t": [
+        0.45,
+        0.6
+       ]
+      },
+      "cx": {
+       "ab": [
+        360,
+        440
+       ],
+       "t": [
+        0.45,
+        0.6
+       ]
+      },
+      "cy": {
+       "ab": [
+        560,
+        830
+       ],
+       "t": [
+        0.45,
+        0.6
+       ]
+      }
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 3,
+        "bpm": 70,
+        "gain": 0.45
+       }
+      ],
+      [
+       "whoosh",
+       1.9,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "Then his boss texted. *Our Santa called in sick today.*",
+     "light": 0.3,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint"
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": -1,
+       "pose": "hold",
+       "hold": "phone"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "texts",
+       "name": "Dale (Manager)",
+       "sub": "2:04 AM",
+       "y": 860,
+       "s": 0.95,
+       "msgs": [
+        [
+         "our santa called in sick today",
+         "in",
+         0.12
+        ],
+        [
+         "so why is the photo booth still printing??",
+         "in",
+         0.62
+        ]
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "buzz",
+       0.0,
+       {
+        "n": 2,
+        "gain": 0.35
+       }
+      ],
+      [
+       "pop",
+       0.5,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "The booth had printed photos all day. Kid after kid on his lap. *All crying.*",
+     "light": 0.4,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0,
+      "strip": true
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint"
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": 1,
+       "eyes": "wide"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.4,
+       1.7
+      ],
+      "cx": [
+       560,
+       600
+      ],
+      "cy": [
+       820,
+       840
+      ]
+     },
+     "overlay": [
+      {
+       "type": "strip",
+       "x": 360,
+       "y": 430,
+       "s": 1.2,
+       "k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.6
+        ]
+       },
+       "frames": [
+        {
+         "kind": "kid",
+         "stamp": "10:14 AM",
+         "style": 0
+        },
+        {
+         "kind": "kid",
+         "stamp": "1:32 PM",
+         "style": 1
+        },
+        {
+         "kind": "kid",
+         "stamp": "6:47 PM",
+         "style": 2
+        }
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "printer",
+       0.1,
+       {
+        "d": 2.6,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "The last one was from *two minutes ago.* Nico, mopping. Santa, *watching him.*",
+     "light": 0.3,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0,
+      "strip": true
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint"
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": 1,
+       "eyes": "wide",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       1.8
+      ],
+      "cx": 600,
+      "cy": 840
+     },
+     "overlay": [
+      {
+       "type": "photo",
+       "kind": "watch",
+       "stamp": "1:58 AM",
+       "x": 360,
+       "y": 800,
+       "w": 500,
+       "h": 500
+      }
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 5,
+        "bpm": 84,
+        "gain": 0.5
+       }
+      ],
+      [
+       "riser",
+       2.4,
+       {
+        "d": 2.4,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "Nico looked up. Santa's head had turned *toward him.*",
+     "light": 0.6,
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint",
+       "look": 1.0
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": -1,
+       "pose": "hold",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.3,
+        2.7
+       ],
+       "t": [
+        0.38,
+        0.5
+       ]
+      },
+      "cx": {
+       "ab": [
+        440,
+        360
+       ],
+       "t": [
+        0.38,
+        0.5
+       ]
+      },
+      "cy": {
+       "ab": [
+        820,
+        560
+       ],
+       "t": [
+        0.38,
+        0.5
+       ]
+      },
+      "hits": [
+       0.5
+      ]
+     },
+     "sfx": [
+      [
+       "whoosh",
+       1.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "The lights flickered. When they came back, *the chair was empty.*",
+     "light": 0.6,
+     "light_keys": [
+      [
+       0,
+       0.6
+      ],
+      [
+       0.18,
+       0.6
+      ],
+      [
+       0.2,
+       0.08
+      ],
+      [
+       0.24,
+       0.5
+      ],
+      [
+       0.27,
+       0.0
+      ],
+      [
+       0.56,
+       0.0
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "set_kw": {
+      "tree": 1.0,
+      "spot": 1.0,
+      "tree_flicker": true
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 360,
+       "y": 990,
+       "eyes": "glint",
+       "look": 1.0,
+       "until": 0.4
+      },
+      {
+       "who": "nico",
+       "x": 520,
+       "y": 1170,
+       "face": -1,
+       "pose": "mop",
+       "hold": "mop",
+       "eyes": "scared",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.2
+      ],
+      "cx": 420,
+      "cy": 760,
+      "hits": [
+       0.6
+      ]
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.5,
+       {
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "click",
+       1.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       2.7,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall_doors",
+     "line": "Nico ran for the exit. *Chained.* The keys were on his cart, *back by the tree.*",
+     "light": 0.6,
+     "set_kw": {
+      "reflect_santa": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1150,
+       "face": 0,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "wobble",
+       "sweat": true,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": 360,
+      "cy": [
+       760,
+       800
+      ]
+     },
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "chain",
+       1.4,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       2.4,
+       {
+        "n": 4,
+        "bpm": 110,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "mall",
+     "line": "Then, in the dark: *sleigh bells.* Getting *closer.*",
+     "light": 0.3,
+     "lead": 0.5,
+     "set_kw": {
+      "tree": 0.35,
+      "spot": 0.0,
+      "shops": 1.0
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.45
+      ],
+      "cx": [
+       360,
+       220
+      ],
+      "cy": [
+       760,
+       940
+      ]
+     },
+     "sfx": [
+      [
+       "bells",
+       0.6,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.25
+       }
+      ],
+      [
+       "bells",
+       2.4,
+       {
+        "n": 5,
+        "gap": 0.5,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "Nico hid behind the photo booth, *hands over his mouth.*",
+     "light": 0.45,
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "scared",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.15,
+       1.5
+      ],
+      "cx": [
+       400,
+       480
+      ],
+      "cy": [
+       760,
+       820
+      ]
+     },
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 4,
+        "fast": true,
+        "gain": 0.5
+       }
+      ],
+      [
+       "bells",
+       1.0,
+       {
+        "n": 4,
+        "gap": 0.5,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "Ho, ho, ho. Good boys tell Santa what they want.",
+     "voice": "santa",
+     "light": 0.45,
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "scared",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.3,
+       2.6
+      ],
+      "cx": 500,
+      "cy": [
+       860,
+       850
+      ]
+     },
+     "sfx": [
+      [
+       "bells",
+       0.0,
+       {
+        "n": 3,
+        "gap": 0.7,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "But Nico *can't* talk. He never could.",
+     "light": 0.45,
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "closed",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.6,
+       2.75
+      ],
+      "cx": 500,
+      "cy": 850
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 4,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "Then Santa will pick something *for you.*",
+     "voice": "santa",
+     "light": 0.45,
+     "set_kw": {
+      "fingers": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.35,
+        0.85
+       ]
+      }
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "scared",
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       1.25
+      ],
+      "cx": [
+       460,
+       330
+      ],
+      "cy": [
+       860,
+       470
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       1.2,
+       {
+        "d": 1.6,
+        "f0": 80,
+        "gain": 0.35
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 2.4,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "The booth *flashed.* For one second, Nico saw him. *Nine feet tall.*",
+     "light": 0.45,
+     "set_kw": {
+      "fingers": 1.0,
+      "flash": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.12,
+        0.3
+       ]
+      }
+     },
+     "flash_at": [
+      0.12
+     ],
+     "actors": [
+      {
+       "who": "santa",
+       "x": 150,
+       "y": 1000,
+       "sit": 0,
+       "tall": 1.0,
+       "lean": 1.0,
+       "eyes": "void",
+       "smile": 0.15,
+       "arms": "reach",
+       "hand_to": [
+        470,
+        700,
+        0
+       ]
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "up",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       600
+      ],
+      "hits": [
+       0.12
+      ]
+     },
+     "sfx": [
+      [
+       "flash",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       0.65,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "heartbeat",
+       2.0,
+       {
+        "n": 5,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "Santa smiled. The smile *kept going.* Past the beard. *Past his ears.*",
+     "light": 0.5,
+     "set_kw": {
+      "fingers": 1.0
+     },
+     "actors": [
+      {
+       "who": "santa",
+       "x": 150,
+       "y": 1000,
+       "sit": 0,
+       "tall": 1.0,
+       "lean": 1.0,
+       "eyes": "void",
+       "smile": {
+        "ab": [
+         0.15,
+         1.0
+        ],
+        "t": [
+         0.2,
+         0.95
+        ]
+       },
+       "arms": "reach",
+       "hand_to": [
+        470,
+        700,
+        0
+       ]
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "up",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.3,
+       2.8
+      ],
+      "cx": [
+       300,
+       300
+      ],
+      "cy": [
+       200,
+       190
+      ]
+     },
+     "sfx": [
+      [
+       "riser",
+       0.3,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "creak",
+       1.5,
+       {
+        "d": 2.5,
+        "f0": 60,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "Say cheese.",
+     "voice": "santa",
+     "light": 0.5,
+     "min": 2.6,
+     "pad": 0.3,
+     "set_kw": {
+      "fingers": 1.0
+     },
+     "flash_at": [
+      0.82
+     ],
+     "actors": [
+      {
+       "who": "santa",
+       "x": 150,
+       "y": 1000,
+       "sit": 0,
+       "tall": 1.0,
+       "lean": [
+        1.0,
+        1.25
+       ],
+       "eyes": "void",
+       "smile": 1.0,
+       "arms": "reach",
+       "hand_to": [
+        470,
+        700,
+        0
+       ]
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 500,
+       "y": 1140,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "up",
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.8,
+       6.5
+      ],
+      "cx": [
+       300,
+       330
+      ],
+      "cy": [
+       190,
+       200
+      ],
+      "shake": 2.0,
+      "hits": [
+       0.55
+      ]
+     },
+     "sfx": [
+      [
+       "flash",
+       1.55,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 1.0
+       }
+      ]
+     ]
+    },
+    {
+     "set": "booth",
+     "line": "The booth printed *one more photo.*",
+     "light": 0.3,
+     "min": 4.6,
+     "pad": 1.2,
+     "lead": 0.4,
+     "set_kw": {
+      "fingers": 0.0
+     },
+     "overlay": [
+      {
+       "type": "photo",
+       "kind": "nico",
+       "stamp": "2:31 AM",
+       "x": 360,
+       "y": 800,
+       "w": 520,
+       "h": 520,
+       "eye": 0.9,
+       "smile": 0.55
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.72,
+       "overlay": 0,
+       "set": {
+        "eye": 0.0,
+        "smile": 1.0
+       }
+      }
+     ],
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 640,
+      "hits": [
+       0.72
+      ]
+     },
+     "sfx": [
+      [
+       "printer",
+       0.0,
+       {
+        "d": 1.6,
+        "gain": 0.45
+       }
+      ],
+      [
+       "sting",
+       3.3,
+       {
+        "gain": 1.0
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "version": 1
+}

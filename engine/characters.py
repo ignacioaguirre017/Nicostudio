@@ -4,7 +4,7 @@ white sneakers with red soles. Arms are drawn after the torso so held props
 are always in front of the body; the hand is drawn over the prop so it grips it.
 """
 import math
-from .draw import OUT, limb, poly, circ, ell, line, rect, rrect, arc, shade
+from .draw import OUT, W, limb, poly, circ, ell, line, rect, rrect, arc, shade
 from . import props
 
 SKIN = (250, 250, 250)
@@ -28,6 +28,11 @@ POSES = {
     "cover": ((-14, -38), (14, -38)),
     "drive": ((26, 80), (66, -60)),  # front hand on a steering wheel (car_side set)
     "wave": ((-26, 80), (40, -96)),
+    "tap": ((-26, 80), (62, 64)),  # front hand low and forward (tapping the ice with a rod)
+    "mop": ((30, 70), (50, 40)),  # both hands on a mop handle in front of him
+    "lantern": ((-26, 80), (64, -10)),  # holding a lantern out in front
+    "hush": ((40, -42), (-36, -38)),  # both hands clamped over his mouth
+    "mop_wave": ((-40, -96), (50, 40)),  # waving with one hand, the other still on the mop
 }
 
 
@@ -353,3 +358,397 @@ def ortiz(d, c, x, y, t=0.0, **kw):
     """Mrs. Ortiz, the neighbour: grey bun, glasses, purple cardigan."""
     kw.setdefault("s", 0.98)
     return person(d, c, x, y, t, style=ORTIZ, **kw)
+
+
+# ------------------------------------------------------------------ the mall Santa (ep005)
+RED = (196, 32, 40)
+RED_D = (150, 22, 30)
+FUR = (244, 242, 236)
+SANTA_SKIN = (246, 214, 198)
+
+
+def santa(d, c, x, y, t=0.0, s=1.0, sit=1.0, tall=0.0, look=0.0, smile=0.0, eyes="glint", lean=0.0,
+          arms="rest", tilt=0.0, breathe=False, hand_to=None):
+    """The thing in the Santa suit. (x, y) = floor point between the boots.
+    sit 1 = sitting in the chair (seat at y-170), 0 = standing. tall 0..1 stretches it far past human size
+    (long legs, thin hanging suit, long arms and fingers). look -1..1 turns the face. smile 0..1 opens a grin
+    that keeps going past the beard and the ears. lean 0..1 bends the upper body forward (to the right).
+    eyes: 'normal', 'glint' (pin-prick eyes catching the light), 'void' (all black)."""
+    bob = math.sin(t * 2.2) * 1.5 * s if breathe else 0.0
+    leg = (60 + 110 * (1 - sit)) * (1 + 1.7 * tall) * s
+    hip_y = y - 60 * s - leg if sit < 0.5 else y - 170 * s
+    body_h = 170 * (1 + 0.8 * tall) * s
+    lx, ly = lean * 150 * s, lean * 70 * s
+    sh_x, sh_y = x + lx, hip_y - body_h + ly + bob
+    thin = 1 - 0.38 * tall
+    # boots + legs
+    for side in (-1, 1):
+        bx = x + side * 40 * s
+        if sit >= 0.5:
+            kx, ky = x + side * 48 * s, y - 150 * s
+            limb(d, c, (kx, ky), (bx, y - 58 * s), 34 * s, RED)
+            ell(d, c, x + side * 46 * s, y - 166 * s, 42 * s, 28 * s, fill=RED, w=3 * s)  # thigh (foreshortened)
+        else:
+            limb(d, c, (x + side * 26 * s, hip_y + 10 * s), (bx, y - 58 * s), 30 * s * thin + 4, RED)
+        rect(d, c, bx - 26 * s, y - 70 * s, bx + 26 * s, y - 50 * s, fill=FUR, w=3 * s)
+        poly(d, c, [(bx - 24 * s, y - 52 * s), (bx + 22 * s, y - 52 * s), (bx + 30 * s + side * 6 * s, y - 14 * s),
+                    (bx + 32 * s + side * 6 * s, y), (bx - 28 * s, y), (bx - 26 * s, y - 18 * s)], (22, 20, 22), w=3 * s)
+        line(d, c, [(bx - 20 * s, y - 36 * s), (bx + 4 * s, y - 40 * s)], w=2 * s, fill=(70, 70, 76))  # shine
+    # torso: a polygon from the hips to the (possibly leaning) shoulders
+    bw = 96 * thin * s
+    mid_x, mid_y = (x + sh_x) / 2, (hip_y + sh_y) / 2
+    pts = [(x - 70 * s * thin, hip_y + 12 * s), (mid_x - bw, mid_y + 30 * s), (sh_x - 84 * s * thin, sh_y + 20 * s),
+           (sh_x - 60 * s * thin, sh_y), (sh_x + 60 * s * thin, sh_y), (sh_x + 84 * s * thin, sh_y + 20 * s),
+           (mid_x + bw, mid_y + 30 * s), (x + 70 * s * thin, hip_y + 12 * s)]
+    poly(d, c, pts, RED, w=3 * s)
+    if tall > 0.2:  # the suit hangs in folds on something too thin for it
+        for k in (-0.5, 0.0, 0.5):
+            line(d, c, [(sh_x + k * 60 * s, sh_y + 30 * s), (mid_x + k * 80 * s, mid_y), (x + k * 50 * s, hip_y)],
+                 w=2 * s, fill=RED_D)
+    # white fur strip + belt
+    line(d, c, [(sh_x, sh_y + 6 * s), (mid_x, mid_y), (x, hip_y + 10 * s)], w=26 * s, fill=OUT)
+    line(d, c, [(sh_x, sh_y + 6 * s), (mid_x, mid_y), (x, hip_y + 10 * s)], w=20 * s, fill=FUR)
+    by = hip_y - (hip_y - sh_y) * 0.28
+    bxm = x + (sh_x - x) * 0.28
+    poly(d, c, [(bxm - bw * 0.98, by - 10 * s), (bxm + bw * 0.98, by - 10 * s), (bxm + bw * 0.96, by + 12 * s),
+                (bxm - bw * 0.96, by + 12 * s)], (24, 22, 24), w=2 * s)
+    rect(d, c, bxm - 16 * s, by - 14 * s, bxm + 16 * s, by + 16 * s, fill=(226, 190, 80), w=3 * s)
+    rect(d, c, bxm - 7 * s, by - 5 * s, bxm + 7 * s, by + 7 * s, fill=(24, 22, 24), w=0)
+    # head
+    neck = 30 * tall * s
+    hx, hy = sh_x + tilt * 40 * s + look * 4 * s, sh_y - 62 * s - neck
+    if neck > 2:
+        limb(d, c, (sh_x, sh_y), (hx, hy + 40 * s), 18 * s, SANTA_SKIN)
+    circ(d, c, hx, hy, 58 * s, fill=SANTA_SKIN, w=4 * s)
+    fx_ = hx + look * 18 * s
+    # beard (scalloped cloud) over the chin and chest
+    bpts = []
+    for i in range(15):
+        a = math.pi * (0.05 + 0.9 * i / 14)
+        r = (62 + (10 if i % 2 else 0)) * s
+        bpts.append((fx_ + math.cos(a) * r * 1.05, hy + 6 * s + math.sin(a) * r * 1.5))
+    poly(d, c, [(fx_ + 58 * s, hy - 2 * s)] + bpts + [(fx_ - 58 * s, hy - 2 * s)], FUR, w=3 * s)
+    for k in (-30, 0, 30):
+        line(d, c, [(fx_ + k * s, hy + 40 * s), (fx_ + k * 1.2 * s, hy + 80 * s)], w=2 * s, fill=(206, 204, 198))
+    # cheeks, nose, eyes, brows
+    for side in (-1, 1):
+        circ(d, c, fx_ + side * 34 * s, hy + 10 * s, 11 * s, fill=(240, 160, 150), w=0)
+    ey = hy - 6 * s
+    for side in (-1, 1):
+        ex = fx_ + side * 22 * s
+        if eyes == "void":
+            ell(d, c, ex, ey, 12 * s, 15 * s, fill=(4, 4, 6), w=3 * s)
+            circ(d, c, ex + look * 3 * s, ey + 2 * s, 2 * s, fill=(255, 250, 230), w=0)
+        elif eyes == "glint":
+            ell(d, c, ex, ey, 9 * s, 6 * s, fill=(30, 26, 26), w=2 * s)
+            circ(d, c, ex + look * 3 * s, ey, 3 * s, fill=(255, 236, 170), w=0)
+        else:
+            ell(d, c, ex, ey, 8 * s, 10 * s, fill=OUT, w=0)
+            circ(d, c, ex + 3 * s, ey - 3 * s, 2.5 * s, fill=(255, 255, 255), w=0)
+        poly(d, c, [(ex - 18 * s, ey - 16 * s), (ex + 18 * s, ey - 20 * s), (ex + 16 * s, ey - 10 * s),
+                    (ex - 16 * s, ey - 8 * s)], FUR, w=2 * s)
+    circ(d, c, fx_, hy + 10 * s, 11 * s, fill=(236, 150, 140), w=3 * s)
+    # moustache
+    for side in (-1, 1):
+        poly(d, c, [(fx_, hy + 20 * s), (fx_ + side * 22 * s, hy + 16 * s), (fx_ + side * 40 * s, hy + 26 * s),
+                    (fx_ + side * 24 * s, hy + 34 * s), (fx_ + side * 4 * s, hy + 30 * s)], FUR, w=2.5 * s)
+    if smile > 0:  # the grin: a dark crescent that keeps opening past the beard and past the ears
+        mw = (18 + smile * 120) * s
+        my = hy + 40 * s
+        dip = (10 + smile * 30) * s
+        mouth = [(fx_ - mw, my - smile * 22 * s)]
+        for i in range(1, 12):
+            u = i / 12
+            mouth.append((fx_ - mw + 2 * mw * u, my + math.sin(math.pi * u) * dip))
+        mouth.append((fx_ + mw, my - smile * 22 * s))
+        for i in range(11, 0, -1):
+            u = i / 12
+            mouth.append((fx_ - mw + 2 * mw * u, my + math.sin(math.pi * u) * dip * 0.25 - 4 * s))
+        poly(d, c, mouth, (10, 4, 6), w=3 * s)
+        n = int(6 + smile * 16)
+        for i in range(1, n):
+            u = i / n
+            tx = fx_ - mw + 2 * mw * u
+            ty = my + math.sin(math.pi * u) * dip * 0.25 - 4 * s
+            poly(d, c, [(tx - 4 * s, ty), (tx + 4 * s, ty), (tx, ty + 9 * s)], (236, 232, 220), w=1 * s)
+    # hat: flops to the side, white brim, pom-pom
+    flop = 1 if tilt >= 0 else -1
+    sway = math.sin(t * 1.3) * 4 * s
+    poly(d, c, [(hx - 60 * s, hy - 34 * s), (hx - 30 * s, hy - 92 * s), (hx + 30 * s, hy - 104 * s),
+                (hx + flop * 86 * s + sway, hy - 70 * s), (hx + flop * 96 * s + sway, hy - 40 * s),
+                (hx + 60 * s, hy - 40 * s)], RED, w=3 * s)
+    rrect(d, c, hx - 66 * s, hy - 50 * s, hx + 66 * s, hy - 26 * s, 12 * s, fill=FUR, w=3 * s)
+    circ(d, c, hx + flop * 98 * s + sway, hy - 36 * s, 16 * s, fill=FUR, w=3 * s)
+    # arms
+    for side in (-1, 1):
+        shp = (sh_x + side * 82 * s * thin, sh_y + 22 * s)
+        reach = 150 * (1 + 1.4 * tall) * s
+        if arms == "rest" and sit >= 0.5:
+            end = (x + side * 128 * s, hip_y - 46 * s)
+        elif arms == "reach" and side == 1 and hand_to:
+            end = (hand_to[0], hand_to[1])
+        else:  # hanging straight down, far too long
+            end = (shp[0] + side * 18 * s + lean * 40 * s, shp[1] + reach)
+        if arms == "reach" and side == 1 and hand_to:  # long arm with a high elbow
+            elb = ((shp[0] + end[0]) / 2 + 20 * s, min(shp[1], end[1]) - 60 * s)
+            limb(d, c, shp, elb, 28 * s * (1 - 0.3 * tall), RED)
+            limb(d, c, elb, end, 28 * s * (1 - 0.3 * tall), RED)
+        else:
+            limb(d, c, shp, end, 28 * s * (1 - 0.3 * tall), RED)
+        circ(d, c, end[0], end[1], 17 * s, fill=FUR, w=3 * s)
+        if tall > 0.3:  # long white-gloved fingers
+            for k in (-1, 0, 1, 2):
+                fx2 = end[0] + k * 7 * s
+                line(d, c, [(fx2, end[1] + 10 * s), (fx2 + k * 3 * s, end[1] + 60 * s * tall),
+                            (fx2 + k * 3 * s + 4 * s, end[1] + 76 * s * tall)], w=9 * s, fill=OUT)
+                line(d, c, [(fx2, end[1] + 10 * s), (fx2 + k * 3 * s, end[1] + 60 * s * tall),
+                            (fx2 + k * 3 * s + 4 * s, end[1] + 76 * s * tall)], w=5.5 * s, fill=FUR)
+        else:
+            circ(d, c, end[0], end[1] + 12 * s, 14 * s, fill=FUR, w=3 * s)
+    return dict(head=(hx, hy))
+
+
+KID_STYLES = [dict(hair=(240, 200, 90), top=(80, 150, 220)), dict(hair=(40, 30, 26), top=(240, 120, 170)),
+              dict(hair=(150, 80, 40), top=(110, 190, 110)), dict(hair=(20, 20, 24), top=(250, 200, 70))]
+
+
+def kid(d, c, x, y, t=0.0, s=1.0, style=0, cry=True, face=0):
+    """A small child (for the photo booth pictures). (x, y) = feet."""
+    st = KID_STYLES[style % len(KID_STYLES)]
+    for side in (-1, 1):
+        limb(d, c, (x + side * 10 * s, y - 70 * s), (x + side * 14 * s, y - 8 * s), 14 * s, (60, 70, 110))
+        ell(d, c, x + side * 16 * s, y - 4 * s, 14 * s, 7 * s, fill=(240, 240, 240), w=2 * s)
+    poly(d, c, [(x - 34 * s, y - 150 * s), (x + 34 * s, y - 150 * s), (x + 30 * s, y - 64 * s), (x - 30 * s, y - 64 * s)],
+         st["top"], w=3 * s)
+    for side in (-1, 1):
+        limb(d, c, (x + side * 30 * s, y - 140 * s), (x + side * 46 * s, y - 92 * s), 14 * s, st["top"])
+        circ(d, c, x + side * 46 * s, y - 88 * s, 8 * s, fill=SKIN, w=2 * s)
+    hx, hy = x, y - 196 * s
+    circ(d, c, hx, hy, 46 * s, fill=SKIN, w=3 * s)
+    poly(d, c, [(hx - 48 * s, hy - 6 * s), (hx - 40 * s, hy - 38 * s), (hx, hy - 50 * s), (hx + 40 * s, hy - 38 * s),
+                (hx + 48 * s, hy - 6 * s), (hx + 26 * s, hy - 26 * s), (hx - 26 * s, hy - 26 * s)], st["hair"], w=2.5 * s)
+    for side in (-1, 1):
+        ex = hx + side * 16 * s
+        if cry:
+            arc(d, c, ex, hy + 6 * s, 9 * s, 200, 340, w=3 * s)
+            line(d, c, [(ex, hy + 8 * s), (ex - side * 2 * s, hy + 30 * s)], w=4 * s, fill=(120, 180, 240))
+        else:
+            circ(d, c, ex, hy, 5 * s, fill=OUT, w=0)
+    if cry:
+        ell(d, c, hx, hy + 26 * s, 10 * s, 8 * s, fill=OUT, w=0)
+    else:
+        arc(d, c, hx, hy + 14 * s, 10 * s, 25, 155, w=3 * s)
+
+
+# ------------------------------------------------------------------ the thing under the ice (ep006)
+PALE = (196, 212, 220)
+PALE_D = (150, 170, 182)
+PARKA = (38, 56, 58)
+
+
+def _drowned_head(d, c, hx, hy, s, look=0.0, smile=1.0, eyes="wide", hair_up=False, upside=False, t=0.0):
+    """Pale head with wet black hair. upside=True draws it upside down (mouth above the eyes)."""
+    sg = -1 if upside else 1
+    ell(d, c, hx, hy, 44 * s, 56 * s, fill=PALE, w=3.5 * s)
+    # wet hair: strands hanging from the crown (or floating upward under water)
+    hc = (10, 12, 16)
+    for k in range(-4, 5):
+        x0 = hx + k * 10 * s
+        y0 = hy - sg * 44 * s
+        if hair_up:
+            pts = [(x0, y0), (x0 + math.sin(t * 1.5 + k) * 8 * s + k * 3 * s, y0 - sg * 60 * s),
+                   (x0 + math.sin(t * 1.2 + k * 2) * 14 * s + k * 5 * s, y0 - sg * 120 * s)]
+        else:
+            ln = (70 + (k * 37 % 40)) * s
+            pts = [(x0, y0), (x0 + k * 4 * s, y0 + ln * 0.5), (x0 + k * 5 * s, y0 + ln)]
+            if abs(k) < 2 and not upside:
+                continue  # parting in the middle so the face shows
+        line(d, c, pts, w=7 * s, fill=hc)
+    ell(d, c, hx, hy - sg * 34 * s, 40 * s, 20 * s, fill=hc, w=0)
+    ex_y = hy + sg * (-4) * s
+    for side in (-1, 1):
+        ex = hx + side * 17 * s + look * 6 * s
+        ell(d, c, ex, ex_y, 12 * s, 14 * s, fill=(70, 86, 96), w=0)
+        ell(d, c, ex, ex_y, 9 * s, 11 * s, fill=(252, 252, 250), w=2.5 * s)
+        circ(d, c, ex + look * 3 * s, ex_y, 2 * s, fill=OUT, w=0)
+    if smile > 0:
+        my = hy + sg * 28 * s
+        mw = (14 + 24 * smile) * s
+        pts = [(hx - mw, my - sg * 6 * s * smile)] + [
+            (hx - mw + 2 * mw * i / 10, my + sg * math.sin(math.pi * i / 10) * 9 * s * smile) for i in range(1, 10)] + [
+            (hx + mw, my - sg * 6 * s * smile)]
+        line(d, c, pts, w=4 * s, fill=(20, 24, 30))
+
+
+def drowned(d, c, x, y, t=0.0, s=1.0, mode="stand", k=1.0, look=0.0, tilt=0.0, smile=1.0, hole_r=26, face=1,
+            reach=0.0):
+    """The thing under the ice: far too tall and thin, pale, soaked, in an old fisherman's parka.
+    mode 'stand': feet at (x, y). tilt 0..1 bends the head over sideways (1 = lying on its shoulder).
+    mode 'under': floating upright under the ice, arms up, palms flat on the ice at y (the underside), hair floating.
+    mode 'emerge': (x, y) = centre of the fishing hole; k 0..1 = how far the head has risen out on its long neck,
+       its long fingers gripping the rim. Everything below the rim is hidden.
+    mode 'crawl': on all fours, moving towards face (1 right / -1 left), head upside down. (x, y) = ground under it."""
+    if mode == "emerge":
+        from PIL import Image, ImageDraw
+        img = d._image
+        layer = img.copy()
+        ld = ImageDraw.Draw(layer)
+        neck_top = y + 70 * s - 450 * s * k
+        sway = math.sin(t * 1.7) * 10 * s * k
+        hx = x + sway + tilt * 40 * s
+        pts = [(x, y + 40 * s), (x + sway * 0.4, y - 120 * s * k), (hx, neck_top + 40 * s)]
+        line(ld, c, pts, w=22 * s, fill=OUT)
+        line(ld, c, pts, w=16 * s, fill=PALE)
+        for q in range(3):  # ridges of the stretched neck
+            yy = y - (60 + q * 90) * s * k
+            line(ld, c, [(x + sway * 0.3 - 6 * s, yy), (x + sway * 0.3 + 6 * s, yy + 3 * s)], w=2 * s, fill=PALE_D)
+        _drowned_head(ld, c, hx, neck_top, s, look=look, smile=smile, t=t)
+        mask = Image.new("L", img.size, 0)
+        X0, Y0 = c.p(-400, -400)
+        X1, Y1 = c.p(W + 400, y)
+        ImageDraw.Draw(mask).rectangle([X0, Y0, X1, Y1], fill=255)
+        img.paste(layer, (0, 0), mask)
+        # long fingers hooked over the rim of the hole
+        for side in (-1, 1):
+            for j in range(4):
+                bx = x + side * (hole_r * 0.4 + j * 7) * s
+                pts = [(bx, y + 6 * s), (bx + side * 10 * s, y - 10 * s), (bx + side * (26 + j * 4) * s, y - 4 * s),
+                       (bx + side * (40 + j * 6) * s, y + 4 * s)]
+                line(d, c, pts, w=8 * s, fill=OUT)
+                line(d, c, pts, w=5 * s, fill=PALE)
+        return
+    if mode == "crawl":
+        f = face
+        gait = t * 8.0
+        H_ = (x - f * 100 * s, y - 190 * s)
+        S_ = (x + f * 70 * s, y - 160 * s)
+        def leg(root, out, ph, col, off):
+            rx, ry = root[0] + off[0], root[1] + off[1]
+            swing = math.sin(ph) * 34 * s
+            lift = max(0.0, math.cos(ph)) * 22 * s
+            foot = (rx + f * out * 120 * s + f * swing, y + off[1] * 0.3 - lift)
+            joint = (rx + f * out * 70 * s + f * swing * 0.5, ry - 150 * s)  # bends UP, high above the body
+            line(d, c, [(rx, ry), joint, foot], w=17 * s, fill=OUT)
+            line(d, c, [(rx, ry), joint, foot], w=11 * s, fill=col)
+            for q in range(3):  # long fingers / toes splayed on the ice
+                line(d, c, [foot, (foot[0] + (q - 1) * 14 * s + f * 10 * s, foot[1] + 4 * s)], w=4 * s, fill=OUT)
+        off = (-f * 16 * s, -8 * s)
+        leg(S_, 1, gait + math.pi, PALE_D, off)
+        leg(H_, -1, gait, PALE_D, off)
+        # torso in the torn parka, rear higher than the shoulders
+        poly(d, c, [(H_[0] - f * 20 * s, H_[1] - 30 * s), (S_[0] + f * 20 * s, S_[1] - 34 * s),
+                    (S_[0] + f * 26 * s, S_[1] + 22 * s), (S_[0] - f * 30 * s, S_[1] + 34 * s), (x, y - 128 * s),
+                    (H_[0] + f * 10 * s, H_[1] + 40 * s), (H_[0] - f * 26 * s, H_[1] + 20 * s)], PARKA, w=3 * s)
+        for q in range(3):
+            qx = H_[0] + f * (30 + q * 50) * s
+            line(d, c, [(qx, H_[1] - 22 * s + q * 8 * s), (qx + f * 6 * s, H_[1] + 30 * s + q * 6 * s)], w=2 * s,
+                 fill=(24, 36, 38))
+        leg(S_, 1, gait, PALE, (0, 0))
+        leg(H_, -1, gait + math.pi, PALE, (0, 0))
+        # neck folding down and the head hanging upside down under the shoulders, looking forward
+        hx, hy = S_[0] + f * 56 * s, y - 86 * s
+        line(d, c, [S_, (hx, hy - 50 * s)], w=17 * s, fill=OUT)
+        line(d, c, [S_, (hx, hy - 50 * s)], w=11 * s, fill=PALE)
+        _drowned_head(d, c, hx, hy, s, look=0.0, smile=smile, upside=True, t=t)
+        for q in range(3):  # drips
+            kk = (t * 1.3 + q / 3) % 1
+            circ(d, c, H_[0] + f * (q * 70) * s, H_[1] + 40 * s + kk * (y - H_[1] - 40 * s), 3 * s,
+                 fill=(170, 200, 230), w=0)
+        return
+    # 'stand' and 'under'
+    under = mode == "under"
+    leg = 230 * s
+    hip_y = y - leg if not under else y + 470 * s
+    sh_y = hip_y - 210 * s
+    if not under:
+        for side in (-1, 1):  # long bare legs and feet
+            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 22 * s, y - 8 * s)], w=19 * s, fill=OUT)
+            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 22 * s, y - 8 * s)], w=13 * s, fill=(34, 40, 44))
+            ell(d, c, x + side * 30 * s, y - 6 * s, 24 * s, 8 * s, fill=PALE, w=3 * s)
+    else:
+        sw = math.sin(t * 1.1) * 14 * s
+        for side in (-1, 1):  # legs trailing down into the dark
+            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 24 * s + sw, hip_y + 220 * s)], w=19 * s, fill=OUT)
+            line(d, c, [(x + side * 16 * s, hip_y), (x + side * 24 * s + sw, hip_y + 220 * s)], w=13 * s, fill=(34, 40, 44))
+    # torn parka
+    poly(d, c, [(x - 44 * s, sh_y), (x + 44 * s, sh_y), (x + 50 * s, hip_y + 30 * s), (x + 30 * s, hip_y + 18 * s),
+                (x + 12 * s, hip_y + 40 * s), (x - 10 * s, hip_y + 22 * s), (x - 30 * s, hip_y + 44 * s),
+                (x - 52 * s, hip_y + 26 * s)], PARKA, w=3 * s)
+    line(d, c, [(x, sh_y + 10 * s), (x + 4 * s, hip_y + 20 * s)], w=3 * s, fill=(20, 30, 32))
+    for q in range(3):
+        line(d, c, [(x - 30 * s + q * 24 * s, sh_y + 60 * s), (x - 26 * s + q * 24 * s, sh_y + 90 * s)], w=2 * s,
+             fill=(60, 80, 80))
+    # head on a slightly too long neck
+    hx = x + tilt * 70 * s
+    hy = sh_y - 80 * s + tilt * 50 * s
+    line(d, c, [(x, sh_y + 4 * s), (hx, hy + 40 * s)], w=18 * s, fill=OUT)
+    line(d, c, [(x, sh_y + 4 * s), (hx, hy + 40 * s)], w=12 * s, fill=PALE)
+    _drowned_head(d, c, hx, hy, s, look=look, smile=smile, hair_up=under, t=t)
+    # arms: hanging far below the knees, or raised to the ice
+    for side in (-1, 1):
+        shp = (x + side * 42 * s, sh_y + 12 * s)
+        if under:
+            end = (x + side * 70 * s, y + 8 * s)
+            elb = (x + side * 90 * s, (shp[1] + end[1]) / 2)
+        else:
+            rk = reach if side == face else 0.0
+            end = (shp[0] + side * 26 * s + face * rk * 260 * s, shp[1] + 360 * s - rk * 300 * s)
+            elb = ((shp[0] + end[0]) / 2 + side * 12 * s, (shp[1] + end[1]) / 2)
+        line(d, c, [shp, elb, end], w=17 * s, fill=OUT)
+        line(d, c, [shp, elb, end], w=11 * s, fill=PALE)
+        # long fingers
+        for j in range(4):
+            if under:  # spread flat against the underside of the ice
+                fx2 = end[0] + (j - 1.5) * 12 * s
+                pts = [end, (fx2 + (j - 1.5) * 6 * s, end[1] - 4 * s)]
+            else:
+                fx2 = end[0] + (j - 1.5) * 6 * s
+                pts = [end, (fx2, end[1] + 46 * s), (fx2 + side * 4 * s, end[1] + 62 * s)]
+            line(d, c, pts, w=7 * s, fill=OUT)
+            line(d, c, pts, w=4 * s, fill=PALE)
+    if not under:  # dripping water
+        for q in range(4):
+            kk = (t * 1.1 + q / 4) % 1
+            dx = (-50 + q * 33) * s
+            circ(d, c, x + dx, hip_y + 40 * s + kk * (y - hip_y - 40 * s), 3 * s, fill=(170, 200, 230), w=0)
+
+
+def drowned_face(d, c, x, y, s=1.0, t=0.0, k=1.0, smile=1.0):
+    """Its face pressed up against the underside of the ice, seen from above: hair spread out around it in the water."""
+    if k <= 0:
+        return
+    hc = (10, 12, 16)
+    for i in range(22):  # hair floating out in every direction
+        a = 2 * math.pi * i / 22 + 0.2 * math.sin(i * 3.1)
+        r0, r1 = 50 * s, (120 + (i * 29 % 50)) * s
+        pts = []
+        for q in range(6):
+            u = q / 5
+            r = r0 + (r1 - r0) * u
+            wob = math.sin(t * 1.3 + i + u * 4) * 10 * s * u
+            pts.append((x + math.cos(a) * r - math.sin(a) * wob, y + math.sin(a) * r * 1.1 + math.cos(a) * wob))
+        line(d, c, pts, w=(7 - 3 * (i % 2)) * s, fill=hc)
+    from .draw import glow as _g
+    _g(d, c, circle=(x, y, 92 * s), col=hc, alpha=0.75, blur=14 * s)  # the mass of hair around the head
+    ell(d, c, x, y, 48 * s, 60 * s, fill=hc, w=0)
+    ell(d, c, x, y + 4 * s, 42 * s, 54 * s, fill=PALE, w=3 * s)
+    for side in (-1, 1):  # sunken eyes, wide open, tiny pupils looking straight up at him
+        ex, ey = x + side * 17 * s, y - 2 * s
+        ell(d, c, ex, ey, 16 * s, 17 * s, fill=(96, 110, 124), w=0)
+        ell(d, c, ex, ey, 12 * s, 13.5 * s, fill=(252, 252, 250), w=2 * s)
+        circ(d, c, ex + side * 1.5 * s, ey + 1 * s, 1.6 * s, fill=OUT, w=0)
+        line(d, c, [(ex - 12 * s, ey + 16 * s), (ex + 8 * s, ey + 20 * s)], w=1.5 * s, fill=PALE_D)
+    line(d, c, [(x, y + 6 * s), (x - 3 * s, y + 20 * s), (x + 3 * s, y + 22 * s)], w=2 * s, fill=PALE_D)
+    for side in (-1, 1):
+        circ(d, c, x + side * 4 * s, y + 22 * s, 2 * s, fill=(60, 70, 80), w=0)
+    if smile > 0:  # a wide, thin-lipped grin: a dark crescent, corners pulled up into the cheeks
+        mw = (18 + 20 * smile) * s
+        my = y + 32 * s
+        top = [(x - mw + 2 * mw * i / 12, my + math.sin(math.pi * i / 12) * 6 * s * smile) for i in range(13)]
+        bot = [(x - mw + 2 * mw * i / 12, my + math.sin(math.pi * i / 12) * 18 * s * smile) for i in range(12, -1, -1)]
+        top[0] = (top[0][0], top[0][1] - 10 * s * smile)
+        top[-1] = (top[-1][0], top[-1][1] - 10 * s * smile)
+        poly(d, c, top + bot, (16, 18, 24), w=2.5 * s)
+        for i in range(2, 11):
+            tx, ty = top[i]
+            poly(d, c, [(tx - 2.5 * s, ty), (tx + 2.5 * s, ty), (tx, ty + 5 * s)], (210, 214, 210), w=0)

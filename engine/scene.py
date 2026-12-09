@@ -60,6 +60,12 @@ def draw_actor(d, c, a, t, p):
         ch.copy(d, c, x, y, t, **a)
     elif who == "ortiz":
         ch.ortiz(d, c, x, y, t, **a)
+    elif who == "santa":
+        ch.santa(d, c, x, y, t, **a)
+    elif who == "drowned":
+        ch.drowned(d, c, x, y, t, **a)
+    elif who == "kid":
+        ch.kid(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -98,6 +104,23 @@ def draw_overlay(d, c, o, t, p):
         rrect(d, c, 130, 420, 590, 1180, 30, fill=(120, 124, 132), w=6)
         props.floor_display(d, c, 230, 450, 490, 560, o.get("floor", pressed or 1), arrow=o.get("arrow", 0))
         props.elevator_buttons(d, c, 190, 600, 530, 1150, lit=[pressed] if pressed else [], pressed=pressed, w=5)
+    elif typ == "texts":
+        msgs = [m for m in o.get("msgs", []) if (m[2] if len(m) > 2 else 0) <= p]
+        last = msgs[-1] if msgs else None
+        nk = ease((p - (last[2] if last and len(last) > 2 else 0)) / 0.06) if last else 1.0
+        props.texts(d, c, o.get("x", 360), o.get("y", 700), o.get("name", ""), [(m[0], m[1]) for m in msgs],
+                    s=o.get("s", 1.0), t=t, typing=o.get("typing", False), sub=o.get("sub", ""), k=nk)
+    elif typ == "strip":
+        props.photo_strip(d, c, o.get("x", 360), o.get("y", 300), o["frames"], s=o.get("s", 1.5), t=t,
+                          k=o.get("k", 1.0))
+    elif typ == "photo":
+        x, y, w, h = o.get("x", 360), o.get("y", 640), o.get("w", 560), o.get("h", 540)
+        from .draw import rect as _r
+        _r(d, c, x - w / 2 - 22, y - h / 2 - 22, x + w / 2 + 22, y + h / 2 + 60, fill=(246, 244, 236), w=4)
+        props.photo(d, c, x - w / 2, y - h / 2, x + w / 2, y + h / 2, kind=o.get("kind", "kid"), t=t,
+                    stamp=o.get("stamp"), style=o.get("style", 0), eye=o.get("eye", 0.0), smile=o.get("smile", 0.0))
+    elif typ == "crack":
+        props.cracks(d, c, o.get("impacts", []), p)
     elif typ == "title":
         props.fit_text(d, c, o["text"], 60, o.get("y", 260) - 60, 660, o.get("y", 260) + 60,
                        color=tuple(o.get("color", (255, 255, 255))), max_px=o.get("px", 60))
@@ -105,8 +128,11 @@ def draw_overlay(d, c, o, t, p):
 
 def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
     cam = resolve(spec.get("cam", {}), p)
-    c = Cam(zoom=cam.get("zoom", 1.0), cx=cam.get("cx", W / 2), cy=cam.get("cy", H / 2),
-            shake=cam.get("shake", 0.0), t=t)
+    shake = cam.get("shake", 0.0)
+    for at in spec.get("cam", {}).get("hits", []):  # short violent shakes (a knock, a lunge)
+        if 0 <= p - at < 0.08:
+            shake += 16.0 * (1 - (p - at) / 0.08)
+    c = Cam(zoom=cam.get("zoom", 1.0), cx=cam.get("cx", W / 2), cy=cam.get("cy", H / 2), shake=shake, t=t)
     img = Image.new("RGB", (W * SS, H * SS), (0, 0, 0))
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
@@ -120,6 +146,13 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
         draw_actor(d, c, a, t, p)
     # lighting
     lk = val(spec.get("light", 1.0), p)
+    if "light_keys" in spec:  # [[p, value], ...] piecewise linear (blackouts, flickers)
+        ks = spec["light_keys"]
+        lk = ks[-1][1] if p >= ks[-1][0] else ks[0][1]
+        for (p0, v0), (p1, v1) in zip(ks, ks[1:]):
+            if p0 <= p < p1:
+                lk = lerp(v0, v1, (p - p0) / max(1e-6, p1 - p0))
+                break
     lk = 0.3 + 0.7 * lk if lk > 0.02 else lk  # keep night scenes readable on a phone
     if spec.get("flicker"):
         lk *= fx.flicker(t, strength=0.45)
@@ -130,6 +163,12 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0):
         sx, sy = c.p(fl["x"], fl["y"])
         img = fx.flashlight(img, sx / SS, sy / SS, r=fl.get("r", 260) * c.z, darkness=fl.get("dark", 0.85))
     img = fx.vignette(img, spec.get("vignette", 0.55))
+    fl_a = 0.0
+    for at in spec.get("flash_at", []):  # camera-flash: full white that fades out fast
+        if p >= at:
+            fl_a = max(fl_a, 1.0 - (p - at) / 0.07)
+    if fl_a > 0:
+        img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), min(1.0, fl_a) * 0.85)
     d = ImageDraw.Draw(img)
     ov = Cam(1.0)  # overlays ignore the scene camera
     for o in overlays:

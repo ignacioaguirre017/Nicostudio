@@ -1138,10 +1138,632 @@ def street_day(d, c, t=0.0, car=True, **_):
         props.car(d, c, 220, 1110, s=0.95, t=t, exhaust=False)
 
 
+# ------------------------------------------------------------------ Northgate Mall at night (ep005)
+MALL_FLOOR = (150, 150, 156)
+SHUTTER = (96, 100, 110)
+BULBS = [(255, 70, 60), (255, 210, 60), (70, 200, 110), (80, 150, 255), (255, 140, 220)]
+
+
+def _shutter(d, c, x0, y0, x1, y1, sign=None, sign_col=(200, 60, 60)):
+    """A closed store: sign board on top, rolled-down metal grille."""
+    rect(d, c, x0, y0, x1, y0 + 46, fill=(30, 30, 38), w=3)
+    if sign:
+        props.fit_text(d, c, sign, x0 + 8, y0 + 6, x1 - 8, y0 + 40, color=shade(sign_col, 0.75), max_px=28)
+    rect(d, c, x0, y0 + 46, x1, y1, fill=SHUTTER, w=3)
+    for yy in range(int(y0) + 56, int(y1), 14):
+        line(d, c, [(x0 + 2, yy), (x1 - 2, yy)], w=2, fill=shade(SHUTTER, 0.8), round_caps=False)
+    rect(d, c, (x0 + x1) / 2 - 16, y1 - 18, (x0 + x1) / 2 + 16, y1 - 8, fill=(60, 62, 70), w=2)  # padlock bar
+
+
+def _tree(d, c, x, y, h, t=0.0, on=1.0, flicker=False, s=1.0):
+    """Big mall Christmas tree, base at (x, y)."""
+    rect(d, c, x - 16 * s, y - 40 * s, x + 16 * s, y, fill=(90, 60, 40), w=3)
+    tiers = 4
+    for i in range(tiers):
+        ty0 = y - 40 * s - h * i / tiers * 0.95
+        wdt = (h * 0.36) * (1 - i / tiers * 0.8)
+        poly(d, c, [(x - wdt, ty0), (x + wdt, ty0), (x, ty0 - h * 0.42)], (26, 70, 44), w=3)
+        for k in range(5):
+            line(d, c, [(x - wdt * 0.8 + k * wdt * 0.4, ty0 - 6), (x - wdt * 0.6 + k * wdt * 0.3, ty0 - 30 * s)], w=2,
+                 fill=(20, 54, 34))
+    rnd = random.Random(17)
+    blink = (not flicker) or (t * 9) % 1 < 0.55
+    for i in range(34):
+        u = rnd.random()
+        yy = y - 50 * s - u * h * 0.95
+        wdt = h * 0.34 * (1 - u * 0.85)
+        xx = x + (rnd.random() * 2 - 1) * wdt * (0.9 - 0.4 * ((yy * 7) % 1))
+        col = BULBS[i % len(BULBS)]
+        lit = on * (0.55 + 0.45 * math.sin(t * 2.5 + i * 1.3)) if blink else 0.0
+        if lit > 0.05:
+            glow(d, c, circle=(xx, yy, 13 * s), col=col, alpha=0.5 * lit, blur=6 * s)
+        circ(d, c, xx, yy, 4.5 * s, fill=mix((40, 40, 46), col, lit), w=1.5)
+    for i in range(8):  # ornaments
+        u = rnd.random()
+        yy = y - 60 * s - u * h * 0.85
+        xx = x + (rnd.random() * 2 - 1) * h * 0.3 * (1 - u * 0.85)
+        circ(d, c, xx, yy, 8 * s, fill=[(200, 40, 50), (220, 190, 70), (70, 110, 200)][i % 3], w=2)
+    sy = y - 40 * s - h * 0.95 - h * 0.08
+    star = [(x + math.cos(math.pi / 2 + k * math.pi / 5) * (22 if k % 2 == 0 else 9) * s,
+             sy - math.sin(math.pi / 2 + k * math.pi / 5) * (22 if k % 2 == 0 else 9) * s) for k in range(10)]
+    if on > 0.1 and blink:
+        glow(d, c, circle=(x, sy, 34 * s), col=(255, 230, 140), alpha=0.4 * on, blur=10)
+    poly(d, c, star, mix((90, 80, 40), (255, 220, 90), on if blink else 0.2), w=2)
+    for gx, gw, gc in ((-60, 46, (60, 110, 200)), (-6, 54, (200, 50, 60)), (50, 40, (230, 200, 70))):
+        rect(d, c, x + gx * s, y - gw * 0.8 * s, x + (gx + gw) * s, y, fill=gc, w=3)
+        line(d, c, [(x + (gx + gw / 2) * s, y - gw * 0.8 * s), (x + (gx + gw / 2) * s, y)], w=4, fill=(250, 240, 220))
+
+
+def _throne(d, c, x, y):
+    """Santa's red velvet chair (front view), floor at y; seat at y-170."""
+    gold = (210, 170, 70)
+    poly(d, c, [(x - 120, y - 160), (x - 110, y - 420), (x - 70, y - 480), (x, y - 500), (x + 70, y - 480),
+                (x + 110, y - 420), (x + 120, y - 160)], gold, w=4)
+    poly(d, c, [(x - 102, y - 166), (x - 94, y - 410), (x - 60, y - 460), (x, y - 478), (x + 60, y - 460),
+                (x + 94, y - 410), (x + 102, y - 166)], (150, 20, 34), w=3)
+    for k in (-50, 0, 50):  # tufted buttons
+        for j in (300, 380):
+            circ(d, c, x + k, y - j, 5, fill=(110, 12, 24), w=0)
+    rect(d, c, x - 120, y - 180, x + 120, y - 150, fill=(170, 26, 40), w=3)  # seat cushion
+    for side in (-1, 1):  # arms
+        rrect(d, c, x + side * 150 - 26, y - 250, x + side * 150 + 26, y - 150, 10, fill=(150, 20, 34), w=3)
+        rrect(d, c, x + side * 150 - 32, y - 262, x + side * 150 + 32, y - 238, 10, fill=gold, w=3)
+        rect(d, c, x + side * 150 - 16, y - 150, x + side * 150 + 16, y, fill=gold, w=3)
+    rect(d, c, x - 120, y - 150, x + 120, y - 120, fill=(130, 18, 30), w=3)
+    for side in (-1, 1):
+        rect(d, c, x + side * 100 - 12, y - 120, x + side * 100 + 12, y, fill=gold, w=3)
+
+
+def mall(d, c, t=0.0, tree=1.0, tree_flicker=False, spot=1.0, booth_flash=0.0, keys=True, strip=False,
+         shops=0.0, **_):
+    """Northgate Mall's main court after closing: Santa's village in the middle (chair at x=360, floor y=990),
+    the Christmas tree on the left, the photo booth on the right, the janitor cart in front of the tree."""
+    # ceiling + skylight
+    rect(d, c, -400, -400, W + 400, 170, fill=(22, 24, 34), w=0)
+    for i, x in enumerate(range(-200, 960, 160)):
+        poly(d, c, [(x, 30), (x + 130, 30), (x + 120, 120), (x + 10, 120)], (18, 26, 52), w=3)
+        line(d, c, [(x + 65, 30), (x + 65, 120)], w=2, fill=(40, 44, 60))
+    circ(d, c, 520, 70, 16, fill=(220, 220, 200), w=0)  # moon through the skylight
+    for i in range(3):  # giant hanging snowflakes
+        sx, sy = 120 + i * 240, 150 + (i % 2) * 40
+        line(d, c, [(sx, 0), (sx, sy - 30)], w=1.5, fill=(140, 140, 150))
+        rot = t * 0.2 + i
+        for k in range(3):
+            a = rot + k * math.pi / 3
+            line(d, c, [(sx - math.cos(a) * 30, sy - math.sin(a) * 30), (sx + math.cos(a) * 30, sy + math.sin(a) * 30)],
+                 w=4, fill=(200, 210, 230))
+    # upper level: shops behind a glass railing
+    rect(d, c, -400, 170, W + 400, 560, fill=(48, 50, 62), w=0)
+    _shutter(d, c, -60, 230, 170, 520, "TOY BARN", (230, 90, 60))
+    _shutter(d, c, 230, 230, 480, 520, "SHOE CITY", (90, 160, 230))
+    _shutter(d, c, 540, 230, 780, 520, "PRETZEL CO", (240, 200, 70))
+    rect(d, c, -400, 520, W + 400, 580, fill=(70, 80, 100), w=0)  # glass railing
+    for x in range(-400, W + 400, 60):
+        line(d, c, [(x, 520), (x, 580)], w=2, fill=(110, 120, 140), round_caps=False)
+    line(d, c, [(-400, 516), (W + 400, 516)], w=7, fill=(170, 174, 184), round_caps=False)
+    rect(d, c, -400, 580, W + 400, 610, fill=(36, 38, 48), w=0)
+    # garland along the railing
+    for i in range(-3, 10):
+        x0 = i * 100
+        arc(d, c, x0 + 50, 520, 50, 10, 170, w=6, fill=(30, 80, 50))
+        circ(d, c, x0, 524, 6, fill=(200, 40, 50), w=0)
+    # lower level back wall + shops
+    rect(d, c, -400, 610, W + 400, 1000, fill=(58, 60, 72), w=0)
+    _shutter(d, c, -40, 660, 170, 990, None)
+    _shutter(d, c, 550, 660, 760, 990, None)
+    if shops > 0:  # emergency light above a store
+        glow(d, c, circle=(600, 650, 40), col=(120, 255, 140), alpha=0.3 * shops, blur=10)
+    rect(d, c, 572, 636, 628, 652, fill=(60, 200, 90), w=2)
+    props.fit_text(d, c, "EXIT", 574, 637, 626, 651, color=(240, 255, 240), max_px=12)
+    # Santa's village: backdrop arch + banner
+    poly(d, c, [(170, 1000), (170, 700), (210, 650), (360, 620), (510, 650), (550, 700), (550, 1000)], (40, 70, 110), w=4)
+    for i in range(16):  # painted snowflakes on the backdrop
+        rnd_x, rnd_y = 190 + (i * 97) % 340, 680 + (i * 53) % 280
+        line(d, c, [(rnd_x - 6, rnd_y), (rnd_x + 6, rnd_y)], w=2, fill=(170, 190, 220))
+        line(d, c, [(rnd_x, rnd_y - 6), (rnd_x, rnd_y + 6)], w=2, fill=(170, 190, 220))
+    for bx in (220, 500):
+        line(d, c, [(bx, 516), (bx, 440)], w=3, fill=(170, 174, 184))
+    rrect(d, c, 196, 400, 524, 452, 14, fill=(200, 36, 44), w=4)
+    props.fit_text(d, c, "PHOTOS WITH SANTA", 206, 404, 514, 448, color=(255, 240, 200), max_px=30)
+    if spot > 0:
+        glow(d, c, [(330, 170), (390, 170), (520, 1000), (200, 1000)], col=(255, 240, 200), alpha=0.16 * spot, blur=16)
+    _throne(d, c, 360, 990)
+    # fake snow platform
+    poly(d, c, [(150, 1000), (190, 968), (280, 958), (440, 960), (530, 970), (580, 1000)], (226, 232, 240), w=3)
+    # Christmas tree (left)
+    _tree(d, c, 90, 1000, 560, t, on=tree, flicker=tree_flicker)
+    # photo booth (right)
+    rect(d, c, 590, 640, 714, 1000, fill=(180, 30, 40), w=4)
+    rect(d, c, 600, 700, 660, 990, fill=(110, 20, 30), w=3)  # curtain
+    for x in range(606, 660, 12):
+        line(d, c, [(x, 704), (x + 2, 986)], w=2, fill=(90, 14, 22))
+    rrect(d, c, 586, 600, 718, 646, 8, fill=(250, 220, 90), w=4)
+    props.fit_text(d, c, "PHOTO", 592, 604, 712, 642, color=(150, 30, 30), max_px=26)
+    rect(d, c, 668, 860, 704, 870, fill=(20, 20, 24), w=2)  # print slot
+    if strip:
+        rect(d, c, 674, 868, 698, 930, fill=(246, 244, 236), w=2)
+    glow(d, c, circle=(686, 760, 14), col=(255, 255, 255), alpha=0.25 + 0.75 * booth_flash, blur=6)
+    circ(d, c, 686, 760, 9, fill=mix((200, 200, 190), (255, 255, 255), booth_flash), w=2)
+    if booth_flash > 0:
+        glow(d, c, circle=(686, 760, 420), col=(255, 255, 255), alpha=0.45 * booth_flash, blur=60)
+    # floor: shiny tiles with reflections
+    _floor_tiles(d, c, 1000)
+    for x, col in ((90, (255, 210, 90)), (360, (200, 40, 50)), (650, (200, 40, 50))):
+        glow(d, c, [(x - 30, 1004), (x + 30, 1004), (x + 22, 1160), (x - 22, 1160)], col=col, alpha=0.12, blur=10)
+    # velvet rope on candy-cane posts
+    for px in (150, 570):
+        line(d, c, [(px, 1060), (px, 960)], w=12, fill=OUT)
+        for k in range(5):
+            line(d, c, [(px, 1060 - k * 20), (px, 1050 - k * 20)], w=8, fill=(240, 240, 240) if k % 2 else (210, 40, 50),
+                 round_caps=False)
+        arc(d, c, px + (12 if px < 360 else -12), 960, 12, 180, 360, w=8, fill=(210, 40, 50))
+    pts = [(150, 975)] + [(150 + 420 * i / 10, 975 + math.sin(math.pi * i / 10) * 44) for i in range(1, 10)] + [(570, 975)]
+    line(d, c, pts, w=11, fill=OUT)
+    line(d, c, pts, w=7, fill=(150, 20, 34))
+    props.janitor_cart(d, c, 110, 1150, s=0.9, keys=keys, t=t)
+    props.wet_floor(d, c, 640, 1170, s=0.9)
+    # dust in the spotlight
+    if spot > 0:
+        rnd = random.Random(int(t * 2))
+        for i in range(14):
+            x = 260 + rnd.random() * 200 + math.sin(t + i) * 8
+            y = 200 + rnd.random() * 700
+            circ(d, c, x, y, 1.6, fill=(230, 220, 190), w=0)
+
+
+def _floor_tiles(d, c, y0, col=MALL_FLOOR):
+    rect(d, c, -400, y0, W + 400, H + 400, fill=col, w=0)
+    for i in range(8):
+        yy = y0 + 10 + i * (14 + i * 8)
+        line(d, c, [(-400, yy), (W + 400, yy)], w=2, fill=shade(col, 0.85), round_caps=False)
+    for k in range(-8, 9):
+        line(d, c, [(360 + k * 70, y0), (360 + k * 150, H + 100)], w=2, fill=shade(col, 0.85), round_caps=False)
+    line(d, c, [(-400, y0), (W + 400, y0)], w=5, fill=shade(col, 0.55), round_caps=False)
+
+
+def mall_doors(d, c, t=0.0, chain=True, reflect_santa=0.0, **_):
+    """The mall's glass entrance from inside: chained push bars, snowy parking lot outside."""
+    rect(d, c, -400, -400, W + 400, 300, fill=(26, 28, 38), w=0)
+    rect(d, c, -400, 300, W + 400, 1000, fill=(58, 60, 72), w=0)
+    rect(d, c, 150, 236, 570, 290, fill=(30, 30, 38), w=3)
+    props.fit_text(d, c, "NORTHGATE MALL", 160, 242, 560, 284, color=(220, 60, 60), max_px=36)
+    x0, x1, y0, y1 = 90, 630, 330, 1000
+    # outside: night lot with snow
+    rect(d, c, x0, y0, x1, y1, fill=(14, 18, 34), w=0)
+    rect(d, c, x0, 760, x1, y1, fill=(190, 198, 214), w=0)  # snowy lot
+    for lx in (200, 520):  # lamp posts with orange light
+        line(d, c, [(lx, 760), (lx, 520)], w=6, fill=(30, 32, 40))
+        rect(d, c, lx - 20, 512, lx + 20, 524, fill=(40, 40, 46), w=2)
+        glow(d, c, [(lx - 14, 524), (lx + 14, 524), (lx + 90, 780), (lx - 90, 780)], col=(255, 180, 90), alpha=0.22, blur=10)
+    for cx_, cc in ((300, (70, 50, 60)), (470, (50, 66, 90))):  # snowed-in cars, far away
+        rect(d, c, cx_ - 64, 768, cx_ + 64, 800, fill=cc, w=3)
+        poly(d, c, [(cx_ - 40, 768), (cx_ - 26, 744), (cx_ + 30, 744), (cx_ + 44, 768)], shade(cc, 0.7), w=3)
+        poly(d, c, [(cx_ - 46, 770), (cx_ - 30, 738), (cx_ + 34, 738), (cx_ + 50, 770), (cx_ + 30, 760), (cx_ - 20, 762)],
+             (235, 240, 248), w=2)
+        for wx in (-40, 40):
+            circ(d, c, cx_ + wx, 802, 11, fill=(16, 16, 18), w=2)
+    rnd = random.Random(int(t * 10) % 1000)
+    for i in range(60):  # falling snow
+        sx = x0 + (i * 53 + t * 20) % (x1 - x0)
+        sy = y0 + (i * 97 + t * 90) % (y1 - y0)
+        circ(d, c, sx, sy, 2.2, fill=(230, 236, 250), w=0)
+    # the dark mall behind Nico, reflected in the glass: the tree's lights...
+    rnd2 = random.Random(9)
+    for i in range(12):
+        gx, gy = 120 + rnd2.random() * 140, 560 + rnd2.random() * 300
+        glow(d, c, circle=(gx, gy, 8), col=BULBS[i % len(BULBS)], alpha=0.25 * (0.6 + 0.4 * math.sin(t * 2.5 + i)), blur=4)
+    if reflect_santa > 0:  # ...and, far behind him, something red standing very still
+        a = 0.3 * reflect_santa
+        glow(d, c, [(486, 610), (530, 610), (540, 760), (476, 760)], col=(200, 40, 50), alpha=a, blur=3)
+        glow(d, c, circle=(508, 592, 18), col=(240, 220, 210), alpha=a, blur=2)
+        glow(d, c, [(492, 596), (524, 596), (516, 640), (500, 640)], col=(250, 250, 250), alpha=a, blur=2)
+        glow(d, c, [(490, 578), (528, 578), (512, 548)], col=(200, 40, 50), alpha=a, blur=2)
+    # reflections of the mall on the glass
+    glow(d, c, [(x0, y0), (x0 + 120, y0), (x0 + 40, y1), (x0, y1)], col=(120, 130, 160), alpha=0.07)
+    glow(d, c, [(400, y0), (440, y0), (360, y1), (330, y1)], col=(120, 130, 160), alpha=0.07)
+    # frames
+    rect(d, c, x0, y0, x1, y1, fill=None, outline=(150, 154, 164), w=14)
+    line(d, c, [(360, y0), (360, y1)], w=14, fill=(150, 154, 164), round_caps=False)
+    for (a, b) in ((x0, 360), (360, x1)):
+        rect(d, c, a + 24, 680, b - 24, 700, fill=(190, 194, 204), w=3)  # push bars
+    rect(d, c, 220, 420, 330, 500, fill=(240, 236, 226), w=2)
+    props.fit_text(d, c, "HOLIDAY HOURS 10 AM - 9 PM", 226, 426, 324, 494, color=(40, 40, 50), max_px=18)
+    if chain:
+        for i in range(14):  # a chain looped through both bars
+            cx_ = 250 + i * 17
+            ell(d, c, cx_, 690 + math.sin(i * 0.9) * 6, 10, 6, fill=None, outline=(170, 170, 176), w=3)
+        rrect(d, c, 340, 700, 380, 744, 6, fill=(200, 170, 70), w=3)
+        arc(d, c, 360, 702, 12, 180, 360, w=5, fill=(170, 170, 176))
+        circ(d, c, 360, 722, 4, fill=OUT, w=0)
+    _floor_tiles(d, c, 1000)
+    glow(d, c, [(x0, 1004), (x1, 1004), (x1 + 80, 1200), (x0 - 80, 1200)], col=(140, 150, 190), alpha=0.12, blur=20)
+
+
+def booth_bg(d, c, t=0.0, vend=1.0, **_):
+    """Behind the photo booth (the east end of the court): closed arcade, a humming vending machine."""
+    rect(d, c, -400, -400, W + 400, 170, fill=(22, 24, 34), w=0)
+    rect(d, c, -400, 170, W + 400, 1000, fill=(30, 32, 42), w=0)
+    _shutter(d, c, 420, 240, 760, 540, "GAME ZONE", (120, 200, 255))
+    rect(d, c, -400, 560, W + 400, 610, fill=(60, 68, 88), w=0)
+    line(d, c, [(-400, 558), (W + 400, 558)], w=6, fill=(140, 144, 156), round_caps=False)
+    for i in range(-3, 10):
+        arc(d, c, i * 100 + 50, 562, 50, 10, 170, w=6, fill=(30, 80, 50))
+    _shutter(d, c, 640, 650, 800, 990, None)
+    # vending machine glowing in the dark
+    rect(d, c, 470, 700, 600, 1000, fill=(40, 60, 120), w=4)
+    on = vend * (0.85 + 0.15 * (math.sin(t * 30) > 0.9))
+    rect(d, c, 484, 714, 560, 900, fill=mix((30, 40, 60), (200, 230, 255), on), w=3)
+    for r in range(4):
+        for k in range(3):
+            rect(d, c, 490 + k * 24, 724 + r * 44, 506 + k * 24, 754 + r * 44,
+                 fill=[(220, 60, 60), (240, 200, 60), (60, 160, 90)][(r + k) % 3], w=1.5)
+    rect(d, c, 568, 760, 592, 800, fill=(20, 24, 30), w=2)
+    rect(d, c, 490, 930, 580, 960, fill=(14, 16, 22), w=2)
+    glow(d, c, circle=(522, 820, 150), col=(150, 190, 255), alpha=0.16 * vend, blur=40)
+    _floor_tiles(d, c, 1000)
+    glow(d, c, [(470, 1004), (600, 1004), (640, 1140), (440, 1140)], col=(150, 190, 255), alpha=0.1 * vend, blur=12)
+
+
+def booth_front(d, c, t=0.0, flash=0.0, fingers=0.0, **_):
+    """The photo booth itself, seen from its side (x 60..420): covers whatever stands behind it."""
+    rect(d, c, 60, 330, 420, 1000, fill=(176, 28, 38), w=4)
+    rect(d, c, 60, 330, 420, 380, fill=(250, 220, 90), w=4)
+    props.fit_text(d, c, "PHOTO BOOTH", 70, 336, 410, 374, color=(150, 30, 30), max_px=34)
+    rect(d, c, 110, 430, 370, 760, fill=(240, 232, 214), w=4)  # the ad on the side
+    props.fit_text(d, c, "4 PHOTOS $5", 120, 440, 360, 490, color=(180, 30, 40), max_px=34)
+    import engine.characters as ch
+    from PIL import Image, ImageDraw
+    img = d._image
+    layer = img.copy()
+    ld = ImageDraw.Draw(layer)
+    rect(ld, c, 130, 500, 350, 740, fill=(120, 26, 36), w=0)
+    ch.santa(ld, c, 240, 850, 0.0, s=0.55, eyes="normal")
+    m = Image.new("L", img.size, 0)
+    a, b = c.p(130, 500), c.p(350, 740)
+    ImageDraw.Draw(m).rectangle([a[0], a[1], b[0], b[1]], fill=255)
+    img.paste(layer, (0, 0), m)
+    rect(d, c, 130, 500, 350, 740, fill=None, w=3)
+    rect(d, c, 380, 820, 420, 840, fill=(20, 20, 24), w=2)  # slot
+    for yy in range(800, 1000, 40):
+        line(d, c, [(64, yy), (416, yy)], w=2, fill=(150, 22, 32), round_caps=False)
+    if fingers > 0:  # long white-gloved fingers curling over the top edge, one after another
+        for j in range(4):
+            k = max(0.0, min(1.0, fingers * 4 - j))
+            if k <= 0:
+                continue
+            fx_ = 150 + j * 26
+            pts = [(fx_ - 6, 300), (fx_, 322), (fx_ + 4, 322 + 50 * k), (fx_ + 2, 330 + 70 * k)]
+            line(d, c, pts, w=19, fill=OUT)
+            line(d, c, pts, w=13, fill=(244, 242, 236))
+    # flash lamp on the front edge
+    circ(d, c, 420, 520, 12, fill=mix((210, 210, 200), (255, 255, 255), flash), w=3)
+    if flash > 0:
+        glow(d, c, circle=(420, 520, 600), col=(255, 255, 255), alpha=0.6 * flash, blur=80)
+
+
+# ------------------------------------------------------------------ Lake Marrow, frozen (ep006)
+ICE = (20, 34, 50)
+ICE_L = (54, 80, 104)
+SNOW = (214, 224, 238)
+
+
+def _pines(d, c, y, h, n=14, seed=3, col=(8, 12, 18), x0=-400, x1=W + 400):
+    rnd = random.Random(seed)
+    for i in range(n):
+        x = x0 + (x1 - x0) * (i + rnd.random() * 0.6) / n
+        hh = h * (0.6 + 0.6 * rnd.random())
+        for k in range(3):
+            ty = y - hh * k * 0.28
+            wd = hh * 0.22 * (1 - k * 0.25)
+            poly(d, c, [(x - wd, ty), (x + wd, ty), (x, ty - hh * 0.5)], col, w=0)
+
+
+def _ice_surface(d, c, y0, y1, t, seed=4, moon_x=None):
+    """Clear black ice with snow drifts, white cracks and trapped bubbles."""
+    n = 30
+    for i in range(n):
+        ya = y0 + (y1 - y0) * i / n
+        rect(d, c, -400, ya, W + 400, ya + (y1 - y0) / n + 2, fill=mix(ICE_L, ICE, (i / (n - 1)) ** 0.5), w=0)
+    if moon_x is not None:  # moon reflection streak
+        glow(d, c, [(moon_x - 14, y0), (moon_x + 14, y0), (moon_x + 70, y1), (moon_x - 70, y1)], col=(170, 190, 220),
+             alpha=0.12, blur=16)
+    rnd = random.Random(seed)
+    for i in range(10):  # snow drifts
+        cx_, cy_ = rnd.random() * 900 - 90, y0 + 20 + rnd.random() * (y1 - y0 - 20)
+        k = (cy_ - y0) / (y1 - y0)
+        wd, hd = (60 + rnd.random() * 120) * (0.4 + k), (6 + 10 * rnd.random()) * (0.4 + k)
+        poly(d, c, [(cx_ - wd, cy_), (cx_ - wd * 0.5, cy_ - hd), (cx_ + wd * 0.2, cy_ - hd * 1.2), (cx_ + wd, cy_),
+                    (cx_ + wd * 0.3, cy_ + hd * 0.6)], mix(SNOW, ICE_L, 0.25 * (1 - k)), w=0)
+    for i in range(12):  # cracks
+        x, y = rnd.random() * 900 - 90, y0 + 10 + rnd.random() * (y1 - y0)
+        k = (y - y0) / (y1 - y0)
+        pts = [(x, y)]
+        for q in range(4):
+            x += (rnd.random() - 0.3) * 90 * (0.3 + k)
+            y += (rnd.random() - 0.5) * 16 * (0.3 + k)
+            pts.append((x, y))
+        line(d, c, pts, w=1.6 + 1.2 * k, fill=(150, 180, 210))
+    for i in range(40):  # trapped bubbles
+        x, y = rnd.random() * 760 - 20, y0 + 20 + rnd.random() * (y1 - y0)
+        k = (y - y0) / (y1 - y0)
+        circ(d, c, x, y, (1.5 + rnd.random() * 3) * (0.4 + k), fill=None, outline=(170, 200, 225), w=1.2)
+
+
+def _hole(d, c, x, y, rx, ry, t=0.0, ripple=0.0, front=False):
+    if not front:
+        ell(d, c, x, y + 3, rx + 14, ry + 7, fill=(170, 190, 210), w=0)  # slush ring
+        ell(d, c, x, y, rx, ry, fill=(4, 8, 14), w=3)
+        for i in range(3):
+            if ripple > 0:
+                k = (t * 0.9 + i / 3) % 1
+                ell(d, c, x, y, rx * k, ry * k, fill=None, outline=mix((4, 8, 14), (90, 120, 150), ripple * (1 - k)), w=2)
+    else:  # the front lip of the hole, drawn over anything climbing out of it
+        arc(d, c, x, y, rx, 0, 180, w=4, fill=OUT)
+        X, Y = c.p(x, y)
+        d.arc([X - c.s(rx + 7), Y - c.s(ry + 7), X + c.s(rx + 7), Y + c.s(ry + 7)], 0, 180,
+              fill=(170, 190, 210), width=max(1, int(c.s(8))))
+
+
+def _breath(d, c, x, y, t, f=1):
+    """Breath fog drifting from a mouth at (x, y) every couple of seconds."""
+    from .draw import glow as _g
+    k = (t * 0.45) % 1.0
+    if k < 0.6:
+        u = k / 0.6
+        _g(d, c, circle=(x + f * (10 + 50 * u), y - 20 * u, 12 + 26 * u), col=(220, 230, 245),
+           alpha=0.35 * (1 - u), blur=8)
+
+
+def lake(d, c, t=0.0, view="ice", lantern=True, ripple=0.0, under_hand=0.0, hand_x=330, under_shape=0.0,
+         shape_x=360, knock=0.0, knock_x=330, bucket=True, footprints=False, breath=None, **_):
+    """Lake Marrow at night. view 'ice': out on the ice by Nico's fishing hole (hole at 470, 1090; Nico stands
+    around x 330, y 1120). view 'shore': from the snowy shore, the hole + lantern small far out at (300, 880)."""
+    hz = 700 if view == "ice" else 640
+    from .draw import glow as _g
+    _sky(d, c, t, y1=hz, seed=41, moon=(560, 170))
+    # far shore: pines, a cabin with one lit window and chimney smoke
+    _pines(d, c, hz, 150, n=18, seed=5)
+    rect(d, c, 600, hz - 64, 690, hz, fill=(10, 12, 18), w=0)
+    poly(d, c, [(590, hz - 64), (645, hz - 100), (700, hz - 64)], (10, 12, 18), w=0)
+    rect(d, c, 620, hz - 46, 640, hz - 30, fill=(255, 200, 110), w=0)
+    _g(d, c, circle=(630, hz - 38, 22), col=(255, 190, 100), alpha=0.3, blur=8)
+    for i in range(4):
+        k = (t * 0.25 + i / 4) % 1
+        circ(d, c, 676 + k * 30, hz - 110 - k * 120, 8 + k * 16, fill=mix((40, 46, 60), (14, 20, 36), k), w=0)
+    if view == "ice":
+        _ice_surface(d, c, hz, H + 400, t, seed=4, moon_x=560)
+        if under_shape > 0:  # something big and pale, drifting under the ice
+            _g(d, c, circle=(shape_x, 900, 90), col=(170, 190, 200), alpha=0.18 * under_shape, blur=30)
+            _g(d, c, [(shape_x - 30, 900), (shape_x + 30, 900), (shape_x + 16, 1060), (shape_x - 16, 1060)],
+               col=(170, 190, 200), alpha=0.14 * under_shape, blur=18)
+        if under_hand > 0:  # a pale hand pressed flat under the ice, right next to his boots
+            hx, hy = hand_x, 1200
+            col = mix(ICE, (196, 212, 220), 0.6 * under_hand)
+            _g(d, c, [(hx - 20, hy + 10), (hx + 20, hy + 10), (hx + 40, hy + 90), (hx - 10, hy + 90)], col=col,
+               alpha=0.8, blur=6)  # the arm fading into the dark
+            ell(d, c, hx, hy, 30, 16, fill=col, w=0)
+            for j in range(4):  # long fingers, spread flat
+                a = math.radians(-150 + j * 28)
+                line(d, c, [(hx + math.cos(a) * 20, hy + math.sin(a) * 10),
+                            (hx + math.cos(a) * 86, hy + math.sin(a) * 40)], w=8, fill=col)
+            line(d, c, [(hx + 26, hy + 2), (hx + 64, hy - 6)], w=8, fill=col)
+            _g(d, c, [(-400, 1150), (1120, 1150), (1120, 1260), (-400, 1260)], col=ICE_L, alpha=0.16, blur=0)
+        # pop-up shanty (left) with a heater glow inside
+        poly(d, c, [(10, 1010), (40, 800), (120, 760), (200, 800), (230, 1010)], (170, 40, 40), w=4)
+        poly(d, c, [(90, 1010), (100, 880), (150, 880), (160, 1010)], (30, 14, 14), w=3)
+        _g(d, c, circle=(125, 980, 40), col=(255, 140, 60), alpha=0.35, blur=12)
+        for x in (40, 200):
+            line(d, c, [(x, 806), (x - 10, 1010)], w=2, fill=(120, 26, 26))
+        # gear: auger, bucket, tackle box
+        line(d, c, [(560, 1180), (700, 1140)], w=10, fill=OUT)
+        line(d, c, [(560, 1180), (700, 1140)], w=6, fill=(160, 160, 170))
+        for q in range(5):
+            qx = 600 + q * 18
+            line(d, c, [(qx, 1170 - q * 5), (qx + 8, 1160 - q * 5)], w=3, fill=(120, 120, 130))
+        rect(d, c, 690, 1124, 712, 1150, fill=(200, 60, 40), w=3)
+        if bucket:
+            poly(d, c, [(220, 1130), (290, 1130), (284, 1200), (226, 1200)], (230, 230, 220), w=3)
+            ell(d, c, 255, 1130, 35, 9, fill=(200, 200, 190), w=3)
+        _hole(d, c, 470, 1090, 40, 13, t, ripple)
+        if knock > 0:  # snow dust jumping off the ice where it knocks
+            for q in range(6):
+                a = q * 1.05
+                r = 10 + 30 * knock
+                circ(d, c, knock_x + math.cos(a) * r, 1160 + math.sin(a) * r * 0.3 - 20 * knock, 3,
+                     fill=mix(ICE, SNOW, 1 - knock * 0.4), w=0)
+        if lantern:
+            _g(d, c, circle=(540, 1090, 160), col=(255, 200, 120), alpha=0.16, blur=40)
+            props.lantern(d, c, 540, 1100, s=0.9, t=t)
+        if breath:
+            _breath(d, c, breath[0], breath[1], t, breath[2] if len(breath) > 2 else 1)
+    else:
+        _ice_surface(d, c, hz, 1060, t, seed=9, moon_x=560)
+        _hole(d, c, 300, 880, 18, 5, t, ripple)
+        if lantern:
+            _g(d, c, circle=(326, 876, 70), col=(255, 200, 120), alpha=0.18, blur=20)
+            props.lantern(d, c, 326, 884, s=0.36, t=t)
+        if footprints:  # his running footprints from the hole to the shore
+            for i in range(9):
+                u = i / 8
+                fx_ = 300 + (470 - 300) * u + (8 if i % 2 else -8)
+                fy_ = 892 + (1050 - 892) * u
+                ell(d, c, fx_, fy_, 4 + 6 * u, 2 + 3 * u, fill=(150, 170, 190), w=0)
+        # the snowy shore in front
+        poly(d, c, [(-400, 1060), (-100, 1040), (200, 1056), (420, 1036), (700, 1050), (1120, 1040), (1120, H + 400),
+                    (-400, H + 400)], SNOW, w=3)
+        rnd = random.Random(12)
+        for i in range(20):  # dry reeds poking out of the snow
+            x = rnd.random() * 760 - 20
+            y = 1060 + rnd.random() * 40
+            line(d, c, [(x, y), (x + rnd.random() * 10 - 5, y - 30 - rnd.random() * 40)], w=2, fill=(110, 96, 70))
+        for i in range(8):  # snow texture
+            x, y = rnd.random() * 760 - 20, 1110 + rnd.random() * 150
+            line(d, c, [(x, y), (x + 40, y - 3)], w=2, fill=shade(SNOW, 0.88))
+        # old wooden sign stuck in the snow
+        line(d, c, [(90, 1180), (90, 1010)], w=10, fill=(70, 54, 40))
+        poly(d, c, [(-10, 960), (196, 954), (200, 1030), (-6, 1036)], (150, 120, 84), w=4)
+        props.fit_text(d, c, "NO FISHING AFTER DARK", 4, 962, 190, 1028, color=(120, 30, 30), max_px=26)
+        rect(d, c, -10, 948, 200, 958, fill=SNOW, w=0)
+        if breath:
+            _breath(d, c, breath[0], breath[1], t, breath[2] if len(breath) > 2 else 1)
+
+
+def lake_front(d, c, t=0.0, view="ice", hole_front=False, **_):
+    if view == "ice" and hole_front:
+        _hole(d, c, 470, 1090, 40, 13, t, front=True)
+    elif view == "shore" and hole_front:
+        _hole(d, c, 300, 880, 18, 5, t, front=True)
+
+
+def lake_under(d, c, t=0.0, lantern=True, others=0.0, hole_x=430, lure=True, rise=1.0, **_):
+    """Cross-section of the frozen lake: night above, the ice slab (top y=540, underside y=600),
+    black water below. Nico stands on the ice at y=540; things under the ice press up against y=600."""
+    from .draw import glow as _g
+    _sky(d, c, t, y1=540, seed=43, moon=(600, 130))
+    _pines(d, c, 470, 120, n=16, seed=6)
+    rect(d, c, -400, 470, W + 400, 540, fill=mix(ICE_L, ICE, 0.3), w=0)
+    # water
+    n = 30
+    for i in range(n):
+        ya = 600 + (H + 400 - 600) * i / n
+        rect(d, c, -400, ya, W + 400, ya + (H + 400 - 600) / n + 2, fill=mix((18, 44, 56), (2, 4, 8), (i / (n - 1)) ** 0.7), w=0)
+    if lantern:  # lantern light pouring down through the clear ice
+        _g(d, c, [(hole_x + 60, 600), (hole_x + 130, 600), (hole_x + 260, 1280), (hole_x - 120, 1280)],
+           col=(200, 220, 180), alpha=0.12, blur=30)
+    # lake bottom: weeds and stones
+    poly(d, c, [(-400, 1240), (100, 1220), (400, 1236), (1120, 1216), (1120, H + 400), (-400, H + 400)], (10, 14, 14), w=0)
+    for i in range(14):
+        x = i * 60 - 20
+        sway = math.sin(t * 0.9 + i) * 12
+        line(d, c, [(x, 1240), (x + sway * 0.5, 1180), (x + sway, 1120 - (i % 3) * 30)], w=4, fill=(20, 40, 30))
+    if others > 0:  # more of them, far off in the dark water
+        for i, (ox, oy) in enumerate(((90, 860), (620, 900), (250, 1050), (520, 1110))):
+            a = others * (0.5 + 0.5 * math.sin(t * 0.7 + i))
+            col = mix((8, 18, 24), (150, 170, 180), 0.32 * a)
+            oy = oy + (1 - rise) * 260 - rise * (oy - 700) * 0.6  # rising towards the ice
+            ell(d, c, ox + math.sin(t * 0.5 + i) * 10, oy, 14, 18, fill=col, w=0)
+            rect(d, c, ox - 10 + math.sin(t * 0.5 + i) * 10, oy + 16, ox + 10 + math.sin(t * 0.5 + i) * 10, oy + 120,
+                 fill=col, w=0)
+            for side in (-1, 1):
+                line(d, c, [(ox + side * 10, oy + 24), (ox + side * 18, oy - 40)], w=5, fill=col)
+    # other fishing lines hanging down from old holes (nobody at the top)
+    for lx, ll in ((120, 380), (640, 300)):
+        line(d, c, [(lx, 600), (lx, 600 + ll)], w=1.2, fill=(120, 140, 150), round_caps=False)
+        poly(d, c, [(lx - 4, 600 + ll), (lx + 4, 600 + ll), (lx, 612 + ll)], (200, 60, 40), w=1)
+    rnd = random.Random(int(t * 1.5))
+    for i in range(30):  # particles in the water
+        x = (i * 137 + t * 6) % 760 - 20
+        y = 620 + (i * 211 + t * 10) % 600
+        circ(d, c, x, y, 1.4, fill=(70, 100, 110), w=0)
+
+
+def lake_under_front(d, c, t=0.0, hole_x=430, lure=True, **_):
+    """The ice slab, drawn over the hands pressed under it (they show through, tinted)."""
+    from .draw import glow as _g
+    _g(d, c, [(-400, 540), (W + 400, 540), (W + 400, 600), (-400, 600)], col=(150, 190, 220), alpha=0.42, blur=0)
+    line(d, c, [(-400, 540), (W + 400, 540)], w=4, fill=(200, 220, 240), round_caps=False)
+    line(d, c, [(-400, 600), (W + 400, 600)], w=2, fill=(110, 150, 180), round_caps=False)
+    rect(d, c, -400, 530, W + 400, 540, fill=SNOW, w=0)  # thin snow on top
+    rnd = random.Random(14)
+    for i in range(30):
+        circ(d, c, rnd.random() * 760 - 20, 548 + rnd.random() * 46, 1.5 + rnd.random() * 2.5, fill=None,
+             outline=(210, 230, 245), w=1)
+    for i in range(7):
+        x = rnd.random() * 760
+        pts = [(x, 541)]
+        for q in range(3):
+            pts.append((pts[-1][0] + (rnd.random() - 0.5) * 40, 541 + (q + 1) * 19))
+        line(d, c, pts, w=1.5, fill=(220, 236, 250))
+    # the fishing hole cut through the slab
+    rect(d, c, hole_x - 22, 530, hole_x + 22, 601, fill=(6, 12, 20), w=2)
+    if lure:
+        line(d, c, [(hole_x, 470), (hole_x, 820)], w=1.2, fill=(220, 220, 230), round_caps=False)
+        poly(d, c, [(hole_x - 5, 820), (hole_x + 5, 820), (hole_x, 836)], (230, 200, 60), w=1)
+
+
+def ice_down(d, c, t=0.0, hand=0.0, hand_x=250, hand_y=760, hand_s=1.0, face=0.0, face_x=380, face_y=640, face_s=1.6,
+             boots=True, smile=1.0, light_x=360, light_y=720, hand2=0.0, hand2_x=520, hand2_y=520, **_):
+    """Looking straight down through the clear ice, lit by the lantern. Under the ice: hands and/or a face.
+    Everything under the ice is drawn on its own layer, softened and tinted, so it reads as *beneath* the glassy ice."""
+    import engine.characters as ch
+    from .draw import glow as _g
+    from PIL import ImageDraw, ImageFilter
+    rect(d, c, -400, -400, W + 400, H + 400, fill=(8, 16, 26), w=0)
+    _g(d, c, circle=(light_x, light_y, 420), col=(60, 100, 120), alpha=0.6, blur=120)
+    _g(d, c, circle=(light_x, light_y, 200), col=(150, 170, 150), alpha=0.25, blur=80)
+    img = d._image
+    layer = img.copy()
+    ld = ImageDraw.Draw(layer)
+    for k_, hx_, hy_, hs_, mir in ((hand, hand_x, hand_y, hand_s, 1), (hand2, hand2_x, hand2_y, hand_s * 0.9, -1)):
+        if k_ > 0:
+            _under_hand(ld, c, hx_, hy_, hs_, k_, mir)
+    if face > 0:
+        ch.drowned_face(ld, c, face_x, face_y, s=face_s, t=t, smile=smile, k=face)
+    layer = layer.filter(ImageFilter.GaussianBlur(c.s(1.6)))
+    img.paste(layer)
+    d = ImageDraw.Draw(img)
+    # the ice itself: tint, bubbles, cracks, frost
+    _g(d, c, [(-400, -400), (W + 400, -400), (W + 400, H + 400), (-400, H + 400)], col=(120, 170, 200), alpha=0.14)
+    rnd = random.Random(21)
+    for i in range(7):  # soft frost patches
+        x, y = rnd.random() * 800 - 40, rnd.random() * 1300
+        _g(d, c, circle=(x, y, 40 + rnd.random() * 60), col=(200, 214, 230), alpha=0.35, blur=18)
+    for i in range(70):
+        r = 1.5 + rnd.random() ** 2 * 7
+        circ(d, c, rnd.random() * 760 - 20, rnd.random() * 1300, r, fill=None, outline=(190, 220, 240), w=1.2)
+    for i in range(6):
+        x, y = rnd.random() * 760, rnd.random() * 1300
+        pts = [(x, y)]
+        a = rnd.random() * 6.28
+        for q in range(6):
+            a += (rnd.random() - 0.5) * 1.2
+            x += math.cos(a) * 50
+            y += math.sin(a) * 50
+            pts.append((x, y))
+        line(d, c, pts, w=2.2, fill=(200, 226, 246))
+        line(d, c, [pts[2], (pts[2][0] + 30, pts[2][1] - 24)], w=1.5, fill=(200, 226, 246))
+    if boots:  # Nico's sneakers from above (toes up the frame), jeans going out of the bottom
+        for side in (-1, 1):
+            bx, by = 360 + side * 78, 1160
+            ell(d, c, bx + side * 4, by + 150, 60, 70, fill=(70, 92, 140), w=4)  # jeans (closest to the camera)
+            rrect(d, c, bx - 40, by - 96, bx + 40, by + 70, 40, fill=(240, 240, 240), outline=(190, 55, 45), w=5)
+            rrect(d, c, bx - 28, by - 20, bx + 28, by + 60, 14, fill=(226, 226, 226), w=2)
+            for q in range(4):
+                line(d, c, [(bx - 16, by - 10 + q * 16), (bx + 16, by - 10 + q * 16)], w=2.5, fill=(150, 150, 160))
+            ell(d, c, bx + side * 4, by + 110, 54, 40, fill=(70, 92, 140), w=4)
+
+
+def _under_hand(d, c, x, y, s, k, mir=1):
+    """A long pale hand pressed flat against the underside of the ice (seen from above), arm trailing away."""
+    import engine.characters as ch
+    from .draw import glow as _g
+    col = mix((20, 40, 52), ch.PALE, k)
+    edge = mix((20, 40, 52), (60, 80, 96), k)
+    _g(d, c, [(x - 40 * s, y + 40 * s), (x + 40 * s, y + 40 * s), (x + 10 * s + mir * 60 * s, y + 520 * s),
+              (x - 70 * s + mir * 60 * s, y + 520 * s)], col=col, alpha=0.9, blur=14 * s)
+    poly(d, c, [(x - 56 * s, y + 40 * s), (x - 62 * s, y - 20 * s), (x - 40 * s, y - 60 * s), (x + 40 * s, y - 64 * s),
+                (x + 60 * s, y - 20 * s), (x + 50 * s, y + 46 * s), (x, y + 70 * s)], col, outline=edge, w=3 * s)
+    for j, (dx, ln, ang) in enumerate(((-36, 170, -0.22), (-12, 210, -0.06), (14, 214, 0.08), (38, 176, 0.24))):
+        bx, by = x + dx * s * mir, y - 58 * s
+        a = ang * mir
+        j1 = (bx + math.sin(a) * ln * 0.45 * s, by - math.cos(a) * ln * 0.45 * s)
+        j2 = (bx + math.sin(a * 1.4) * ln * s, by - math.cos(a * 1.4) * ln * s)
+        line(d, c, [(bx, by), j1, j2], w=30 * s, fill=edge)
+        line(d, c, [(bx, by), j1, j2], w=24 * s, fill=col)
+        line(d, c, [(j1[0] - 6 * s, j1[1]), (j1[0] + 6 * s, j1[1])], w=2 * s, fill=edge)  # knuckle crease
+        ell(d, c, j2[0], j2[1] + 8 * s, 6 * s, 9 * s, fill=mix(col, (60, 70, 80), 0.5), w=0)  # dark nail
+    th = [(x - mir * 54 * s, y + 10 * s), (x - mir * 110 * s, y - 40 * s), (x - mir * 140 * s, y - 70 * s)]
+    line(d, c, th, w=30 * s, fill=edge)
+    line(d, c, th, w=24 * s, fill=col)
+
+
+
 SETS = {"bedroom_door": (lambda d, c, t=0.0, **k: front_door(d, c, t, room=True, **k), None),
         "bedroom": (bedroom, None), "bedroom_bed": (bedroom, bed_front), "hallway": (hallway, None),
         "attic": (attic, attic_front), "front_door": (front_door, None), "house_ext": (house_ext, None),
         "gas_ext": (gas_ext, None), "store": (store, store_counter), "store_window": (store_window, None),
         "elevator": (elevator, None), "lobby": (lobby, lobby_front),
         "road": (road, road_front), "car_side": (car_side, car_side_front), "cornfield": (cornfield, cornfield_front),
-        "street_day": (street_day, None)}
+        "street_day": (street_day, None),
+        "mall": (mall, None), "mall_doors": (mall_doors, None), "booth": (booth_bg, booth_front),
+        "lake": (lake, lake_front), "lake_under": (lake_under, lake_under_front), "ice_down": (ice_down, None)}

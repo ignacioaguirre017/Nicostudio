@@ -298,9 +298,127 @@ def birds(d=4.0):
     return norm(out, 0.25)
 
 
+def bells(n=8, gap=0.42):
+    """Sleigh bells, shaken slowly: each shake is a little cluster of bright metallic jingles."""
+    out = np.zeros(int((n * gap + 1.0) * SR))
+    for i in range(n):
+        for j in range(4):
+            m = int(0.5 * SR)
+            tt = np.arange(m) / SR
+            f0 = 2600 + _rng.random() * 900
+            x = sum(a * np.sin(2 * np.pi * f0 * r * tt) for r, a in ((1, 1.0), (1.51, 0.5), (2.37, 0.3), (3.1, 0.15)))
+            x *= np.exp(-tt * 14)
+            i0 = int((i * gap + j * 0.035 + _rng.random() * 0.02) * SR)
+            out[i0:i0 + m] += x * (0.6 + 0.4 * _rng.random())
+    return norm(out, 0.5)
+
+
+def musicbox(tempo=0.42, notes=None):
+    """A music box slowly winding down, a little out of tune (Jingle Bells, 1857, public domain)."""
+    seq = notes or [659, 659, 659, 0, 659, 659, 659, 0, 659, 784, 523, 587, 659]
+    out = np.zeros(int((len(seq) * tempo * 1.6 + 2.0) * SR))
+    t0 = 0.0
+    for i, f in enumerate(seq):
+        dur = tempo * (1 + i * 0.05)  # slowing down
+        if f:
+            m = int(1.4 * SR)
+            tt = np.arange(m) / SR
+            ff = f * (1 + (0.012 if i % 3 == 0 else -0.008))
+            x = (np.sin(2 * np.pi * ff * tt) + 0.35 * np.sin(2 * np.pi * 2 * ff * tt) + 0.12 * np.sin(2 * np.pi * 5.4 * ff * tt))
+            x *= np.exp(-tt * 3.2) * np.minimum(1, tt / 0.002)
+            i0 = int(t0 * SR)
+            out[i0:i0 + m] += x
+        t0 += dur
+    return norm(out, 0.45)
+
+
+def flash():
+    """Photo booth flash: a thin rising whine, then a pop."""
+    d = 0.9
+    t = _t(d)
+    whine = np.sin(2 * np.pi * np.cumsum(3000 + 4000 * t / d) / SR) * (t < 0.6) * (t / 0.6) * 0.25
+    pop_t = np.maximum(0, t - 0.6)
+    pop = (_rng.normal(0, 1, len(t)) * np.exp(-pop_t * 60) + np.sin(2 * np.pi * 90 * pop_t) * np.exp(-pop_t * 20)) * (t >= 0.6)
+    return norm(whine + pop, 0.8)
+
+
+def printer(d=1.8):
+    t = _t(d)
+    x = signal.square(2 * np.pi * 120 * t) * 0.3 + bandpass(_rng.normal(0, 1, len(t)), 300, 2000)
+    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 9 * t)
+    e = np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.05)
+    return norm(lowpass(x, 2500) * e, 0.4)
+
+
+def ice_knock(n=3, gap=0.6):
+    """A deep, hollow knock coming up through thick ice."""
+    out = np.zeros(int((n * gap + 1.2) * SR))
+    for i in range(n):
+        m = int(0.9 * SR)
+        tt = np.arange(m) / SR
+        k = (np.sin(2 * np.pi * 70 * tt) + 0.6 * np.sin(2 * np.pi * 143 * tt) + 0.25 * np.sin(2 * np.pi * 410 * tt)) * np.exp(-tt * 9)
+        k += lowpass(_rng.normal(0, 1, m), 600) * np.exp(-tt * 40) * 0.8
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += k
+    return norm(out, 0.95)
+
+
+def ice_crack(d=1.2):
+    """Lake ice singing as it cracks: a falling, laser-like 'pew' with a sharp crackle."""
+    t = _t(d)
+    f = 300 + 2800 * np.exp(-t * 5)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3)
+    x += bandpass(_rng.normal(0, 1, len(t)), 1500, 7000) * np.exp(-t * 25) * 0.7
+    return norm(x, 0.6)
+
+
+def wind(d=4.0):
+    t = _t(d)
+    x = bandpass(_rng.normal(0, 1, len(t)), 300, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.3 * t + 1))
+    x += 0.15 * np.sin(2 * np.pi * np.cumsum(700 + 120 * np.sin(2 * np.pi * 0.25 * t)) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.2 * t))
+    e = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.8)
+    return norm(x * e, 0.35)
+
+
+def water(d=2.0):
+    """Bubbles and gurgling from the fishing hole."""
+    out = np.zeros(int(d * SR))
+    for i in range(int(d * 9)):
+        m = int(0.08 * SR)
+        tt = np.arange(m) / SR
+        f = 300 + _rng.random() * 500
+        b = np.sin(2 * np.pi * (f + 2500 * tt) * tt) * np.exp(-tt * 50)
+        i0 = int(_rng.random() * (d - 0.1) * SR)
+        out[i0:i0 + m] += b
+    return norm(lowpass(out, 3000), 0.45)
+
+
+def glass():
+    """Glass cracking right in front of the camera."""
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    x = _rng.normal(0, 1, n) * np.exp(-t * 30) + bandpass(_rng.normal(0, 1, n), 4000, 12000) * np.exp(-t * 6) * 0.5
+    x += sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 8) * 0.2 for f in (3100, 4700, 6300))
+    return norm(x, 0.9)
+
+
+def chain():
+    """A chain rattling against glass doors."""
+    out = np.zeros(int(1.2 * SR))
+    for i in range(9):
+        m = int(0.12 * SR)
+        tt = np.arange(m) / SR
+        x = sum(np.sin(2 * np.pi * f * tt) for f in (1800 + _rng.random() * 400, 3300, 5100)) * np.exp(-tt * 45)
+        i0 = int((i * 0.09 + _rng.random() * 0.03) * SR)
+        out[i0:i0 + m] += x
+    return norm(out, 0.55)
+
+
 SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
        "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle,
        "ufo": ufo, "sputter": sputter, "crickets": crickets, "rustle": rustle, "birds": birds,
-       "run": lambda n=6, gap=0.3, **k: footsteps(n=n, gap=gap, heavy=0.6, **k)}
+       "run": lambda n=6, gap=0.3, **k: footsteps(n=n, gap=gap, heavy=0.6, **k),
+       "bells": bells, "musicbox": musicbox, "flash": flash, "printer": printer, "ice_knock": ice_knock,
+       "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain}

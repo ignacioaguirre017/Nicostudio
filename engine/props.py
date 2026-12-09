@@ -1,5 +1,5 @@
 """Props, and text that always fits inside its box."""
-import math
+import math, random
 from PIL import ImageFont
 from .draw import OUT, rect, rrect, poly, circ, ell, line, shade, arc
 
@@ -93,6 +93,29 @@ def held(d, c, name, x, y, s, f, t, **kw):
             k = (t * 0.8) % 1.0
             line(d, c, [(x - 2 * s, y - 36 * s - k * 20 * s), (x + 4 * s, y - 46 * s - k * 20 * s),
                         (x - 2 * s, y - 56 * s - k * 20 * s)], w=2 * s, fill=(200, 200, 210))
+    elif name == "mop":
+        top, bot = (x - f * 14 * s, y - 96 * s), (x + f * 44 * s, y + 146 * s)
+        line(d, c, [top, bot], w=9 * s, fill=OUT)
+        line(d, c, [top, bot], w=5 * s, fill=(170, 130, 80))
+        rect(d, c, bot[0] - 26 * s, bot[1] - 4 * s, bot[0] + 26 * s, bot[1] + 6 * s, fill=(90, 90, 96), w=2 * s)
+        for i in range(7):
+            sx = bot[0] - 24 * s + i * 8 * s
+            line(d, c, [(sx, bot[1] + 4 * s), (sx + math.sin(t * 3 + i) * 3 * s, bot[1] + 22 * s)], w=4 * s,
+                 fill=(214, 210, 196))
+    elif name == "rod":  # short ice-fishing rod; the line drops to kw['line_to'] (the hole)
+        dx, dy = kw.get("dir", (1.0, 0.55))
+        n = math.hypot(dx, dy)
+        tip = (x + f * dx / n * 96 * s, y + dy / n * 96 * s)
+        line(d, c, [(x - f * dx / n * 26 * s, y - dy / n * 26 * s), tip], w=6 * s, fill=OUT)
+        line(d, c, [(x - f * dx / n * 26 * s, y - dy / n * 26 * s), (x + f * dx / n * 20 * s, y + dy / n * 20 * s)],
+             w=4 * s, fill=(60, 50, 44))
+        line(d, c, [(x + f * dx / n * 20 * s, y + dy / n * 20 * s), tip], w=3 * s, fill=(230, 200, 60))
+        circ(d, c, x + f * 4 * s, y + 6 * s, 7 * s, fill=(150, 150, 160), w=2 * s)  # reel
+        lt = kw.get("line_to")
+        if lt:
+            line(d, c, [tip, (lt[0], lt[1])], w=1.2, fill=(220, 220, 230), round_caps=False)
+    elif name == "lantern":
+        lantern(d, c, x + f * 4 * s, y + 34 * s, s=0.9 * s, t=t, on=kw.get("on", True))
     elif name == "keys":
         circ(d, c, x + f * 8 * s, y + 14 * s, 8 * s, fill=None, w=3 * s)
         for i in range(2):
@@ -281,3 +304,188 @@ def phone_post(d, c, x, y, title, lines, s=1.0, k=1.0):
             break
         fit_text(d, c, ln, x - w + 34 * s, top + i * rh + 6 * s, x + w - 34 * s, top + (i + 1) * rh - 6 * s,
                  color=(20, 20, 30), max_px=40 * s, align="left")
+
+
+def lantern(d, c, x, y, s=1.0, t=0.0, on=True):
+    """Camping lantern; (x, y) = bottom centre. Its bail handle goes up to the hand / hook."""
+    from .draw import glow
+    arc(d, c, x, y - 70 * s, 22 * s, 180, 360, w=3 * s)
+    rect(d, c, x - 20 * s, y - 70 * s, x + 20 * s, y - 60 * s, fill=(40, 60, 50), w=2.5 * s)
+    if on:
+        fl = 0.9 + 0.1 * math.sin(t * 13) * math.sin(t * 7)
+        glow(d, c, circle=(x, y - 38 * s, 70 * s), col=(255, 210, 130), alpha=0.35 * fl, blur=24 * s)
+    rrect(d, c, x - 16 * s, y - 60 * s, x + 16 * s, y - 14 * s, 6 * s,
+          fill=(255, 226, 150) if on else (70, 80, 90), w=2.5 * s)
+    if on:
+        ell(d, c, x, y - 36 * s, 5 * s, 10 * s, fill=(255, 250, 220), w=0)
+    for dx in (-12, 12):
+        line(d, c, [(x + dx * s, y - 60 * s), (x + dx * s, y - 14 * s)], w=2 * s, fill=(40, 60, 50))
+    rect(d, c, x - 20 * s, y - 14 * s, x + 20 * s, y, fill=(40, 60, 50), w=2.5 * s)
+
+
+# ------------------------------------------------------------------ mall props (ep005)
+def janitor_cart(d, c, x, y, s=1.0, keys=True, t=0.0):
+    """Yellow mop bucket + grey cart with a trash bag and a key ring hanging on the side. (x, y) = floor centre."""
+    rect(d, c, x - 70 * s, y - 150 * s, x + 50 * s, y - 40 * s, fill=(110, 116, 124), w=3 * s)
+    rect(d, c, x - 64 * s, y - 210 * s, x + 44 * s, y - 150 * s, fill=(30, 30, 34), w=3 * s)  # trash bag
+    poly(d, c, [(x - 40 * s, y - 210 * s), (x - 20 * s, y - 232 * s), (x, y - 210 * s)], (30, 30, 34), w=3 * s)
+    for wx in (-60, 40):
+        circ(d, c, x + wx * s, y - 14 * s, 14 * s, fill=(20, 20, 22), w=3 * s)
+    rect(d, c, x + 50 * s, y - 100 * s, x + 130 * s, y - 24 * s, fill=(240, 200, 40), w=3 * s)  # mop bucket
+    rect(d, c, x + 56 * s, y - 92 * s, x + 124 * s, y - 84 * s, fill=(110, 150, 170), w=0)
+    line(d, c, [(x + 120 * s, y - 100 * s), (x + 150 * s, y - 260 * s)], w=8 * s, fill=OUT)
+    line(d, c, [(x + 120 * s, y - 100 * s), (x + 150 * s, y - 260 * s)], w=4 * s, fill=(170, 130, 80))
+    if keys:
+        sw = math.sin(t * 2) * 2 * s
+        circ(d, c, x - 76 * s + sw, y - 116 * s, 9 * s, fill=None, w=3 * s)
+        for i in range(3):
+            rect(d, c, x - 80 * s + i * 5 * s + sw, y - 108 * s, x - 77 * s + i * 5 * s + sw, y - 84 * s,
+                 fill=(220, 190, 80), w=1.5 * s)
+
+
+def wet_floor(d, c, x, y, s=1.0):
+    poly(d, c, [(x - 36 * s, y), (x - 10 * s, y - 120 * s), (x + 10 * s, y - 120 * s), (x + 36 * s, y)], (250, 210, 40), w=3 * s)
+    poly(d, c, [(x - 10 * s, y - 92 * s), (x + 10 * s, y - 92 * s), (x, y - 108 * s)], OUT, w=0)
+    fit_text(d, c, "CAUTION WET FLOOR", x - 22 * s, y - 80 * s, x + 22 * s, y - 20 * s, color=OUT, max_px=14 * s)
+
+
+def photo(d, c, x0, y0, x1, y1, kind="kid", t=0.0, stamp=None, style=0, eye=0.0, smile=0.0):
+    """One photo-booth picture, clipped to its frame. kind: 'kid' (a crying child on Santa's lap),
+    'watch' (Santa alone, his head turned to Nico mopping far behind), 'nico' (Nico on its lap)."""
+    from PIL import Image, ImageDraw
+    from .draw import Cam
+    import engine.characters as ch
+    img = d._image
+    layer = img.copy()
+    ld = ImageDraw.Draw(layer)
+    w, h = x1 - x0, y1 - y0
+    # booth backdrop: red curtain with gold stars
+    rect(ld, c, x0, y0, x1, y1, fill=(120, 26, 36), w=0)
+    for i in range(9):
+        line(ld, c, [(x0 + w * (i + 0.5) / 9, y0), (x0 + w * (i + 0.5) / 9 + 4, y1)], w=3, fill=(100, 20, 30))
+    for i in range(7):
+        sx, sy = x0 + w * ((i * 0.37) % 1), y0 + h * ((i * 0.53 + 0.1) % 0.6)
+        circ(ld, c, sx, sy, 3, fill=(230, 190, 80), w=0)
+    sc = h / 560.0
+    cx = x0 + w * 0.5
+    if kind == "watch":
+        # the empty mall far behind: dark floor, a tiny Nico mopping
+        rect(ld, c, x0 + w * 0.62, y0 + h * 0.2, x1, y1, fill=(36, 40, 52), w=0)
+        rect(ld, c, x0 + w * 0.62, y0 + h * 0.75, x1, y1, fill=(70, 72, 80), w=0)
+        ch.nico(ld, c, x0 + w * 0.82, y0 + h * 0.93, t, s=sc * 0.62, pose="mop", hold="mop", face=-1)
+        ch.santa(ld, c, x0 + w * 0.36, y1 + 110 * sc, t, s=sc * 1.25, look=1.0, eyes="glint")
+    elif kind == "nico":
+        ch.santa(ld, c, cx - 30 * sc, y1 + 200 * sc, t, s=sc * 1.35, tall=0.4, eyes="void", smile=smile, look=eye)
+        ch.nico(ld, c, cx + 40 * sc, y1 + 40 * sc, t, s=sc * 0.85, eyes="scared", mouth="wobble", face=0, pose="scared",
+                sweat=True)
+        for j in range(4):  # its long white fingers resting on Nico's shoulder
+            fx_ = cx + (0 + j * 14) * sc
+            pts = [(fx_ - 10 * sc, y1 - 190 * sc), (fx_ + 2 * sc, y1 - 160 * sc), (fx_ + 6 * sc, y1 - 128 * sc)]
+            line(ld, c, pts, w=12 * sc, fill=OUT)
+            line(ld, c, pts, w=8 * sc, fill=(244, 242, 236))
+    else:
+        ch.santa(ld, c, cx, y1 + 200 * sc, t, s=sc * 1.35, eyes="glint", look=eye)
+        ch.kid(ld, c, cx + 50 * sc, y1 - 30 * sc, t, s=sc * 1.25, style=style, cry=True)
+    if stamp:
+        fit_text(ld, c, stamp, x0 + w * 0.04, y0 + h * 0.02, x0 + w * 0.42, y0 + h * 0.14, color=(255, 150, 40),
+                 max_px=h * 0.09)
+    mask = Image.new("L", img.size, 0)
+    a, b = c.p(x0, y0), c.p(x1, y1)
+    ImageDraw.Draw(mask).rectangle([a[0], a[1], b[0], b[1]], fill=255)
+    img.paste(layer, (0, 0), mask)
+    rect(d, c, x0, y0, x1, y1, fill=None, w=3)
+
+
+def photo_strip(d, c, x, y, frames, s=1.0, t=0.0, k=1.0):
+    """A photo-booth strip hanging down from (x, y): white paper with one picture per frame.
+    frames: list of dicts {kind, stamp, style, eye, smile}. k 0..1: how much has printed out."""
+    fw, fh, gap = 200 * s, 190 * s, 16 * s
+    total = gap + len(frames) * (fh + gap) + 30 * s
+    shown = total * k
+    if shown <= 2:
+        return
+    from PIL import Image, ImageDraw
+    img = d._image
+    layer = img.copy()
+    ld = ImageDraw.Draw(layer)
+    top = y - (total - shown)
+    rect(ld, c, x - fw / 2 - gap, top, x + fw / 2 + gap, top + total, fill=(246, 244, 236), w=3)
+    for i, fr in enumerate(frames):
+        fy = top + gap + i * (fh + gap)
+        photo(ld, c, x - fw / 2, fy, x + fw / 2, fy + fh, kind=fr.get("kind", "kid"), t=t, stamp=fr.get("stamp"),
+              style=fr.get("style", i), eye=fr.get("eye", 0.0), smile=fr.get("smile", 0.0))
+    fit_text(ld, c, "NORTHGATE MALL", x - fw / 2, top + total - 26 * s, x + fw / 2, top + total - 6 * s,
+             color=(150, 40, 40), max_px=14 * s)
+    mask = Image.new("L", img.size, 0)
+    a, b = c.p(-400, y), c.p(1120, 2000)
+    ImageDraw.Draw(mask).rectangle([a[0], a[1], b[0], b[1]], fill=255)
+    img.paste(layer, (0, 0), mask)
+
+
+# ------------------------------------------------------------------ text messages (phone held up to the camera)
+def texts(d, c, x, y, name, msgs, s=1.0, t=0.0, typing=False, sub="", k=1.0):
+    """Big phone with a chat: msgs = list of (text, side) with side 'in' (grey, left) or 'out' (blue, right)."""
+    w, h = 270 * s, 340 * s
+    rrect(d, c, x - w, y - h, x + w, y + h, 40 * s, fill=(16, 16, 20), w=5)
+    rect(d, c, x - w + 18 * s, y - h + 50 * s, x + w - 18 * s, y + h - 40 * s, fill=(244, 244, 248), w=0)
+    rect(d, c, x - w + 18 * s, y - h + 50 * s, x + w - 18 * s, y - h + 150 * s, fill=(232, 232, 238), w=0)
+    circ(d, c, x, y - h + 88 * s, 26 * s, fill=(150, 156, 170), w=0)
+    fit_text(d, c, name[:1].upper(), x - 20 * s, y - h + 66 * s, x + 20 * s, y - h + 110 * s, color=(255, 255, 255),
+             max_px=30 * s)
+    fit_text(d, c, name, x - w + 40 * s, y - h + 116 * s, x + w - 40 * s, y - h + 146 * s, color=(30, 30, 40),
+             max_px=24 * s)
+    if sub:
+        fit_text(d, c, sub, x - w + 40 * s, y - h + 22 * s, x + w - 40 * s, y - h + 46 * s, color=(200, 200, 210),
+                 max_px=18 * s, bold=False)
+    yy = y - h + 176 * s
+    for i, (txt, side) in enumerate(msgs):
+        n = len(txt)
+        lines = max(1, int(n / 16) + 1)
+        bh = (34 + lines * 44) * s
+        bw = min(w * 2 - 80 * s, (90 + min(n, 16) * 24) * s)
+        if side == "out":
+            bx0, bx1, col, tc = x + w - 34 * s - bw, x + w - 34 * s, (40, 130, 250), (255, 255, 255)
+        else:
+            bx0, bx1, col, tc = x - w + 34 * s, x - w + 34 * s + bw, (222, 222, 228), (20, 20, 26)
+        pop = 1.0 if i < len(msgs) - 1 else k
+        if pop <= 0:
+            break
+        yo = (1 - pop) * 16 * s
+        rrect(d, c, bx0, yy + yo, bx1, yy + bh + yo, 24 * s, fill=col, w=0)
+        fit_text(d, c, txt, bx0 + 20 * s, yy + 12 * s + yo, bx1 - 20 * s, yy + bh - 12 * s + yo, color=tc,
+                 max_px=38 * s, align="left", bold=False)
+        yy += bh + 18 * s
+    if typing:
+        rrect(d, c, x - w + 34 * s, yy, x - w + 150 * s, yy + 60 * s, 24 * s, fill=(222, 222, 228), w=0)
+        for j in range(3):
+            up = math.sin(t * 8 - j) * 4 * s
+            circ(d, c, x - w + 64 * s + j * 28 * s, yy + 30 * s - max(0, up), 7 * s, fill=(140, 140, 150), w=0)
+
+
+def cracks(d, c, impacts, p, seed=3):
+    """Cracked glass over the whole frame. impacts: [[x, y, at], ...]; each one spreads quickly after p >= at."""
+    rnd = random.Random(seed)
+    for i, (ix, iy, at) in enumerate(impacts):
+        if p < at:
+            continue
+        g = min(1.0, (p - at) / 0.05)
+        n = 9
+        for j in range(n):
+            a = 2 * math.pi * j / n + rnd.random() * 0.5
+            ln = (160 + rnd.random() * 300) * g
+            pts = [(ix, iy)]
+            px_, py_ = ix, iy
+            segs = 5
+            for q in range(segs):
+                a += (rnd.random() - 0.5) * 0.6
+                px_ += math.cos(a) * ln / segs
+                py_ += math.sin(a) * ln / segs
+                pts.append((px_, py_))
+            line(d, c, pts, w=4, fill=(20, 22, 30))
+            line(d, c, pts, w=1.6, fill=(235, 245, 255))
+        for r in (26, 60):  # rings around the impact
+            rr = r * g
+            pts = [(ix + math.cos(a) * rr * (0.85 + 0.3 * rnd.random()), iy + math.sin(a) * rr * (0.85 + 0.3 * rnd.random()))
+                   for a in [2 * math.pi * q / 10 for q in range(11)]]
+            line(d, c, pts, w=1.6, fill=(235, 245, 255))
+        circ(d, c, ix, iy, 8 * g, fill=(235, 245, 255), w=0)

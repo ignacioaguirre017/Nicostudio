@@ -1,0 +1,1206 @@
+{
+ "id": "ep006",
+ "title": "Lake Marrow",
+ "for_date": "2026-12-10",
+ "videos": {
+  "full": {
+   "title": "Something knocked under the ice... and he knocked back",
+   "description": "Grandpa had one rule: never knock back. 🧊 Follow for more. #horrorstory #scary #animation #creepy",
+   "shots": [
+    {
+     "set": "lake_under",
+     "line": "Lake Marrow freezes so clear, you can see *what's under the ice.*",
+     "lead": 0.15,
+     "light": 0.65,
+     "set_kw": {
+      "others": 0.6,
+      "rise": 0.6
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 540,
+       "s": 0.55,
+       "pose": "hold",
+       "hold": "rod",
+       "prop_kw": {
+        "dir": [
+         0.5,
+         0.9
+        ],
+        "line_to": [
+         430,
+         540
+        ]
+       },
+       "eyes": "sleepy"
+      },
+      {
+       "who": "drowned",
+       "mode": "under",
+       "x": 330,
+       "y": [
+        800,
+        604
+       ],
+       "s": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.1,
+       1.25
+      ],
+      "cx": [
+       330,
+       360
+      ],
+      "cy": [
+       780,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "water",
+       0.3,
+       {
+        "d": 3.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "Nico went ice fishing there alone. His grandpa gave him *one rule.*",
+     "light": 0.6,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "rod",
+       "prop_kw": {
+        "line_to": [
+         470,
+         1090
+        ]
+       },
+       "eyes": "normal"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": 380,
+      "cy": [
+       800,
+       870
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "ice_crack",
+       2.4,
+       {
+        "gain": 0.18
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "*If something knocks under the ice, never knock back.*",
+     "light": 0.35,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "rod",
+       "prop_kw": {
+        "line_to": [
+         470,
+         1090
+        ]
+       },
+       "eyes": "normal"
+      }
+     ],
+     "cam": {
+      "zoom": 1.15,
+      "cx": 380,
+      "cy": 870
+     },
+     "overlay": [
+      {
+       "type": "note",
+       "x": 360,
+       "y": 700,
+       "s": 1.6,
+       "text": "If something knocks under the ice, NEVER knock back. - Grandpa"
+      }
+     ],
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "At 11:40 p.m., right under his boots: *knock. Knock. Knock.*",
+     "light": 0.6,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ],
+      "knock_x": 340,
+      "knock": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.58,
+        0.95
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "rod",
+       "prop_kw": {
+        "line_to": [
+         470,
+         1090
+        ]
+       },
+       "eyes": "sleepy"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.58,
+       "actor": 0,
+       "set": {
+        "eyes": "wide",
+        "mouth": "o"
+       }
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.15,
+        1.9
+       ],
+       "t": [
+        0.56,
+        0.64
+       ]
+      },
+      "cx": {
+       "ab": [
+        380,
+        360
+       ],
+       "t": [
+        0.56,
+        0.64
+       ]
+      },
+      "cy": {
+       "ab": [
+        870,
+        1060
+       ],
+       "t": [
+        0.56,
+        0.64
+       ]
+      },
+      "hits": [
+       0.58,
+       0.72,
+       0.86
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 2.4,
+        "gain": 0.25
+       }
+      ],
+      [
+       "ice_knock",
+       2.5,
+       {
+        "n": 3,
+        "gap": 0.6,
+        "gain": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "Fish don't knock. Nico stared at the ice... then *tapped back.* Three times.",
+     "light": 0.6,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "rod",
+       "prop_kw": {
+        "line_to": [
+         470,
+         1090
+        ]
+       },
+       "eyes": "wide"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.62,
+       "actor": 0,
+       "set": {
+        "pose": "tap",
+        "prop_kw": {
+         "dir": [
+          0.2,
+          1.0
+         ]
+        },
+        "eyes": "normal",
+        "look": 0.3
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.5,
+       1.7
+      ],
+      "cx": 360,
+      "cy": [
+       980,
+       1000
+      ],
+      "hits": [
+       0.68,
+       0.76,
+       0.84
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 3,
+        "bpm": 80,
+        "gain": 0.45
+       }
+      ],
+      [
+       "knock",
+       3.6,
+       {
+        "n": 3,
+        "gap": 0.42,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake_under",
+     "line": "For a moment, nothing. Then, from every direction, *things started rising.*",
+     "light": 0.6,
+     "lead": 0.9,
+     "set_kw": {
+      "others": 1.0,
+      "rise": [
+       0.0,
+       1.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 540,
+       "s": 0.55,
+       "pose": "tap",
+       "hold": "rod",
+       "prop_kw": {
+        "dir": [
+         0.2,
+         1.0
+        ]
+       },
+       "eyes": "wide"
+      },
+      {
+       "who": "drowned",
+       "mode": "under",
+       "x": 300,
+       "y": [
+        1100,
+        640
+       ],
+       "s": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.35,
+       1.0
+      ],
+      "cx": 360,
+      "cy": [
+       760,
+       680
+      ]
+     },
+     "sfx": [
+      [
+       "water",
+       1.2,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "riser",
+       2.0,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ice_down",
+     "line": "He shone his lantern down. A *hand* was pressed flat under the ice.",
+     "light": 0.75,
+     "set_kw": {
+      "hand": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.45,
+        0.7
+       ]
+      },
+      "hand_x": 250,
+      "hand_y": 700
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": 330,
+      "cy": [
+       760,
+       720
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "gasp",
+       2.4,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ice_down",
+     "line": "Then a face. Eyes wide open. *Smiling up at him.*",
+     "light": 0.75,
+     "set_kw": {
+      "hand": 1.0,
+      "hand_x": 250,
+      "hand_y": 700,
+      "face": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.05,
+        0.4
+       ]
+      },
+      "face_x": 450,
+      "face_y": 560,
+      "face_s": 2.2
+     },
+     "cam": {
+      "zoom": [
+       1.1,
+       1.7
+      ],
+      "cx": [
+       340,
+       440
+      ],
+      "cy": [
+       720,
+       580
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 4,
+        "bpm": 110,
+        "gain": 0.55
+       }
+      ],
+      [
+       "riser",
+       1.2,
+       {
+        "d": 2.4,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "His phone buzzed. Grandpa. *You knocked back, didn't you?*",
+     "light": 0.35,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "scared"
+      }
+     ],
+     "cam": {
+      "zoom": 1.15,
+      "cx": 380,
+      "cy": 870
+     },
+     "overlay": [
+      {
+       "type": "texts",
+       "name": "Grandpa",
+       "sub": "11:42 PM",
+       "y": 860,
+       "s": 0.95,
+       "msgs": [
+        [
+         "you knocked back. didn't you",
+         "in",
+         0.25
+        ]
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "buzz",
+       0.0,
+       {
+        "n": 2,
+        "gain": 0.35
+       }
+      ],
+      [
+       "pop",
+       1.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "*Knocking is how they ask to come in. Knocking back means yes.*",
+     "light": 0.35,
+     "set_kw": {
+      "breath": [
+       354,
+       896,
+       1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1130,
+       "face": 1,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "scared"
+      }
+     ],
+     "cam": {
+      "zoom": 1.15,
+      "cx": 380,
+      "cy": 870
+     },
+     "overlay": [
+      {
+       "type": "texts",
+       "name": "Grandpa",
+       "sub": "11:42 PM",
+       "y": 860,
+       "s": 0.95,
+       "msgs": [
+        [
+         "you knocked back. didn't you",
+         "in",
+         0.0
+        ],
+        [
+         "knocking is how they ask to come in",
+         "in",
+         0.05
+        ],
+        [
+         "knocking back means yes",
+         "in",
+         0.5
+        ]
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "pop",
+       0.2,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.2,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       3.8,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake_under",
+     "line": "Nico ran for the shore. Under the ice, *it kept up with him.*",
+     "light": 0.6,
+     "set_kw": {
+      "others": 0.6,
+      "rise": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": [
+        470,
+        150
+       ],
+       "y": 540,
+       "s": 0.55,
+       "face": -1,
+       "walk": 1.4,
+       "eyes": "scared",
+       "pose": "scared"
+      },
+      {
+       "who": "drowned",
+       "mode": "under",
+       "x": [
+        500,
+        170
+       ],
+       "y": 604,
+       "s": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": 1.2,
+      "cx": [
+       450,
+       200
+      ],
+      "cy": 700,
+      "shake": 1.5
+     },
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 14,
+        "gap": 0.3,
+        "gain": 0.5
+       }
+      ],
+      [
+       "ice_crack",
+       1.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "ice_crack",
+       3.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "He made it to the snow. He looked back. The lake was *perfectly still.*",
+     "light": 0.55,
+     "set_kw": {
+      "view": "shore",
+      "footprints": true,
+      "breath": [
+       520,
+       939,
+       -1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 540,
+       "y": 1175,
+       "face": -1,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cx": 400,
+      "cy": [
+       760,
+       800
+      ]
+     },
+     "sfx": [
+      [
+       "breath",
+       0.0,
+       {
+        "d": 4.0,
+        "n": 5,
+        "fast": true,
+        "gain": 0.5
+       }
+      ],
+      [
+       "wind",
+       0.5,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "Only the fishing hole moved. *Something was coming up.*",
+     "light": 0.55,
+     "set_kw": {
+      "view": "shore",
+      "footprints": true,
+      "ripple": [
+       0.0,
+       1.0
+      ],
+      "breath": [
+       520,
+       939,
+       -1
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 540,
+       "y": 1175,
+       "face": -1,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       2.6
+      ],
+      "cx": [
+       420,
+       310
+      ],
+      "cy": [
+       880,
+       850
+      ]
+     },
+     "sfx": [
+      [
+       "water",
+       1.0,
+       {
+        "d": 2.6,
+        "gain": 0.5
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 2.8,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "The hole was only eight inches wide. *It came out anyway.*",
+     "light": 0.6,
+     "set_kw": {
+      "ripple": 1.0,
+      "hole_front": true
+     },
+     "actors": [
+      {
+       "who": "drowned",
+       "mode": "emerge",
+       "x": 470,
+       "y": 1090,
+       "s": 1.0,
+       "hole_r": 40,
+       "k": {
+        "ab": [
+         0.0,
+         0.95
+        ],
+        "t": [
+         0.2,
+         0.92
+        ]
+       },
+       "smile": 1.0
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       1.35
+      ],
+      "cx": 470,
+      "cy": [
+       1010,
+       860
+      ]
+     },
+     "sfx": [
+      [
+       "water",
+       0.0,
+       {
+        "d": 2.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "creak",
+       0.9,
+       {
+        "d": 2.6,
+        "f0": 55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "sting",
+       2.6,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "It stood up. Then its head *tipped all the way over.*",
+     "light": 0.55,
+     "set_kw": {
+      "view": "shore",
+      "footprints": true,
+      "ripple": 0.4,
+      "hole_front": false
+     },
+     "actors": [
+      {
+       "who": "drowned",
+       "mode": "stand",
+       "x": 284,
+       "y": 892,
+       "s": 0.42,
+       "tilt": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.8
+        ]
+       }
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 560,
+       "y": 1180,
+       "face": -1,
+       "eyes": "scared",
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       2.5
+      ],
+      "cx": [
+       330,
+       290
+      ],
+      "cy": [
+       820,
+       770
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       1.4,
+       {
+        "d": 1.4,
+        "f0": 70,
+        "gain": 0.45
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 5,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lake",
+     "line": "It dropped onto all fours and *ran at him.*",
+     "light": 0.55,
+     "set_kw": {
+      "view": "shore",
+      "footprints": true
+     },
+     "actors": [
+      {
+       "who": "drowned",
+       "mode": "crawl",
+       "face": 1,
+       "x": [
+        300,
+        330
+       ],
+       "y": [
+        893,
+        1190
+       ],
+       "s": [
+        0.38,
+        1.05
+       ]
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 590,
+       "y": 1185,
+       "face": -1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": [
+       380,
+       470
+      ],
+      "cy": [
+       800,
+       930
+      ],
+      "shake": 2.5
+     },
+     "sfx": [
+      [
+       "run",
+       0.2,
+       {
+        "n": 12,
+        "gap": 0.16,
+        "gain": 0.6
+       }
+      ],
+      [
+       "ice_crack",
+       0.4,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       2.4,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ice_down",
+     "line": "Now it's knocking on *your* screen.",
+     "light": 0.8,
+     "min": 5.2,
+     "pad": 1.0,
+     "lead": 0.2,
+     "set_kw": {
+      "boots": false,
+      "face": 1.0,
+      "face_x": 360,
+      "face_y": 600,
+      "face_s": [
+       2.8,
+       3.5
+      ],
+      "hand": 1.0,
+      "hand_x": 150,
+      "hand_y": 800,
+      "hand_s": 1.1,
+      "hand2": 1.0,
+      "hand2_x": 590,
+      "hand2_y": 760,
+      "light_x": 360,
+      "light_y": 640
+     },
+     "overlay": [
+      {
+       "type": "crack",
+       "impacts": [
+        [
+         160,
+         620,
+         0.5
+        ],
+        [
+         580,
+         580,
+         0.64
+        ],
+        [
+         370,
+         470,
+         0.78
+        ]
+       ]
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.12
+      ],
+      "cx": 360,
+      "cy": 640,
+      "hits": [
+       0.5,
+       0.64,
+       0.78
+      ]
+     },
+     "sfx": [
+      [
+       "ice_knock",
+       2.6,
+       {
+        "n": 3,
+        "gap": 0.728,
+        "gain": 1.0
+       }
+      ],
+      [
+       "glass",
+       2.6,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "glass",
+       3.33,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "glass",
+       4.06,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       4.06,
+       {
+        "gain": 1.0
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "version": 1
+}
