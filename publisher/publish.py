@@ -91,6 +91,13 @@ def next_slot(two_part=False, now=None):
     raise RuntimeError("No free slot in the next 60 days")
 
 
+def ending_time(st, due):
+    """When the ending goes out: fixed in the state when Part 1 was approved, else Part 1 + delay."""
+    if st.get("ending_at"):
+        return dt.datetime.strptime(st["ending_at"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
+    return due + dt.timedelta(hours=CONFIG["ending_delay_hours"])
+
+
 def video_meta(ep, story, name):
     """Title/description: meta/<ep>.json if present (editable without re-rendering), else the story."""
     p = os.path.join(ROOT, "meta", f"{ep}.json")
@@ -135,7 +142,9 @@ def cmd_approve(ep):
         .astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%A %I:%M %p")
     if "part1" in story["videos"]:  # two-part story with an A/B vote
         posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due)
-        st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts})
+        end_at = (dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z") + dt.timedelta(hours=CONFIG["ending_delay_hours"])) \
+            .strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts}, ending_at=end_at)
         save_state(ep, st)
         log(f"📅 {ep} Part 1 scheduled for {local}. Reply /ending A or /ending B before the ending goes out "
             f"{CONFIG['ending_delay_hours']} h later.")
@@ -178,7 +187,7 @@ def cmd_vote():
         if not st.get("part1") or st.get("ending"):
             continue
         due = dt.datetime.strptime(st["part1"]["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
-        if now < due + dt.timedelta(hours=CONFIG["ending_delay_hours"]):
+        if now < ending_time(st, due):
             continue
         forced = st.get("forced_ending")
         votes = None
@@ -237,7 +246,7 @@ def cmd_ending(ep, letter):
     # Schedule the chosen ending in Buffer right away, at the exact ending time.
     now = dt.datetime.now(dt.timezone.utc)
     due = dt.datetime.strptime(st["part1"]["due"], "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc)
-    at = due + dt.timedelta(hours=CONFIG["ending_delay_hours"])
+    at = ending_time(st, due)
     due_at = at.strftime("%Y-%m-%dT%H:%M:%S.000Z") if at > now + dt.timedelta(minutes=5) else None
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
     name = "end" + letter
