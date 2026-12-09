@@ -67,7 +67,7 @@ def _resample(x, sr):
 # and a bit more energy -> sentence-by-sentence generation, lower temperature, best of up to 3 takes,
 # and a leveler that keeps the end of every sentence as loud as the start.
 NARRATOR = {"ref": os.path.join(os.path.dirname(__file__), "voices", "narrator_ref.wav"),
-            "exaggeration": 0.42, "cfg_weight": 0.5, "temperature": 0.6, "tempo": 1.08, "takes": 3}
+            "exaggeration": 0.42, "cfg_weight": 0.5, "temperature": 0.6, "tempo": 1.0, "takes": 3}
 
 
 def _tempo(x, factor):
@@ -156,7 +156,7 @@ def _narrator(text):
                 break
         x = _trim(best, 0.02)
         x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.12  # same loudness for every sentence
-        pieces += [_level(x), np.zeros(int(0.16 * SR))]
+        pieces += [_level(x), np.zeros(int(0.26 * SR))]
     out = np.concatenate(pieces[:-1]) if pieces else np.zeros(1)
     return _tempo(out, NARRATOR["tempo"])
 
