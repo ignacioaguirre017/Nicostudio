@@ -944,15 +944,21 @@ def car_side(d, c, t=0.0, ufo=0.0, ufo_n=3, glow_k=0.0, dash=1.0, clock="1:12", 
     """Close-up of the driver's side: Nico sits at x=320, y=960 (pose 'drive') and is seen through the window.
     The car body is the front layer, so he is always clipped by the door and the pillars."""
     _sky(d, c, t, y1=1180, seed=21, moon=(640, 150))
-    _row(d, c, t, 420, 190, 0.6, 36, (28, 42, 28), 0, seed=8)
+    # One single corn row on the far side of the car. It is shorter than the car, so above the roof
+    # there is only sky, and the window shows exactly the same stalks (same field, same height).
+    _row(d, c, t, 652, 96, 0.6, 36, (28, 42, 28), 0, seed=8)
     rect(d, c, -400, 1180, W + 400, H + 400, fill=(34, 36, 42), w=0)
+    outside = d._image.copy()
     line(d, c, [(-400, 1220), (W + 400, 1220)], w=3, fill=(150, 150, 140), round_caps=False)
     # interior (only the window shows it)
     rect(d, c, -100, 440, 760, 840, fill=(16, 18, 26), w=0)
     rect(d, c, -100, 440, 760, 500, fill=(30, 32, 40), w=0)  # roof liner
-    poly(d, c, [(230, 508), (590, 508), (590, 650), (170, 650)], (22, 30, 54), w=3)  # far window
-    for i in range(9):
-        _stalk(d, c, 190 + i * 48, 652, 70, 0.32, (18, 28, 20), 0)
+    far_win = [(230, 508), (590, 508), (590, 650), (170, 650)]
+    from PIL import Image, ImageDraw
+    m = Image.new("L", d._image.size, 0)
+    ImageDraw.Draw(m).polygon([c.p(*q) for q in far_win], fill=255)
+    d._image.paste(Image.blend(outside, Image.new("RGB", outside.size, (10, 14, 26)), 0.35), (0, 0), m)  # tinted glass
+    line(d, c, far_win + [far_win[0]], w=3, fill=OUT)
     if ufo > 0:
         _ufo(d, c, 470, 560, t, n_on=int(round(ufo_n)), k=ufo, s=0.38)
     rect(d, c, -100, 650, 760, 840, fill=(26, 28, 36), w=0)  # far door panel
