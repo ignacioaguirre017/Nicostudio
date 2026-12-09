@@ -1,0 +1,15 @@
+{
+  "id": "ep005",
+  "title": "Say Cheese",
+  "part1": {
+    "due": "2026-12-10T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b19bea8533368ab73571fac",
+      "tiktok": "6b19bea80fc1e806a478afcd"
+    }
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
