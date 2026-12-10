@@ -70,3 +70,15 @@ Every new story should use these, smoothly and with purpose (example: `tests/ep0
   "seconds": 10, "cta": "COMMENT A OR B", "cta_from": 0.84}` + sfx `timestop` and `tick`.
 - **Narrator rhythm**: `"pace"` per shot time-stretches the narration without changing the pitch
   (about 0.88-0.95 for slow dread and reveals, 1.1-1.2 for chases and panic). The voice must follow the picture.
+
+## House toolkit (ep007, Dec 10, 2026)
+
+- `engine/proj.py`: tiny 3D camera for rooms. A room drawn from two cameras keeps the same layout and scale.
+  Sets `living` (views `front` / `cam`, 3 layers: room, couch, armrests + coffee table), `emma_room`
+  (`room` / `cam` / `crack`), `hall` (`out` / `in` / `top` = ceiling camera; `cam_z` dollies), `entry`
+  (flat side view of the front door), `monitor_pov` (baby monitor in Nico's hands) and `tv_room`.
+- Shot `"nightvision": {"fisheye": 0.14, "hud": {"label": "CAM 1", "time": "11:52:01 PM"}, "glitch": [p]}`.
+- Shot `"inset"`: screen inside the screen (`rect`, `shot`, `crop`, `hud`, `from`, `until`, `off_at`).
+- Characters `watcher` (stand / sit / crouch / head), `watcher_top`, `nico_top`, `nico_back`, `emma`
+  (neck stretch + bend). Nico poses `hold2`, `lead`, `lap`; `pose2` + `arm_k` blends two poses; `wave`.
+- `"cap_y"` moves the captions (0.12 above the monitor); `changes` also take `"front_actor"`.

@@ -1,0 +1,3494 @@
+{
+ "id": "ep007",
+ "title": "The Baby Monitor",
+ "for_date": "2026-12-11",
+ "version": 1,
+ "choice": {
+  "question": "What should Nico do?",
+  "A": "Turn the monitor off and act normal",
+  "B": "Keep watching it and get Emma out",
+  "default": "B"
+ },
+ "videos": {
+  "part1": {
+   "title": "The baby monitor showed someone standing over her bed... (Part 1)",
+   "description": "He was told to act normal. 👁️ A: turn the monitor off and act normal. B: keep watching it and get Emma out. Comment A or B 👇 #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "emma_room",
+     "line": "At 11:52 p.m., the baby monitor showed someone standing over Emma's bed.",
+     "lead": 0.15,
+     "pace": 0.95,
+     "light": 0.95,
+     "set_kw": {
+      "view": "cam",
+      "closet": 0.75,
+      "emma": "asleep"
+     },
+     "nightvision": {
+      "fisheye": 0.14,
+      "hud": {
+       "label": "CAM 1 · EMMA'S ROOM",
+       "time": "11:52:01 PM"
+      },
+      "glitch": [
+       0.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "watcher",
+       "x": 279,
+       "y": 646,
+       "s": 0.553,
+       "face": -1,
+       "stoop": 0.35,
+       "look": -0.6,
+       "glow_k": 0.8
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.5
+      ],
+      "cx": [
+       360,
+       270
+      ],
+      "cy": [
+       640,
+       430
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.5,
+        "gain": 0.3
+       }
+      ],
+      [
+       "hum",
+       0.3,
+       {
+        "d": 4.5,
+        "gain": 0.18
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "Nico was the babysitter. *Nobody else was in the house.*",
+     "trans": "whip",
+     "light": 0.4,
+     "set_kw": {
+      "view": "front",
+      "glowk": 1.0,
+      "glow_x": 262,
+      "glow_y": 600
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "hold2",
+       "hold": "monitor",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.3,
+       2.1
+      ],
+      "cx": [
+       300,
+       262
+      ],
+      "cy": [
+       660,
+       560
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 4,
+        "bpm": 96,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "Earlier, Mrs. Pratt had left him a note with *one strange rule.*",
+     "trans": "fade",
+     "light": 0.85,
+     "set_kw": {
+      "view": "front",
+      "lamp": 1.0,
+      "clock": "8:41"
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "normal",
+       "look": 0.3
+      }
+     ],
+     "overlay": [
+      {
+       "type": "note",
+       "x": 470,
+       "y": 960,
+       "s": 0.9,
+       "from": 0.35,
+       "text": "One rule! - Mrs. P"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.15,
+       1.3
+      ],
+      "cx": [
+       330,
+       360
+      ],
+      "cy": [
+       720,
+       760
+      ]
+     },
+     "sfx": [
+      [
+       "slide",
+       1.2,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "*If you see someone on the monitor, act normal. Never let him know you can see him.*",
+     "pace": 0.92,
+     "light": 0.55,
+     "set_kw": {
+      "view": "front",
+      "lamp": 1.0,
+      "clock": "8:41"
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "normal"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "note",
+       "x": 360,
+       "y": 690,
+       "s": 1.75,
+       "text": "Keep the monitor ON all night. If you see someone on it, ACT NORMAL. NEVER let him know you can see him."
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.3,
+       1.4
+      ],
+      "cx": 330,
+      "cy": 640
+     },
+     "sfx": [
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "The Pratts had cameras in every room. Nico thought the note was *a prank.*",
+     "light": 0.95,
+     "set_kw": {
+      "view": "cam",
+      "lamp": 1.0
+     },
+     "nightvision": {
+      "fisheye": 0.14,
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "9:14:22 PM"
+      },
+      "glitch": [
+       0.0
+      ]
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 302,
+       "y": 684,
+       "s": 0.573,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "normal",
+       "mouth": "smile"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": [
+       360,
+       320
+      ],
+      "cy": [
+       640,
+       620
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.3,
+        "gain": 0.25
+       }
+      ],
+      [
+       "click",
+       0.05,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Until 11:52, when Emma's closet door *slowly opened.*",
+     "pace": 0.9,
+     "light": 1.0,
+     "trans": "blink",
+     "set_kw": {
+      "bg": "living",
+      "level": [
+       0.0,
+       0.5
+      ]
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "emma_room",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "closet": {
+         "ab": [
+          0.0,
+          0.75
+         ],
+         "t": [
+          0.15,
+          0.9
+         ]
+        },
+        "emma": "asleep",
+        "emma_sit": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 441,
+         "y": 631,
+         "s": 0.526,
+         "face": -1,
+         "stoop": 0.6,
+         "dim": 0.85,
+         "glow_k": [
+          0.0,
+          0.9
+         ],
+         "look": 0.2
+        }
+       ]
+      },
+      "hud": {
+       "label": "CAM 1 · EMMA'S ROOM",
+       "time": "11:52:01 PM"
+      },
+      "crop": [
+       100,
+       320,
+       720,
+       922
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.22
+      ],
+      "cx": 360,
+      "cy": [
+       600,
+       520
+      ],
+      "sway": 0.5
+     },
+     "sfx": [
+      [
+       "creak",
+       0.9,
+       {
+        "d": 2.4,
+        "f0": 70,
+        "gain": 0.4
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 4,
+        "bpm": 84,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Something tall ducked out, *walked to her bed,* and stood there.",
+     "pace": 0.95,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.35
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "emma_room",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "closet": 0.75,
+        "emma": "asleep",
+        "emma_sit": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": {
+          "ab": [
+           441,
+           279
+          ],
+          "t": [
+           0.05,
+           0.72
+          ]
+         },
+         "y": {
+          "ab": [
+           631,
+           646
+          ],
+          "t": [
+           0.05,
+           0.72
+          ]
+         },
+         "s": {
+          "ab": [
+           0.526,
+           0.553
+          ],
+          "t": [
+           0.05,
+           0.72
+          ]
+         },
+         "face": -1,
+         "walk": {
+          "ab": [
+           1.0,
+           0.0
+          ],
+          "t": [
+           0.62,
+           0.78
+          ]
+         },
+         "stoop": {
+          "ab": [
+           0.6,
+           0.35
+          ],
+          "t": [
+           0.05,
+           0.4
+          ]
+         },
+         "dim": {
+          "ab": [
+           0.85,
+           0.0
+          ],
+          "t": [
+           0.0,
+           0.3
+          ]
+         },
+         "glow_k": 0.9,
+         "look": {
+          "ab": [
+           0.2,
+           -0.6
+          ],
+          "t": [
+           0.6,
+           0.85
+          ]
+         }
+        }
+       ]
+      },
+      "hud": {
+       "label": "CAM 1 · EMMA'S ROOM",
+       "time": "11:52:01 PM",
+       "t0": 4.0
+      },
+      "crop": [
+       0,
+       300,
+       720,
+       999
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.22,
+       1.38
+      ],
+      "cx": 360,
+      "cy": 520,
+      "sway": 0.5
+     },
+     "sfx": [
+      [
+       "footsteps",
+       0.6,
+       {
+        "n": 5,
+        "gap": 0.5,
+        "heavy": 0.3,
+        "gain": 0.12
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 2.6,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "hall",
+     "line": "But the house was silent. *Not one footstep.*",
+     "pace": 0.92,
+     "light": 0.5,
+     "trans": "fade",
+     "set_kw": {
+      "view": "out",
+      "cam_z": [
+       0.7,
+       3.7
+      ],
+      "yaw": {
+       "ab": [
+        0,
+        -14
+       ],
+       "t": [
+        0.55,
+        1.0
+       ]
+      }
+     },
+     "cam": {
+      "sway": 0.8
+     },
+     "sfx": [
+      [
+       "breath",
+       0.0,
+       {
+        "d": 4.0,
+        "n": 3,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "emma_room",
+     "line": "He peeked into her room. Closet shut. *Nobody there.*",
+     "pace": 0.92,
+     "light": 0.8,
+     "set_kw": {
+      "view": "crack",
+      "yaw": [
+       -30,
+       6
+      ],
+      "closet": 0.0,
+      "gap_w": 120
+     },
+     "cam": {
+      "zoom": 1.0,
+      "sway": 0.5
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 0.8,
+        "f0": 120,
+        "gain": 0.2
+       }
+      ],
+      [
+       "heartbeat",
+       1.6,
+       {
+        "n": 3,
+        "bpm": 90,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "monitor_pov",
+     "line": "He checked the monitor. It was right at the door. *Face to face with him.*",
+     "pace": 0.9,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "hall",
+      "level": 0.2
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "emma_room",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "closet": 0.75,
+        "emma": "asleep",
+        "emma_sit": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "mode": "head",
+         "x": 430,
+         "y": 700,
+         "s": 1.6,
+         "look": 0.0,
+         "look_up": -0.4,
+         "glow_k": 1.25
+        }
+       ]
+      },
+      "hud": {
+       "label": "CAM 1 · EMMA'S ROOM",
+       "time": "11:52:01 PM",
+       "t0": 31.0
+      },
+      "crop": [
+       0,
+       300,
+       720,
+       999
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.05,
+       1.5
+      ],
+      "cx": 360,
+      "cy": [
+       560,
+       520
+      ],
+      "sway": 0.6,
+      "hits": [
+       0.62
+      ]
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.8
+     },
+     "sfx": [
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 8,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "hall",
+     "line": "He backed away to the couch, *one slow step at a time.*",
+     "pace": 0.92,
+     "light": 0.95,
+     "set_kw": {
+      "view": "top",
+      "F": 560,
+      "tv": 0.6
+     },
+     "nightvision": {
+      "fisheye": 0.18,
+      "hud": {
+       "label": "CAM 3 · HALLWAY",
+       "time": "11:55:40 PM"
+      },
+      "glitch": [
+       0.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_top",
+       "x": 372,
+       "y": [
+        360,
+        820
+       ],
+       "s": 1.35,
+       "walk": 0.42,
+       "ang": 0
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.05,
+       1.0
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.3,
+        "gain": 0.2
+       }
+      ],
+      [
+       "creak",
+       1.4,
+       {
+        "d": 0.6,
+        "f0": 140,
+        "gain": 0.15
+       }
+      ]
+     ]
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Emma's room was empty now. *Then the screen switched by itself.*",
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0
+     },
+     "inset": [
+      {
+       "rect": [
+        148,
+        312,
+        572,
+        724
+       ],
+       "shot": {
+        "set": "emma_room",
+        "light": 0.95,
+        "set_kw": {
+         "view": "cam",
+         "closet": 0.75,
+         "emma": "asleep",
+         "emma_sit": 0.0
+        },
+        "nightvision": {
+         "fisheye": 0.12
+        },
+        "actors": []
+       },
+       "hud": {
+        "label": "CAM 1 · EMMA'S ROOM",
+        "time": "11:52:01 PM",
+        "t0": 58.0
+       },
+       "crop": [
+        0,
+        300,
+        720,
+        999
+       ],
+       "until": 0.72
+      },
+      {
+       "rect": [
+        148,
+        312,
+        572,
+        724
+       ],
+       "shot": {
+        "set": "living",
+        "light": 0.95,
+        "set_kw": {
+         "view": "cam",
+         "dent": 0.0,
+         "lamp": 0.0
+        },
+        "nightvision": {
+         "fisheye": 0.12,
+         "glitch": [
+          0.72
+         ]
+        },
+        "actors": [
+         {
+          "who": "watcher",
+          "x": 322,
+          "y": 640,
+          "s": 0.47,
+          "bow": 0.75,
+          "look": 0.0,
+          "look_up": -0.6,
+          "glow_k": 0.7,
+          "hl_x": 268,
+          "hl_y": 600,
+          "hr_x": 376,
+          "hr_y": 600
+         }
+        ],
+        "front_actors": [
+         {
+          "who": "nico",
+          "x": 302,
+          "y": 684,
+          "s": 0.573,
+          "face": 0,
+          "pose": "hold2",
+          "hold": "monitor",
+          "eyes": "scared"
+         }
+        ],
+        "cam": {
+         "zoom": 1.5,
+         "cx": 330,
+         "cy": 600
+        }
+       },
+       "hud": {
+        "label": "CAM 2 · LIVING ROOM",
+        "time": "11:58:12 PM"
+       },
+       "crop": [
+        0,
+        290,
+        720,
+        989
+       ],
+       "from": 0.72
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.2
+      ],
+      "cx": 360,
+      "cy": 520,
+      "sway": 0.4
+     },
+     "sfx": [
+      [
+       "static",
+       2.8,
+       {
+        "d": 0.4,
+        "gain": 0.45
+       }
+      ],
+      [
+       "click",
+       2.8,
+       {
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Camera 2. The living room. *And it, right behind him.*",
+     "pace": 0.9,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.1
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": 0.75,
+         "look": 0.0,
+         "look_up": -0.6,
+         "glow_k": 0.7,
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": [
+         1.5,
+         1.9
+        ],
+        "cx": [
+         330,
+         322
+        ],
+        "cy": [
+         600,
+         560
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 3.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.2,
+       1.55
+      ],
+      "cx": 360,
+      "cy": 520,
+      "sway": 0.4
+     },
+     "sfx": [
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "riser",
+       0.2,
+       {
+        "d": 2.0,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "living",
+     "line": "Cold breath touched his neck. *But behind him, there was nothing.*",
+     "pace": 0.92,
+     "light": 0.42,
+     "set_kw": {
+      "view": "front",
+      "glowk": 1.0,
+      "glow_x": 262,
+      "glow_y": 600
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "hold2",
+       "hold": "monitor",
+       "eyes": "scared",
+       "look": [
+        0.2,
+        -0.9
+       ],
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.5,
+       2.0
+      ],
+      "cx": [
+       270,
+       330
+      ],
+      "cy": [
+       560,
+       470
+      ]
+     },
+     "pulse": {
+      "bpm": 110,
+      "k": 0.7
+     },
+     "sfx": [
+      [
+       "breath",
+       0.6,
+       {
+        "d": 2.4,
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 8,
+        "bpm": 110,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "His phone buzzed. Mrs. Pratt. *Is he looking at the camera?*",
+     "light": 0.35,
+     "set_kw": {
+      "view": "front"
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "hold2",
+       "hold": "monitor",
+       "eyes": "scared",
+       "sweat": true
+      }
+     ],
+     "overlay": [
+      {
+       "type": "texts",
+       "name": "Mrs. Pratt",
+       "sub": "11:59 PM",
+       "y": 700,
+       "s": 0.95,
+       "msgs": [
+        [
+         "is he on the monitor",
+         "in",
+         0.12
+        ],
+        [
+         "is he looking at the camera??",
+         "in",
+         0.5
+        ]
+       ]
+      }
+     ],
+     "cam": {
+      "zoom": 1.6,
+      "cx": 280,
+      "cy": 560
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.0,
+       {
+        "n": 2,
+        "gain": 0.35
+       }
+      ],
+      [
+       "pop",
+       0.5,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Then its head slowly rose... *and it looked straight into the camera.*",
+     "pace": 0.9,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": {
+          "ab": [
+           0.75,
+           0.3
+          ],
+          "t": [
+           0.1,
+           0.75
+          ]
+         },
+         "look": 0.0,
+         "look_up": {
+          "ab": [
+           -0.6,
+           1.0
+          ],
+          "t": [
+           0.25,
+           0.8
+          ]
+         },
+         "glow_k": {
+          "ab": [
+           0.7,
+           1.4
+          ],
+          "t": [
+           0.6,
+           0.85
+          ]
+         },
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": [
+         1.5,
+         2.6
+        ],
+        "cx": [
+         330,
+         322
+        ],
+        "cy": [
+         600,
+         450
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 9.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.3,
+       1.75
+      ],
+      "cx": 360,
+      "cy": 518,
+      "hits": [
+       0.82
+      ]
+     },
+     "sfx": [
+      [
+       "riser",
+       0.5,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       3.6,
+       {
+        "gain": 0.9
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Time stops. What should Nico do? *A:* turn the monitor off and act normal. *B:* keep watching it and get Emma out. Comment A or B.",
+     "no_caption": true,
+     "freeze": {
+      "from": 0.0,
+      "ramp": 0.06
+     },
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": 0.3,
+         "look": 0.0,
+         "look_up": 1.0,
+         "glow_k": 1.4,
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": 2.6,
+        "cx": 322,
+        "cy": 450
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 14.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.75,
+       1.8
+      ],
+      "cx": 360,
+      "cy": 560
+     },
+     "overlay": [
+      {
+       "type": "choice_clock",
+       "a": "TURN IT OFF AND ACT NORMAL",
+       "b": "KEEP WATCHING, GET EMMA OUT",
+       "a_from": 0.3,
+       "b_from": 0.52,
+       "clock_from": 0.08,
+       "seconds": 10,
+       "cta": "COMMENT A OR B",
+       "cta_from": 0.84,
+       "a_y": 190,
+       "clock_y": 800,
+       "b_y": 1010
+      }
+     ],
+     "sfx": [
+      [
+       "timestop",
+       0.0,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "tick",
+       1.3,
+       {
+        "n": 10,
+        "gap": 1.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pad": 1.2,
+     "cap_y": 0.12
+    }
+   ]
+  },
+  "endA": {
+   "title": "He turned the baby monitor off... then the TV turned on (Part 2, Ending A)",
+   "description": "You chose A. 📺 Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "monitor_pov",
+     "line": "Last time, the baby monitor showed something behind Nico... *and it was looking into the camera.*",
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0
+     },
+     "lead": 0.15,
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": 0.3,
+         "look": 0.0,
+         "look_up": 1.0,
+         "glow_k": 1.4,
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": [
+         2.6,
+         1.6
+        ],
+        "cx": 322,
+        "cy": [
+         450,
+         540
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 14.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.75,
+       1.3
+      ],
+      "cx": 360,
+      "cy": 518
+     },
+     "overlay": [
+      {
+       "type": "title",
+       "text": "PART 2",
+       "y": 60,
+       "px": 50,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "monitor_pov",
+     "line": "Nico chose to turn it off. *Click.* The screen went black.",
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0,
+      "press": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.1,
+        0.45
+       ]
+      }
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": 0.3,
+         "look": 0.0,
+         "look_up": 1.0,
+         "glow_k": 1.4,
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": 1.5,
+        "cx": 322,
+        "cy": 520
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 20.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ],
+      "off_at": 0.5
+     },
+     "cam": {
+      "zoom": [
+       1.3,
+       1.15
+      ],
+      "cx": 360,
+      "cy": [
+       518,
+       600
+      ]
+     },
+     "sfx": [
+      [
+       "click",
+       1.7,
+       {
+        "gain": 0.7
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "living",
+     "line": "He sat perfectly still in the dark. *Don't look. Don't let it know.*",
+     "pace": 0.92,
+     "light": 0.3,
+     "set_kw": {
+      "view": "front"
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "look": 0.0,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.35
+      ],
+      "cx": [
+       360,
+       330
+      ],
+      "cy": [
+       700,
+       640
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 6,
+        "bpm": 100,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "Then the cushion next to him *slowly sank,* as if someone sat down.",
+     "pace": 0.92,
+     "light": 0.3,
+     "set_kw": {
+      "view": "front",
+      "dent": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.2,
+        0.7
+       ]
+      },
+      "cam_y": 1.75,
+      "cam_z": 1.6,
+      "pitch": 28,
+      "yaw": 8
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 138,
+       "y": 896,
+       "s": 1.541,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "look": 0.6,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": [
+       400,
+       420
+      ],
+      "cy": [
+       700,
+       720
+      ]
+     },
+     "sfx": [
+      [
+       "springs",
+       1.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "creak",
+       1.2,
+       {
+        "d": 1.6,
+        "f0": 60,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "He didn't move. He heard slow breathing, *right next to his ear.*",
+     "pace": 0.92,
+     "light": 0.3,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "look": 0.9,
+       "shiver": true,
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.0,
+       2.6
+      ],
+      "cx": [
+       300,
+       290
+      ],
+      "cy": [
+       560,
+       530
+      ]
+     },
+     "pulse": {
+      "bpm": 116,
+      "k": 0.7
+     },
+     "sfx": [
+      [
+       "breath",
+       0.4,
+       {
+        "d": 3.5,
+        "n": 3,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 7,
+        "bpm": 116,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "Then the TV *turned on by itself.*",
+     "light": 0.3,
+     "min": 2.6,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0,
+      "tv": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.25,
+        0.32
+       ]
+      }
+     },
+     "light_keys": [
+      [
+       0.0,
+       0.3
+      ],
+      [
+       0.25,
+       0.3
+      ],
+      [
+       0.32,
+       0.75
+      ],
+      [
+       1.0,
+       0.7
+      ]
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.4,
+       1.3
+      ],
+      "cx": 330,
+      "cy": 640,
+      "hits": [
+       0.27
+      ]
+     },
+     "sfx": [
+      [
+       "click",
+       0.6,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "static",
+       0.62,
+       {
+        "d": 1.2,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "tv_room",
+     "line": "It was showing camera 2. It was sitting right next to him, *its arm around his shoulders.*",
+     "pace": 0.92,
+     "light": 1.0,
+     "set_kw": {
+      "on": 1.0
+     },
+     "inset": {
+      "rect": [
+       64,
+       300,
+       656,
+       634
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 1.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "lap",
+         "eyes": "scared"
+        },
+        {
+         "who": "watcher",
+         "mode": "sit",
+         "x": 412,
+         "y": 640,
+         "s": 0.6,
+         "look": -0.4,
+         "glow_k": 1.0,
+         "arms": "around",
+         "hr_x": 262,
+         "hr_y": 600,
+         "hl_x": 430,
+         "hl_y": 620
+        }
+       ],
+       "cam": {
+        "zoom": [
+         1.2,
+         1.5
+        ],
+        "cx": [
+         340,
+         345
+        ],
+        "cy": [
+         600,
+         560
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "12:01:05 AM"
+      }
+     },
+     "front_actors": [
+      {
+       "who": "nico_back",
+       "x": 250,
+       "y": 1010,
+       "s": 1.1,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.25
+      ],
+      "cx": [
+       360,
+       360
+      ],
+      "cy": [
+       640,
+       540
+      ]
+     },
+     "sfx": [
+      [
+       "hum",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.2
+       }
+      ],
+      [
+       "sting",
+       3.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "living",
+     "line": "Next to him, nothing. Only the cushion, *still pressed down.*",
+     "pace": 0.92,
+     "light": 0.7,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0,
+      "tv": 1.0
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "look": 0.8,
+       "sweat": true,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.4,
+       1.9
+      ],
+      "cx": [
+       360,
+       440
+      ],
+      "cy": [
+       660,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 6,
+        "bpm": 116,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "tv_room",
+     "line": "Then, on the screen, Nico *raised his hand and waved.*",
+     "light": 1.0,
+     "pace": 0.95,
+     "set_kw": {
+      "on": 1.0
+     },
+     "inset": {
+      "rect": [
+       64,
+       300,
+       656,
+       634
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 1.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "lap",
+         "pose2": "wave",
+         "arm_k": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.25,
+           0.5
+          ]
+         },
+         "wave": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.45,
+           0.6
+          ]
+         },
+         "eyes": "scared"
+        },
+        {
+         "who": "watcher",
+         "mode": "sit",
+         "x": 412,
+         "y": 640,
+         "s": 0.6,
+         "look": {
+          "ab": [
+           -0.4,
+           0.0
+          ],
+          "t": [
+           0.2,
+           0.5
+          ]
+         },
+         "glow_k": 1.0,
+         "arms": "around",
+         "hl_x": 430,
+         "hl_y": 620,
+         "wave": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.45,
+           0.6
+          ]
+         }
+        }
+       ],
+       "cam": {
+        "zoom": 1.5,
+        "cx": 345,
+        "cy": 560
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "12:01:14 AM"
+      }
+     },
+     "front_actors": [
+      {
+       "who": "nico_back",
+       "x": 250,
+       "y": 1010,
+       "s": 1.1,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.25,
+       1.5
+      ],
+      "cx": 360,
+      "cy": [
+       540,
+       480
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "living",
+     "line": "But Nico hadn't moved. *His hands were still in his lap.*",
+     "light": 0.7,
+     "pace": 0.95,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0,
+      "tv": 1.0
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "scared",
+       "look": 0.0,
+       "sweat": true,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.9,
+       2.3
+      ],
+      "cx": 258,
+      "cy": [
+       640,
+       620
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 6,
+        "bpm": 124,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pulse": {
+      "bpm": 124,
+      "k": 0.6
+     }
+    },
+    {
+     "set": "living",
+     "line": "Then his hand *started to rise.* He wasn't the one moving it.",
+     "light": 0.7,
+     "pace": 0.92,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0,
+      "tv": 1.0
+     },
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "lap",
+       "pose2": "wave",
+       "arm_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.15,
+         0.75
+        ]
+       },
+       "wave": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.7,
+         0.9
+        ]
+       },
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true,
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.9,
+       1.6
+      ],
+      "cx": [
+       270,
+       300
+      ],
+      "cy": [
+       600,
+       600
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.6,
+       {
+        "d": 1.8,
+        "f0": 90,
+        "gain": 0.3
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 2.6,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "living",
+     "line": "The TV went dark. *And now, Nico could see it too.*",
+     "light": 0.7,
+     "pace": 0.9,
+     "min": 6.2,
+     "pad": 1.6,
+     "set_kw": {
+      "view": "front",
+      "dent": 1.0,
+      "tv": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.12,
+        0.16
+       ]
+      }
+     },
+     "light_keys": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.12,
+       0.7
+      ],
+      [
+       0.16,
+       0.25
+      ],
+      [
+       1.0,
+       0.25
+      ]
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 258,
+       "y": 818,
+       "s": 1.06,
+       "face": 0,
+       "pose": "wave",
+       "wave": 1.0,
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true,
+       "shiver": true
+      },
+      {
+       "who": "watcher",
+       "mode": "sit",
+       "x": 462,
+       "y": 717,
+       "s": 1.06,
+       "look": -0.7,
+       "from": 0.17,
+       "glow_k": {
+        "ab": [
+         0.0,
+         1.4
+        ],
+        "t": [
+         0.3,
+         0.5
+        ]
+       },
+       "dim": {
+        "ab": [
+         1.0,
+         0.45
+        ],
+        "t": [
+         0.45,
+         0.95
+        ]
+       },
+       "mouth": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.7,
+         0.95
+        ]
+       },
+       "bow": {
+        "ab": [
+         0.0,
+         0.55
+        ],
+        "t": [
+         0.6,
+         0.95
+        ]
+       },
+       "hl_x": 440,
+       "hl_y": 690,
+       "hr_x": 330,
+       "hr_y": 430
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.62,
+       "front_actor": 0,
+       "set": {
+        "mouth": "grin"
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.5,
+       2.3
+      ],
+      "cx": [
+       330,
+       380
+      ],
+      "cy": [
+       600,
+       520
+      ],
+      "hits": [
+       0.14
+      ]
+     },
+     "sfx": [
+      [
+       "click",
+       0.5,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       2.4,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "breath",
+       3.0,
+       {
+        "d": 2.0,
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "riser",
+       3.6,
+       {
+        "d": 2.0,
+        "gain": 0.45
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "endB": {
+   "title": "He got the little girl out... but whose hand was he holding? (Part 2, Ending B)",
+   "description": "You chose B. 🚪 Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "monitor_pov",
+     "line": "Last time, the baby monitor showed something behind Nico... *and it was looking into the camera.*",
+     "light": 1.0,
+     "set_kw": {
+      "bg": "living",
+      "level": 0.0
+     },
+     "lead": 0.15,
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "living",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "dent": 0.0,
+        "lamp": 0.0
+       },
+       "nightvision": {
+        "fisheye": 0.12
+       },
+       "actors": [
+        {
+         "who": "watcher",
+         "x": 322,
+         "y": 640,
+         "s": 0.47,
+         "bow": 0.3,
+         "look": 0.0,
+         "look_up": 1.0,
+         "glow_k": 1.4,
+         "hl_x": 268,
+         "hl_y": 600,
+         "hr_x": 376,
+         "hr_y": 600
+        }
+       ],
+       "front_actors": [
+        {
+         "who": "nico",
+         "x": 302,
+         "y": 684,
+         "s": 0.573,
+         "face": 0,
+         "pose": "hold2",
+         "hold": "monitor",
+         "eyes": "scared"
+        }
+       ],
+       "cam": {
+        "zoom": [
+         2.6,
+         1.6
+        ],
+        "cx": 322,
+        "cy": [
+         450,
+         540
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 2 · LIVING ROOM",
+       "time": "11:58:12 PM",
+       "t0": 14.0
+      },
+      "crop": [
+       0,
+       290,
+       720,
+       989
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.75,
+       1.3
+      ],
+      "cx": 360,
+      "cy": 518
+     },
+     "overlay": [
+      {
+       "type": "title",
+       "text": "PART 2",
+       "y": 60,
+       "px": 50,
+       "color": [
+        255,
+        214,
+        60
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "hall",
+     "line": "Nico chose to keep watching it... *and get Emma out of the house.*",
+     "pace": 1.05,
+     "light": 0.55,
+     "trans": "whip",
+     "set_kw": {
+      "view": "in",
+      "tv": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": [
+        328,
+        300
+       ],
+       "y": [
+        770,
+        930
+       ],
+       "s": [
+        0.56,
+        1.2
+       ],
+       "face": 0,
+       "walk": 1.1,
+       "pose": "hold2",
+       "hold": "monitor",
+       "eyes": "scared",
+       "look": -0.2
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cy": [
+       640,
+       680
+      ]
+     },
+     "sfx": [
+      [
+       "run",
+       0.2,
+       {
+        "n": 9,
+        "gap": 0.36,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "hall",
+     "line": "On the hallway camera, it was *right behind him.* Step for step.",
+     "light": 0.95,
+     "set_kw": {
+      "view": "top",
+      "F": 560,
+      "tv": 0.6
+     },
+     "nightvision": {
+      "fisheye": 0.18,
+      "hud": {
+       "label": "CAM 3 · HALLWAY",
+       "time": "12:00:40 AM"
+      },
+      "glitch": [
+       0.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_top",
+       "x": 360,
+       "y": [
+        1000,
+        420
+       ],
+       "s": 1.35,
+       "walk": 0.9,
+       "ang": 0
+      },
+      {
+       "who": "watcher_top",
+       "x": 352,
+       "y": [
+        1240,
+        660
+       ],
+       "s": 1.75,
+       "walk": 0.9,
+       "ang": 0,
+       "look_up": 1.0
+      }
+     ],
+     "cam": {
+      "zoom": 1.0
+     },
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 10,
+        "gap": 0.36,
+        "gain": 0.35
+       }
+      ],
+      [
+       "footsteps",
+       0.18,
+       {
+        "n": 10,
+        "gap": 0.36,
+        "heavy": 0.4,
+        "gain": 0.15
+       }
+      ]
+     ]
+    },
+    {
+     "set": "hall",
+     "line": "He stopped and turned. The hallway was empty. *On the screen, it stopped too.*",
+     "light": 0.55,
+     "pace": 0.95,
+     "set_kw": {
+      "view": "in",
+      "tv": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 300,
+       "y": 1010,
+       "s": 1.4,
+       "face": 0,
+       "pose": "hold2",
+       "hold": "monitor",
+       "eyes": "scared",
+       "look": -0.8,
+       "sweat": true
+      }
+     ],
+     "inset": {
+      "rect": [
+       430,
+       780,
+       700,
+       1048
+      ],
+      "shot": {
+       "set": "hall",
+       "light": 0.95,
+       "set_kw": {
+        "view": "top",
+        "F": 560
+       },
+       "nightvision": {
+        "fisheye": 0.18
+       },
+       "actors": [
+        {
+         "who": "nico_top",
+         "x": 360,
+         "y": 420,
+         "s": 1.35,
+         "ang": 0
+        },
+        {
+         "who": "watcher_top",
+         "x": 352,
+         "y": 660,
+         "s": 1.75,
+         "ang": 0,
+         "look_up": 1.0
+        }
+       ]
+      },
+      "crop": [
+       0,
+       260,
+       720,
+       947
+      ],
+      "from": 0.55
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.2
+      ],
+      "cx": [
+       360,
+       380
+      ],
+      "cy": [
+       700,
+       760
+      ]
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       3.0,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "emma_room",
+     "line": "He woke Emma up. She didn't cry or ask why. *She just took his hand.*",
+     "light": 0.6,
+     "trans": "whip",
+     "set_kw": {
+      "view": "room",
+      "emma": "awake",
+      "emma_sit": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.1,
+        0.45
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 262,
+       "y": 796,
+       "s": 0.85,
+       "face": -1,
+       "pose": "give",
+       "eyes": "scared"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.3,
+       1.6
+      ],
+      "cx": [
+       260,
+       220
+      ],
+      "cy": [
+       640,
+       620
+      ]
+     },
+     "sfx": [
+      [
+       "springs",
+       0.5,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "hall",
+     "line": "They hurried down the hallway to the front door. *Quiet. Fast.*",
+     "pace": 1.05,
+     "light": 0.5,
+     "set_kw": {
+      "view": "out",
+      "cam_z": 0.5,
+      "tv": 1.0
+     },
+     "actors": [
+      {
+       "who": "emma",
+       "x": [
+        310,
+        205
+       ],
+       "y": [
+        800,
+        1060
+       ],
+       "s": [
+        0.6,
+        1.3
+       ],
+       "face": 0,
+       "walk": 1.0,
+       "eyes": "open"
+      },
+      {
+       "who": "nico",
+       "x": [
+        372,
+        420
+       ],
+       "y": [
+        800,
+        1070
+       ],
+       "s": [
+        0.57,
+        1.25
+       ],
+       "face": 0,
+       "walk": 1.0,
+       "pose": "hold",
+       "hold": "monitor",
+       "eyes": "scared"
+      }
+     ],
+     "cam": {
+      "zoom": 1.0,
+      "cy": [
+       640,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 10,
+        "gap": 0.32,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "entry",
+     "line": "He opened the front door. Cold air rushed in. *One last look at the monitor.*",
+     "light": 0.6,
+     "set_kw": {
+      "door": {
+       "ab": [
+        0.0,
+        0.85
+       ],
+       "t": [
+        0.1,
+        0.4
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "pose": "lead",
+       "eyes": "scared"
+      },
+      {
+       "who": "emma",
+       "x": 520,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "hand_x": 454,
+       "hand_y": 924
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.2,
+       1.35
+      ],
+      "cx": [
+       330,
+       360
+      ],
+      "cy": [
+       840,
+       820
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 1.4,
+        "f0": 90,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.8,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "monitor_pov",
+     "line": "On the screen, he wasn't holding Emma's hand. *He was holding its hand.*",
+     "pace": 0.92,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "hall",
+      "level": 0.0
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "entry",
+       "light": 0.95,
+       "set_kw": {
+        "door": 0.85
+       },
+       "nightvision": {
+        "fisheye": 0.18
+       },
+       "actors": [
+        {
+         "who": "nico",
+         "x": 330,
+         "y": 1080,
+         "s": 1.2,
+         "face": -1,
+         "pose": "lead",
+         "eyes": "scared"
+        },
+        {
+         "who": "watcher",
+         "mode": "crouch",
+         "x": 520,
+         "y": 1080,
+         "s": 1.0,
+         "face": -1,
+         "look": -0.3,
+         "glow_k": 1.0,
+         "hr_x": 454,
+         "hr_y": 924
+        }
+       ],
+       "cam": {
+        "zoom": [
+         0.95,
+         1.3
+        ],
+        "cx": [
+         380,
+         470
+        ],
+        "cy": [
+         800,
+         900
+        ],
+        "tilt": -5
+       }
+      },
+      "hud": {
+       "label": "CAM 4 · FRONT DOOR",
+       "time": "12:04:31 AM"
+      },
+      "crop": [
+       0,
+       400,
+       720,
+       1099
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.1,
+       1.45
+      ],
+      "cx": 360,
+      "cy": 518
+     },
+     "sfx": [
+      [
+       "sting",
+       2.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 7,
+        "bpm": 126,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "pulse": {
+      "bpm": 126,
+      "k": 0.6
+     },
+     "cap_y": 0.12
+    },
+    {
+     "set": "monitor_pov",
+     "line": "The screen switched. *Emma was still in her bed,* staring at the camera.",
+     "pace": 0.95,
+     "light": 1.0,
+     "set_kw": {
+      "bg": "hall",
+      "level": 0.0
+     },
+     "inset": {
+      "rect": [
+       148,
+       312,
+       572,
+       724
+      ],
+      "shot": {
+       "set": "emma_room",
+       "light": 0.95,
+       "set_kw": {
+        "view": "cam",
+        "closet": 0.75,
+        "emma": "awake",
+        "emma_sit": 1.0
+       },
+       "nightvision": {
+        "fisheye": 0.12,
+        "glitch": [
+         0.02
+        ]
+       },
+       "actors": [],
+       "cam": {
+        "zoom": [
+         1.0,
+         1.6
+        ],
+        "cx": [
+         360,
+         230
+        ],
+        "cy": [
+         640,
+         540
+        ]
+       }
+      },
+      "hud": {
+       "label": "CAM 1 · EMMA'S ROOM",
+       "time": "12:04:40 AM"
+      },
+      "crop": [
+       0,
+       300,
+       720,
+       999
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.3,
+       1.45
+      ],
+      "cx": 360,
+      "cy": 518
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.4,
+        "gain": 0.4
+       }
+      ],
+      [
+       "click",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "entry",
+     "line": "Nico slowly looked down. Emma *smiled up at him.*",
+     "pace": 0.9,
+     "light": 0.6,
+     "set_kw": {
+      "door": 0.85
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "pose": "lead",
+       "eyes": "scared",
+       "mouth": "o",
+       "look": [
+        -0.8,
+        0.9
+       ]
+      },
+      {
+       "who": "emma",
+       "x": 520,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "hand_x": 454,
+       "hand_y": 924,
+       "look": -0.6,
+       "mouth": "smile"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       2.1
+      ],
+      "cx": [
+       420,
+       450
+      ],
+      "cy": [
+       800,
+       830
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 5,
+        "bpm": 130,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "entry",
+     "line": "Then her neck *kept going. Up. And up.*",
+     "pace": 0.9,
+     "light": 0.6,
+     "set_kw": {
+      "door": 0.85
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "pose": "lead",
+       "eyes": "scared",
+       "mouth": "o",
+       "look": 0.9,
+       "shiver": true
+      },
+      {
+       "who": "emma",
+       "x": 520,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "hand_x": 454,
+       "hand_y": 924,
+       "look": -0.6,
+       "mouth": "smile",
+       "neck": {
+        "ab": [
+         0.0,
+         210.0
+        ],
+        "t": [
+         0.1,
+         0.85
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       1.25
+      ],
+      "cx": [
+       450,
+       440
+      ],
+      "cy": [
+       830,
+       620
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.4,
+       {
+        "d": 3.0,
+        "f0": 50,
+        "gain": 0.5
+       }
+      ],
+      [
+       "riser",
+       0.6,
+       {
+        "d": 2.8,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "entry",
+     "line": "Thank you... for taking me outside.",
+     "voice": "woman",
+     "pace": 0.9,
+     "light": 0.6,
+     "min": 5.6,
+     "pad": 1.4,
+     "lead": 1.6,
+     "set_kw": {
+      "door": 0.85
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 330,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "pose": "lead",
+       "eyes": "scared",
+       "mouth": "o",
+       "look": 0.9,
+       "shiver": true,
+       "sweat": true
+      },
+      {
+       "who": "emma",
+       "x": 520,
+       "y": 1080,
+       "s": 1.2,
+       "face": -1,
+       "hand_x": 454,
+       "hand_y": 924,
+       "look": 0.0,
+       "neck": 210.0,
+       "bend": {
+        "ab": [
+         0.0,
+         1.23
+        ],
+        "t": [
+         0.0,
+         0.45
+        ]
+       },
+       "bend_r": 125,
+       "grin": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.9
+        ]
+       }
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.3,
+       "actor": 1,
+       "set": {
+        "eyes": "black"
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.4,
+       2.1
+      ],
+      "cx": [
+       450,
+       290
+      ],
+      "cy": [
+       640,
+       700
+      ],
+      "hits": [
+       0.45
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.0,
+       {
+        "d": 1.8,
+        "f0": 45,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "breath",
+       2.4,
+       {
+        "d": 1.5,
+        "n": 1,
+        "gain": 0.4
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

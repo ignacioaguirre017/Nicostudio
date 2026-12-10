@@ -116,6 +116,18 @@ def held(d, c, name, x, y, s, f, t, **kw):
             line(d, c, [tip, (lt[0], lt[1])], w=1.2, fill=(220, 220, 230), round_caps=False)
     elif name == "lantern":
         lantern(d, c, x + f * 4 * s, y + 34 * s, s=0.9 * s, t=t, on=kw.get("on", True))
+    elif name == "monitor":  # handheld baby monitor; seen from the back unless kw['screen'] (facing us)
+        mx, my = x - f * 6 * s, y - 14 * s
+        line(d, c, [(mx - 14 * s, my - 30 * s), (mx - 14 * s, my - 50 * s)], w=5 * s, fill=OUT)
+        line(d, c, [(mx - 14 * s, my - 30 * s), (mx - 14 * s, my - 50 * s)], w=3 * s, fill=(230, 230, 226))
+        rrect(d, c, mx - 24 * s, my - 32 * s, mx + 24 * s, my + 32 * s, 9 * s, fill=(238, 238, 234), w=3 * s)
+        if kw.get("screen"):
+            rect(d, c, mx - 18 * s, my - 24 * s, mx + 18 * s, my + 4 * s, fill=(150, 200, 160), w=2 * s)
+        else:
+            for i in range(3):
+                line(d, c, [(mx - 12 * s, my - 8 * s + i * 8 * s), (mx + 12 * s, my - 8 * s + i * 8 * s)], w=2 * s,
+                     fill=(200, 200, 196))
+            circ(d, c, mx + 14 * s, my - 24 * s, 3 * s, fill=(80, 255, 120), w=0)
     elif name == "keys":
         circ(d, c, x + f * 8 * s, y + 14 * s, 8 * s, fill=None, w=3 * s)
         for i in range(2):

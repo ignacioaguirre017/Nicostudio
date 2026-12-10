@@ -121,3 +121,16 @@ def glow(d, c, pts=None, col=(255, 255, 255), alpha=0.4, blur=0.0, circle=None):
     if blur > 0:
         m = m.filter(ImageFilter.GaussianBlur(c.s(blur)))
     img.paste(col, (x0, y0, x1, y1), m)
+
+
+def rotated(d, c, px, py, ang, fn):
+    """Draw fn(layer_draw) on a transparent layer, rotate it by ang degrees (counter-clockwise) around the
+    logical point (px, py) and paste it back. Lets a head tip over smoothly instead of flipping."""
+    from PIL import Image, ImageDraw
+    img = d._image
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    fn(ImageDraw.Draw(layer))
+    if abs(ang) > 0.01:
+        X, Y = c.p(px, py)
+        layer = layer.rotate(ang, resample=Image.BICUBIC, center=(X, Y))
+    img.paste(layer, (0, 0), layer)

@@ -34,11 +34,15 @@ POSES = {
     "lantern": ((-26, 80), (64, -10)),  # holding a lantern out in front
     "hush": ((40, -42), (-36, -38)),  # both hands clamped over his mouth
     "mop_wave": ((-40, -96), (50, 40)),  # waving with one hand, the other still on the mop
+    "hold2": ((38, 52), (-38, 52)),  # both hands together in front of the chest (holding the baby monitor)
+    "lead": ((-58, 66), (26, 80)),  # facing sideways: the hand behind him reaching back low (holding a child's hand)
+    "lap": ((22, 96), (-22, 96)),  # sitting, hands resting in his lap
 }
 
 
 def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat", face=1, s=1.0,
-           walk=0.0, hold=None, sweat=False, shiver=False, style=NICO, prop_kw=None, bob=True):
+           walk=0.0, hold=None, sweat=False, shiver=False, style=NICO, prop_kw=None, bob=True, pose2=None, arm_k=0.0,
+           wave=0.0):
     """x, y = point on the floor between the feet. face: 1 right, -1 left, 0 front."""
     f = face if face else 1
     if look is None:
@@ -98,6 +102,12 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
 
     # arms in front of the torso; props in the front hand
     back, front = POSES.get(pose, POSES["idle"])
+    if pose2:  # smooth move from pose to pose2 (arm_k 0..1, can be animated)
+        b2, f2 = POSES.get(pose2, POSES["idle"])
+        back = (back[0] + (b2[0] - back[0]) * arm_k, back[1] + (b2[1] - back[1]) * arm_k)
+        front = (front[0] + (f2[0] - front[0]) * arm_k, front[1] + (f2[1] - front[1]) * arm_k)
+    if wave > 0:  # the raised hand waves side to side
+        front = (front[0] + math.sin(t * 7.5) * 22 * wave, front[1])
     if face == -1:
         back, front = (-front[0], front[1]), (-back[0], back[1])
         hand_side = 0

@@ -1,9 +1,10 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, characters as ch, props, fx
+from . import sets, sets_car, sets_house, characters as ch, chars_house as chh, props, fx
 
 sets.SETS.update(sets_car.SETS)
+sets.SETS.update(sets_house.SETS)
 
 
 def val(v, p):
@@ -23,16 +24,20 @@ def resolve(dct, p):
 def apply_changes(spec, p):
     """'changes': [{"at": 0.5, "actor": 0, "set": {...}}] switch fields mid-shot."""
     actors = [dict(a) for a in spec.get("actors", [])]
+    fronts = [dict(a) for a in spec.get("front_actors", [])]
     set_kw = dict(spec.get("set_kw", {}))
     overlays = [dict(o) for o in spec.get("overlay", [])]
     for chg in spec.get("changes", []):
         if p >= chg["at"]:
             if "actor" in chg:
                 actors[chg["actor"]].update(chg["set"])
+            elif "front_actor" in chg:
+                fronts[chg["front_actor"]].update(chg["set"])
             elif "overlay" in chg:
                 overlays[chg["overlay"]].update(chg["set"])
             else:
                 set_kw.update(chg["set"])
+    spec["_fronts"] = fronts
     return actors, set_kw, overlays
 
 
@@ -68,6 +73,16 @@ def draw_actor(d, c, a, t, p):
         ch.drowned(d, c, x, y, t, **a)
     elif who == "kid":
         ch.kid(d, c, x, y, t, **a)
+    elif who == "watcher":
+        chh.watcher(d, c, x, y, t, **a)
+    elif who == "watcher_top":
+        chh.watcher_top(d, c, x, y, t, **a)
+    elif who == "nico_top":
+        chh.nico_top(d, c, x, y, t, **a)
+    elif who == "nico_back":
+        chh.nico_back(d, c, x, y, t, **a)
+    elif who == "emma":
+        chh.emma(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -183,7 +198,8 @@ def choice_clock(d, o, t_live, p):
         props.fit_text(d, c, o["cta"], 60, 1110, 660, 1200, color=yellow, max_px=58)
 
 
-def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None):
+def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None, ss=None):
+    ss = ss or SS
     t_live = t
     fr = spec.get("freeze")  # {"from": p}: from that point the world stops (time freezes)
     frozen_k = 0.0
@@ -207,17 +223,31 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     if pulse:
         beat = _beat(t, pulse.get("bpm", 110)) * pulse.get("k", 1.0)
         zoom *= 1.0 + 0.035 * beat
-    c = Cam(zoom=zoom, cx=cx, cy=cy, shake=shake, t=t)
-    img = Image.new("RGB", (W * SS, H * SS), (0, 0, 0))
+    c = Cam(zoom=zoom, cx=cx, cy=cy, shake=shake, t=t, ss=ss)
+    img = Image.new("RGB", (W * ss, H * ss), (0, 0, 0))
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
-    back, front = sets.SETS[spec["set"]]
+    layers = sets.SETS[spec["set"]]
+    back, front = layers[0], layers[1]
+    top = layers[2] if len(layers) > 2 else None
     back(d, c, t, **resolve(set_kw, p))
+    insets = spec.get("inset")
+    if insets:
+        lt_in = lt
+        if fr is not None and lt is not None and dur and p >= fr.get("from", 0.0):
+            lt_in = fr.get("from", 0.0) * dur  # frozen: the camera clock stops too
+        for ins in (insets if isinstance(insets, list) else [insets]):
+            _paste_inset(img, c, ins, t, p, lt_in, dur)
+        d = ImageDraw.Draw(img)
     for a in actors:
         draw_actor(d, c, a, t, p)
     if front:
         front(d, c, t, **resolve(set_kw, p))
-    for a in spec.get("front_actors", []):
+    for a in spec.get("_fronts", spec.get("front_actors", [])):
+        draw_actor(d, c, a, t, p)
+    if top:
+        top(d, c, t, **resolve(set_kw, p))
+    for a in spec.get("top_actors", []):
         draw_actor(d, c, a, t, p)
     # lighting
     lk = val(spec.get("light", 1.0), p)
@@ -238,6 +268,14 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
         sx, sy = c.p(fl["x"], fl["y"])
         img = fx.flashlight(img, sx / SS, sy / SS, r=fl.get("r", 260) * c.z, darkness=fl.get("dark", 0.85))
     img = fx.vignette(img, spec.get("vignette", 0.55) + 0.25 * beat)
+    nv = spec.get("nightvision")
+    if nv:
+        gl = _glitch_k(nv.get("glitch", []), p, dur)
+        img = fx.nightvision(img, t, fisheye=nv.get("fisheye", 0.16), glitch=gl)
+        if nv.get("hud") and not spec.get("_inner"):
+            h = nv["hud"]
+            fx.hud(img, (0, 0, img.size[0], img.size[1]), h.get("label", ""), h.get("time", "11:52:00 PM"),
+                   (lt or 0.0) + h.get("t0", 0.0))
     if frozen_k > 0:  # frozen time: colour drains to a cold blue-grey
         from PIL import ImageOps
         g = ImageOps.grayscale(img).convert("RGB")
@@ -271,9 +309,68 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
             continue
         draw_overlay(d, ov, o, t, p)
     if caption_text:
-        fx.caption(d, caption_text, caption_k)
-    img = fx.grain(img, t, amount=8)
+        fx.caption(d, caption_text, caption_k, y=spec.get("cap_y", 0.25))
+    if not spec.get("_inner"):
+        img = fx.grain(img, t, amount=8)
     return img
+
+
+def _glitch_k(ps, p, dur):
+    """Strength of a camera-switch glitch: 1 right at each listed p, gone after about 0.25 s."""
+    k = 0.0
+    span = 0.25 / max(0.5, dur or 4.0)
+    for at in ps:
+        if 0 <= p - at < span:
+            k = max(k, 1.0 - (p - at) / span)
+    return k
+
+
+def _paste_inset(img, c, ins, t, p, lt, dur):
+    """Screen inside the screen: render another shot (a camera feed) and paste it into rect (logical coords of
+    this shot, moved by its camera). crop = part of the inner frame to show. off_at = p where the screen
+    is switched off (the picture collapses into a line, then black)."""
+    if ins.get("from", 0.0) > p or ins.get("until", 2.0) < p:
+        return
+    x0, y0, x1, y1 = ins["rect"]
+    X0, Y0 = c.p(x0, y0)
+    X1, Y1 = c.p(x1, y1)
+    bw, bh = int(X1 - X0), int(Y1 - Y0)
+    if bw < 4 or bh < 4:
+        return
+    off = ins.get("off_at")
+    lt_ = lt or 0.0
+    if off is not None and p >= off:
+        k = (p - off) * (dur or 4.0) / 0.18  # collapse lasts 0.18 s
+        if k >= 1.0:
+            return
+    inner = dict(ins["shot"])
+    inner["_inner"] = True
+    sub = render_frame(inner, t, p, lt=lt, dur=dur, ss=1)
+    cx0, cy0, cx1, cy1 = ins.get("crop") or _cover_crop(bw / bh)
+    sub = sub.crop((int(cx0), int(cy0), int(cx1), int(cy1))).resize((bw, bh), Image.BILINEAR)
+    nv = inner.get("nightvision") or {}
+    h = ins.get("hud") or nv.get("hud")
+    if h:
+        fx.hud(sub, (0, 0, bw, bh), h.get("label", ""), h.get("time", "11:52:00 PM"), lt_ + h.get("t0", 0.0))
+    if off is not None and p >= off:
+        k = (p - off) * (dur or 4.0) / 0.18
+        from PIL import ImageEnhance
+        sq = max(2, int(bh * (1 - min(1.0, k * 1.4))))
+        sw = max(2, int(bw * (1 - max(0.0, k - 0.6) / 0.4)))
+        sub2 = ImageEnhance.Brightness(sub.resize((sw, sq))).enhance(1 + 2 * k)
+        canvas = Image.new("RGB", (bw, bh), (6, 8, 8))
+        canvas.paste(sub2, ((bw - sw) // 2, (bh - sq) // 2))
+        sub = canvas
+    img.paste(sub, (int(X0), int(Y0)))
+
+
+def _cover_crop(aspect):
+    """Centre crop of the 720x1280 inner frame with the given width/height aspect."""
+    if aspect >= W / H:
+        h = W / aspect
+        return (0, (H - h) / 2, W, (H + h) / 2)
+    w = H * aspect
+    return ((W - w) / 2, 0, (W + w) / 2, H)
 
 
 def _transition(img, kind, lt):
