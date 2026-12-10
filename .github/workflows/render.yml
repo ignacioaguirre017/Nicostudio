@@ -83,9 +83,17 @@ jobs:
           for f in ${{ steps.which.outputs.files }}; do
             id=$(python -c "import json,sys; print(json.load(open('$f'))['id'])")
             gh release delete "$id" -y --cleanup-tag 2>/dev/null || true
-            url=$(gh release create "$id" out/$id/*.mp4 out/$id/meta.json --draft \
+            url=$(gh release create "$id" out/$id/meta.json --draft \
               --title "$id — ready for review (private draft)" \
               --notes "Watch the videos below and approve them in the issue for $id.")
+            for v in out/$id/*.mp4; do  # one video at a time, retried: big uploads sometimes time out (HTTP 408)
+              ok=no
+              for try in 1 2 3 4 5; do
+                if gh release upload "$id" "$v" --clobber; then ok=yes; break; fi
+                echo "upload of $v failed (try $try), retrying in 30 s"; sleep 30
+              done
+              [ "$ok" = yes ] || { echo "::error title=Upload failed::$v"; exit 1; }
+            done
             title=$(python -c "import json; print(json.load(open('$f'))['title'])")
             two=$(python -c "import json; print('yes' if 'part1' in json.load(open('$f'))['videos'] else 'no')")
             if [ "$two" = yes ]; then
