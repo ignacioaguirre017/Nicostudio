@@ -215,18 +215,19 @@ def living_couch(d, c, t=0.0, view="front", dent=0.0, **kw):
         P.box(d, c, xx, 0, z0 + 0.04, xx + 0.04, 0.06, z0 + 0.08, (30, 24, 20), w=1)
     # a throw pillow and Emma's stuffed bunny left on the couch
     P.box(d, c, -1.0, 0.46, 3.32, -0.82, 0.68, 3.4, (230, 190, 90), w=2)
+    # armrests and the front of the seat (sitting legs are drawn after this, in front of it)
+    for a, b in ((-1.15, -0.93), (0.93, 1.15)):
+        P.box(d, c, a, 0.06, 3.0, b, 0.64, 3.85, COUCH_D, w=3)
+    # seat front panel
+    P.quad(d, c, [(-0.93, 0.06, 3.0), (0.93, 0.06, 3.0), (0.93, 0.3, 3.0), (-0.93, 0.3, 3.0)], COUCH_D, w=3)
+    sag = dent * 0.12
+    for a_, b_, sg in ((-0.92, -0.01, 0.0), (0.01, 0.92, sag)):  # front faces of the seat cushions
+        P.quad(d, c, [(a_, 0.3, 3.02), (b_, 0.3, 3.02), (b_, 0.46 - sg, 3.02), (a_, 0.46 - sg, 3.02)], COUCH, w=2.5)
 
 
 def living_front(d, c, t=0.0, view="front", tv=0.0, glowk=0.0, **kw):
-    """Top layer: armrests, coffee table with popcorn, juice box, remote, the monitor's charging dock."""
+    """Top layer: coffee table with popcorn, juice box, remote, the monitor's charging dock."""
     P = _living_cam(view, kw)
-    for a, b in ((-1.15, -0.93), (0.93, 1.15)):
-        P.box(d, c, a, 0.06, 3.0, b, 0.64, 3.85, COUCH_D, w=3)
-    # seat front panel (hides sitting legs)
-    P.quad(d, c, [(-0.93, 0.06, 3.0), (0.93, 0.06, 3.0), (0.93, 0.3, 3.0), (-0.93, 0.3, 3.0)], COUCH_D, w=3)
-    sag = kw.get("dent", 0.0) * 0.12
-    for a_, b_, sg in ((-0.92, -0.01, 0.0), (0.01, 0.92, sag)):  # front faces of the seat cushions
-        P.quad(d, c, [(a_, 0.3, 3.02), (b_, 0.3, 3.02), (b_, 0.46 - sg, 3.02), (a_, 0.46 - sg, 3.02)], COUCH, w=2.5)
     # coffee table
     for lx, lz in ((-0.7, 1.95), (0.66, 1.95), (-0.7, 2.31), (0.66, 2.31)):
         P.box(d, c, lx, 0, lz, lx + 0.04, 0.38, lz + 0.04, WOOD_D, w=1.5)
@@ -637,33 +638,74 @@ def monitor_pov(d, c, t=0.0, bg="living", level=0.0, tv=0.0, **_):
     line(d, c, [(360, 962), (360, 980)], w=4, fill=(90, 90, 96))
 
 
+def _silhouette(d, c, shapes, fill, w=4):
+    """Draw several overlapping shapes as ONE solid outlined silhouette (a hand with its thumb and finger),
+    so no seam or cut shows between the parts. shapes: ('poly', pts) or ('line', pts, width)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    img = d._image
+    m = Image.new("L", img.size, 0)
+    md = ImageDraw.Draw(m)
+    for sh in shapes:
+        if sh[0] == "poly":
+            md.polygon([c.p(*q) for q in sh[1]], fill=255)
+        else:
+            pts = [c.p(*q) for q in sh[1]]
+            r = c.s(sh[2]) / 2
+            md.line(pts, fill=255, width=int(c.s(sh[2])), joint="curve")
+            for X, Y in pts:
+                md.ellipse([X - r, Y - r, X + r, Y + r], fill=255)
+    k = max(3, int(c.s(w)) | 1)
+    edge = m.filter(ImageFilter.MaxFilter(k))
+    img.paste(OUT, (0, 0), edge)
+    img.paste(fill, (0, 0), m)
+
+
+def _pov_hand(d, c, side, press=0.0):
+    """One of Nico's hands holding the monitor's lower corner, seen from his eyes: the wrist coming out of the
+    sleeve, the palm wrapped round the side (fingers on the back), the long thumb lying on the front face.
+    side -1 left, +1 right. press 0..1 swings the right thumb over onto the power button."""
+    skin, line_c = (250, 250, 250), (196, 192, 192)
+    dx = -40 * press if side > 0 else 0.0
+
+    def X(x):
+        return (x if side < 0 else W - x) + dx
+    base = (X(150), 1000)
+    tip = (X(212), 828)
+    if side > 0 and press > 0:
+        tip = (tip[0] + (372 - tip[0]) * press, tip[1] + (958 - tip[1]) * press)
+    palm = [(X(118 + 92 * math.cos(q)), 1020 + 104 * math.sin(q)) for q in [k_ * math.pi / 10 for k_ in range(20)]]
+    wrist = [(X(36), 1330), (X(214), 1330), (X(206), 1060), (X(40), 1080)]
+    _silhouette(d, c, [("poly", wrist), ("poly", palm), ("line", [(X(72), 1040), (X(78), 900)], 52),
+                       ("line", [base, ((base[0] + tip[0]) / 2, (base[1] + tip[1]) / 2 - 4), tip], 60)], skin)
+    # thumb knuckle crease, thumbnail, the crease where the thumb meets the palm, finger joint on the edge
+    ang = math.atan2(tip[1] - base[1], tip[0] - base[0])
+    mx, my = base[0] + (tip[0] - base[0]) * 0.55, base[1] + (tip[1] - base[1]) * 0.55
+    nx, ny = -math.sin(ang), math.cos(ang)
+    line(d, c, [(mx - nx * 18, my - ny * 18), (mx + nx * 18, my + ny * 18)], w=2.5, fill=line_c)
+    ex, ey = tip[0] - math.cos(ang) * 10, tip[1] - math.sin(ang) * 10
+    nail = [(ex + nx * 15, ey + ny * 15), (ex + math.cos(ang) * 14 + nx * 10, ey + math.sin(ang) * 14 + ny * 10),
+            (ex + math.cos(ang) * 14 - nx * 10, ey + math.sin(ang) * 14 - ny * 10), (ex - nx * 15, ey - ny * 15)]
+    poly(d, c, nail, (232, 226, 226), w=2)
+    arc(d, c, X(150), 1060, 46, 200 if side < 0 else 280, 260 if side < 0 else 340, w=2.5, fill=line_c)
+    line(d, c, [(X(56), 930), (X(96), 934)], w=2.5, fill=line_c)
+
+
 def monitor_pov_front(d, c, t=0.0, thumb=0.0, press=0.0, glare=True, **_):
-    """Nico's hands gripping the monitor's sides (orange sleeves), screen glare. press 0..1 moves his right
-    thumb onto the power button."""
-    hood, hood_d, skin = (226, 98, 42), (176, 70, 30), (250, 250, 250)
+    """Nico's hands holding the monitor's lower corners (orange sleeves at the wrists), screen glare.
+    press 0..1 moves his right thumb onto the power button."""
+    hood, hood_d = (226, 98, 42), (176, 70, 30)
     if glare:
         glow(d, c, [(SCREEN[0] + 20, SCREEN[1] + 6), (SCREEN[0] + 160, SCREEN[1] + 6), (SCREEN[0] + 60, SCREEN[3] - 6),
-                    (SCREEN[0] - 40 + 20, SCREEN[3] - 6)], col=(255, 255, 255), alpha=0.05)
+                    (SCREEN[0] - 20, SCREEN[3] - 6)], col=(255, 255, 255), alpha=0.05)
     for side in (-1, 1):
-        cx_ = 360 + side * 330
-        poly(d, c, [(cx_ - 120, H + 60), (cx_ + 120, H + 60), (cx_ + side * -40 + 60, 900), (cx_ + side * -40 - 60, 880)],
-             hood, w=4)
-        poly(d, c, [(cx_ + side * -40 - 64, 900), (cx_ + side * -40 + 64, 920), (cx_ + side * -40 + 58, 960),
-                    (cx_ + side * -40 - 70, 940)], hood_d, w=3)  # cuff
-        px_ = 360 + side * 276
-        ell(d, c, px_, 1000, 60, 84, fill=skin, w=4)  # palm under the corner of the monitor
-        for j in range(3):  # finger tips curling round the side edge from behind
-            ell(d, c, 360 + side * 268, 760 + j * 46, 14, 20, fill=skin, w=3)
-    # thumbs resting on the front of the monitor; the right one can slide to the power button
-    from .draw import limb
-    limb(d, c, (118, 940), (150, 862), 40, skin)
-    circ(d, c, 150, 860, 21, fill=skin, w=3)
-    arc(d, c, 150, 852, 11, 200, 340, w=2, fill=(200, 200, 200))
-    tx = 570 + (372 - 570) * press
-    ty = 860 + (972 - 860) * press
-    limb(d, c, (tx + 32, ty + 78), (tx, ty), 40, skin)
-    circ(d, c, tx, ty, 21, fill=skin, w=3)
-    arc(d, c, tx, ty - 8, 11, 200, 340, w=2, fill=(200, 200, 200))
+        _pov_hand(d, c, side, press)
+    for side in (-1, 1):  # sleeves covering the wrists
+        dx = -40 * press if side > 0 else 0.0
+
+        def X(x):
+            return (x if side < 0 else W - x) + dx
+        poly(d, c, [(X(-60), H + 80), (X(260), H + 80), (X(232), 1190), (X(16), 1176)], hood, w=4)
+        poly(d, c, [(X(10), 1172), (X(238), 1186), (X(232), 1232), (X(4), 1220)], hood_d, w=3)
 
 
 # =============================================================== the TV, over Nico's shoulder

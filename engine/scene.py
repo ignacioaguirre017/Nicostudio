@@ -161,16 +161,12 @@ def choice_clock(d, o, t_live, p):
     yellow = (255, 214, 60)
     # clock
     if k_c > 0:
-        cx, cy, r = 360, o.get("clock_y", 640), 118 * (0.6 + 0.4 * k_c)
+        cx, cy, r = 360, o.get("clock_y", 620), 118 * (0.6 + 0.4 * k_c)
         circ(d, c, cx, cy, r + 14, fill=(20, 20, 26), w=6)
         circ(d, c, cx, cy, r, fill=(242, 240, 232), w=5)
         total = o.get("seconds", 10)
         el = max(0.0, t_live - o.get("_t0", 0.0))
         left = max(0.0, 1.0 - el / total)
-        # red countdown wedge
-        from PIL import ImageDraw as _ID
-        bx = [c.p(cx - r * 0.86, cy - r * 0.86), c.p(cx + r * 0.86, cy + r * 0.86)]
-        d.pieslice([bx[0], bx[1]], -90, -90 + 360 * left, fill=(232, 70, 60))
         for i in range(12):
             a = _m.radians(i * 30)
             r0 = r * (0.78 if i % 3 else 0.7)
@@ -192,7 +188,7 @@ def choice_clock(d, o, t_live, p):
         props.fit_text(d, c, letter, x0 + 40, y - 40, x0 + 116, y + 40, color=(14, 14, 20), max_px=64)
         props.fit_text(d, c, text, x0 + 140, y - 56, x1 - 26, y + 56, color=(255, 255, 255), max_px=44)
     card(o.get("a_y", 330), "A", o["a"], k_a, True)
-    card(o.get("b_y", 950), "B", o["b"], k_b, False)
+    card(o.get("b_y", 910), "B", o["b"], k_b, False)
     k_t = ease((p - o.get("cta_from", 0.6)) / 0.08)
     if k_t > 0 and o.get("cta"):
         props.fit_text(d, c, o["cta"], 60, 1110, 660, 1200, color=yellow, max_px=58)

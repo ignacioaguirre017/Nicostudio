@@ -42,7 +42,7 @@ POSES = {
 
 def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat", face=1, s=1.0,
            walk=0.0, hold=None, sweat=False, shiver=False, style=NICO, prop_kw=None, bob=True, pose2=None, arm_k=0.0,
-           wave=0.0):
+           wave=0.0, sit_knee=None, sit_foot=None, sit_kx=24, sit_fx=26):
     """x, y = point on the floor between the feet. face: 1 right, -1 left, 0 front."""
     f = face if face else 1
     if look is None:
@@ -55,18 +55,29 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
     neck_y = sh_y - 8 * s
     hx, hy, hr = x0, neck_y - 58 * s, 58 * s
 
-    # legs (walk cycle swings them; otherwise straight and rigid)
-    sw = math.sin(t * 9.0) * 26 * s * walk
-    for side, phase in ((-1, 1), (1, -1)):
-        hipx = x0 + side * 13 * s
-        footx = x0 + side * 22 * s + phase * sw
-        lift = max(0.0, phase * math.sin(t * 9.0)) * 10 * s * walk
-        limb(d, c, (hipx, hip_y), (footx, y - 14 * s - lift), 20 * s, style["legs"])
-        toe = f * 8 * s
-        poly(d, c, [(footx - 18 * s + toe, y - 22 * s - lift), (footx + 20 * s + toe, y - 22 * s - lift),
-                    (footx + 24 * s + toe, y - lift), (footx - 20 * s + toe, y - lift)], style["shoe"], w=3 * s)
-        line(d, c, [(footx - 20 * s + toe, y - 3 * s - lift), (footx + 24 * s + toe, y - 3 * s - lift)],
-             w=4 * s, fill=style["sole"])
+    def sit_legs():  # sitting: thighs coming at the camera over the lap, knees, shins down to the floor
+        for side in (-1, 1):
+            hipx = x0 + side * 14 * s
+            kx, ky = x0 + side * sit_kx * s, hip_y + sit_knee * s
+            fx_, fy_ = x0 + side * sit_fx * s, hip_y + sit_foot * s
+            limb(d, c, (hipx, hip_y), (kx, ky), 24 * s, style["legs"])
+            limb(d, c, (kx, ky), (fx_, fy_ - 12 * s), 20 * s, style["legs"])
+            circ(d, c, kx, ky, 13 * s, fill=shade(style["legs"], 1.08), w=3 * s)  # knee
+            ell(d, c, fx_ + side * 2 * s, fy_ - 8 * s, 19 * s, 12 * s, fill=style["shoe"], w=3 * s)  # shoe toe
+            line(d, c, [(fx_ - 18 * s, fy_ - 1 * s), (fx_ + 20 * s, fy_ - 1 * s)], w=4 * s, fill=style["sole"])
+    if sit_knee is None:
+        # legs (walk cycle swings them; otherwise straight and rigid)
+        sw = math.sin(t * 9.0) * 26 * s * walk
+        for side, phase in ((-1, 1), (1, -1)):
+            hipx = x0 + side * 13 * s
+            footx = x0 + side * 22 * s + phase * sw
+            lift = max(0.0, phase * math.sin(t * 9.0)) * 10 * s * walk
+            limb(d, c, (hipx, hip_y), (footx, y - 14 * s - lift), 20 * s, style["legs"])
+            toe = f * 8 * s
+            poly(d, c, [(footx - 18 * s + toe, y - 22 * s - lift), (footx + 20 * s + toe, y - 22 * s - lift),
+                        (footx + 24 * s + toe, y - lift), (footx - 20 * s + toe, y - lift)], style["shoe"], w=3 * s)
+            line(d, c, [(footx - 20 * s + toe, y - 3 * s - lift), (footx + 24 * s + toe, y - 3 * s - lift)],
+                 w=4 * s, fill=style["sole"])
 
     # hood behind the neck
     if style["style"] == "nico":
@@ -100,6 +111,8 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
         poly(d, c, [(hx - f * 66 * s, hy - 14 * s + k * 26 * s), (hx - f * 74 * s, hy + 6 * s + k * 26 * s),
                     (hx - f * 58 * s, hy + 6 * s + k * 26 * s)], (150, 200, 245), w=2 * s)
 
+    if sit_knee is not None:
+        sit_legs()
     # arms in front of the torso; props in the front hand
     back, front = POSES.get(pose, POSES["idle"])
     if pose2:  # smooth move from pose to pose2 (arm_k 0..1, can be animated)

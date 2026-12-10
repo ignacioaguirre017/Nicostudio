@@ -74,7 +74,7 @@ def watcher_head(d, c, hx, hy, s, look=0.0, look_up=0.0, glow_k=0.6, mouth=0.0, 
 
 def watcher(d, c, x, y, t=0.0, s=1.0, mode="stand", walk=0.0, face=1, stoop=0.0, bow=0.0, look=0.0,
             look_up=0.0, glow_k=0.6, mouth=0.0, arms="hang", hl_x=None, hl_y=None, hr_x=None, hr_y=None, dim=0.0,
-            wave=0.0, sway=1.0):
+            wave=0.0, sway=1.0, knee_dy=-46.0, foot_dy=160.0):
     """The watcher: about 2.4 m tall, starved-thin, pale grey, arms to its knees. (x, y) = floor point.
     mode 'stand' (walk > 0 = leg cycle), 'sit' ((x, y) = the seat point, knees up high), 'crouch'
     (folded down to a child's height). stoop 0..1 hunches it under a low ceiling; bow 0..1 bends it
@@ -110,8 +110,11 @@ def watcher(d, c, x, y, t=0.0, s=1.0, mode="stand", walk=0.0, face=1, stoop=0.0,
         hip = (x, y)
         sh = (x, y - 150 * s * (1 - 0.3 * bow) + br)
         head = (x + look * 4 * s, sh[1] - 66 * s + bow * 30 * s)
-        for side in (-1, 1):  # thighs coming at the camera: two bony knees above the seat
-            kx, ky = x + side * 34 * s, y - 46 * s
+        for side in (-1, 1):  # long thighs coming at the camera: bony knees up high, shins down to the floor
+            kx, ky = x + side * 34 * s, y + knee_dy * s
+            fx_, fy_ = x + side * 40 * s, y + foot_dy * s
+            limb(d, c, (kx, ky), (fx_, fy_ - 6 * s), 14 * s, col)
+            ell(d, c, fx_ + side * 4 * s, fy_ - 4 * s, 22 * s, 8 * s, fill=col, w=2.5 * s)  # long bare foot
             limb(d, c, (x + side * 18 * s, y - 6 * s), (kx, ky), 18 * s, col)
             circ(d, c, kx, ky, 14 * s, fill=col, w=3 * s)
     else:
