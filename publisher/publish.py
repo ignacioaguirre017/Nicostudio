@@ -108,20 +108,96 @@ def video_meta(ep, story, name):
     return story["videos"][name]
 
 
-def post_everywhere(ep, video_name, meta, due_at=None):
+FMT = "%Y-%m-%dT%H:%M:%S.000Z"
+YT_LIMIT = 2  # Buffer free plan: at most 2 YouTube Shorts per channel in any 24 hours
+YT_WINDOW = dt.timedelta(hours=24, minutes=15)  # 24 h + margin (Buffer sends a few minutes late)
+
+
+def _p(t):
+    return dt.datetime.strptime(t, FMT).replace(tzinfo=dt.timezone.utc)
+
+
+def _yt_times(skip=None):
+    """Every YouTube post time we know of (sent or scheduled), from state/."""
+    out = []
+    sdir = os.path.join(ROOT, "state")
+    for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
+        if not fn.endswith(".json"):
+            continue
+        st = json.load(open(os.path.join(sdir, fn)))
+        for part in ("part1", "ending"):
+            blk = st.get(part) or {}
+            if (fn[:-5], part) == skip or "youtube" not in (blk.get("posts") or {}):
+                continue
+            t = blk.get("youtube_due") or blk.get("due") or blk.get("at")
+            if t:
+                try:
+                    out.append(_p(t) if t.endswith("Z") else dt.datetime.fromisoformat(t))
+                except ValueError:
+                    pass
+    return out
+
+
+def yt_slot(want, skip=None):
+    """Earliest time >= want that keeps every 24 h window at <= 2 YouTube posts (Buffer free-plan limit)."""
+    times = _yt_times(skip)
+    c = want
+    for _ in range(2000):
+        allt = sorted(times + [c])
+        # only windows that contain the new post matter (old history is what it is)
+        if all(sum(1 for u in allt if e <= u < e + YT_WINDOW) <= YT_LIMIT
+               for e in allt + [c - YT_WINDOW + dt.timedelta(seconds=1)] if e <= c < e + YT_WINDOW):
+            return c
+        c += dt.timedelta(minutes=5)
+    return c
+
+
+def post_everywhere(ep, video_name, meta, due_at=None, part=None, only=None):
+    """Upload once, post to every channel. YouTube may be pushed a little later than due_at so it never
+    breaks Buffer's 2-per-24h YouTube limit (TikTok keeps the exact time). Returns the post ids; the
+    YouTube time actually used is returned under 'youtube_due'."""
     org = buffer.organization_id()
     chans = buffer.channel_ids(org)
     asset = buffer.upload_video(video_url(ep, video_name), f"{ep}_{video_name}.mp4", org)
     posts = {}
+    now = dt.datetime.now(dt.timezone.utc)
     for service in ("youtube", "tiktok"):
+        if only and service != only:
+            continue
         if service not in chans:
             log(f"⚠️ {service} is not connected in Buffer, skipped")
             continue
+        when = due_at
+        if service == "youtube":
+            want = _p(due_at) if due_at else now
+            slot = yt_slot(want, skip=(ep, part) if part else None)
+            if slot > want + dt.timedelta(minutes=1) or due_at:
+                when = slot.strftime(FMT) if slot > now + dt.timedelta(minutes=2) else None
+            posts["youtube_due"] = (slot if when else now).strftime(FMT)
+            if slot > want + dt.timedelta(minutes=1):
+                log(f"⏳ YouTube moved to {slot.astimezone(ZoneInfo(CONFIG['timezone'])).strftime('%I:%M %p')} "
+                    f"(Buffer free plan allows 2 YouTube posts per 24 h)")
         p = buffer.create_video_post(chans[service], service, asset, meta["description"], meta["title"],
-                                     due_at=due_at, ai_label=CONFIG["ai_label"].get(service, False))
+                                     due_at=when, ai_label=CONFIG["ai_label"].get(service, False))
         posts[service] = p["id"]
-        log(f"✅ {video_name} → {service} ({'scheduled ' + due_at if due_at else 'posting now'})")
+        log(f"✅ {video_name} → {service} ({'scheduled ' + when if when else 'posting now'})")
     return posts
+
+
+def cmd_retry(ep, part, service):
+    """Re-post one failed post (e.g. YouTube refused by the daily limit) at the earliest allowed time."""
+    st = load_state(ep)
+    blk = st[part]
+    story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+    if part == "part1":
+        name = "part1" if "part1" in story["videos"] else "full"
+    else:
+        name = "end" + blk["winner"]
+    new = post_everywhere(ep, name, video_meta(ep, story, name), part=part, only=service)
+    blk["posts"][service] = new[service]
+    if "youtube_due" in new:
+        blk["youtube_due"] = new["youtube_due"]
+    save_state(ep, st)
 
 
 def cmd_check():
@@ -141,16 +217,18 @@ def cmd_approve(ep):
     local = dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc) \
         .astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%A %I:%M %p")
     if "part1" in story["videos"]:  # two-part story with an A/B vote
-        posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due)
+        posts = post_everywhere(ep, "part1", video_meta(ep, story, "part1"), due_at=due, part="part1")
         end_at = (dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z") + dt.timedelta(hours=CONFIG["ending_delay_hours"])) \
             .strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts}, ending_at=end_at)
+        st.update(title=story["title"], choice=story.get("choice", {}), part1={"due": due, "posts": posts,
+                  "youtube_due": posts.pop("youtube_due", due)}, ending_at=end_at)
         save_state(ep, st)
         log(f"📅 {ep} Part 1 scheduled for {local}. Reply /ending A or /ending B before the ending goes out "
             f"{CONFIG['ending_delay_hours']} h later.")
     else:  # complete story in one video
-        posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), due_at=due)
-        st.update(title=story["title"], part1={"due": due, "posts": posts}, ending={"winner": None, "single": True})
+        posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), due_at=due, part="part1")
+        st.update(title=story["title"], part1={"due": due, "posts": posts,
+                  "youtube_due": posts.pop("youtube_due", due)}, ending={"winner": None, "single": True})
         save_state(ep, st)
         log(f"📅 {ep} scheduled for {local}. Nothing else to do for this one.")
 
@@ -205,8 +283,9 @@ def cmd_vote():
         log(f"🗳️ {ep}: votes {votes} → ending {winner}")
         story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
         name = "end" + winner
-        posts = post_everywhere(ep, name, video_meta(ep, story, name))
-        st["ending"] = {"winner": winner, "votes": votes, "posts": posts, "at": now.isoformat()}
+        posts = post_everywhere(ep, name, video_meta(ep, story, name), part="ending")
+        yd = posts.pop("youtube_due", None)
+        st["ending"] = {"winner": winner, "votes": votes, "posts": posts, "at": now.strftime(FMT), "youtube_due": yd}
         save_state(ep, st)
 
 
@@ -227,10 +306,12 @@ def cmd_status():
                                                   or not sub[n]) + " }" if sub else ""))
     q = "query($i: PostId!) { post(input: {id: $i}) { id status dueAt sentAt externalLink " + " ".join(extra) + " } }"
     d = os.path.join(ROOT, "state")
-    for f in sorted(os.listdir(d))[-3:]:
+    for f in sorted(x for x in os.listdir(d) if x.endswith(".json"))[-3:]:
         st = json.load(open(os.path.join(d, f)))
         for part in ("part1", "ending"):
             for svc, pid in ((st.get(part) or {}).get("posts") or {}).items():
+                if svc.endswith("_due"):
+                    continue
                 try:
                     r = buffer.gql(q, {"i": pid})["post"]
                 except Exception as e:  # noqa
@@ -254,7 +335,7 @@ def cmd_sync():
         if due <= now:
             continue
         for service, pid in p1["posts"].items():
-            post = buffer.reschedule(pid, p1["due"])
+            post = buffer.reschedule(pid, p1.get("youtube_due", p1["due"]) if service == "youtube" else p1["due"])
             log(f"🕔 {st['id']} Part 1 on {service} now due {post.get('dueAt')}")
 
 
@@ -278,8 +359,9 @@ def cmd_ending(ep, letter):
     due_at = at.strftime("%Y-%m-%dT%H:%M:%S.000Z") if at > now + dt.timedelta(minutes=5) else None
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
     name = "end" + letter
-    posts = post_everywhere(ep, name, video_meta(ep, story, name), due_at=due_at)
-    st["ending"] = {"winner": letter, "votes": None, "posts": posts, "at": due_at or now.isoformat()}
+    posts = post_everywhere(ep, name, video_meta(ep, story, name), due_at=due_at, part="ending")
+    yd = posts.pop("youtube_due", None)
+    st["ending"] = {"winner": letter, "votes": None, "posts": posts, "at": due_at or now.strftime(FMT), "youtube_due": yd}
     save_state(ep, st)
     local = at.astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%I:%M %p")
     log(f"👍 Ending **{letter}** for {ep} " + (f"scheduled for {local}." if due_at else "is posting now."))
@@ -293,6 +375,8 @@ def main():
         cmd_approve(sys.argv[2])
     elif cmd == "vote":
         cmd_vote()
+    elif cmd == "retry":
+        cmd_retry(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "status":
         cmd_status()
     elif cmd == "sync":

@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # every hour: post winning endings when their time comes
   workflow_dispatch:
+    inputs:
+      cmd:
+        description: "Publisher command to run (e.g. retry ep007 part1 youtube). Empty = just check."
+        required: false
+        default: ""
   push:
     branches: [main]
     paths: ["publisher/**", "state/**", ".github/workflows/publish.yml"]
@@ -30,6 +35,16 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python -m publisher.publish check
+      - name: Run requested command
+        if: github.event_name == 'workflow_dispatch' && inputs.cmd != ''
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python -m publisher.publish ${{ inputs.cmd }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add state && (git diff --cached --quiet || git commit -m "state: ${{ inputs.cmd }}")
+          git push
       - name: Show recent post status (read-only)
         continue-on-error: true
         env:
