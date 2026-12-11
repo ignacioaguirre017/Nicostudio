@@ -107,7 +107,47 @@ def _take_score(x, words):
     score -= max(0.0, 0.55 - tail_ratio) * 6  # sentence ends fading out / mumbled
     score -= abs(spw - 0.36) * 4  # too slow = babbling, too fast = swallowed words
     score -= max(0.0, gaps - 0.6) * 2  # strange silences inside the sentence
+    ref, f0 = _ref_pitch(), _pitch(x)
+    if ref and f0:  # Dec 10: owner heard the tone jump between sentences -> keep every take on the same pitch
+        score -= max(0.0, abs(np.log(f0 / ref)) - 0.06) * 12
     return score
+
+
+def _pitch(x):
+    """Median speaking pitch in Hz (autocorrelation on the loud frames). Used to keep every sentence of the
+    narration on the same tone: takes that drift up or down are rejected."""
+    n = int(0.04 * SR)
+    k = len(x) // n
+    if k < 3:
+        return None
+    fr = x[:k * n].reshape(k, n)
+    e = np.sqrt(np.mean(fr ** 2, axis=1))
+    lo, hi = int(SR / 300), int(SR / 65)
+    f0s = []
+    for f in fr[e > 0.35 * e.max()]:
+        f = f - f.mean()
+        ac = np.correlate(f, f, mode="full")[n - 1:]
+        if ac[0] <= 0 or hi >= len(ac):
+            continue
+        lag = lo + int(np.argmax(ac[lo:hi]))
+        if ac[lag] / ac[0] > 0.45:
+            f0s.append(SR / lag)
+    return float(np.median(f0s)) if len(f0s) >= 3 else None
+
+
+_REF_F0 = {}
+
+
+def _ref_pitch():
+    if "f0" not in _REF_F0:
+        try:
+            y, sr = sf.read(NARRATOR["ref"])
+            if y.ndim > 1:
+                y = y.mean(axis=1)
+            _REF_F0["f0"] = _pitch(_resample(y.astype(np.float64), sr))
+        except Exception:
+            _REF_F0["f0"] = None
+    return _REF_F0["f0"]
 
 
 def _level(x):
@@ -125,8 +165,16 @@ def _level(x):
 
 
 def _sentences(text):
-    parts = re.split(r"(?<=[.!?])\s+", text.strip())
-    return [p for p in parts if p]
+    """Split into sentences, but keep very short ones (1-3 words, e.g. 'Click.') glued to a neighbour:
+    generated alone they come out with a strange, different tone."""
+    parts = [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]
+    out = []
+    for p in parts:
+        if out and (len(p.split()) <= 3 or len(out[-1].split()) <= 3):
+            out[-1] = out[-1] + " " + p
+        else:
+            out.append(p)
+    return out
 
 
 def _narrator(text):
