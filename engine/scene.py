@@ -194,7 +194,8 @@ def choice_clock(d, o, t_live, p):
         props.fit_text(d, c, o["cta"], 60, 1110, 660, 1200, color=yellow, max_px=58)
 
 
-def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None, ss=None):
+def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None, ss=None, only_actor=None):
+    """only_actor=("actors"|"front_actors"|"top_actors", i): draw just that actor on black (tools/qc.py masks)."""
     ss = ss or SS
     t_live = t
     fr = spec.get("freeze")  # {"from": p}: from that point the world stops (time freezes)
@@ -223,6 +224,13 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     img = Image.new("RGB", (W * ss, H * ss), (0, 0, 0))
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
+    if only_actor is not None:
+        group, idx = only_actor
+        lst = {"actors": actors, "front_actors": spec.get("_fronts", spec.get("front_actors", []))}.get(
+            group, spec.get(group, []))
+        if idx < len(lst):
+            draw_actor(d, c, lst[idx], t, p)
+        return img
     layers = sets.SETS[spec["set"]]
     back, front = layers[0], layers[1]
     top = layers[2] if len(layers) > 2 else None

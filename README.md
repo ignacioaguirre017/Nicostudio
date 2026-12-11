@@ -86,3 +86,13 @@ Every new story should use these, smoothly and with purpose (example: `tests/ep0
   Watcher `mode: head` + `grab` 0..1: its hands lunge up and grip the camera.
 - The A/B clock has only the ticking hand (no coloured wedge); default layout A 330, clock 620, B 910.
 - `"cap_y"` moves the captions (0.12 above the monitor); `changes` also take `"front_actor"`.
+
+## Glitch finder (Dec 10, 2026)
+
+`python tools/qc.py stories/epXXX.json` renders every shot and writes `qc/epXXX/` (not committed):
+contact sheets of every shot, `report.txt`, and zoomed images of everything suspicious:
+**POP** (the picture jumps between two frames 1/15 s apart: something appearing, teleporting or snapping;
+expected jumps like transitions and hits are labelled), **TOUCH** (two characters' drawings overlap:
+hand-holding is fine, a head passing through a head is not), **TINY** (unreadable actor) and **TIMING**
+(narration that won't fit the shot). It would have caught ep007's stretched head entering Nico's face.
+It points at places to judge; the judging is still done by looking.
