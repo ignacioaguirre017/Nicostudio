@@ -81,4 +81,8 @@ Every new story should use these, smoothly and with purpose (example: `tests/ep0
 - Shot `"inset"`: screen inside the screen (`rect`, `shot`, `crop`, `hud`, `from`, `until`, `off_at`).
 - Characters `watcher` (stand / sit / crouch / head), `watcher_top`, `nico_top`, `nico_back`, `emma`
   (neck stretch + bend). Nico poses `hold2`, `lead`, `lap`; `pose2` + `arm_k` blends two poses; `wave`.
+- Sitting: Nico `sit_knee` / `sit_foot` (px at s=1 below the hip: knees and shins drawn in front of the seat),
+  watcher sit `knee_dy` / `foot_dy`. POV hands on the monitor are one solid silhouette (palm, finger, thumb).
+  Watcher `mode: head` + `grab` 0..1: its hands lunge up and grip the camera.
+- The A/B clock has only the ticking hand (no coloured wedge); default layout A 330, clock 620, B 910.
 - `"cap_y"` moves the captions (0.12 above the monitor); `changes` also take `"front_actor"`.

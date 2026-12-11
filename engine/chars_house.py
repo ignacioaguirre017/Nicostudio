@@ -39,6 +39,30 @@ def _hand(d, c, x, y, s, ang=90.0, col=GREY, spread=1.0, curl=0.0):
         line(d, c, [(x, y), p1, p2], w=4 * s, fill=col)
 
 
+def _grip_hand(d, c, x, y, s, sx, col, g=1.0):
+    """A huge hand gripping the camera from the front: palm towards us, long fingers reaching up and
+    curling over the top/side of the lens, the thumb hooked in underneath. sx = -1 left hand, +1 right."""
+    ell(d, c, x, y, 26 * s, 30 * s, fill=col, w=3 * s)                      # palm
+    for i in range(4):
+        base = (x + sx * (-14 + i * 10) * s, y - 22 * s)
+        a1 = math.radians(-90 + sx * (8 + i * 14))
+        k1 = (base[0] + math.cos(a1) * 34 * s, base[1] + math.sin(a1) * 34 * s)
+        a2 = a1 + math.radians(sx * (40 + 30 * g))                         # second joint curling round the lens
+        k2 = (k1[0] + math.cos(a2) * 26 * s, k1[1] + math.sin(a2) * 26 * s)
+        a3 = a2 + math.radians(sx * (35 + 25 * g))
+        tip = (k2[0] + math.cos(a3) * 16 * s, k2[1] + math.sin(a3) * 16 * s)
+        line(d, c, [base, k1, k2, tip], w=12 * s, fill=OUT)
+        line(d, c, [base, k1, k2, tip], w=8 * s, fill=col)
+        circ(d, c, k1[0], k1[1], 4.5 * s, fill=shade(col, 0.92), w=0)      # bony knuckles
+        circ(d, c, k2[0], k2[1], 4 * s, fill=shade(col, 0.92), w=0)
+    th0 = (x - sx * 22 * s, y + 4 * s)                                       # thumb hooked inwards
+    th1 = (x - sx * 46 * s, y - 14 * s)
+    th2 = (x - sx * 50 * s, y - 34 * s)
+    line(d, c, [th0, th1, th2], w=13 * s, fill=OUT)
+    line(d, c, [th0, th1, th2], w=9 * s, fill=col)
+    arc(d, c, x, y + 4 * s, 16 * s, 200, 340, w=1.6 * s, fill=shade(col, 0.75))  # palm crease
+
+
 def watcher_head(d, c, hx, hy, s, look=0.0, look_up=0.0, glow_k=0.6, mouth=0.0, tilt=0.0, nv=True):
     """Bald, egg-shaped head; huge round eyes that throw back the camera's infrared light.
     mouth 0..1 opens a long dark mouth and the whole head stretches with it."""
@@ -74,22 +98,30 @@ def watcher_head(d, c, hx, hy, s, look=0.0, look_up=0.0, glow_k=0.6, mouth=0.0, 
 
 def watcher(d, c, x, y, t=0.0, s=1.0, mode="stand", walk=0.0, face=1, stoop=0.0, bow=0.0, look=0.0,
             look_up=0.0, glow_k=0.6, mouth=0.0, arms="hang", hl_x=None, hl_y=None, hr_x=None, hr_y=None, dim=0.0,
-            wave=0.0, sway=1.0, knee_dy=-46.0, foot_dy=160.0):
+            wave=0.0, sway=1.0, knee_dy=-46.0, foot_dy=160.0, grab=1.0):
     """The watcher: about 2.4 m tall, starved-thin, pale grey, arms to its knees. (x, y) = floor point.
     mode 'stand' (walk > 0 = leg cycle), 'sit' ((x, y) = the seat point, knees up high), 'crouch'
     (folded down to a child's height). stoop 0..1 hunches it under a low ceiling; bow 0..1 bends it
     forwards towards the camera (head comes down and closer). look -1..1 turns the face, look_up raises
     the eyes, glow_k = eye shine. arms: 'hang', 'door' (palms up on a door), 'around' (hand_r over a
     shoulder), or explicit hand_l / hand_r screen points. wave 0..1 = waving its raised hand."""
-    if mode == "head":  # close-up: (x, y) = head centre; shoulders below, both palms raised flat beside the head
-        col = mix(GREY, (20, 22, 26), dim)
-        for sx in (-1, 1):
-            limb(d, c, (x + sx * 60 * s, y + 140 * s), (x + sx * 110 * s, y - 10 * s), 22 * s, col)
-            _hand(d, c, x + sx * 110 * s, y - 20 * s, s * 1.3, ang=-90 - sx * 8, col=col, spread=1.2)
+    if mode == "head":  # close-up right under the camera: (x, y) = head centre. grab 0..1 = its hands come up
+        col = mix(GREY, (20, 22, 26), dim)  # and grip the camera itself (big, close to the lens, fingers round it)
         poly(d, c, [(x - 90 * s, y + 200 * s), (x - 70 * s, y + 110 * s), (x + 70 * s, y + 110 * s),
                     (x + 90 * s, y + 200 * s)], col, w=3 * s)
         limb(d, c, (x, y + 30 * s), (x, y + 112 * s), 18 * s, col)
         watcher_head(d, c, x, y, s * 1.6, look=look, look_up=look_up, glow_k=glow_k, mouth=mouth)
+        g = max(0.0, min(1.0, grab))
+        for sx in (-1, 1):
+            sh = (x + sx * 66 * s, y + 130 * s)
+            rest = (x + sx * 120 * s, y + 420 * s)           # hanging below the frame
+            hold = (x + sx * 205 * s, y - 120 * s)           # gripping the camera's sides
+            hx, hy = rest[0] + (hold[0] - rest[0]) * g, rest[1] + (hold[1] - rest[1]) * g
+            hs = s * (1.4 + 1.3 * g)                         # nearer the lens = bigger
+            el = ((sh[0] + hx) / 2 + sx * 30 * s, (sh[1] + hy) / 2 + 20 * s)
+            limb(d, c, sh, el, 20 * s, col)
+            limb(d, c, el, (hx, hy), (20 + 16 * g) * s, col)  # forearm swelling as it comes at us
+            _grip_hand(d, c, hx, hy, hs, sx, col, g)
         return
     hand_l = (hl_x, hl_y) if hl_x is not None else None
     hand_r = (hr_x, hr_y) if hr_x is not None else None

@@ -156,7 +156,7 @@ def nightvision(img, t, fisheye=0.16, glitch=0.0, seed=0):
     h, w = a.shape
     rows = (np.arange(h) // max(1, h // 640)) % 2 == 0
     a[rows] *= 0.9  # scanlines
-    rnd = np.random.default_rng(int(t * 15) + seed)
+    rnd = np.random.default_rng(abs(int(t * 15) + seed))
     noise = rnd.normal(0, 0.045, (h // 4, w // 4)).astype(np.float32)
     a = np.clip(a + np.kron(noise, np.ones((4, 4), np.float32)), 0, 1)
     if glitch > 0:
