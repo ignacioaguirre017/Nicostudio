@@ -1,0 +1,16 @@
+{
+  "id": "ep008",
+  "title": "Trail Cam",
+  "part1": {
+    "due": "2026-12-12T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b1c584e8f298016c65dddc6",
+      "tiktok": "6b1c584fb64bd9c0f1e43aab"
+    },
+    "youtube_due": "2026-12-12T16:00:00.000Z"
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
