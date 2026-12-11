@@ -96,3 +96,23 @@ expected jumps like transitions and hits are labelled), **TOUCH** (two character
 hand-holding is fine, a head passing through a head is not), **TINY** (unreadable actor) and **TIMING**
 (narration that won't fit the shot). It would have caught ep007's stretched head entering Nico's face.
 It points at places to judge; the judging is still done by looking.
+
+## Camp + laundromat toolkit (ep008-009, Dec 11, 2026)
+
+- `engine/sets_camp.py`: 3D campsite. Set `camp` (views `trail` = the trail camera on its tree, `near`, `carry`
+  = the camera carried by the creature (cam_x/cam_z/yaw animate, `bob`), `tree` (strap `cam` / `empty`),
+  `ground`, `top`, `crane`), `ir: true` + shot `nightvision` = infrared photo. `split` puts nearer trees and
+  the tent in front of actors. Set `tent` (views `front`, `back`, `corner` = Nico's eyes, `selfie`),
+  `corner_dark` + `led_px/led_py` hide something in the back corner with only its red light showing, `beam`.
+  Set `phone_pov` (TrailLink app: `stamp`, `count`, `clock`, `banner`; the photo is the shot's `inset` at PHOTO).
+- Characters (`engine/chars_camp.py`): `pale` (modes stand / crouch / face / hug / pov, `grin`, `tilt`,
+  `hold: cam`, `raise_k`, `dim`), `sleepbag`, `trailcam`. Nico prop `phone_back`.
+- HUD `{"style": "trail", "label", "extra", "time", "still": true}` = trail-camera photo stamp; nightvision
+  `"still": true` freezes the noise (a photo).
+- `engine/sets_laundry.py`: 3D laundromat `laundromat` (views `wide`, `street`, `dryer` (cam_x dollies to
+  dryer 9), `room`, `low`): `face9` (the face behind dryer 9's glass), `fog9`, `write9` (BEHIND YOU wiped
+  into the fog), `door9` (opens; whatever is inside stays visible in the drum's shadow), `inside9`
+  (Nico tumbling), `coin9`, `timer`, `spin9`, `flicker`. 2D sets `drum` (inside the drum looking out) and `panel`.
+- Character `dryer_man` (`engine/chars_laundry.py`): mode `pose` k 0..1 pours out of the door and folds onto the
+  floor, 1..2 unfolds to full height; `stand` (`bow`, hands `hl_/hr_`, part `hands` for top_actors); `arm`;
+  `head`; `talk` animates the mouth. Voice `dryer` in audio/tts.py.

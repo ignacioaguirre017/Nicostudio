@@ -1,0 +1,1279 @@
+{
+ "id": "ep009",
+ "title": "Dryer Nine",
+ "for_date": "2026-12-12",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "There was a face in dryer nine... and a note: DO NOT LET IT STOP",
+   "description": "Somebody always has to be in dryer nine. 🧺 Follow for more. #horrorstory #scary #animation #creepy",
+   "shots": [
+    {
+     "set": "laundromat",
+     "line": "At 2:00 a.m., Nico saw *a face* in the window of dryer number nine.",
+     "lead": 0.3,
+     "pace": 0.95,
+     "light": 0.92,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 1.05,
+      "spin9": 2.6,
+      "face9": {
+       "k": 1,
+       "grin": 0.85,
+       "orbit": 0.38,
+       "ang": 200,
+       "s": 1.25
+      },
+      "sign": true
+     },
+     "cap_y": 0.74,
+     "cam": {
+      "zoom": [
+       1.25,
+       1.6
+      ],
+      "cx": [
+       360.0,
+       360.0
+      ],
+      "cy": [
+       643.3,
+       658.3
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.75
+       }
+      ],
+      [
+       "hum",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "knock",
+       1.6,
+       {
+        "n": 1,
+        "gain": 0.35
+       }
+      ],
+      [
+       "knock",
+       3.7,
+       {
+        "n": 1,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "He was alone in the 24-hour laundromat, *waiting on his laundry.*",
+     "light": 0.95,
+     "pace": 0.98,
+     "trans": "whip",
+     "set_kw": {
+      "view": "street",
+      "spin": 5.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 364.6,
+       "y": 699.2,
+       "s": 0.276,
+       "face": 1,
+       "pose": "hold",
+       "hold": "phone",
+       "look": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.25,
+       1.95
+      ],
+      "cx": [
+       360,
+       394.6
+      ],
+      "cy": [
+       600,
+       619.2
+      ]
+     },
+     "cap_y": 0.75,
+     "sfx": [
+      [
+       "hum",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.25
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.15
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "A note was taped to it. *Do not open. Do not let it stop.*",
+     "light": 0.92,
+     "pace": 0.92,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 0.75,
+      "spin9": 2.6,
+      "face9": {
+       "k": 1,
+       "grin": 0.6,
+       "orbit": 0.42,
+       "ang": 20
+      }
+     },
+     "cam": {
+      "zoom": [
+       1.2,
+       1.9
+      ],
+      "cx": [
+       360.0,
+       281.1
+      ],
+      "cy": [
+       686.0,
+       582.2
+      ]
+     },
+     "cap_y": 0.78,
+     "sfx": [
+      [
+       "sting",
+       0.4,
+       {
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "panel",
+     "line": "A cup beside it held one last quarter. *The timer said ten seconds.*",
+     "light": 0.95,
+     "pace": 0.95,
+     "trans": "fade",
+     "set_kw": {
+      "timer": "0:10",
+      "quarters": 1
+     },
+     "changes": [
+      {
+       "at": 0.25,
+       "set": {
+        "timer": "0:09"
+       }
+      },
+      {
+       "at": 0.45,
+       "set": {
+        "timer": "0:08"
+       }
+      },
+      {
+       "at": 0.65,
+       "set": {
+        "timer": "0:07"
+       }
+      },
+      {
+       "at": 0.85,
+       "set": {
+        "timer": "0:06"
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": [
+       300,
+       330
+      ],
+      "cy": [
+       700,
+       640
+      ]
+     },
+     "sfx": [
+      [
+       "click",
+       1.0,
+       {
+        "gain": 0.25
+       }
+      ],
+      [
+       "click",
+       2.0,
+       {
+        "gain": 0.25
+       }
+      ],
+      [
+       "click",
+       3.0,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "panel",
+     "line": "Nico fed it the quarter. Inside, something *thumped against the glass.*",
+     "light": 0.95,
+     "pace": 1.0,
+     "set_kw": {
+      "timer": "0:05",
+      "quarters": 0,
+      "coin": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.1,
+        0.42
+       ]
+      }
+     },
+     "changes": [
+      {
+       "at": 0.43,
+       "set": {
+        "timer": "0:30",
+        "blink": false
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.2,
+       1.28
+      ],
+      "cx": 450,
+      "cy": 600,
+      "hits": [
+       0.62,
+       0.74
+      ]
+     },
+     "sfx": [
+      [
+       "click",
+       1.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "ding",
+       1.3,
+       {
+        "d": 0.6,
+        "gain": 0.25
+       }
+      ],
+      [
+       "slam",
+       2.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slam",
+       2.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "drum",
+     "line": "The face came around again, *and this time it was looking at him.*",
+     "light": 0.9,
+     "pace": 0.95,
+     "trans": "whip",
+     "set_kw": {
+      "spin": 1.2
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "x": 360,
+       "y": 1500,
+       "s": 2.9,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.12
+      ],
+      "cx": 360,
+      "cy": 640,
+      "tilt": [
+       -4,
+       4
+      ]
+     },
+     "sfx": [
+      [
+       "hum",
+       0.0,
+       {
+        "d": 4.5,
+        "gain": 0.4
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 4,
+        "bpm": 100,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "A finger squeaked across the foggy glass, *spelling out: behind you.*",
+     "light": 0.92,
+     "pace": 0.92,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 1.15,
+      "spin9": 0.0,
+      "sign": true,
+      "face9": {
+       "k": 1,
+       "fixed": true,
+       "ang": 0,
+       "orbit": 0.0,
+       "dy": 36,
+       "grin": 0.9,
+       "hand": 0.0,
+       "upright": true
+      },
+      "fog9": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.0,
+        0.25
+       ]
+      },
+      "write9": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.3,
+        0.92
+       ]
+      }
+     },
+     "cam": {
+      "zoom": [
+       1.6,
+       1.8
+      ],
+      "cx": 360.0,
+      "cy": [
+       712.4,
+       702.4
+      ]
+     },
+     "cap_y": 0.8,
+     "sfx": [
+      [
+       "slide",
+       1.0,
+       {
+        "d": 0.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "slide",
+       1.8,
+       {
+        "d": 0.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "slide",
+       2.6,
+       {
+        "d": 0.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       3.4,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "Nico spun around and searched the room, *but nobody was there.*",
+     "light": 0.75,
+     "pace": 1.05,
+     "trans": "whip_left",
+     "set_kw": {
+      "view": "room",
+      "cam_x": 1.45,
+      "cam_y": 1.6,
+      "yaw": [
+       -30,
+       24
+      ],
+      "flicker": 1.0,
+      "spin": 5.0
+     },
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 640,
+      "sway": 1.0
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 3.0,
+        "n": 4,
+        "fast": true,
+        "gain": 0.4
+       }
+      ],
+      [
+       "hum",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "Behind him, the buzzer went off. *Looking away was all it needed.*",
+     "light": 0.78,
+     "pace": 0.95,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": -0.2,
+      "timer": "0:02",
+      "spin9": {
+       "ab": [
+        1.6,
+        0.0
+       ],
+       "t": [
+        0.25,
+        0.42
+       ]
+      },
+      "face9": {
+       "k": 1,
+       "fixed": true,
+       "ang": 0,
+       "orbit": 0.0,
+       "dy": 10,
+       "grin": 0.9,
+       "upright": true
+      },
+      "fog9": 0.6,
+      "write9": 1.0,
+      "sign": true,
+      "flicker": 1.0
+     },
+     "changes": [
+      {
+       "at": 0.25,
+       "set": {
+        "timer": "0:00"
+       }
+      }
+     ],
+     "actors": [
+      {
+       "who": "nico",
+       "x": -6.5,
+       "y": 1362.9,
+       "s": 2.545,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "pose": "idle",
+       "shiver": true,
+       "look": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.15,
+       1.75
+      ],
+      "cx": [
+       176.75,
+       300.0
+      ],
+      "cy": [
+       777.5500000000001,
+       694.6
+      ]
+     },
+     "sfx": [
+      [
+       "buzz",
+       1.1,
+       {
+        "n": 3,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "With a soft click, the round door *swung open all by itself.*",
+     "light": 0.78,
+     "pace": 0.9,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 0.9,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.32,
+        0.8
+       ]
+      },
+      "face9": {
+       "k": 1,
+       "fixed": true,
+       "ang": 0,
+       "orbit": 0.0,
+       "dy": 10,
+       "grin": 0.9,
+       "upright": true
+      }
+     },
+     "cam": {
+      "zoom": [
+       1.35,
+       1.5
+      ],
+      "cx": [
+       360.0,
+       370.0
+      ],
+      "cy": 693.3
+     },
+     "sfx": [
+      [
+       "click",
+       1.1,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "creak",
+       1.3,
+       {
+        "d": 1.6,
+        "f0": 90,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "A grey arm slid out, *and it kept coming, far too long.*",
+     "light": 0.78,
+     "pace": 0.9,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 0.55,
+      "cam_y": 1.1,
+      "pitch": 10,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": 1.0,
+      "face9": {
+       "k": 1,
+       "fixed": true,
+       "ang": 0,
+       "orbit": 0.0,
+       "dy": 10,
+       "grin": 0.9,
+       "upright": true
+      }
+     },
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "arm",
+       "x": 360.0,
+       "y": 435.5,
+       "s": 2.265,
+       "arm": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.08,
+         0.9
+        ]
+       },
+       "arm_ang": 112
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.15,
+       1.0
+      ],
+      "cx": [
+       360.0,
+       330.0
+      ],
+      "cy": [
+       495.5,
+       635.5
+      ]
+     },
+     "sfx": [
+      [
+       "slide",
+       0.6,
+       {
+        "d": 2.5,
+        "gain": 0.4
+       }
+      ],
+      [
+       "water",
+       0.5,
+       {
+        "d": 2.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "Then the rest of him *poured out like wet laundry.*",
+     "light": 0.78,
+     "pace": 0.92,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 0.95,
+      "cam_y": 1.0,
+      "pitch": 6,
+      "F": 330,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": 1.0
+     },
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "pose",
+       "x": 360.0,
+       "y": 1047.2,
+       "s": 2.397,
+       "hole_dy": 237.7,
+       "k": {
+        "ab": [
+         0.12,
+         1.0
+        ],
+        "t": [
+         0.0,
+         0.95
+        ]
+       },
+       "grin": 0.4,
+       "dark": [
+        360.0,
+        477.5,
+        104.0
+       ]
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.2,
+       1.05
+      ],
+      "cx": 360.0,
+      "cy": [
+       537.5,
+       762.35
+      ]
+     },
+     "sfx": [
+      [
+       "water",
+       0.0,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "slide",
+       0.4,
+       {
+        "d": 1.6,
+        "gain": 0.4
+       }
+      ],
+      [
+       "slam",
+       2.6,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "It was a man, wrinkled and pale, *smiling like he'd waited years.*",
+     "light": 0.78,
+     "pace": 0.9,
+     "set_kw": {
+      "view": "low",
+      "cz": 2.4,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": 1.0
+     },
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "pose",
+       "x": 480.3,
+       "y": 790.2,
+       "s": 0.957,
+       "hole_dy": 266,
+       "k": {
+        "ab": [
+         1.0,
+         2.0
+        ],
+        "t": [
+         0.05,
+         0.7
+        ]
+       },
+       "grin": {
+        "ab": [
+         0.4,
+         1.0
+        ],
+        "t": [
+         0.5,
+         0.9
+        ]
+       },
+       "look": -0.3
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cx": [
+       480.3,
+       480.3
+      ],
+      "cy": [
+       598.8000000000001,
+       474.39000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 2.4,
+        "f0": 60,
+        "gain": 0.45
+       }
+      ],
+      [
+       "riser",
+       1.5,
+       {
+        "d": 2.5,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "Somebody always has to be in nine.",
+     "voice": "dryer",
+     "light": 0.78,
+     "pace": 1.0,
+     "lead": 0.5,
+     "pad": 0.8,
+     "set_kw": {
+      "view": "low",
+      "cz": 2.4,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": 1.0
+     },
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "stand",
+       "x": 480.3,
+       "y": 790.2,
+       "s": 0.957,
+       "hole_dy": 266,
+       "bow": {
+        "ab": [
+         0.0,
+         0.7
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "grin": 1.0,
+       "look": -0.4,
+       "talk": 1.0
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       2.1
+      ],
+      "cx": 480.3,
+      "cy": [
+       388.26000000000005,
+       474.39000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "hum",
+       0.0,
+       {
+        "d": 3.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "His cold, damp hands *closed on Nico's shoulders.*",
+     "light": 0.78,
+     "pace": 1.05,
+     "cap_y": 0.78,
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": -0.3,
+      "cam_y": 1.35,
+      "timer": "0:00",
+      "spin9": 0.0,
+      "sign": true,
+      "door9": 1.0,
+      "flicker": 1.0
+     },
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "stand",
+       "x": 392.6,
+       "y": 1079.5,
+       "s": 1.628,
+       "hole_dy": 266,
+       "bow": {
+        "ab": [
+         0.0,
+         0.12
+        ],
+        "t": [
+         0.1,
+         0.55
+        ]
+       },
+       "grin": 1.0,
+       "hl_x": {
+        "ab": [
+         246.08000000000004,
+         395.79999999999995
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hl_y": {
+        "ab": [
+         851.58,
+         765.4399999999999
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hr_x": {
+        "ab": [
+         539.12,
+         575.0
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hr_y": {
+        "ab": [
+         851.58,
+         765.4399999999999
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       }
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "x": 485.4,
+       "y": 1244.8,
+       "s": 2.24,
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "pose": "scared",
+       "pose2": "cover",
+       "arm_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.6
+        ]
+       },
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "dryer_man",
+       "mode": "stand",
+       "part": "hands",
+       "x": 392.6,
+       "y": 1079.5,
+       "s": 1.628,
+       "hole_dy": 266,
+       "bow": {
+        "ab": [
+         0.0,
+         0.12
+        ],
+        "t": [
+         0.1,
+         0.55
+        ]
+       },
+       "hl_x": {
+        "ab": [
+         246.08000000000004,
+         395.79999999999995
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hl_y": {
+        "ab": [
+         851.58,
+         765.4399999999999
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hr_x": {
+        "ab": [
+         539.12,
+         575.0
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       },
+       "hr_y": {
+        "ab": [
+         851.58,
+         765.4399999999999
+        ],
+        "t": [
+         0.15,
+         0.55
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.35
+      ],
+      "cx": [
+       485.4,
+       485.4
+      ],
+      "cy": [
+       796.8,
+       744.4
+      ]
+     },
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 4,
+        "gap": 0.22,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "gasp",
+       1.5,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "laundromat",
+     "line": "Now the face in dryer nine was Nico's. *The man dropped in a quarter.*",
+     "light": 0.78,
+     "pace": 0.92,
+     "pad": 1.6,
+     "trans": "fade",
+     "set_kw": {
+      "view": "dryer",
+      "cam_x": 1.0,
+      "timer": "0:00",
+      "spin9": 0.6,
+      "sign": true,
+      "inside9": {
+       "ang": 180,
+       "s": 1.35,
+       "orbit": 0.3
+      },
+      "fog9": 0.0,
+      "coin9": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.38,
+        0.56
+       ]
+      }
+     },
+     "changes": [
+      {
+       "at": 0.56,
+       "set": {
+        "timer": "0:30",
+        "spin9": 2.6
+       }
+      }
+     ],
+     "cap_y": 0.8,
+     "actors": [
+      {
+       "who": "dryer_man",
+       "mode": "head",
+       "x": {
+        "ab": [
+         950,
+         530.0
+        ],
+        "t": [
+         0.55,
+         0.78
+        ]
+       },
+       "y": 689.6,
+       "s": 2.4,
+       "grin": 1.0,
+       "look": {
+        "ab": [
+         -1.0,
+         0.0
+        ],
+        "t": [
+         0.8,
+         0.9
+        ]
+       },
+       "head_tilt": -8
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.3,
+       1.5
+      ],
+      "cx": [
+       360.0,
+       420.0
+      ],
+      "cy": 634.6
+     },
+     "sfx": [
+      [
+       "hum",
+       0.0,
+       {
+        "d": 6.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "click",
+       2.75,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "ding",
+       2.8,
+       {
+        "d": 0.5,
+        "gain": 0.3
+       }
+      ],
+      [
+       "sting",
+       3.6,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

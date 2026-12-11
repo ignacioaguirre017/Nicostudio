@@ -1,10 +1,12 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, characters as ch, chars_house as chh, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
+sets.SETS.update(sets_camp.SETS)
+sets.SETS.update(sets_laundry.SETS)
 
 
 def val(v, p):
@@ -83,6 +85,14 @@ def draw_actor(d, c, a, t, p):
         chh.nico_back(d, c, x, y, t, **a)
     elif who == "emma":
         chh.emma(d, c, x, y, t, **a)
+    elif who == "pale":
+        chc.pale(d, c, x, y, t, **a)
+    elif who == "sleepbag":
+        chc.sleepbag(d, c, x, y, t, **a)
+    elif who == "dryer_man":
+        chl.dryer_man(d, c, x, y, t, **a)
+    elif who == "trailcam":
+        chc.trailcam(d, c, x, y, t=t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -275,11 +285,12 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     nv = spec.get("nightvision")
     if nv:
         gl = _glitch_k(nv.get("glitch", []), p, dur)
-        img = fx.nightvision(img, t, fisheye=nv.get("fisheye", 0.16), glitch=gl)
+        img = fx.nightvision(img, 0.0 if nv.get("still") else t, fisheye=nv.get("fisheye", 0.16), glitch=gl)
         if nv.get("hud") and not spec.get("_inner"):
             h = nv["hud"]
             fx.hud(img, (0, 0, img.size[0], img.size[1]), h.get("label", ""), h.get("time", "11:52:00 PM"),
-                   (lt or 0.0) + h.get("t0", 0.0))
+                   0.0 if h.get("still") else (lt or 0.0) + h.get("t0", 0.0), style=h.get("style", "cam"),
+                   extra=h.get("extra", ""))
     if frozen_k > 0:  # frozen time: colour drains to a cold blue-grey
         from PIL import ImageOps
         g = ImageOps.grayscale(img).convert("RGB")
@@ -355,7 +366,8 @@ def _paste_inset(img, c, ins, t, p, lt, dur):
     nv = inner.get("nightvision") or {}
     h = ins.get("hud") or nv.get("hud")
     if h:
-        fx.hud(sub, (0, 0, bw, bh), h.get("label", ""), h.get("time", "11:52:00 PM"), lt_ + h.get("t0", 0.0))
+        fx.hud(sub, (0, 0, bw, bh), h.get("label", ""), h.get("time", "11:52:00 PM"),
+               0.0 if h.get("still") else lt_ + h.get("t0", 0.0), style=h.get("style", "cam"), extra=h.get("extra", ""))
     if off is not None and p >= off:
         k = (p - off) * (dur or 4.0) / 0.18
         from PIL import ImageEnhance

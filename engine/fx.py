@@ -174,9 +174,28 @@ def nightvision(img, t, fisheye=0.16, glitch=0.0, seed=0):
     return vignette(out, 0.45)
 
 
-def hud(img, box, label="CAM 1", time_str="11:52:00 PM", lt=0.0, rec=True):
-    """Camera overlay inside box (pixel coords): REC dot, battery, camera name, running clock."""
+def hud(img, box, label="CAM 1", time_str="11:52:00 PM", lt=0.0, rec=True, style="cam", extra=""):
+    """Camera overlay inside box (pixel coords): REC dot, battery, camera name, running clock.
+    style 'trail': a trail-camera photo stamp instead (black info bar along the bottom: name, temperature,
+    moon, date, time)."""
     d = ImageDraw.Draw(img)
+    if style == "trail":
+        x0, y0, x1, y1 = [int(v) for v in box]
+        bw, bh = x1 - x0, y1 - y0
+        px = max(9, int(bw * 0.032))
+        f = props.font(px)
+        barh = int(px * 1.9)
+        d.rectangle([x0, y1 - barh, x1, y1], fill=(0, 0, 0))
+        col = (236, 236, 236)
+        m = int(px * 0.6)
+        ty = y1 - barh + (barh - px) // 2 - 1
+        d.text((x0 + m, ty), label, font=f, fill=col)
+        tw = d.textlength(time_str, font=f)
+        d.text((x1 - m - tw, ty), time_str, font=f, fill=col)
+        if extra:
+            lw = d.textlength(label, font=f)
+            d.text((x0 + m + lw + px * 1.2, ty), extra, font=f, fill=col)
+        return
     x0, y0, x1, y1 = [int(v) for v in box]
     bw = x1 - x0
     px = max(10, int(bw * 0.045))

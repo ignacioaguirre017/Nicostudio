@@ -84,6 +84,11 @@ def held(d, c, name, x, y, s, f, t, **kw):
         walkie(d, c, x + f * 4 * s, y - 18 * s, s=1.15 * s, t=t, on=kw.get("on", True))
     elif name == "phone":
         phone(d, c, x + f * 2 * s, y - 26 * s, s=1.1 * s, t=t, screen=kw.get("screen"), light=kw.get("light", True))
+    elif name == "phone_back":  # phone seen from behind (its screen faces the holder and lights his face)
+        px_, py_ = x + f * 2 * s, y - 26 * s
+        rrect(d, c, px_ - 22 * s, py_ - 40 * s, px_ + 22 * s, py_ + 40 * s, 7 * s, fill=(38, 40, 48), w=3 * s)
+        rrect(d, c, px_ - 16 * s, py_ - 34 * s, px_ - 2 * s, py_ - 18 * s, 4 * s, fill=(20, 20, 24), w=1.5 * s)
+        circ(d, c, px_ - 9 * s, py_ - 26 * s, 3.5 * s, fill=(70, 80, 100), w=1 * s)
     elif name == "flashlight":
         flashlight(d, c, x, y - 14 * s, s=1.15 * s, f=f)
     elif name == "mug":
