@@ -1,0 +1,16 @@
+{
+  "id": "ep009",
+  "title": "Dryer Nine",
+  "part1": {
+    "due": "2026-12-12T23:00:00.000Z",
+    "posts": {
+      "youtube": "6b1c58c6b64bd9c0f1e4553e",
+      "tiktok": "6b1c58c78f298016c65dfe71"
+    },
+    "youtube_due": "2026-12-12T23:00:00.000Z"
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
