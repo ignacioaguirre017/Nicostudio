@@ -30,6 +30,11 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python -m publisher.publish check
+      - name: Show recent post status (read-only)
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish status
       - name: Apply changed posting times
         if: github.actor != 'github-actions[bot]'
         env:

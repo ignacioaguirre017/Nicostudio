@@ -210,6 +210,34 @@ def cmd_vote():
         save_state(ep, st)
 
 
+def cmd_status():
+    """Print what Buffer says about the posts of the most recent stories (read-only; diagnoses failed posts)."""
+    from publisher import buffer
+    def fields(tname):
+        r = buffer.gql('query($n: String!) { __type(name: $n) { fields { name type { name kind ofType { name kind } } } } }',
+                       {"n": tname})["__type"]
+        return {f["name"]: (f["type"]["name"] or (f["type"]["ofType"] or {}).get("name")) for f in (r or {}).get("fields", [])}
+    pf = fields("Post")
+    print("Post fields:", ", ".join(sorted(pf)))
+    extra = []
+    for name, tn in pf.items():
+        if any(k in name.lower() for k in ("error", "fail", "reason", "notice")):
+            sub = fields(tn) if tn else {}
+            extra.append(name + (" { " + " ".join(n for n in sub if sub[n] in ("String", "Int", "Boolean", "DateTime")
+                                                  or not sub[n]) + " }" if sub else ""))
+    q = "query($i: PostId!) { post(input: {id: $i}) { id status dueAt sentAt externalLink " + " ".join(extra) + " } }"
+    d = os.path.join(ROOT, "state")
+    for f in sorted(os.listdir(d))[-3:]:
+        st = json.load(open(os.path.join(d, f)))
+        for part in ("part1", "ending"):
+            for svc, pid in ((st.get(part) or {}).get("posts") or {}).items():
+                try:
+                    r = buffer.gql(q, {"i": pid})["post"]
+                except Exception as e:  # noqa
+                    r = f"query failed: {e}"
+                print(f"{f[:-5]} {part} {svc}: {r}")
+
+
 def cmd_sync():
     """Make Buffer match the Part 1 times saved in state/ (used when a time is changed)."""
     now = dt.datetime.now(dt.timezone.utc)
@@ -265,6 +293,8 @@ def main():
         cmd_approve(sys.argv[2])
     elif cmd == "vote":
         cmd_vote()
+    elif cmd == "status":
+        cmd_status()
     elif cmd == "sync":
         cmd_sync()
     elif cmd == "ending":
