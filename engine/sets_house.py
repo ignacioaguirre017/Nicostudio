@@ -640,24 +640,35 @@ def monitor_pov(d, c, t=0.0, bg="living", level=0.0, tv=0.0, **_):
 
 def _silhouette(d, c, shapes, fill, w=4):
     """Draw several overlapping shapes as ONE solid outlined silhouette (a hand with its thumb and finger),
-    so no seam or cut shows between the parts. shapes: ('poly', pts) or ('line', pts, width)."""
+    so no seam or cut shows between the parts. shapes: ('poly', pts) or ('line', pts, width).
+    Works on a crop around the shapes only (fast)."""
     from PIL import Image, ImageDraw, ImageFilter
     img = d._image
-    m = Image.new("L", img.size, 0)
+    k = max(3, int(c.s(w)) | 1)
+    pts_all = []
+    for sh in shapes:
+        pad = c.s(sh[2]) if sh[0] == "line" else 0
+        for q in sh[1]:
+            X, Y = c.p(*q)
+            pts_all += [(X - pad, Y - pad), (X + pad, Y + pad)]
+    x0 = int(max(0, min(p[0] for p in pts_all) - k)); y0 = int(max(0, min(p[1] for p in pts_all) - k))
+    x1 = int(min(img.size[0], max(p[0] for p in pts_all) + k)); y1 = int(min(img.size[1], max(p[1] for p in pts_all) + k))
+    if x1 <= x0 or y1 <= y0:
+        return
+    m = Image.new("L", (x1 - x0, y1 - y0), 0)
     md = ImageDraw.Draw(m)
     for sh in shapes:
+        pts = [(c.p(*q)[0] - x0, c.p(*q)[1] - y0) for q in sh[1]]
         if sh[0] == "poly":
-            md.polygon([c.p(*q) for q in sh[1]], fill=255)
+            md.polygon(pts, fill=255)
         else:
-            pts = [c.p(*q) for q in sh[1]]
             r = c.s(sh[2]) / 2
             md.line(pts, fill=255, width=int(c.s(sh[2])), joint="curve")
             for X, Y in pts:
                 md.ellipse([X - r, Y - r, X + r, Y + r], fill=255)
-    k = max(3, int(c.s(w)) | 1)
     edge = m.filter(ImageFilter.MaxFilter(k))
-    img.paste(OUT, (0, 0), edge)
-    img.paste(fill, (0, 0), m)
+    img.paste(OUT, (x0, y0, x1, y1), edge)
+    img.paste(fill, (x0, y0, x1, y1), m)
 
 
 def _pov_hand(d, c, side, press=0.0):
