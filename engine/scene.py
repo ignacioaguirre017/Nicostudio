@@ -1,12 +1,13 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
 sets.SETS.update(sets_camp.SETS)
 sets.SETS.update(sets_laundry.SETS)
+sets.SETS.update(sets_lift.SETS)
 
 
 def val(v, p):
@@ -16,7 +17,20 @@ def val(v, p):
     if isinstance(v, dict) and "ab" in v:  # {"ab": [a, b], "t": [t0, t1]}: move only inside that window
         t0, t1 = v.get("t", [0.0, 1.0])
         return lerp(v["ab"][0], v["ab"][1], ease((p - t0) / max(1e-6, t1 - t0)))
+    if isinstance(v, list) and _has_ab(v):  # e.g. a list of hand positions, some of them animated
+        return [val(x, p) if (isinstance(x, dict) and "ab" in x) or (isinstance(x, list) and _has_ab(x)) else x for x in v]
+    if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x for x in v.values()):
+        # a nested group (e.g. set_kw "legs": {...}): only its {"ab"} windows are animated
+        return {k: (val(x, p) if isinstance(x, dict) and "ab" in x else x) for k, x in v.items()}
     return v
+
+
+def _has_ab(v):
+    if isinstance(v, dict):
+        return "ab" in v
+    if isinstance(v, list):
+        return any(_has_ab(x) for x in v)
+    return False
 
 
 def resolve(dct, p):
@@ -46,6 +60,29 @@ def apply_changes(spec, p):
 def draw_actor(d, c, a, t, p):
     a = resolve(a, p)
     if "from" in a and p < a["from"] or "until" in a and p > a["until"]:
+        return
+    if a.get("shade_k", 0) > 0:  # a silhouette in the dusk: the whole figure darkened towards night blue
+        from PIL import Image as _I, ImageDraw as _D, ImageChops as _C
+        k = a.pop("shade_k")
+        img = d._image
+        layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
+        draw_actor(_D.Draw(layer), c, a, t, p)
+        r, g, b, al = layer.split()
+        dark = _I.merge("RGB", (r, g, b))
+        tint = _I.new("RGB", img.size, (10, 12, 26))
+        dark = _I.blend(dark, tint, min(1.0, k))
+        img.paste(dark, (0, 0), al)
+        return
+    a.pop("shade_k", None)
+    if "clip_y" in a:  # only the part above this line shows (someone sitting behind a seat back)
+        from PIL import Image as _I, ImageDraw as _D
+        cy_ = a.pop("clip_y")
+        img = d._image
+        layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
+        draw_actor(_D.Draw(layer), c, a, t, p)
+        Y = int(max(0, min(img.size[1], c.p(0, cy_)[1])))
+        if Y > 0:
+            img.paste(layer.crop((0, 0, img.size[0], Y)), (0, 0), layer.crop((0, 0, img.size[0], Y)))
         return
     who = a.pop("who")
     for k in ("from", "until"):
@@ -93,6 +130,12 @@ def draw_actor(d, c, a, t, p):
         chl.dryer_man(d, c, x, y, t, **a)
     elif who == "trailcam":
         chc.trailcam(d, c, x, y, t=t, **a)
+    elif who == "mimic":
+        chli.mimic(d, c, x, y, t, **a)
+    elif who == "grip":
+        chli.grip(d, c, x, y, **a)
+    elif who == "breath":
+        chli.breath(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -148,6 +191,9 @@ def draw_overlay(d, c, o, t, p):
                     stamp=o.get("stamp"), style=o.get("style", 0), eye=o.get("eye", 0.0), smile=o.get("smile", 0.0))
     elif typ == "crack":
         props.cracks(d, c, o.get("impacts", []), p)
+    elif typ == "band":  # a solid strip (the divider of a split screen)
+        from .draw import rect as _r
+        _r(d, c, o.get("x0", 0), o["y0"], o.get("x1", 720), o["y1"], fill=tuple(o.get("color", (8, 8, 12))), w=0)
     elif typ == "title":
         props.fit_text(d, c, o["text"], 60, o.get("y", 260) - 60, 660, o.get("y", 260) + 60,
                        color=tuple(o.get("color", (255, 255, 255))), max_px=o.get("px", 60))
@@ -201,7 +247,8 @@ def choice_clock(d, o, t_live, p):
     card(o.get("b_y", 910), "B", o["b"], k_b, False)
     k_t = ease((p - o.get("cta_from", 0.6)) / 0.08)
     if k_t > 0 and o.get("cta"):
-        props.fit_text(d, c, o["cta"], 60, 1110, 660, 1200, color=yellow, max_px=58)
+        cy_ = o.get("cta_y", 1155)
+        props.fit_text(d, c, o["cta"], 60, cy_ - 45, 660, cy_ + 45, color=yellow, max_px=58)
 
 
 def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None, ss=None, only_actor=None):

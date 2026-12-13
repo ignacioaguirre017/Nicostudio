@@ -1,0 +1,4450 @@
+{
+ "id": "ep010",
+ "title": "Last Chair",
+ "for_date": "2026-12-14",
+ "version": 1,
+ "choice": {
+  "question": "What should Nico do?",
+  "A": "Jump into the deep snow",
+  "B": "Stay still until the lift restarts",
+  "default": "A"
+ },
+ "videos": {
+  "part1": {
+   "title": "The chair ahead of him was empty... but two legs were dangling under it (Part 1)",
+   "description": "Stuck on the last chairlift of the day. \ud83d\udea1 A: jump into the deep snow. B: stay still until the lift restarts. Comment A or B \ud83d\udc47 #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "lift",
+     "line": "The chair ahead of Nico was empty, *but two legs dangled under it.*",
+     "set_kw": {
+      "view": "ahead",
+      "legs_ahead": {
+       "k": 1,
+       "swing": 1.0
+      },
+      "swing": 0.0
+     },
+     "lead": 0.2,
+     "pace": 0.95,
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       1.05,
+       1.4
+      ],
+      "cx": [
+       380,
+       400
+      ],
+      "cy": [
+       600,
+       690
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       0.6,
+       {
+        "d": 1.4,
+        "f0": 70,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.84
+    },
+    {
+     "set": "lift",
+     "line": "It was the last chair of the day, *and the lift had just stopped.*",
+     "set_kw": {
+      "view": "side",
+      "swing": {
+       "ab": [
+        3.0,
+        1.2
+       ],
+       "t": [
+        0.05,
+        1.0
+       ]
+      },
+      "legs_ahead": {
+       "k": 1,
+       "swing": 0.6
+      }
+     },
+     "pace": 1.0,
+     "light": 0.95,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico",
+       "x": 116.6,
+       "y": 688.8,
+       "s": 0.146,
+       "face": 1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 98.6,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "swing": 0.6,
+       "eyes": "normal"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.45
+      ],
+      "cx": [
+       360,
+       156.6
+      ],
+      "cy": [
+       640,
+       568.8
+      ],
+      "hits": [
+       0.06
+      ]
+     },
+     "sfx": [
+      [
+       "slam",
+       0.15,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "creak",
+       0.4,
+       {
+        "d": 2.0,
+        "f0": 60,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.8
+    },
+    {
+     "set": "lift",
+     "line": "Nico swung his feet to stay warm, *forty feet above the snow.*",
+     "set_kw": {
+      "view": "side_close",
+      "swing": 0.0
+     },
+     "pace": 0.97,
+     "light": 0.95,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 417.3,
+       "y": 712.2,
+       "s": 0.707,
+       "face": -1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 97.3,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "swing": 1.0,
+       "eyes": "normal",
+       "look": -0.4
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.55,
+       1.25
+      ],
+      "cx": [
+       397.3,
+       377.3
+      ],
+      "cy": [
+       462.20000000000005,
+       752.2
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       1.0,
+       {
+        "d": 1.2,
+        "f0": 80,
+        "gain": 0.2
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "Then he noticed the legs ahead *swinging exactly like his.*",
+     "set_kw": {
+      "view": "side_close",
+      "swing": 0.0
+     },
+     "pace": 0.92,
+     "light": 0.95,
+     "pad": 1.0,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 417.3,
+       "y": 712.2,
+       "s": 0.707,
+       "face": -1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 97.3,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "swing": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.62,
+         0.8
+        ]
+       },
+       "eyes": "normal",
+       "look": -0.4
+      }
+     ],
+     "cam": {
+      "zoom": 1.3,
+      "cx": 427.3,
+      "cy": [
+       382.20000000000005,
+       367.20000000000005
+      ]
+     },
+     "inset": {
+      "rect": [
+       0,
+       0,
+       720,
+       600
+      ],
+      "crop": [
+       100,
+       430,
+       700,
+       1010
+      ],
+      "shot": {
+       "set": "lift",
+       "light": 0.95,
+       "set_kw": {
+        "view": "ahead",
+        "legs_ahead": {
+         "k": 1,
+         "swing": {
+          "ab": [
+           1.0,
+           0.0
+          ],
+          "t": [
+           0.62,
+           0.8
+          ]
+         }
+        }
+       },
+       "cam": {
+        "zoom": 1.25,
+        "cx": 400,
+        "cy": 700
+       }
+      }
+     },
+     "overlay": [
+      {
+       "type": "band",
+       "y0": 596,
+       "y1": 610
+      }
+     ],
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       0.5,
+       {
+        "d": 1.0,
+        "f0": 80,
+        "gain": 0.2
+       }
+      ],
+      [
+       "sting",
+       2.9,
+       {
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cap_y": 0.92
+    },
+    {
+     "set": "lift",
+     "line": "They had the same white sneakers *and the same red soles.*",
+     "set_kw": {
+      "view": "ahead",
+      "legs_ahead": {
+       "k": 1,
+       "swing": 0.0
+      },
+      "swing": 0.0
+     },
+     "pace": 0.92,
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       2.0,
+       2.6
+      ],
+      "cx": [
+       400,
+       405
+      ],
+      "cy": [
+       760,
+       800
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.2
+    },
+    {
+     "set": "lift",
+     "line": "Chair 40, stay seated. You're the only rider on the lift.",
+     "set_kw": {
+      "view": "tower"
+     },
+     "voice": "radio",
+     "lead": 0.4,
+     "pace": 1.0,
+     "light": 0.95,
+     "trans": "fade",
+     "cam": {
+      "zoom": [
+       1.3,
+       1.6
+      ],
+      "cx": [
+       470,
+       480
+      ],
+      "cy": [
+       700,
+       690
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.4,
+        "gain": 0.3
+       }
+      ],
+      [
+       "static",
+       3.6,
+       {
+        "d": 0.3,
+        "gain": 0.25
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.18
+    },
+    {
+     "set": "lift",
+     "line": "But down at the bottom, *the operator's booth was dark and empty.*",
+     "set_kw": {
+      "view": "booth"
+     },
+     "pace": 0.93,
+     "light": 0.92,
+     "cam": {
+      "zoom": [
+       1.6,
+       4.2
+      ],
+      "cx": [
+       380,
+       361
+      ],
+      "cy": [
+       600,
+       640
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "sting",
+       2.3,
+       {
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.2
+    },
+    {
+     "set": "lift",
+     "line": "When Nico looked up again, *the legs were gone.*",
+     "set_kw": {
+      "view": "ahead",
+      "legs_ahead": {
+       "k": 0
+      },
+      "swing": 2.2
+     },
+     "pace": 0.95,
+     "light": 0.95,
+     "trans": "whip",
+     "cam": {
+      "zoom": [
+       1.15,
+       1.35
+      ],
+      "cx": [
+       380,
+       390
+      ],
+      "cy": [
+       620,
+       660
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       1.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       0.3,
+       {
+        "d": 1.6,
+        "f0": 70,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.84
+    },
+    {
+     "set": "lift",
+     "line": "Then snow began dropping off the cable, *one clump at a time.*",
+     "set_kw": {
+      "view": "side_near",
+      "swing": 0.6,
+      "drop": {
+       "z0": 9.0,
+       "z1": 2.6,
+       "k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.95
+        ]
+       },
+       "speed": 12
+      }
+     },
+     "pace": 0.93,
+     "light": 0.9,
+     "actors": [
+      {
+       "who": "nico",
+       "x": 60.8,
+       "y": 791.6,
+       "s": 0.309,
+       "face": 1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 99.0,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "eyes": "scared",
+       "look": 0.8
+      },
+      {
+       "who": "mimic",
+       "mode": "hang",
+       "x": 655.3,
+       "y": 360.3,
+       "s": 0.312,
+       "cab": 21.5,
+       "dir": -1,
+       "ph": {
+        "ab": [
+         0.0,
+         15.833205302952418
+        ],
+        "t": [
+         0.05,
+         0.95
+        ]
+       },
+       "rot": 170,
+       "shade_k": 0.7
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.2
+      ],
+      "cx": [
+       400,
+       330
+      ],
+      "cy": [
+       600,
+       620
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       0.6,
+       {
+        "d": 2.5,
+        "f0": 50,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "Something was crawling along the cable, *hand over hand, toward him.*",
+     "set_kw": {
+      "view": "side_arrive",
+      "swing": 0.3
+     },
+     "pace": 0.92,
+     "light": 0.9,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico",
+       "x": 147.8,
+       "y": 828.1,
+       "s": 0.471,
+       "face": 1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 99.6,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "eyes": "scared",
+       "look": 0.8,
+       "shiver": true
+      },
+      {
+       "who": "mimic",
+       "mode": "hang",
+       "x": 649.6,
+       "y": 331.6,
+       "s": 0.481,
+       "cab": 21.3,
+       "dir": -1,
+       "ph": {
+        "ab": [
+         0.0,
+         8.335015763266194
+        ],
+        "t": [
+         0.0,
+         0.95
+        ]
+       },
+       "rot": 172,
+       "shade_k": 0.25
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.12
+      ],
+      "cx": [
+       380,
+       330
+      ],
+      "cy": 640
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 3.0,
+        "f0": 45,
+        "gain": 0.45
+       }
+      ],
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Nico gripped the safety bar *and held his breath.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.3
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "flat",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      },
+      {
+       "who": "breath",
+       "x": 386.2,
+       "y": 592.9280000000001,
+       "s": 0.752,
+       "dir": 0,
+       "dx": 0,
+       "dy": -40,
+       "rate": 1.1,
+       "hold": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.55
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       2.2
+      ],
+      "cx": [
+       386.2,
+       386.2
+      ],
+      "cy": [
+       638.96,
+       588.96
+      ]
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.7
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 5,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ],
+      [
+       "breath",
+       0.0,
+       {
+        "d": 1.2,
+        "n": 1,
+        "gain": 0.35
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.86
+    },
+    {
+     "set": "lift",
+     "line": "The chair dipped as long grey fingers *curled around the pole above him.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.5
+     },
+     "pace": 0.92,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "up",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "shiver": true
+      },
+      {
+       "who": "mimic",
+       "mode": "arm",
+       "x": 481.0,
+       "y": 2.0,
+       "sx": 347.0,
+       "sy": {
+        "ab": [
+         332.0,
+         397.6
+        ],
+        "t": [
+         0.2,
+         0.75
+        ]
+       },
+       "s": 1.4,
+       "curl": {
+        "ab": [
+         0.1,
+         0.95
+        ],
+        "t": [
+         0.15,
+         0.35
+        ]
+       },
+       "dir": 1,
+       "hand_ang": 185
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       1.9
+      ],
+      "cx": [
+       356.2,
+       346.2
+      ],
+      "cy": [
+       438.96000000000004,
+       398.96000000000004
+      ],
+      "hits": [
+       0.06
+      ]
+     },
+     "sfx": [
+      [
+       "slam",
+       0.2,
+       {
+        "gain": 0.55
+       }
+      ],
+      [
+       "creak",
+       0.3,
+       {
+        "d": 2.0,
+        "f0": 55,
+        "gain": 0.5
+       }
+      ],
+      [
+       "gasp",
+       0.5,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.86
+    },
+    {
+     "set": "lift",
+     "line": "Then a face slid out between his sneakers, *upside down.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5
+      }
+     },
+     "pace": 0.9,
+     "light": 0.92,
+     "trans": "blink",
+     "pad": 0.6,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": {
+        "ab": [
+         1420,
+         1000
+        ],
+        "t": [
+         0.15,
+         0.8
+        ]
+       },
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": {
+        "ab": [
+         0.1,
+         0.4
+        ],
+        "t": [
+         0.5,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.1
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       700
+      ],
+      "sway": 0.6
+     },
+     "sfx": [
+      [
+       "sting",
+       0.6,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "slide",
+       0.4,
+       {
+        "d": 1.2,
+        "gain": 0.3
+       }
+      ],
+      [
+       "heartbeat",
+       0.8,
+       {
+        "n": 3,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "It had a face he almost knew, *and it breathed when he breathed.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5
+      }
+     },
+     "pace": 0.9,
+     "light": 0.92,
+     "light_keys": [
+      [
+       0.0,
+       0.92
+      ],
+      [
+       0.55,
+       0.92
+      ],
+      [
+       0.57,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.62,
+       0.92
+      ],
+      [
+       1.0,
+       0.92
+      ]
+     ],
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 1000,
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": 0.4,
+       "blink": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.555,
+         0.565
+        ]
+       }
+      },
+      {
+       "who": "breath",
+       "x": 360,
+       "y": 950,
+       "s": 1.0,
+       "dir": 0,
+       "dx": 0,
+       "dy": -50,
+       "rate": 0.8,
+       "ph": 0.2
+      },
+      {
+       "who": "breath",
+       "x": 360,
+       "y": 1290,
+       "s": 1.0,
+       "dir": 0,
+       "dx": 0,
+       "dy": -160,
+       "rate": 0.8,
+       "ph": 0.2
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.6,
+       "actor": 0,
+       "set": {
+        "blink": 0.0
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.45,
+       1.75
+      ],
+      "cx": 360,
+      "cy": [
+       960,
+       980
+      ],
+      "sway": 0.4
+     },
+     "sfx": [
+      [
+       "breath",
+       0.3,
+       {
+        "d": 2.6,
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "Chair 40, hold still. We restart the lift in sixty seconds.",
+     "set_kw": {
+      "view": "tower"
+     },
+     "voice": "radio",
+     "lead": 0.4,
+     "pace": 1.0,
+     "light": 0.95,
+     "cam": {
+      "zoom": [
+       1.5,
+       1.75
+      ],
+      "cx": [
+       420,
+       410
+      ],
+      "cy": [
+       700,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.4,
+        "gain": 0.3
+       }
+      ],
+      [
+       "static",
+       3.4,
+       {
+        "d": 0.3,
+        "gain": 0.25
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.18
+    },
+    {
+     "set": "lift",
+     "line": "Its cold fingers closed around his ankle *and waited.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5,
+       "ankle_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.2,
+         0.7
+        ]
+       },
+       "arm_from": [
+        430,
+        1000
+       ]
+      }
+     },
+     "pace": 0.92,
+     "light": 0.92,
+     "pad": 0.6,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 1000,
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": {
+        "ab": [
+         0.4,
+         0.6
+        ],
+        "t": [
+         0.6,
+         1.0
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.05,
+       1.2
+      ],
+      "cx": [
+       380,
+       400
+      ],
+      "cy": [
+       800,
+       840
+      ],
+      "sway": 0.5
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.6
+     },
+     "sfx": [
+      [
+       "slide",
+       0.6,
+       {
+        "d": 1.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 5,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "Should Nico jump into the deep snow, *or stay still until the lift restarts?* Comment A or B.",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5,
+       "ankle_k": 1.0,
+       "arm_from": [
+        430,
+        1000
+       ]
+      }
+     },
+     "no_caption": true,
+     "freeze": {
+      "from": 0.0,
+      "ramp": 0.06
+     },
+     "light": 0.92,
+     "pad": 1.2,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 1000,
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": 0.6
+      }
+     ],
+     "cam": {
+      "zoom": 1.0,
+      "cx": 380,
+      "cy": 770
+     },
+     "overlay": [
+      {
+       "type": "choice_clock",
+       "a": "JUMP INTO THE DEEP SNOW",
+       "b": "STAY STILL UNTIL THE LIFT RESTARTS",
+       "a_from": 0.3,
+       "b_from": 0.5,
+       "clock_from": 0.08,
+       "seconds": 10,
+       "cta": "COMMENT A OR B",
+       "cta_from": 0.84,
+       "a_y": 250,
+       "clock_y": 470,
+       "b_y": 700,
+       "cta_y": 130
+      }
+     ],
+     "sfx": [
+      [
+       "timestop",
+       0.0,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "tick",
+       1.3,
+       {
+        "n": 10,
+        "gap": 1.0,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    }
+   ]
+  },
+  "endA": {
+   "title": "He jumped off the chairlift... and something copied every step (Part 2, Ending A)",
+   "description": "You chose A. \u2744\ufe0f Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "lift",
+     "line": "Nico chose to jump, *and he kicked free of the cold fingers.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0
+     },
+     "pace": 1.05,
+     "light": 0.92,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "swing": {
+        "ab": [
+         0.0,
+         1.6
+        ],
+        "t": [
+         0.1,
+         0.25
+        ]
+       },
+       "swing_rate": 10.0
+      },
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 284.4,
+       "y": 782.0,
+       "s": 0.6,
+       "rot": 180,
+       "neck": -90,
+       "body": 0,
+       "grin": 0.5,
+       "hands": [
+        [
+         {
+          "ab": [
+           409.752,
+           334.4
+          ],
+          "t": [
+           0.4,
+           0.7
+          ]
+         },
+         {
+          "ab": [
+           788.1808000000001,
+           808.0
+          ],
+          "t": [
+           0.4,
+           0.7
+          ]
+         },
+         0,
+         {
+          "ab": [
+           1.0,
+           0.2
+          ],
+          "t": [
+           0.35,
+           0.5
+          ]
+         },
+         304.4,
+         758.0
+        ]
+       ]
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       1.5
+      ],
+      "cx": 336.2,
+      "cy": [
+       738.96,
+       718.96
+      ],
+      "hits": [
+       0.4
+      ]
+     },
+     "sfx": [
+      [
+       "slam",
+       0.3,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "gasp",
+       0.4,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "whoosh",
+       1.6,
+       {
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "He slid out under the bar *and dropped into the dark.*",
+     "set_kw": {
+      "view": "side_close",
+      "swing": 0.0
+     },
+     "pace": 1.08,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         417.3,
+         372.3
+        ],
+        "t": [
+         0.1,
+         0.35
+        ]
+       },
+       "y": {
+        "ab": [
+         712.2,
+         2912.2
+        ],
+        "t": [
+         0.33,
+         0.95
+        ]
+       },
+       "s": 0.707,
+       "face": -1,
+       "sit_side": true,
+       "sit_knee": 4,
+       "sit_kx": 97.3,
+       "sit_foot": 100.0,
+       "pose": "bar",
+       "pose2": "hands_up",
+       "arm_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.45
+        ]
+       },
+       "swing": 0.6,
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.4,
+       1.1
+      ],
+      "cx": [
+       417.3,
+       377.3
+      ],
+      "cy": [
+       512.2,
+       1012.2
+      ]
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.9,
+       {
+        "d": 1.0,
+        "gain": 0.7
+       }
+      ],
+      [
+       "gasp",
+       0.7,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "The deep powder caught him *and swallowed him to his chest.*",
+     "set_kw": {
+      "view": "drop",
+      "pov": {
+       "hide": true
+      },
+      "tracks": [
+       [
+        "hole",
+        -0.3,
+        0.6,
+        1.0
+       ]
+      ]
+     },
+     "pace": 1.0,
+     "light": 0.92,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico_top",
+       "x": 360.0,
+       "y": 698.5,
+       "s": 0.359,
+       "ang": 180,
+       "hold": null
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.2,
+       4.2
+      ],
+      "cx": 360.0,
+      "cy": 698.5,
+      "hits": [
+       0.02
+      ]
+     },
+     "flash_at": [
+      0.0
+     ],
+     "sfx": [
+      [
+       "slam",
+       0.0,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "whoosh",
+       0.05,
+       {
+        "d": 0.5,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "When he looked up, the chair swung empty, *with nothing under it.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 0.6,
+      "cam_y": 0.6,
+      "cam_z": -4.5,
+      "yaw": -4,
+      "pitch": -66,
+      "F": 900,
+      "sw0": 6.0,
+      "swing": 3.0
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "trans": "blink",
+     "cam": {
+      "zoom": [
+       1.5,
+       1.75
+      ],
+      "cx": 342,
+      "cy": [
+       620,
+       590
+      ],
+      "sway": 0.8
+     },
+     "pulse": {
+      "bpm": 110,
+      "k": 0.5
+     },
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.45
+       }
+      ],
+      [
+       "creak",
+       0.4,
+       {
+        "d": 2.0,
+        "f0": 70,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "Then the empty chair jerked upward, *as if something had just let go.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 0.6,
+      "cam_y": 0.6,
+      "cam_z": -4.5,
+      "yaw": -4,
+      "pitch": -66,
+      "F": 900,
+      "sw0": {
+       "ab": [
+        6.0,
+        14.0
+       ],
+       "t": [
+        0.15,
+        0.3
+       ]
+      },
+      "swing": 3.0
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "cam": {
+      "zoom": [
+       1.75,
+       1.85
+      ],
+      "cx": 342,
+      "cy": [
+       590,
+       585
+      ],
+      "sway": 0.8,
+      "hits": [
+       0.16
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 1.5,
+        "f0": 60,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       0.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "He waded downhill toward the lodge lights *as fast as he could.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 6.0,
+      "cam_y": 1.25,
+      "cam_z": -2.2,
+      "yaw": -90,
+      "pitch": 3,
+      "F": 620,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -2.0,
+        "tk"
+       ]
+      ],
+      "tk": {
+       "ab": [
+        0.18,
+        1.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cover": 6.73,
+      "collars": []
+     },
+     "pace": 1.08,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         595.1,
+         379.4
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "y": {
+        "ab": [
+         680.3,
+         769.7
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "s": 0.42,
+       "face": -1,
+       "walk": 1.0,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.35,
+       1.35
+      ],
+      "cx": {
+       "ab": [
+        555.1,
+        339.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": 520.3
+     },
+     "sfx": [
+      [
+       "footsteps",
+       0.0,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "breath",
+       0.0,
+       {
+        "d": 3.6,
+        "n": 4,
+        "fast": true,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "Every step he took, *something behind him took the same step.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 6.0,
+      "cam_y": 1.25,
+      "cam_z": -2.2,
+      "yaw": -90,
+      "pitch": 3,
+      "F": 620,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        "tk"
+       ]
+      ],
+      "tk": {
+       "ab": [
+        0.73,
+        1.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cover": 6.73
+     },
+     "pace": 0.92,
+     "light": 0.9,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "stand",
+       "x": {
+        "ab": [
+         500.9,
+         364.8
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "y": {
+        "ab": [
+         772.1,
+         828.2
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "s": 0.458,
+       "face": -1,
+       "walk": 1.0,
+       "arms": "wide",
+       "rot": 180,
+       "crouch": 0.15,
+       "grin": 0.3
+      },
+      {
+       "who": "nico",
+       "x": {
+        "ab": [
+         379.4,
+         243.9
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "y": {
+        "ab": [
+         769.7,
+         825.8
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "s": 0.42,
+       "face": -1,
+       "walk": 1.0,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.9,
+       1.15
+      ],
+      "cx": [
+       349.4,
+       304.35
+      ],
+      "cy": [
+       649.7,
+       595.8
+      ]
+     },
+     "sfx": [
+      [
+       "footsteps",
+       0.0,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "footsteps",
+       0.05,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "heavy": 1.4,
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "When he stopped, a second breath *steamed beside his ear.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 6.0,
+      "cam_y": 1.25,
+      "cam_z": -2.2,
+      "yaw": -90,
+      "pitch": 3,
+      "F": 620,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ],
+      "cover": 6.73
+     },
+     "pace": 0.92,
+     "light": 0.9,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "stand",
+       "x": 287.6,
+       "y": 850.6,
+       "s": 0.454,
+       "face": -1,
+       "crouch": 1.0,
+       "arms": "wide",
+       "rot": 180,
+       "grin": 0.3
+      },
+      {
+       "who": "nico",
+       "x": 243.9,
+       "y": 825.8,
+       "s": 0.42,
+       "face": -1,
+       "pose": "scared",
+       "eyes": "scared",
+       "mouth": "o",
+       "look": -0.8
+      },
+      {
+       "who": "breath",
+       "x": 231.3,
+       "y": 726.68,
+       "s": 0.588,
+       "dir": -1,
+       "rate": 0.75,
+       "ph": 0.5
+      },
+      {
+       "who": "breath",
+       "x": 260.7,
+       "y": 714.08,
+       "s": 0.672,
+       "dir": -1,
+       "rate": 0.75,
+       "ph": 0.5
+      }
+     ],
+     "cam": {
+      "zoom": [
+       3.2,
+       3.6
+      ],
+      "cx": 233.9,
+      "cy": 729.88
+     },
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 2.8,
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "breath",
+       0.25,
+       {
+        "d": 2.8,
+        "n": 2,
+        "gain": 0.3
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "He turned around slowly, *and it was crouched right there.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 0.0,
+      "cam_y": 0.75,
+      "cam_z": -5.0,
+      "yaw": 0,
+      "pitch": 4,
+      "F": 560,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ],
+      "cover": 2.84,
+      "cover2": 1.9
+     },
+     "pace": 0.92,
+     "light": 0.9,
+     "trans": "whip_left",
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "stand",
+       "x": 459.2,
+       "y": 744.5,
+       "s": 1.068,
+       "face": 0,
+       "crouch": 1.0,
+       "arms": "hang",
+       "rot": 180,
+       "grin": 0.3
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico_back",
+       "x": 253.1,
+       "y": 475.1,
+       "s": 1.101,
+       "shiver": true,
+       "look": {
+        "ab": [
+         -1.0,
+         0.0
+        ],
+        "t": [
+         0.0,
+         0.4
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.7,
+       1.95
+      ],
+      "cx": [
+       390,
+       400
+      ],
+      "cy": [
+       290,
+       270
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0.5,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "gasp",
+       0.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "It copied every move he made, *like a reflection.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": 4.0,
+      "cam_y": 1.1,
+      "cam_z": -3.0,
+      "yaw": -90,
+      "pitch": 3,
+      "F": 600,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ],
+      "cover": 4.78
+     },
+     "pace": 0.92,
+     "light": 0.9,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "stand",
+       "x": 510.8,
+       "y": 826.5,
+       "s": 0.649,
+       "face": -1,
+       "crouch": 1.0,
+       "rot": 180,
+       "grin": 0.3,
+       "hl_x": {
+        "ab": [
+         471.86,
+         432.92
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       },
+       "hl_y": {
+        "ab": [
+         786.5216,
+         539.9016
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       },
+       "hr_x": {
+        "ab": [
+         549.74,
+         588.6800000000001
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       },
+       "hr_y": {
+        "ab": [
+         786.5216,
+         539.9016
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       }
+      },
+      {
+       "who": "nico",
+       "x": 305.3,
+       "y": 850.7,
+       "s": 0.588,
+       "face": 1,
+       "pose": "idle",
+       "pose2": "hands_up",
+       "arm_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       },
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       1.75
+      ],
+      "cx": 408.05,
+      "cy": 620.7
+     },
+     "sfx": [
+      [
+       "rustle",
+       0.6,
+       {
+        "d": 1.4,
+        "gain": 0.3
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "lift",
+     "line": "Then its head slowly turned *the right way up.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": -0.3,
+      "cam_y": 0.45,
+      "cam_z": -3.3,
+      "yaw": 0,
+      "pitch": -4,
+      "F": 560,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ]
+     },
+     "pace": 0.9,
+     "light": 0.9,
+     "pad": 0.5,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 600,
+       "s": 2.3,
+       "rot": {
+        "ab": [
+         180,
+         0
+        ],
+        "t": [
+         0.12,
+         0.9
+        ]
+       },
+       "neck": 90,
+       "body": 1,
+       "fore": 0.6,
+       "grin": 0.0
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.08
+      ],
+      "cx": 360,
+      "cy": 640,
+      "sway": 0.5
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.5
+     },
+     "sfx": [
+      [
+       "creak",
+       0.4,
+       {
+        "d": 2.6,
+        "f0": 40,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 5,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "It had Nico's own face, *grey and smiling far too wide.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": -0.3,
+      "cam_y": 0.45,
+      "cam_z": -3.3,
+      "yaw": 0,
+      "pitch": -4,
+      "F": 560,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ]
+     },
+     "pace": 0.9,
+     "light": 0.9,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 600,
+       "s": 2.3,
+       "rot": 0,
+       "neck": 90,
+       "body": 1,
+       "fore": 0.6,
+       "grin": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.85
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.08,
+       1.3
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       620
+      ],
+      "sway": 0.4
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.6
+     },
+     "sfx": [
+      [
+       "sting",
+       1.2,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Then it reached out *and took hold of him.*",
+     "set_kw": {
+      "view": "ground",
+      "cam_x": -0.3,
+      "cam_y": 0.45,
+      "cam_z": -3.3,
+      "yaw": 0,
+      "pitch": -4,
+      "F": 560,
+      "tracks": [
+       [
+        "trench",
+        -0.3,
+        0.6,
+        -0.3,
+        -3.4,
+        1.0
+       ]
+      ]
+     },
+     "pace": 1.1,
+     "light": 0.9,
+     "light_keys": [
+      [
+       0.0,
+       0.9
+      ],
+      [
+       0.86,
+       0.9
+      ],
+      [
+       0.92,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": {
+        "ab": [
+         600,
+         640
+        ],
+        "t": [
+         0.2,
+         0.7
+        ]
+       },
+       "s": {
+        "ab": [
+         2.3,
+         4.6
+        ],
+        "t": [
+         0.25,
+         0.75
+        ]
+       },
+       "rot": 0,
+       "neck": 90,
+       "body": 1,
+       "fore": 0.6,
+       "grin": 1.0,
+       "hands": [
+        [
+         {
+          "ab": [
+           150,
+           -10
+          ],
+          "t": [
+           0.2,
+           0.6
+          ]
+         },
+         {
+          "ab": [
+           1300,
+           640
+          ],
+          "t": [
+           0.2,
+           0.6
+          ]
+         },
+         180,
+         {
+          "ab": [
+           0.2,
+           1.0
+          ],
+          "t": [
+           0.5,
+           0.65
+          ]
+         },
+         -60,
+         1500
+        ],
+        [
+         {
+          "ab": [
+           570,
+           730
+          ],
+          "t": [
+           0.2,
+           0.6
+          ]
+         },
+         {
+          "ab": [
+           1300,
+           640
+          ],
+          "t": [
+           0.2,
+           0.6
+          ]
+         },
+         0,
+         {
+          "ab": [
+           0.2,
+           1.0
+          ],
+          "t": [
+           0.5,
+           0.65
+          ]
+         },
+         780,
+         1500
+        ]
+       ]
+      }
+     ],
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 640,
+      "hits": [
+       0.6,
+       0.66
+      ]
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.4,
+       {
+        "d": 0.6,
+        "gain": 0.7
+       }
+      ],
+      [
+       "slam",
+       0.9,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       0.9,
+       {
+        "gain": 0.9
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    },
+    {
+     "set": "lift",
+     "line": "Now two pairs of legs dangle under the last chair, *swinging together.*",
+     "set_kw": {
+      "view": "ahead",
+      "cam_x": -0.6,
+      "cam_y": 11.25,
+      "cam_z": -2.7,
+      "chair_front": true,
+      "legs": {
+       "k": 1,
+       "who": "both",
+       "swing": 1.0
+      },
+      "swing": 0.0
+     },
+     "pace": 0.9,
+     "light": 0.9,
+     "trans": "fade",
+     "pad": 2.4,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 458.1,
+       "y": {
+        "ab": [
+         451.20000000000005,
+         711.2
+        ],
+        "t": [
+         0.66,
+         0.78
+        ]
+       },
+       "s": 1.0,
+       "rot": 180,
+       "neck": -90,
+       "body": 0,
+       "grin": {
+        "ab": [
+         0.5,
+         1.0
+        ],
+        "t": [
+         0.78,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": [
+       380,
+       380
+      ],
+      "cy": [
+       640,
+       720
+      ]
+     },
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ],
+      [
+       "creak",
+       0.5,
+       {
+        "d": 2.0,
+        "f0": 70,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       4.7,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "gasp",
+       4.8,
+       {
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    }
+   ]
+  },
+  "endB": {
+   "title": "He stayed on the chairlift... but who was on the radio? (Part 2, Ending B)",
+   "description": "You chose B. \ud83d\udcfb Follow for the next story. #horrorstory #scary #animation",
+   "shots": [
+    {
+     "set": "lift",
+     "line": "Nico chose to stay still *and wait for the lift.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "flat",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "shiver": true
+      },
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 284.4,
+       "y": 782.0,
+       "s": 0.6,
+       "rot": 180,
+       "neck": -90,
+       "body": 0,
+       "grin": 0.5,
+       "hands": [
+        [
+         409.752,
+         788.1808000000001,
+         0,
+         1.0,
+         304.4,
+         758.0
+        ]
+       ]
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.5,
+       1.7
+      ],
+      "cx": 336.2,
+      "cy": [
+       688.96,
+       658.96
+      ]
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.5
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 4,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "He counted down from sixty *without moving a muscle.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5,
+       "ankle_k": 1.0,
+       "arm_from": [
+        430,
+        1000
+       ]
+      }
+     },
+     "pace": 0.92,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 1000,
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": 0.5,
+       "blink": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.5,
+         0.52
+        ]
+       }
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.55,
+       "actor": 0,
+       "set": {
+        "blink": 0.0
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.05,
+       1.15
+      ],
+      "cx": 380,
+      "cy": [
+       800,
+       830
+      ],
+      "sway": 0.3
+     },
+     "sfx": [
+      [
+       "tick",
+       0.3,
+       {
+        "n": 4,
+        "gap": 1.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "Every second he waited, *its grin grew a little wider.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5,
+       "ankle_k": 1.0,
+       "arm_from": [
+        430,
+        1000
+       ]
+      }
+     },
+     "pace": 0.92,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 1000,
+       "s": 1.15,
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": {
+        "ab": [
+         0.5,
+         1.0
+        ],
+        "t": [
+         0.1,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.3,
+       1.6
+      ],
+      "cx": 370,
+      "cy": [
+       920,
+       960
+      ],
+      "sway": 0.3
+     },
+     "sfx": [
+      [
+       "tick",
+       0.2,
+       {
+        "n": 4,
+        "gap": 1.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 4,
+        "bpm": 110,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "At forty, it climbed up *and sat down beside him.*",
+     "set_kw": {
+      "view": "pov_down",
+      "pov": {
+       "swing": 0.0,
+       "spread": 1.5,
+       "ankle_k": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.1,
+         0.3
+        ]
+       },
+       "arm_from": [
+        430,
+        1000
+       ]
+      }
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": {
+        "ab": [
+         360,
+         980
+        ],
+        "t": [
+         0.25,
+         0.95
+        ]
+       },
+       "y": {
+        "ab": [
+         1000,
+         300
+        ],
+        "t": [
+         0.25,
+         0.95
+        ]
+       },
+       "s": {
+        "ab": [
+         1.15,
+         2.4
+        ],
+        "t": [
+         0.25,
+         0.95
+        ]
+       },
+       "rot": 180,
+       "neck": -90,
+       "body": 1,
+       "fore": 0.45,
+       "grin": 0.5
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.05,
+       1.0
+      ],
+      "cx": 380,
+      "cy": [
+       800,
+       760
+      ],
+      "sway": 0.5
+     },
+     "sfx": [
+      [
+       "creak",
+       0.6,
+       {
+        "d": 1.6,
+        "f0": 60,
+        "gain": 0.5
+       }
+      ],
+      [
+       "slam",
+       2.6,
+       {
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "lift",
+     "line": "It sat exactly like him, *hands on the bar, feet swinging.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "flat",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.6,
+       "swing": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.65
+        ]
+       }
+      },
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": {
+        "ab": [
+         629.0,
+         699.0
+        ],
+        "t": [
+         0.0,
+         0.25
+        ]
+       },
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.3,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.6,
+       "swing": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.65
+        ]
+       }
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.15,
+       1.3
+      ],
+      "cx": [
+       333.79999999999995,
+       333.79999999999995
+      ],
+      "cy": [
+       638.96,
+       658.96
+      ],
+      "hits": [
+       0.2
+      ]
+     },
+     "sfx": [
+      [
+       "creak",
+       0.6,
+       {
+        "d": 1.2,
+        "f0": 70,
+        "gain": 0.5
+       }
+      ],
+      [
+       "slam",
+       0.85,
+       {
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Its face stayed upside down, *turned toward him the whole time.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0
+     },
+     "pace": 0.92,
+     "light": 0.92,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.3,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9,
+       "swing": 0.5
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.8,
+       "swing": 0.5,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.6,
+       2.0
+      ],
+      "cx": [
+       333.79999999999995,
+       323.79999999999995
+      ],
+      "cy": [
+       498.96000000000004,
+       468.96000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Okay, chair 40. Here we go.",
+     "set_kw": {
+      "view": "tower"
+     },
+     "voice": "radio",
+     "lead": 0.4,
+     "pace": 1.0,
+     "light": 0.95,
+     "trans": "whip",
+     "cam": {
+      "zoom": [
+       1.5,
+       1.7
+      ],
+      "cx": [
+       420,
+       410
+      ],
+      "cy": [
+       700,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.4,
+        "gain": 0.3
+       }
+      ],
+      [
+       "engine",
+       1.6,
+       {
+        "d": 2.5,
+        "gain": 0.4
+       }
+      ],
+      [
+       "slam",
+       2.0,
+       {
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.18
+    },
+    {
+     "set": "lift",
+     "line": "The lift jerked forward *and carried them both up into the dark.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": {
+       "ab": [
+        0.0,
+        9.0
+       ],
+       "t": [
+        0.06,
+        1.0
+       ]
+      }
+     },
+     "pace": 0.95,
+     "light": {
+      "ab": [
+       0.92,
+       0.7
+      ],
+      "t": [
+       0.0,
+       1.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.3,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9,
+       "swing": 0.5
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.8,
+       "swing": 0.5
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.2,
+       1.25
+      ],
+      "cx": 333.79999999999995,
+      "cy": 638.96,
+      "hits": [
+       0.08
+      ]
+     },
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "creak",
+       0.4,
+       {
+        "d": 2.0,
+        "f0": 60,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Nico didn't dare to look at it, *but he could feel it watching.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": {
+       "ab": [
+        9.0,
+        13.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "pace": 0.92,
+     "light": 0.7,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.5,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "flat",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": 0.0,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.0,
+       2.2
+      ],
+      "cx": [
+       326.2,
+       316.2
+      ],
+      "cy": [
+       498.96000000000004,
+       493.96000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "breath",
+       0.4,
+       {
+        "d": 3.0,
+        "n": 3,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "Then the speaker on the next tower *crackled again.*",
+     "set_kw": {
+      "view": "tower"
+     },
+     "pace": 0.95,
+     "light": 0.92,
+     "cam": {
+      "zoom": [
+       1.3,
+       1.6
+      ],
+      "cx": [
+       430,
+       410
+      ],
+      "cy": [
+       700,
+       700
+      ]
+     },
+     "sfx": [
+      [
+       "static",
+       1.6,
+       {
+        "d": 0.8,
+        "gain": 0.45
+       }
+      ],
+      [
+       "engine",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.18
+    },
+    {
+     "set": "lift",
+     "line": "Chair 40, you're the only rider on the lift.",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 9.0
+     },
+     "voice": "radio",
+     "lead": 0.3,
+     "pace": 0.95,
+     "light": 0.75,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.4,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9,
+       "talk": 1.0
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.8,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.2,
+       2.6
+      ],
+      "cx": 301.4,
+      "cy": [
+       503.53999999999996,
+       496.79999999999995
+      ]
+     },
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 3.0,
+        "gain": 0.25
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "The voice wasn't coming from the speaker. *It was coming from beside him.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 9.0
+     },
+     "pace": 0.92,
+     "light": 0.75,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.4,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.9,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.8,
+       2.3
+      ],
+      "cx": [
+       386.2,
+       376.2
+      ],
+      "cy": [
+       508.96000000000004,
+       498.96000000000004
+      ]
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.6
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       2.6,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "It had been the voice on the radio *the whole time.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 9.0
+     },
+     "pace": 0.92,
+     "light": 0.72,
+     "trans": "whip",
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 180,
+       "grin": 0.6,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.9,
+       "shiver": true
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.0,
+       2.3
+      ],
+      "cx": [
+       316.2,
+       306.2
+      ],
+      "cy": [
+       498.96000000000004,
+       488.96000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.25
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.22
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "Its head turned the right way up, *and it was wearing Nico's face.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 9.0,
+      "no_bar": true
+     },
+     "pace": 0.9,
+     "light": 0.75,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": 620,
+       "s": 2.3,
+       "rot": {
+        "ab": [
+         180,
+         0
+        ],
+        "t": [
+         0.1,
+         0.6
+        ]
+       },
+       "neck": 90,
+       "body": 1,
+       "fore": 0.6,
+       "grin": {
+        "ab": [
+         0.3,
+         1.0
+        ],
+        "t": [
+         0.6,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.15
+      ],
+      "cx": 360,
+      "cy": 640
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.5
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 2.0,
+        "f0": 40,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       2.8,
+       {
+        "gain": 0.8
+       }
+      ]
+     ],
+     "cap_y": 0.88
+    },
+    {
+     "set": "lift",
+     "line": "Then it leaned in so close *its cold breath fogged his cheek.*",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 13.0
+     },
+     "pace": 0.92,
+     "light": 0.72,
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "sit",
+       "x": 281.4,
+       "y": 699.0,
+       "s": 0.674,
+       "rot": 0,
+       "grin": 1.0,
+       "hl_x": 230.3,
+       "hl_y": 655.7,
+       "hr_x": 285.6,
+       "hr_y": 655.7,
+       "look": 0.9,
+       "head_dx": {
+        "ab": [
+         0.0,
+         14.0
+        ],
+        "t": [
+         0.1,
+         0.8
+        ]
+       },
+       "head_dy": {
+        "ab": [
+         0.0,
+         18.0
+        ],
+        "t": [
+         0.1,
+         0.8
+        ]
+       }
+      },
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "bar",
+       "hands": [
+        [
+         353.6,
+         655.7
+        ],
+        [
+         434.4,
+         655.7
+        ]
+       ],
+       "eyes": "scared",
+       "mouth": "o",
+       "x": 386.2,
+       "y": 770.4,
+       "s": 0.752,
+       "sit_knee": 29.4,
+       "sit_foot": 147.9,
+       "look": -0.9,
+       "shiver": true
+      },
+      {
+       "who": "breath",
+       "x": 301.62,
+       "y": 530.5,
+       "s": 1.4828000000000001,
+       "dir": 1,
+       "rate": 0.8,
+       "ph": 0.3,
+       "k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.5
+        ]
+       }
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "grip",
+       "x": 353.6,
+       "y": 655.7,
+       "s": 0.414,
+       "side": -1
+      },
+      {
+       "who": "grip",
+       "x": 434.4,
+       "y": 655.7,
+       "s": 0.414,
+       "side": 1
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.0,
+       2.4
+      ],
+      "cx": [
+       316.2,
+       326.2
+      ],
+      "cy": [
+       488.96000000000004,
+       478.96000000000004
+      ]
+     },
+     "sfx": [
+      [
+       "breath",
+       0.4,
+       {
+        "d": 2.5,
+        "n": 2,
+        "gain": 0.45
+       }
+      ],
+      [
+       "riser",
+       0.5,
+       {
+        "d": 2.5,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cap_y": 0.85
+    },
+    {
+     "set": "lift",
+     "line": "Hold still, chair 40.",
+     "set_kw": {
+      "view": "front",
+      "swing": 0.0,
+      "run": 13.0,
+      "no_bar": true
+     },
+     "voice": "radio",
+     "lead": 0.2,
+     "pace": 0.9,
+     "light": 0.75,
+     "pad": 1.0,
+     "light_keys": [
+      [
+       0.0,
+       0.75
+      ],
+      [
+       0.82,
+       0.75
+      ],
+      [
+       0.88,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "actors": [
+      {
+       "who": "mimic",
+       "mode": "face",
+       "x": 360,
+       "y": {
+        "ab": [
+         620,
+         660
+        ],
+        "t": [
+         0.35,
+         0.75
+        ]
+       },
+       "s": {
+        "ab": [
+         2.3,
+         4.8
+        ],
+        "t": [
+         0.4,
+         0.78
+        ]
+       },
+       "rot": 0,
+       "neck": 90,
+       "body": 1,
+       "fore": 0.6,
+       "grin": 1.0,
+       "hands": [
+        [
+         {
+          "ab": [
+           150,
+           -10
+          ],
+          "t": [
+           0.35,
+           0.7
+          ]
+         },
+         {
+          "ab": [
+           1300,
+           640
+          ],
+          "t": [
+           0.35,
+           0.7
+          ]
+         },
+         180,
+         {
+          "ab": [
+           0.2,
+           1.0
+          ],
+          "t": [
+           0.6,
+           0.75
+          ]
+         },
+         -60,
+         1500
+        ],
+        [
+         {
+          "ab": [
+           570,
+           730
+          ],
+          "t": [
+           0.35,
+           0.7
+          ]
+         },
+         {
+          "ab": [
+           1300,
+           640
+          ],
+          "t": [
+           0.35,
+           0.7
+          ]
+         },
+         0,
+         {
+          "ab": [
+           0.2,
+           1.0
+          ],
+          "t": [
+           0.6,
+           0.75
+          ]
+         },
+         780,
+         1500
+        ]
+       ]
+      }
+     ],
+     "cam": {
+      "zoom": 1.0,
+      "cx": 360,
+      "cy": 640,
+      "hits": [
+       0.72,
+       0.78
+      ]
+     },
+     "sfx": [
+      [
+       "whoosh",
+       1.2,
+       {
+        "d": 0.6,
+        "gain": 0.7
+       }
+      ],
+      [
+       "slam",
+       1.9,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 1.0
+       }
+      ]
+     ],
+     "cap_y": 0.12
+    }
+   ]
+  }
+ }
+}

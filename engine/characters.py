@@ -37,12 +37,14 @@ POSES = {
     "hold2": ((38, 52), (-38, 52)),  # both hands together in front of the chest (holding the baby monitor)
     "lead": ((-58, 66), (26, 80)),  # facing sideways: the hand behind him reaching back low (holding a child's hand)
     "lap": ((22, 96), (-22, 96)),  # sitting, hands resting in his lap
+    "bar": ((-4, 92), (4, 92)),  # sitting on the chairlift, both hands forward on the safety bar
 }
 
 
 def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat", face=1, s=1.0,
            walk=0.0, hold=None, sweat=False, shiver=False, style=NICO, prop_kw=None, bob=True, pose2=None, arm_k=0.0,
-           wave=0.0, sit_knee=None, sit_foot=None, sit_kx=24, sit_fx=26):
+           wave=0.0, sit_knee=None, sit_foot=None, sit_kx=24, sit_fx=26, sit_side=False, swing=0.0, swing_rate=2.6,
+           swing_ph=0.0, legs=True, hands=None):
     """x, y = point on the floor between the feet. face: 1 right, -1 left, 0 front."""
     f = face if face else 1
     if look is None:
@@ -56,10 +58,33 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
     hx, hy, hr = x0, neck_y - 58 * s, 58 * s
 
     def sit_legs():  # sitting: thighs coming at the camera over the lap, knees, shins down to the floor
+        if sit_side:  # profile: both thighs go forward (the way he faces), shins hang from the knees and can swing
+            for side in (-1, 1):  # far leg first
+                ph = t * swing_rate + swing_ph + (0.0 if side < 0 else math.pi)
+                a = swing * 0.55 * math.sin(ph)
+                hipx = x0 - f * 6 * s
+                kx, ky = x0 + f * sit_kx * s + side * 3 * s, hip_y + sit_knee * s
+                L = (sit_foot - sit_knee) * s
+                fx_, fy_ = kx + f * math.sin(a) * L, ky + math.cos(a) * L
+                col = shade(style["legs"], 0.86) if side < 0 else style["legs"]
+                limb(d, c, (hipx, hip_y), (kx, ky), 24 * s, col)
+                limb(d, c, (kx, ky), (fx_, fy_ - 10 * s), 20 * s, col)
+                circ(d, c, kx, ky, 12 * s, fill=col, w=0)
+                ca, sa = math.cos(a), math.sin(a)
+                toe = [(fx_ - f * 16 * s, fy_ - 20 * s), (fx_ + f * 22 * s, fy_ - 16 * s), (fx_ + f * 34 * s, fy_ - 2 * s),
+                       (fx_ + f * 30 * s, fy_ + 4 * s), (fx_ - f * 18 * s, fy_ + 4 * s)]
+                cx_, cy_ = fx_, fy_
+                rot = [(cx_ + (px - cx_) * ca + (py - cy_) * sa * f, cy_ - (px - cx_) * sa * f + (py - cy_) * ca) for px, py in toe]
+                poly(d, c, rot, style["shoe"], w=3 * s)
+                line(d, c, [rot[4], rot[3]], w=4 * s, fill=style["sole"])
+            return
         for side in (-1, 1):
             hipx = x0 + side * 14 * s
             kx, ky = x0 + side * sit_kx * s, hip_y + sit_knee * s
             fx_, fy_ = x0 + side * sit_fx * s, hip_y + sit_foot * s
+            if swing:  # feet swinging towards / away from the camera: the shoe rises a little and grows / shrinks
+                a = swing * 0.55 * math.sin(t * swing_rate + swing_ph + (0.0 if side < 0 else math.pi))
+                fy_ -= (1 - math.cos(a)) * (sit_foot - sit_knee) * s
             limb(d, c, (hipx, hip_y), (kx, ky), 24 * s, style["legs"])
             limb(d, c, (kx, ky), (fx_, fy_ - 12 * s), 20 * s, style["legs"])
             circ(d, c, kx, ky, 13 * s, fill=shade(style["legs"], 1.08), w=3 * s)  # knee
@@ -111,7 +136,7 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
         poly(d, c, [(hx - f * 66 * s, hy - 14 * s + k * 26 * s), (hx - f * 74 * s, hy + 6 * s + k * 26 * s),
                     (hx - f * 58 * s, hy + 6 * s + k * 26 * s)], (150, 200, 245), w=2 * s)
 
-    if sit_knee is not None:
+    if sit_knee is not None and legs:
         sit_legs()
     # arms in front of the torso; props in the front hand
     back, front = POSES.get(pose, POSES["idle"])
@@ -131,6 +156,8 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
     for i, (shp, off) in enumerate(((shl, back), (shr, front))):
         wob = math.sin(t * 7 + i) * 3 * s if pose in ("scared", "hands_up") else 0
         end = (shp[0] + off[0] * s, shp[1] + off[1] * s + wob)
+        if hands:  # explicit hand positions (screen): [left-of-screen hand, right-of-screen hand]
+            end = tuple(hands[i])
         ends.append(end)
         limb(d, c, shp, end, 22 * s, style["top"])
     for i, end in enumerate(ends):
