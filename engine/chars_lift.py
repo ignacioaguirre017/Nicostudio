@@ -120,23 +120,17 @@ def _ankle_grip(d, c, x, y, k, arm_from=(560, 700)):
 
 # ------------------------------------------------------------------ hands on the safety bar
 def grip(d, c, x, y, s=1.0, side=1, col=SKIN, sleeve=HOOD, wrist=True):
-    """A hand wrapped over a horizontal bar at (x, y), seen from the front: knuckles and four fingers curled over
-    the bar towards us, the thumb tucked under. One solid silhouette."""
+    """A hand closed round a horizontal bar at (x, y), seen from the front (Nico's round cartoon hand, a bit
+    bigger than his usual hand circle): the curled fingers lie over the front of the bar, the thumb comes round
+    on top. One solid silhouette (drawn over the bar)."""
     from .sets_house import _silhouette
     col = tuple(col)
-    fingers = []
-    for i in range(4):
-        fx_ = x + (-21 + i * 14) * s
-        fingers.append(("line", [(fx_, y - 14 * s), (fx_ + 1 * s, y + 10 * s)], 13 * s))
-    palm = [(x - 28 * s, y - 30 * s), (x + 28 * s, y - 30 * s), (x + 30 * s, y - 6 * s), (x - 30 * s, y - 6 * s)]
-    thumb = ("line", [(x - side * 26 * s, y - 14 * s), (x - side * 30 * s, y + 6 * s), (x - side * 18 * s, y + 14 * s)], 12 * s)
-    shapes = [("poly", palm), thumb] + fingers
-    if wrist:
-        shapes.append(("line", [(x, y - 26 * s), (x + side * 4 * s, y - 52 * s)], 34 * s))
+    r = 13 * s
+    shapes = [("poly", [(x + math.cos(q) * r * 1.15, y - 3 * s + math.sin(q) * r) for q in [k * math.pi / 12 for k in range(24)]]),
+              ("line", [(x - side * 10 * s, y - 11 * s), (x + side * 2 * s, y - 15 * s)], 8 * s)]   # thumb on top of the bar
     _silhouette(d, c, shapes, col, w=3 * s)
-    for i in range(1, 4):  # gaps between the fingers
-        fx_ = x + (-28 + i * 14) * s
-        line(d, c, [(fx_, y - 6 * s), (fx_, y + 12 * s)], w=1.6 * s, fill=shade(col, 0.72))
+    for k in (-0.45, 0.0, 0.45):  # creases between the curled fingers
+        line(d, c, [(x + k * r * 1.15, y + 1 * s), (x + k * r * 1.05, y + 8 * s)], w=1.4 * s, fill=shade(col, 0.7))
 
 
 # ------------------------------------------------------------------ the thing
@@ -236,6 +230,34 @@ def _head(d, c, hx, hy, s, rot=0.0, **kw):
         mimic_head(d, c, hx, hy, s, **kw)
 
 
+def _hook(d, c, x, y, s, col=GREY, open_=0.0):
+    """A long hand hooked over a cable at (x, y): palm under the cable, four fingers coming up over it and
+    curling down the far side (open_ 0..1 lifts them off)."""
+    ell(d, c, x, y + 14 * s, 11 * s, 13 * s, fill=col, w=2.5 * s)
+    for i in range(4):
+        fx = x - 12 * s + i * 8 * s
+        lift = open_ * 26 * s
+        pts = [(fx, y + 8 * s), (fx + 2 * s, y - 6 * s - lift), (fx + 8 * s, y - 9 * s - lift), (fx + 10 * s, y + 1 * s - lift * 0.6)]
+        line(d, c, pts, w=6.5 * s, fill=OUT)
+        line(d, c, pts, w=3.8 * s, fill=col)
+
+
+def _wrap(d, c, sx, sy, s, col, curl):
+    """Long fingers wrapped round something upright (a pole, a shin) at sx: palm on the right side, fingers across
+    the front, tips curling back; thumb hooked round underneath."""
+    ell(d, c, sx + 20 * s, sy, 13 * s, 18 * s, fill=col, w=2.5 * s)         # palm against the pole
+    for i in range(4):
+        fy = sy - 12 * s + i * 9 * s
+        k = curl
+        pts = [(sx + 14 * s, fy), (sx - 2 * s, fy + 1 * s), (sx - 14 * s * (0.4 + 0.6 * k), fy + 3 * s),
+               (sx - 10 * s * k, fy + 9 * s * k)]
+        line(d, c, pts, w=6.5 * s, fill=OUT)
+        line(d, c, pts, w=3.8 * s, fill=col)
+    # thumb hooked round the other way
+    line(d, c, [(sx + 18 * s, sy + 14 * s), (sx + 4 * s, sy + 22 * s), (sx - 4 * s, sy + 18 * s)], w=7 * s, fill=OUT)
+    line(d, c, [(sx + 18 * s, sy + 14 * s), (sx + 4 * s, sy + 22 * s), (sx - 4 * s, sy + 18 * s)], w=4.2 * s, fill=col)
+
+
 def _arm(d, c, sh, hand, s, bend=1, upper=118, fore=150, hand_ang=None, curl=0.0, spread=1.0, hand_s=1.0):
     """Hoodie sleeve to the elbow (it stops there: the arm is too long), then a long grey forearm and hand."""
     el, hp = _ik(sh, hand, upper * s, fore * s, bend=bend)
@@ -245,7 +267,8 @@ def _arm(d, c, sh, hand, s, bend=1, upper=118, fore=150, hand_ang=None, curl=0.0
     line(d, c, [el, hp], w=12 * s, fill=GREY)
     ell(d, c, el[0], el[1], 14 * s, 14 * s, fill=HOOD_D, w=3 * s)   # the cuff, pushed up at the elbow
     ang = hand_ang if hand_ang is not None else math.degrees(math.atan2(hp[1] - el[1], hp[0] - el[0]))
-    hand5(d, c, hp[0], hp[1], s * hand_s, ang=ang, col=GREY, curl=curl, spread=spread)
+    if hand_s > 0:
+        hand5(d, c, hp[0], hp[1], s * hand_s, ang=ang, col=GREY, curl=curl, spread=spread)
     return el, hp
 
 
@@ -282,6 +305,40 @@ def _torso(d, c, sh, hip, s, lean=0.0):
         line(d, c, [(sx + k * s, sy + 4 * s), (sx + k * 1.3 * s, sy + 44 * s)], w=3 * s, fill=SKIN)
 
 
+def _bust(d, c, x, y, s, nx, ny, fore, body, col, full=False):
+    """Neck and shoulders under a close-up head (along the neck direction nx, ny): a long grey neck, the
+    hoodie's rounded shoulders with the hood bunched round the neck, drawstrings, falling into shadow."""
+    px_, py_ = -ny, nx
+
+    def P(a, b):  # a along the neck (away from the head), b across
+        return (x + nx * a * s + px_ * b * s, y + ny * a * s + py_ * b * s)
+    w = 150 * (0.55 + 0.45 * fore) * body
+    L = 900 if not full else 116 + 300
+    sh_a = 116
+    if full:  # the rest of the long body below the hoodie: grey belly, then the jeans legs
+        limb(d, c, P(L - 20, 0), P(L + 90, 0), w * 1.3 * s, col)
+        for b in (-1, 1):
+            line(d, c, [P(L + 80, b * w * 0.4), P(L + 700, b * w * 0.5)], w=w * 0.75 * s + 5, fill=OUT)
+            line(d, c, [P(L + 80, b * w * 0.4), P(L + 700, b * w * 0.5)], w=w * 0.75 * s, fill=JEANS)
+    right = []
+    for k in range(13):  # from the side of the neck, down the slope of the shoulder, round the top of the arm
+        q = k / 12
+        a_ = sh_a - 4 + 30 * q + 34 * max(0.0, q - 0.6) / 0.4
+        b_ = 0.26 * w + (0.98 * w - 0.26 * w) * (1 - (1 - q) ** 2.2)
+        right.append((a_, b_))
+    right.append((L, w * 1.02))
+    pts = [P(a_, -b_) for a_, b_ in right] + [P(a_, b_) for a_, b_ in reversed(right)]
+    limb(d, c, P(40, 0), P(sh_a + 10, 0), 30 * s, col)                       # neck
+    poly(d, c, pts, HOOD, w=3 * s)
+    for side in (-1, 1):  # sleeve seams / arm creases
+        line(d, c, [P(sh_a + 70, side * w * 0.78), P(sh_a + 260, side * w * 0.8)], w=2.5 * s, fill=HOOD_D)
+    poly(d, c, [P(sh_a - 14, -w * 0.3), P(sh_a - 14, w * 0.3), P(sh_a + 26, w * 0.46), P(sh_a + 46, 0), P(sh_a + 26, -w * 0.46)],
+         HOOD_D, w=3 * s)                                                             # hood bunched round the neck
+    for b in (-12, 12):
+        line(d, c, [P(sh_a + 40, b), P(sh_a + 120, b * 1.3)], w=3.5 * s, fill=SKIN)  # drawstrings
+    return [P(sh_a + 30, -w * 0.9), P(sh_a + 30, w * 0.9)]
+
+
 def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, blink=0.0, walk=0.0, face=0,
           crouch=0.0, arms="hang", hl=None, hr=None, ph=0.0, dir=1, cab=0.0, swing=0.0, rate=2.6, neck=None,
           body=1.0, fore=1.0, hands=None, part=None, dim=0.0, sw_ph=0.0, legs=True, sx=None, sy=None, curl=0.4,
@@ -305,8 +362,23 @@ def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, b
         hr = (hr_x, hr_y)
     col = mix(GREY, (20, 22, 30), dim)
     hk = dict(grin=grin, look=look, blink=blink, col=col, talk=talk, t=t)
+    if mode == "wraphand":  # just the fingers wrapped round a shin / pole at (x, y) (drawn over it)
+        _wrap(d, c, x, y, s, col, curl)
+        return
     if mode == "arm":
         ang = math.degrees(math.atan2(sy - y, sx - x)) if hand_ang is None else hand_ang
+        if part == "hand":  # only the hand (drawn over whatever it holds)
+            hand5(d, c, sx, sy, s, ang=ang, col=col, curl=curl, spread=0.8)
+            return
+        if part == "wrap":  # long fingers wrapped round a vertical pole at sx (palm on the far side, tips curling back)
+            el = ((x + sx) / 2 + 30 * s * dir, (y + sy) / 2 - 20 * s)
+            line(d, c, [(x, y), el], w=26 * s, fill=OUT)
+            line(d, c, [(x, y), el], w=21 * s, fill=HOOD)
+            line(d, c, [el, (sx + 22 * s, sy - 10 * s)], w=17 * s, fill=OUT)
+            line(d, c, [el, (sx + 22 * s, sy - 10 * s)], w=12 * s, fill=col)
+            ell(d, c, el[0], el[1], 14 * s, 14 * s, fill=HOOD_D, w=3 * s)
+            _wrap(d, c, sx, sy, s, col, curl)
+            return
         el = ((x + sx) / 2 + 30 * s * dir, (y + sy) / 2 - 20 * s)
         line(d, c, [(x, y), el], w=26 * s if sleeve else 17 * s, fill=OUT)
         line(d, c, [(x, y), el], w=21 * s if sleeve else 12 * s, fill=HOOD if sleeve else col)
@@ -322,21 +394,7 @@ def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, b
         n_ang = math.radians((neck if neck is not None else (90 + rot)))
         if body > 0:
             nx, ny = math.cos(n_ang), math.sin(n_ang)
-            px_, py_ = -ny, nx
-            n0 = (x + nx * 56 * s, y + ny * 56 * s)
-            n1 = (x + nx * 96 * s, y + ny * 96 * s)
-            limb(d, c, n0, n1, 26 * s * (0.6 + 0.4 * fore), col)
-            sw_ = 200 * s * (0.5 + 0.5 * fore)
-            b0 = (x + nx * 92 * s, y + ny * 92 * s)
-            b1 = (x + nx * (112 + 260 * fore) * s, y + ny * (112 + 260 * fore) * s)
-            poly(d, c, [(b0[0] + px_ * sw_ * 0.62, b0[1] + py_ * sw_ * 0.62), (b0[0] - px_ * sw_ * 0.62, b0[1] - py_ * sw_ * 0.62),
-                        (b1[0] - px_ * sw_ * 0.9 * body, b1[1] - py_ * sw_ * 0.9 * body),
-                        (b1[0] + px_ * sw_ * 0.9 * body, b1[1] + py_ * sw_ * 0.9 * body)], HOOD, w=3 * s)
-            poly(d, c, [(b0[0] + px_ * sw_ * 0.5, b0[1] + py_ * sw_ * 0.5), (b0[0] - px_ * sw_ * 0.5, b0[1] - py_ * sw_ * 0.5),
-                        (b0[0] - px_ * sw_ * 0.4 + nx * 40 * s, b0[1] - py_ * sw_ * 0.4 + ny * 40 * s),
-                        (b0[0] + px_ * sw_ * 0.4 + nx * 40 * s, b0[1] + py_ * sw_ * 0.4 + ny * 40 * s)], HOOD_D, w=3 * s)
-            shs = [(b0[0] + px_ * sw_ * 0.55 + nx * 30 * s, b0[1] + py_ * sw_ * 0.55 + ny * 30 * s),
-                   (b0[0] - px_ * sw_ * 0.55 + nx * 30 * s, b0[1] - py_ * sw_ * 0.55 + ny * 30 * s)]
+            shs = _bust(d, c, x, y, s, nx, ny, fore, body, col, full=(part == "full"))
         else:
             shs = [(x - 120 * s, y + 200 * s), (x + 120 * s, y + 200 * s)]
         _head(d, c, x, y, s, rot=rot, **hk)
@@ -370,24 +428,65 @@ def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, b
                 drop = 0.0
             hands_al.append((al, drop))
         grips = [(x + ux * al, y + uy * al + dp) for al, dp in hands_al]
+        # the body is carried along under the hands in surges, swings like a pendulum, the legs trail behind
+        body_al = (hands_al[0][0] + hands_al[1][0]) / 2
+        swingk = math.sin(math.pi * _ease(u))
         bx, by = x + ux * body_al, y + uy * body_al
-        sway = math.sin(math.pi * 2 * ph * 0.5 + 0.5) * 8 * s
-        sh = (bx + sway, by + 150 * s)
-        hip = (sh[0] + sway * 0.6, sh[1] + 200 * s)
-        # legs dangling (far first) and swinging a little with each swing of the body
+        sh = (bx - dir * 14 * s * swingk, by + 150 * s)
+        hip = (sh[0] - dir * 26 * s * swingk, sh[1] + 200 * s)
         for side in (-1, 1):
-            k_ = math.sin(math.pi * 2 * ph * 0.5 + side) * 18 * s
-            _leg(d, c, (hip[0] + side * 12 * s, hip[1]), (hip[0] + side * 16 * s + k_ - dir * 20 * s, hip[1] + 262 * s), s,
+            trail = -dir * (30 + 20 * swingk) * s
+            _leg(d, c, (hip[0] + side * 12 * s, hip[1]), (hip[0] + side * 14 * s + trail, hip[1] + 262 * s), s,
                  bend=dir, toe=dir)
         shp = (sh[0], sh[1] + 10 * s)
         far = 0 if (n % 2 == 0) else 1   # the arm that is swinging forward goes behind the body
         order = [far, 1 - far]
-        el0, _ = _arm(d, c, shp, (grips[order[0]][0], grips[order[0]][1] + 10 * s), s, bend=-dir, hand_ang=-90,
-                      curl=0.9 if hands_al[order[0]][1] == 0 else 0.2)
+        el0, _ = _arm(d, c, shp, (grips[order[0]][0], grips[order[0]][1] + 14 * s), s, bend=-dir, hand_s=0)
+        _hook(d, c, grips[order[0]][0], grips[order[0]][1], s, col, open_=min(1.0, hands_al[order[0]][1] / (20 * s)))
         _torso(d, c, sh, hip, s)
         _head(d, c, sh[0] + (dir * 62 + head_dx) * s, sh[1] - 40 * s + head_dy * s, s * 0.95, rot=rot, **hk)
-        _arm(d, c, shp, (grips[order[1]][0], grips[order[1]][1] + 10 * s), s, bend=-dir, hand_ang=-90,
-             curl=0.9 if hands_al[order[1]][1] == 0 else 0.2)
+        _arm(d, c, shp, (grips[order[1]][0], grips[order[1]][1] + 14 * s), s, bend=-dir, hand_s=0)
+        _hook(d, c, grips[order[1]][0], grips[order[1]][1], s, col, open_=min(1.0, hands_al[order[1]][1] / (20 * s)))
+        return
+    if mode == "bat":
+        # hanging upside down by its knees hooked over an edge at (x, y): thighs, the hoodie fallen towards
+        # its shoulders (grey belly showing), the head at the bottom, long arms dangling past it.
+        # hl / hr (or hl_x ...) = a hand reaching for something; otherwise the arms hang.
+        sway = math.sin(t * 1.1) * 3 * s
+        K = (x, y)
+        H = (x + sway * 0.3, y + 128 * s)
+        S = (x + sway, H[1] + 196 * s)
+        hd = (S[0] + sway * 0.3 + head_dx * s, S[1] + 104 * s + head_dy * s)
+        for side in (-1, 1):  # thighs, knees hooked over the edge
+            line(d, c, [(K[0] + side * 15 * s, K[1]), (H[0] + side * 13 * s, H[1])], w=27 * s, fill=OUT)
+            line(d, c, [(K[0] + side * 15 * s, K[1]), (H[0] + side * 13 * s, H[1])], w=22 * s, fill=JEANS)
+        for side in (-1, 1):  # calves bent back over the edge (the feet are hooked on the seat behind it)
+            cx_ = K[0] + side * 17 * s
+            line(d, c, [(K[0] + side * 15 * s, K[1]), (cx_, K[1] - 30 * s)], w=24 * s, fill=OUT)
+            line(d, c, [(K[0] + side * 15 * s, K[1]), (cx_, K[1] - 30 * s)], w=19 * s, fill=JEANS)
+        for side in (-1, 1):
+            circ(d, c, K[0] + side * 15 * s, K[1], 13 * s, fill=shade(JEANS, 1.06), w=3 * s)
+        # arms first when they hang behind the head
+        tg = []
+        for side, t_ in ((-1, hl), (1, hr)):
+            shp = (S[0] + side * 42 * s, S[1] - 6 * s)
+            if t_ is None:
+                hang = math.sin(t * 1.3 + side) * 6 * s
+                t_ = (S[0] + side * 58 * s + hang, S[1] + 250 * s)
+            tg.append((side, shp, tuple(t_)))
+        wraps = []
+        for side, shp, t_ in tg:  # arms behind the head (it hangs between them)
+            reach = (hl if side < 0 else hr) is not None
+            if reach and part == "wrap":  # the hand closes round a shin: wrist beside it, fingers across the front
+                _arm(d, c, shp, (t_[0] + 20 * s, t_[1] + 4 * s), s, bend=side, upper=118, fore=150, hand_s=0)
+                wraps.append(t_)
+                continue
+            folded = reach and t_[1] < shp[1]  # hand up by its thighs: elbows tucked in against the body
+            _arm(d, c, shp, t_, s, bend=(-side if folded else side) if reach else -side, upper=118, fore=150,
+                 hand_ang=None if reach else 90, curl=curl if reach else 0.25, spread=0.85)
+        _torso(d, c, S, H, s)
+        limb(d, c, (S[0], S[1] + 4 * s), (hd[0], hd[1] - 40 * s), 13 * s, col)
+        _head(d, c, hd[0], hd[1], s, rot=rot, **hk)
         return
     if mode == "sit":
         hip = (x, y)
@@ -415,7 +514,8 @@ def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, b
         for side, tgt in ((-1, hl), (1, hr)):
             shp = (sh[0] + side * 42 * s, sh[1] + 12 * s)
             tgt = tgt or (x + side * 40 * s, y + 10 * s)
-            _arm(d, c, shp, tuple(tgt), s, bend=1, upper=82, fore=96, hand_ang=90, curl=0.8, spread=0.7, hand_s=0.85)
+            _arm(d, c, shp, tuple(tgt), s, bend=-side, upper=82, fore=96, hand_s=0)
+            circ(d, c, tgt[0], tgt[1], 9 * s, fill=col, w=0)
         return
     # ---- stand / wade / crouch
     f = face if face else 1
@@ -434,14 +534,15 @@ def mimic(d, c, x, y, t=0.0, s=1.0, mode="stand", rot=0.0, grin=0.0, look=0.0, b
     _torso(d, c, sh, hip, s)
     head = (sh[0] + head_dx * s, sh[1] - 108 * s + head_dy * s)
     limb(d, c, (head[0], head[1] + 50 * s), (sh[0], sh[1]), 12 * s, col)
-    tg = {"hang": ((-60, 250), (60, 250)), "wide": ((-150, 90), (150, 90)), "up": ((-110, -150), (110, -150))}.get(arms)
+    tg = {"hang": ((-60, 250), (60, 250)), "wide": ((-125, 175), (125, 175)), "up": ((-110, -150), (110, -150))}.get(arms)
     for i, side in enumerate((-1, 1)):
         target = (hl if side < 0 else hr)
         if target is None:
             sw_ = math.sin(phs + (0 if side < 0 else math.pi)) * 30 * s * walk
             target = (sh[0] + tg[i][0] * s + sw_, sh[1] + tg[i][1] * s)
         shp = (sh[0] + side * 44 * s, sh[1] + 10 * s)
-        _arm(d, c, shp, tuple(target), s, bend=-side if arms != "up" else side,
+        up_ = arms == "up" or target[1] < shp[1]
+        _arm(d, c, shp, tuple(target), s, bend=side if up_ else -side,
              hand_ang=(-90 if arms == "up" else None), curl=0.1, spread=1.1 if arms == "up" else 1.0)
     _head(d, c, head[0], head[1], s, rot=rot, **hk)
 

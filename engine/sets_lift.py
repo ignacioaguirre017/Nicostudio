@@ -101,7 +101,7 @@ def lift_cam(view, kw):
 # ------------------------------------------------------------------ pieces of the world
 def _sky(P, d, c, t):
     rect(d, c, -500, -1500, W + 500, H + 1500, fill=SKY_TOP, w=0)
-    th = math.degrees(math.asin(max(-1.0, min(1.0, -P.f[1]))))  # camera elevation (positive = looking up)
+    th = math.degrees(math.asin(max(-1.0, min(1.0, P.f[1]))))  # camera elevation (positive = looking up)
     bands = [(-30, SKY_LOW), (0, SKY_LOW), (4, mix(SKY_LOW, SKY_MID, 0.5)), (10, SKY_MID), (24, mix(SKY_MID, SKY_TOP, 0.5)),
              (45, SKY_TOP), (90, SKY_TOP)]
 
@@ -217,6 +217,15 @@ def _tracks(P, d, c, tracks, tk=1.0):
         if kind == "hole":
             X, Z, r = tr[1], tr[2], tr[3]
             pts = [(X + math.cos(a) * r, gy(Z) + 0.02, Z + math.sin(a) * r) for a in [k * math.pi / 10 for k in range(20)]]
+            rnd_ = random.Random(int(X * 100 + Z * 10))
+            for k in range(14):  # chunks of snow thrown up round the rim
+                a_ = 2 * math.pi * k / 14 + rnd_.random() * 0.3
+                rr = r * (1.15 + 0.35 * rnd_.random())
+                cx_, cz_ = X + math.cos(a_) * rr, Z + math.sin(a_) * rr
+                lump = [(cx_ + math.cos(b_) * 0.2, gy(cz_) + 0.05, cz_ + math.sin(b_) * 0.15) for b_ in [m * math.pi / 4 for m in range(8)]]
+                sh_ = [(px_ + 0.05, py_ - 0.02, pz_ - 0.05) for px_, py_, pz_ in lump]
+                P.quad(d, c, sh_, mix(SNOW_D, (90, 100, 140), 0.3), w=0)
+                P.quad(d, c, lump, mix(SNOW, (250, 252, 255), 0.5), w=0)
             P.quad(d, c, pts, mix(SNOW_D, (70, 80, 120), 0.45), w=2)
             inner = [(X + math.cos(a) * r * 0.62, gy(Z) + 0.02, Z + math.sin(a) * r * 0.62 + 0.1) for a in [k * math.pi / 10 for k in range(20)]]
             P.quad(d, c, inner, (60, 70, 110), w=0)
@@ -339,7 +348,7 @@ def _tower(P, d, c, z, t, lamp=1.0, speaker=True):
     if speaker:  # a horn loudspeaker on the pole, facing down the line
         hy = cable_y(z) - 1.6
         a = P.p(X + 0.33, hy, z - 0.05)
-        b = P.p(X + 1.1, hy - 0.3, z - 0.8)
+        b = P.p(X + 1.0, hy - 0.35, z + 0.55)
         r0, r1 = 0.1 * P.F / dep, 0.42 * P.F / dep
         ang = math.atan2(b[1] - a[1], b[0] - a[0])
         nx, ny = -math.sin(ang), math.cos(ang)
@@ -492,6 +501,18 @@ def _lodge(P, d, c, t):
                   (bx0 - 0.01, base + 2.1, bz1 - 0.4)], fogc((90, 56, 44), dep), w=1)  # door hanging open
     P.quad(d, c, [(bx0 - 0.005, base, bz1 - 0.4), (bx0 - 0.005, base, bz1 - 1.3), (bx0 - 0.005, base + 2.1, bz1 - 1.3),
                   (bx0 - 0.005, base + 2.1, bz1 - 0.4)], (8, 8, 12), w=0)
+    # the operator's footprints: out of the open door, across the snow, towards the lift line... and they stop
+    for i in range(9):
+        u = i / 8
+        fx_ = bx0 - 0.5 - u * 6.5 + (0.18 if i % 2 else -0.18)
+        fz_ = bz1 - 0.9 + u * 3.0
+        pts = [(fx_ + math.cos(a_) * 0.14, gy(fz_) + 0.03, fz_ + math.sin(a_) * 0.26) for a_ in [k_ * math.pi / 5 for k_ in range(10)]]
+        P.quad(d, c, pts, (80, 90, 132), w=0)
+    # a chair knocked over beside the door, the operator's radio lying in the snow
+    P.box(d, c, bx0 - 1.6, base, bz1 - 0.6, bx0 - 1.15, base + 0.45, bz1 - 0.15, fogc((60, 40, 32), dep), w=1)
+    P.box(d, c, bx0 - 2.6, base, bz1 + 0.4, bx0 - 2.45, base + 0.08, bz1 + 0.65, (24, 24, 28), w=1)
+    rx_, ry_ = P.p(bx0 - 2.5, base + 0.1, bz1 + 0.5)
+    glow(d, c, circle=(rx_, ry_, max(2.0, 0.12 * P.F / dep)), col=(255, 60, 40), alpha=0.8, blur=1)
     # the lodge further down, every window lit
     lz0, lz1, lx0, lx1 = -150.0, -132.0, -40.0, -14.0
     base = gy(VALLEY_Z)
@@ -572,7 +593,7 @@ def lift(d, c, t=0.0, view="side", run=0.0, swing=0.0, sw0=0.0, legs=None, legs_
         items.append((P.depth(-2.5, cable_y(z) - 4, z), "tower", z))
     items.append((P.depth(-2.5, gy(VALLEY_Z) + 3, -112), "lodge", None))
     # chairs on both lines
-    for k in range(-9, 13):
+    for k in range(-9, 13) if view != "booth" else ():
         z = k * SPACING + run
         if k == 0:
             continue
@@ -582,7 +603,8 @@ def lift(d, c, t=0.0, view="side", run=0.0, swing=0.0, sw0=0.0, legs=None, legs_
         items.append((P.depth(0, seat_y(z), z), "chair", (z, 0.0, 1, sw, legs_ahead if k == 1 else None)))
         zd = k * SPACING + 7 - run
         items.append((P.depth(DOWN_X, seat_y(zd), zd), "chair", (zd, DOWN_X, -1, -swing * math.sin(t * 2.1 + k), None)))
-    items.append((P.depth(0, seat_y(run), run), "nico_chair", None))
+    if view != "booth":
+        items.append((P.depth(0, seat_y(run), run), "nico_chair", None))
     items.sort(key=lambda v: -v[0])
     # the two cables first (thin lines, behind everything hanging from them)
     for X in (0.0, DOWN_X):
@@ -626,6 +648,14 @@ def lift_front(d, c, t=0.0, view="side", run=0.0, sw0=0.0, snow=1.0, pov=None, c
     and falling snow."""
     kw["run"] = run
     P = lift_cam(view, kw)
+    if view in ("side_close", "side_near", "side_arrive", "side_mid", "side") and not chair_front:
+        # the near side of the seat and its rail pass in front of whoever sits on it
+        G, q = chair_pts(run, 0.0, 1, sw0)
+        nx_ = -0.6 if P.pos[0] < 0 else 0.6
+        dep = max(0.3, P.depth(*q(nx_, 0, 0)))
+        P.quad(d, c, [q(nx_, 0.0, -0.3), q(nx_, 0.0, 0.26), q(nx_, -0.11, 0.28), q(nx_, -0.11, -0.3)], fogc(SEAT_D, dep, 0.6),
+               w=max(1.0, 0.012 * P.F / dep))
+        P.seg(d, c, q(nx_ * 1.07, 0.02, -0.3), q(nx_ * 1.07, 0.02, 0.27), w=max(1.0, 0.045 * P.F / dep), fill=fogc(STEEL_D, dep, 0.6))
     if chair_front:  # seen from behind: the whole chair (backrest) goes over whoever sits in it
         _chair(P, d, c, run, 0.0, 1, sw0, part="all", legs=legs, t=t)
     elif view not in ("pov_down", "pov_up", "under", "ground", "booth", "tower") and not no_bar:

@@ -74,6 +74,17 @@ def draw_actor(d, c, a, t, p):
         img.paste(dark, (0, 0), al)
         return
     a.pop("shade_k", None)
+    if "clip_below_y" in a:  # only the part below this line shows (something coming down from under a seat)
+        from PIL import Image as _I, ImageDraw as _D
+        cy_ = a.pop("clip_below_y")
+        img = d._image
+        layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
+        draw_actor(_D.Draw(layer), c, a, t, p)
+        Y = int(max(0, min(img.size[1], c.p(0, cy_)[1])))
+        if Y < img.size[1]:
+            part = layer.crop((0, Y, img.size[0], img.size[1]))
+            img.paste(part, (0, Y), part)
+        return
     if "clip_y" in a:  # only the part above this line shows (someone sitting behind a seat back)
         from PIL import Image as _I, ImageDraw as _D
         cy_ = a.pop("clip_y")
