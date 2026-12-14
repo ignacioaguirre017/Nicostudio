@@ -444,6 +444,77 @@ def timestop(d=1.4):
     return norm(out, 0.9)
 
 
+def projector(d=4.0, start=0.0):
+    """An old film projector running: a dry mechanical clatter at 24 frames a second over a motor hum.
+    start > 0: it spins up from silence over that many seconds."""
+    t = _t(d)
+    n = len(t)
+    rate = 24.0 * (np.minimum(1.0, t / start) if start > 0 else np.ones(n))
+    ph = np.cumsum(rate) / SR
+    tick = np.zeros(n)
+    idx = np.where(np.diff(np.floor(ph)) > 0)[0]
+    burst = bandpass(_rng.normal(0, 1, int(0.012 * SR)), 1200, 5000) * np.exp(-np.arange(int(0.012 * SR)) / SR * 400)
+    for i in idx:
+        j = min(n, i + len(burst))
+        tick[i:j] += burst[: j - i] * (0.7 + 0.3 * _rng.random())
+    hum = np.sin(2 * np.pi * 50 * t) * 0.25 + np.sin(2 * np.pi * 100 * t) * 0.1
+    hum *= np.minimum(1.0, t / max(0.05, start or 0.05))
+    e = np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.2)
+    return norm((tick + hum) * e, 0.6)
+
+
+def scratch(n=5, gap=0.32):
+    """Claws dragging down a wooden door: short rasping strokes."""
+    out = np.zeros(int((n * gap + 0.6) * SR))
+    for i in range(n):
+        L = int(_rng.uniform(0.18, 0.3) * SR)
+        tt = np.arange(L) / SR
+        x = bandpass(_rng.normal(0, 1, L), 1500, 7000)
+        am = 0.6 + 0.4 * (np.sin(2 * np.pi * _rng.uniform(35, 60) * tt) > 0)  # the claws catching on the grain
+        e = np.sin(np.pi * tt / tt[-1]) ** 0.5
+        i0 = int(i * gap * SR + _rng.uniform(0, 0.05) * SR)
+        out[i0:i0 + L] += x * am * e * _rng.uniform(0.6, 1.0)
+    return norm(out, 0.6)
+
+
+def jingle(n=3, gap=0.28):
+    """Metal tags and a key on a collar clinking."""
+    out = np.zeros(int((n * gap + 0.8) * SR))
+    for i in range(n):
+        for f in (_rng.uniform(3000, 3600), _rng.uniform(4300, 5200)):
+            L = int(0.45 * SR)
+            tt = np.arange(L) / SR
+            x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 14)
+            i0 = int(i * gap * SR + _rng.uniform(0, 0.03) * SR)
+            out[i0:i0 + L] += x * _rng.uniform(0.4, 0.8)
+    return norm(out, 0.5)
+
+
+def ring(n=2, gap=3.0):
+    """US phone ringback (what you hear while it rings on the other end): 440 + 480 Hz, 2 s on, 4 s off."""
+    d = n * gap
+    t = _t(d)
+    on = ((t % gap) < 2.0).astype(float)
+    x = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * on
+    x = bandpass(x, 300, 3400)
+    e = np.minimum(1, t / 0.02)
+    return norm(x * e, 0.35)
+
+
+def unlock():
+    """A deadbolt turned by a key: a scrape, a heavy clack."""
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    scrape = bandpass(_rng.normal(0, 1, n), 2000, 6000) * np.exp(-((t - 0.15) / 0.08) ** 2) * 0.5
+    k0 = int(0.38 * SR)
+    clack = np.zeros(n)
+    m = n - k0
+    tt = np.arange(m) / SR
+    clack[k0:] = (np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 40) + bandpass(_rng.normal(0, 1, m), 900, 4000)
+                  * np.exp(-tt * 60))
+    return norm(scrape + clack, 0.8)
+
+
 SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
@@ -452,4 +523,5 @@ SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": 
        "run": lambda n=6, gap=0.3, **k: footsteps(n=n, gap=gap, heavy=0.6, **k),
        "bells": bells, "musicbox": musicbox, "flash": flash, "printer": printer, "ice_knock": ice_knock,
        "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain, "tick": tick,
-       "timestop": timestop}
+       "timestop": timestop, "projector": projector, "scratch": scratch, "jingle": jingle, "ring": ring,
+       "unlock": unlock}

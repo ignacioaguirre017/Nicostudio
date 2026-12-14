@@ -31,17 +31,18 @@ def light(img, k):
     return Image.blend(dark, img, max(0.0, min(1.0, k)))
 
 
-def flashlight(img, x, y, r=260, darkness=0.82):
+def flashlight(img, x, y, r=260, darkness=0.82, ss=None):
     """Everything outside a soft circle around (x, y) (logical px) goes dark."""
+    ss = ss or SS
     size = img.size
-    key = ("fl", size, int(r))
+    key = ("fl", size, int(r), ss)
     if key not in _cache:
-        m = Image.new("L", (int(r * 4 * SS / 2), int(r * 4 * SS / 2)), 0)
+        m = Image.new("L", (int(r * 4 * ss / 2), int(r * 4 * ss / 2)), 0)
         ImageDraw.Draw(m).ellipse([m.size[0] * 0.25, m.size[1] * 0.25, m.size[0] * 0.75, m.size[1] * 0.75], fill=255)
-        _cache[key] = m.filter(ImageFilter.GaussianBlur(r * SS * 0.18))
+        _cache[key] = m.filter(ImageFilter.GaussianBlur(r * ss * 0.18))
     spot = _cache[key]
     mask = Image.new("L", size, 0)
-    mask.paste(spot, (int(x * SS - spot.size[0] / 2), int(y * SS - spot.size[1] / 2)))
+    mask.paste(spot, (int(x * ss - spot.size[0] / 2), int(y * ss - spot.size[1] / 2)))
     dark = Image.blend(img, Image.new("RGB", size, (0, 0, 0)), darkness)
     return Image.composite(img, dark, mask)
 
@@ -221,3 +222,39 @@ def hud(img, box, label="CAM 1", time_str="11:52:00 PM", lt=0.0, rec=True, style
         txt = time_str
     tw = d.textlength(txt, font=f)
     d.text((x1 - m - tw, y1 - m - px * 1.1), txt, font=f, fill=col, stroke_width=max(1, px // 10), stroke_fill=(0, 0, 0))
+
+
+# ------------------------------------------------------------------ old black-and-white film (ep011)
+def film(img, t, k=1.0, scratches=1.0, seed=0, weave=True):
+    """An old black-and-white print: grey with a faint silver tone, hard contrast, a gentle projector
+    flicker, thin vertical scratches and dust that change 12 times a second, heavy grain and a dark gate."""
+    import numpy as np
+    from PIL import ImageOps
+    if k <= 0:
+        return img
+    step = int(t * 12)
+    rnd = random.Random(step * 7 + seed)
+    g = np.asarray(ImageOps.grayscale(img)).astype(np.float32) / 255.0
+    g = np.clip((g - 0.5) * 1.25 + 0.52, 0, 1)
+    g *= 0.94 + 0.06 * rnd.random()  # flicker (small: it must read as film, not as a glitch)
+    h, w = g.shape
+    nz = np.random.default_rng(step + seed).normal(0, 0.05, (h // 3 + 1, w // 3 + 1)).astype(np.float32)
+    g = np.clip(g + np.kron(nz, np.ones((3, 3), np.float32))[:h, :w], 0, 1)
+    out = Image.fromarray((g * 255).astype(np.uint8))
+    d = ImageDraw.Draw(out)
+    if scratches > 0:
+        for i in range(rnd.randint(1, 3)):
+            x = rnd.random() * w
+            col = 235 if rnd.random() < 0.6 else 20
+            y0 = rnd.random() * h * 0.3
+            d.line([(x, y0), (x + rnd.uniform(-3, 3), y0 + h * rnd.uniform(0.4, 0.9))], fill=col,
+                   width=max(1, int(w / 700)))
+        for i in range(rnd.randint(2, 6)):
+            x, y = rnd.random() * w, rnd.random() * h
+            r = rnd.uniform(1, 3.5) * w / 720
+            d.ellipse([x - r, y - r, x + r, y + r * rnd.uniform(0.6, 2.2)], fill=12 if rnd.random() < 0.7 else 240)
+    rgb = Image.merge("RGB", (out, out.point(lambda v: int(v * 0.985)), out.point(lambda v: int(v * 0.95))))
+    rgb = vignette(rgb, 0.5)
+    if k < 1:
+        rgb = Image.blend(img, rgb, k)
+    return rgb

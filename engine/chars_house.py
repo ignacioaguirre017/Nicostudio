@@ -295,10 +295,10 @@ def nico_back(d, c, x, y, t=0.0, s=1.0, shiver=False, look=0.0):
     for sx in (-1, 1):
         ell(d, c, hx + sx * 78 * s, hy + 10 * s, 12 * s, 20 * s, fill=SKIN, w=3 * s)
     circ(d, c, hx, hy, 80 * s, fill=HAIR, w=4 * s)
-    for i in range(7):
-        bx = hx - 54 * s + i * 18 * s
-        poly(d, c, [(bx - 8 * s, hy + 50 * s), (bx + 2 * s, hy + (86 - (i % 2) * 8) * s), (bx + 10 * s, hy + 50 * s)],
-             HAIR, w=2 * s)
+    ell(d, c, hx, hy + 44 * s, 60 * s, 34 * s, fill=HAIR, w=0)  # hair down to the nape in one piece (no gaps)
+    for i in range(5):
+        bx = hx - 40 * s + i * 20 * s
+        arc(d, c, bx, hy + 56 * s, 12 * s, 20, 160, w=3 * s, fill=shade(HAIR, 0.7))
     cap = [(hx - 82 * s, hy - 6 * s), (hx - 70 * s, hy - 52 * s), (hx - 20 * s, hy - 82 * s), (hx + 30 * s, hy - 80 * s),
            (hx + 74 * s, hy - 48 * s), (hx + 84 * s, hy - 4 * s)]
     poly(d, c, cap + [(hx, hy + 6 * s)], (30, 30, 36), w=4 * s)

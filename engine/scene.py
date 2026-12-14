@@ -1,13 +1,18 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
 sets.SETS.update(sets_camp.SETS)
 sets.SETS.update(sets_laundry.SETS)
 sets.SETS.update(sets_lift.SETS)
+sets.SETS.update(sets_cinema.SETS)
+sets.SETS.update(sets_kitchen.SETS)
+
+# the shot being drawn right now (sets that render a film inside the scene need its progress)
+CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
 
 
 def val(v, p):
@@ -16,7 +21,8 @@ def val(v, p):
         return lerp(v[0], v[1], ease(p))
     if isinstance(v, dict) and "ab" in v:  # {"ab": [a, b], "t": [t0, t1]}: move only inside that window
         t0, t1 = v.get("t", [0.0, 1.0])
-        return lerp(v["ab"][0], v["ab"][1], ease((p - t0) / max(1e-6, t1 - t0)))
+        u = max(0.0, min(1.0, (p - t0) / max(1e-6, t1 - t0)))
+        return lerp(v["ab"][0], v["ab"][1], u if v.get("lin") else ease(u))  # lin: constant speed (walks)
     if isinstance(v, list) and _has_ab(v):  # e.g. a list of hand positions, some of them animated
         return [val(x, p) if (isinstance(x, dict) and "ab" in x) or (isinstance(x, list) and _has_ab(x)) else x for x in v]
     if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x for x in v.values()):
@@ -33,8 +39,12 @@ def _has_ab(v):
     return False
 
 
+POINT_KEYS = ("hl", "hr", "arm_from")  # these hold an (x, y) point, never a [start, end] move
+
+
 def resolve(dct, p):
-    return {k: val(v, p) for k, v in dct.items()}
+    return {k: (v if k in POINT_KEYS and isinstance(v, list) and len(v) == 2 and
+                all(isinstance(x, (int, float)) for x in v) else val(v, p)) for k, v in dct.items()}
 
 
 def apply_changes(spec, p):
@@ -58,7 +68,11 @@ def apply_changes(spec, p):
 
 
 def draw_actor(d, c, a, t, p):
-    a = resolve(a, p)
+    if a.get("_resolved"):  # already resolved by the caller (a layer drawn for a shadow / clip / tint)
+        a = dict(a)
+        a.pop("_resolved")
+    else:
+        a = resolve(a, p)
     if "from" in a and p < a["from"] or "until" in a and p > a["until"]:
         return
     if a.get("shade_k", 0) > 0:  # a silhouette in the dusk: the whole figure darkened towards night blue
@@ -66,7 +80,7 @@ def draw_actor(d, c, a, t, p):
         k = a.pop("shade_k")
         img = d._image
         layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
-        draw_actor(_D.Draw(layer), c, a, t, p)
+        draw_actor(_D.Draw(layer), c, dict(a, _resolved=True), t, p)
         r, g, b, al = layer.split()
         dark = _I.merge("RGB", (r, g, b))
         tint = _I.new("RGB", img.size, (10, 12, 26))
@@ -74,12 +88,31 @@ def draw_actor(d, c, a, t, p):
         img.paste(dark, (0, 0), al)
         return
     a.pop("shade_k", None)
+    if "silhouette" in a and a["silhouette"] <= 0:
+        return
+    if a.get("silhouette", 0) > 0:  # a shadow cast on a wall: the figure as a soft dark shape
+        from PIL import Image as _I, ImageDraw as _D, ImageFilter as _F
+        k = a.pop("silhouette")
+        blur = a.pop("sil_blur", 3.0)
+        col = tuple(a.pop("sil_col", (14, 6, 8)))
+        img = d._image
+        layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
+        draw_actor(_D.Draw(layer), c, dict(a, _resolved=True), t, p)
+        al = layer.split()[3]
+        if blur > 0:
+            al = al.filter(_F.GaussianBlur(c.s(blur)))
+        img.paste(col, (0, 0), al.point(lambda v: int(v * min(1.0, k))))
+        return
+    for k_ in ("silhouette", "sil_blur", "sil_col"):
+        a.pop(k_, None)
+    if a.get("_sil_hidden"):
+        return
     if "clip_below_y" in a:  # only the part below this line shows (something coming down from under a seat)
         from PIL import Image as _I, ImageDraw as _D
         cy_ = a.pop("clip_below_y")
         img = d._image
         layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
-        draw_actor(_D.Draw(layer), c, a, t, p)
+        draw_actor(_D.Draw(layer), c, dict(a, _resolved=True), t, p)
         Y = int(max(0, min(img.size[1], c.p(0, cy_)[1])))
         if Y < img.size[1]:
             part = layer.crop((0, Y, img.size[0], img.size[1]))
@@ -90,7 +123,7 @@ def draw_actor(d, c, a, t, p):
         cy_ = a.pop("clip_y")
         img = d._image
         layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
-        draw_actor(_D.Draw(layer), c, a, t, p)
+        draw_actor(_D.Draw(layer), c, dict(a, _resolved=True), t, p)
         Y = int(max(0, min(img.size[1], c.p(0, cy_)[1])))
         if Y > 0:
             img.paste(layer.crop((0, 0, img.size[0], Y)), (0, 0), layer.crop((0, 0, img.size[0], Y)))
@@ -147,6 +180,14 @@ def draw_actor(d, c, a, t, p):
         chli.grip(d, c, x, y, **a)
     elif who == "breath":
         chli.breath(d, c, x, y, t, **a)
+    elif who == "reel":
+        chci.reel(d, c, x, y, t, **a)
+    elif who == "nico_rear":
+        chci.nico_rear(d, c, x, y, t, **a)
+    elif who == "biscuit":
+        chd.biscuit(d, c, x, y, t, **a)
+    elif who == "pov_feet":
+        chd.pov_feet(d, c, x, y, t, **a)
 
 
 def draw_overlay(d, c, o, t, p):
@@ -292,12 +333,16 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     img = Image.new("RGB", (W * ss, H * ss), (0, 0, 0))
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
+    prev_cur = dict(CUR)
+    CUR.update(p=p, lt=lt if lt is not None else 0.0, dur=dur or 4.0, ss=ss)
     if only_actor is not None:
         group, idx = only_actor
         lst = {"actors": actors, "front_actors": spec.get("_fronts", spec.get("front_actors", []))}.get(
             group, spec.get(group, []))
         if idx < len(lst):
             draw_actor(d, c, lst[idx], t, p)
+        CUR.clear()
+        CUR.update(prev_cur)
         return img
     layers = sets.SETS[spec["set"]]
     back, front = layers[0], layers[1]
@@ -338,8 +383,11 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     if fl:
         fl = resolve(fl, p)
         sx, sy = c.p(fl["x"], fl["y"])
-        img = fx.flashlight(img, sx / SS, sy / SS, r=fl.get("r", 260) * c.z, darkness=fl.get("dark", 0.85))
+        img = fx.flashlight(img, sx / ss, sy / ss, r=fl.get("r", 260) * c.z, darkness=fl.get("dark", 0.85), ss=ss)
     img = fx.vignette(img, spec.get("vignette", 0.55) + 0.25 * beat)
+    fl_ = spec.get("film")  # old black-and-white film look (the movie on the screen)
+    if fl_ is not None:
+        img = fx.film(img, t, k=val(fl_.get("k", 1.0), p), scratches=fl_.get("scratches", 1.0), seed=fl_.get("seed", 0))
     nv = spec.get("nightvision")
     if nv:
         gl = _glitch_k(nv.get("glitch", []), p, dur)
@@ -385,6 +433,8 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
         fx.caption(d, caption_text, caption_k, y=spec.get("cap_y", 0.25))
     if not spec.get("_inner"):
         img = fx.grain(img, t, amount=8)
+    CUR.clear()
+    CUR.update(prev_cur)
     return img
 
 

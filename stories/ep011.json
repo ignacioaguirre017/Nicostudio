@@ -1,0 +1,1888 @@
+{
+ "id": "ep011",
+ "title": "Seat H13",
+ "for_date": "2026-12-15",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "The theater sold zero tickets... so who is sitting in seat H13?",
+   "description": "Never watch the last movie alone. \ud83c\udfac Follow for more. #horrorstory #scary #animation #creepy",
+   "shots": [
+    {
+     "set": "cinema",
+     "line": "At 12:40 a.m., the camera showed someone *still sitting in row H.*",
+     "lead": 0.35,
+     "pace": 0.95,
+     "pad": 0.5,
+     "light": 0.95,
+     "set_kw": {
+      "view": "cctv",
+      "seats": {
+       "H13": 0.0
+      },
+      "split": 11.642065164161806,
+      "lit": 0.9
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "mode": "sit_back",
+       "film": 0.0,
+       "x": 399.3,
+       "y": 638.7,
+       "s": 0.202,
+       "turn": {
+        "ab": [
+         180,
+         118
+        ],
+        "t": [
+         0.55,
+         0.95
+        ]
+       }
+      }
+     ],
+     "nightvision": {
+      "fisheye": 0.12,
+      "hud": {
+       "label": "CAM 2  AUDITORIUM",
+       "time": "12:40:12 AM"
+      },
+      "glitch": [
+       0.0,
+       0.985
+      ]
+     },
+     "cam": {
+      "zoom": [
+       1.05,
+       2.7
+      ],
+      "cx": [
+       360,
+       409.3
+      ],
+      "cy": [
+       640,
+       588.7
+      ]
+     },
+     "cap_y": 0.8,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "static",
+       0.0,
+       {
+        "d": 0.4,
+        "gain": 0.4
+       }
+      ],
+      [
+       "hum",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.25
+       }
+      ],
+      [
+       "creak",
+       2.6,
+       {
+        "d": 1.2,
+        "f0": 70,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Nico was closing the old Rialto, *and nobody had bought a ticket.*",
+     "light": 0.72,
+     "pace": 0.98,
+     "trans": "whip",
+     "set_kw": {
+      "view": "stage",
+      "seats": {
+       "H13": 0.0
+      },
+      "split": [
+       8.946570042587089,
+       12.01507751872503
+      ],
+      "lit": 0.85,
+      "cam_x": -4.6,
+      "cam_y": 2.4,
+      "cam_z": 1.9,
+      "tx": -4.4,
+      "ty": 3.0,
+      "tz": 15.0,
+      "F": 620
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "hold",
+       "hold": "flashlight",
+       "walk": 0.8,
+       "eyes": "normal",
+       "x": {
+        "ab": [
+         339.7,
+         330.9
+        ],
+        "t": [
+         0.08,
+         0.92
+        ],
+        "lin": true
+       },
+       "y": {
+        "ab": [
+         683.5,
+         695.1
+        ],
+        "t": [
+         0.08,
+         0.92
+        ],
+        "lin": true
+       },
+       "s": {
+        "ab": [
+         0.216,
+         0.245
+        ],
+        "t": [
+         0.08,
+         0.92
+        ],
+        "lin": true
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.45,
+       1.75
+      ],
+      "cx": [
+       390,
+       395
+      ],
+      "cy": [
+       640,
+       650
+      ]
+     },
+     "cap_y": 0.78,
+     "sfx": [
+      [
+       "creak",
+       0.2,
+       {
+        "d": 1.0,
+        "f0": 110,
+        "gain": 0.3
+       }
+      ],
+      [
+       "footsteps",
+       0.6,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "He walked down the dark aisle *to ask them to leave.*",
+     "light": 0.72,
+     "pace": 0.96,
+     "set_kw": {
+      "view": "aisle",
+      "cam_z": {
+       "ab": [
+        15.5,
+        13.25
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "cam_h": 1.15,
+      "pitch": 6,
+      "lit": 0.8
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "x": 333.2,
+       "y": 926.9,
+       "s": 1.119,
+       "walk": 1.0,
+       "beam": 1.0,
+       "beam_ang": {
+        "ab": [
+         -25,
+         25
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "flashlight": {
+      "x": {
+       "ab": [
+        300,
+        420
+       ],
+       "t": [
+        0,
+        1
+       ]
+      },
+      "y": 520,
+      "r": 330,
+      "dark": 0.55
+     },
+     "cam": {
+      "zoom": 1.05,
+      "cx": 360,
+      "cy": 600,
+      "sway": 0.25
+     },
+     "sfx": [
+      [
+       "footsteps",
+       0.1,
+       {
+        "n": 7,
+        "gap": 0.6,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Row H was empty, but seat 13 *was slowly folding back up.*",
+     "light": 0.9,
+     "pace": 0.9,
+     "pad": 0.5,
+     "set_kw": {
+      "view": "row",
+      "seats": {
+       "H13": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.25,
+         0.85
+        ]
+       }
+      },
+      "lit": 1.0,
+      "cam_x": -3.0928571428571425,
+      "cam_y": 2.2220000000000004,
+      "cam_z": 10.290000000000001,
+      "tx": -3.1428571428571423,
+      "ty": 1.8920000000000003,
+      "tz": 11.250000000000002,
+      "F": 430
+     },
+     "flashlight": {
+      "x": {
+       "ab": [
+        214.39999999999998,
+        354.4
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      },
+      "y": {
+       "ab": [
+        794.2,
+        634.2
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      },
+      "r": 330,
+      "dark": 0.72
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.12
+      ],
+      "cx": [
+       360,
+       354.4
+      ],
+      "cy": [
+       660,
+       634.2
+      ],
+      "sway": 0.35
+     },
+     "cap_y": 0.84,
+     "sfx": [
+      [
+       "creak",
+       1.3,
+       {
+        "d": 2.4,
+        "f0": 140,
+        "gain": 0.5
+       }
+      ],
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 2,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ticket",
+     "line": "On the floor lay a ticket stub *with his name on it.*",
+     "light": 0.9,
+     "pace": 0.92,
+     "pad": 0.5,
+     "set_kw": {
+      "name": "NICO",
+      "seat": "H13",
+      "date": "DEC 15"
+     },
+     "flashlight": {
+      "x": 360,
+      "y": 650,
+      "r": 340,
+      "dark": 0.8
+     },
+     "cam": {
+      "zoom": [
+       1.0,
+       1.3
+      ],
+      "cx": [
+       360,
+       360
+      ],
+      "cy": [
+       700,
+       640
+      ],
+      "tilt": [
+       -3,
+       2
+      ]
+     },
+     "cap_y": 0.2,
+     "sfx": [
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Then, up in the booth, *the projector turned on by itself.*",
+     "light": 0.72,
+     "pace": 0.95,
+     "pad": 0.6,
+     "set_kw": {
+      "view": "stage",
+      "split": 10.471722141698214,
+      "lit": 0.85,
+      "proj": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.3,
+        0.42
+       ]
+      },
+      "beam": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.34,
+        0.6
+       ]
+      },
+      "screen_white": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.36,
+        0.6
+       ]
+      },
+      "screen_light": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.38,
+        0.6
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "face": 1,
+       "pose": "hold",
+       "hold": "flashlight",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true,
+       "look": {
+        "ab": [
+         0.8,
+         -0.6
+        ],
+        "t": [
+         0.35,
+         0.5
+        ]
+       },
+       "x": 166.7,
+       "y": 724.3,
+       "s": 0.256
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        2.4,
+        1.15
+       ],
+       "t": [
+        0.36,
+        0.78
+       ]
+      },
+      "cx": {
+       "ab": [
+        186.7,
+        360
+       ],
+       "t": [
+        0.36,
+        0.78
+       ]
+      },
+      "cy": {
+       "ab": [
+        574.3,
+        470
+       ],
+       "t": [
+        0.36,
+        0.78
+       ]
+      },
+      "hits": [
+       0.32
+      ]
+     },
+     "cap_y": 0.82,
+     "sfx": [
+      [
+       "click",
+       1.25,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "projector",
+       1.3,
+       {
+        "d": 3.4,
+        "start": 1.2,
+        "gain": 0.6
+       }
+      ],
+      [
+       "whoosh",
+       1.35,
+       {
+        "gain": 0.3
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "The old film showed this same theater, *with Nico in row H.*",
+     "light": 0.75,
+     "pace": 0.92,
+     "pad": 0.6,
+     "set_kw": {
+      "view": "shoulder",
+      "lit": 0.8,
+      "proj": 1.0,
+      "beam": 1.0,
+      "screen_light": 1.0,
+      "film": {
+       "set": "cinema",
+       "set_kw": {
+        "view": "screen",
+        "lit": 0.95,
+        "split": 12.093728574913952
+       },
+       "film": {
+        "k": 1.0,
+        "seed": 3
+       },
+       "light": 0.92,
+       "vignette": 0.4,
+       "band_y": 640,
+       "front_actors": [
+        {
+         "who": "nico",
+         "face": 0,
+         "pose": "idle",
+         "hold": "flashlight",
+         "eyes": "normal",
+         "look": 0.0,
+         "x": 338.3,
+         "y": 713.4,
+         "s": 0.394
+        }
+       ],
+       "cam": {
+        "zoom": 1.0
+       }
+      }
+     },
+     "top_actors": [
+      {
+       "who": "nico_back",
+       "x": 262,
+       "y": 842,
+       "s": 0.98,
+       "look": 0.3
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.8,
+       2.05
+      ],
+      "cx": [
+       352,
+       356
+      ],
+      "cy": [
+       640,
+       628
+      ]
+     },
+     "cap_y": 0.86,
+     "sfx": [
+      [
+       "projector",
+       0.0,
+       {
+        "d": 5.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "set_kw": {
+      "view": "screen",
+      "lit": 0.95,
+      "split": [
+       12.093728574913952,
+       12.711256142581629
+      ],
+      "seats": {
+       "J13": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.55,
+         0.9
+        ]
+       }
+      }
+     },
+     "film": {
+      "k": 1.0,
+      "seed": 3
+     },
+     "light": 0.92,
+     "vignette": 0.4,
+     "actors": [
+      {
+       "who": "reel",
+       "film": 0.0,
+       "count": 3.0,
+       "dark": 0.85,
+       "sink": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.18,
+         0.7
+        ]
+       },
+       "x": 525.2,
+       "y": 671.6,
+       "s": 0.367
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "idle",
+       "hold": "flashlight",
+       "eyes": "normal",
+       "look": 0.0,
+       "x": 338.3,
+       "y": 713.4,
+       "s": 0.394
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.9,
+       2.3
+      ],
+      "cx": [
+       430,
+       440
+      ],
+      "cy": [
+       650,
+       640
+      ]
+     },
+     "line": "On the screen, a tall figure *stood up behind him.*",
+     "pace": 0.9,
+     "pad": 0.6,
+     "trans": "fade",
+     "cap_y": 0.8,
+     "sfx": [
+      [
+       "projector",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "creak",
+       1.0,
+       {
+        "d": 1.6,
+        "f0": 80,
+        "gain": 0.35
+       }
+      ],
+      [
+       "riser",
+       1.2,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Nico spun around, *but the seats behind him were empty.*",
+     "light": 0.9,
+     "pace": 1.05,
+     "pad": 0.4,
+     "trans": "whip_left",
+     "set_kw": {
+      "view": "pov_back",
+      "cam_z": 11.200000000000001,
+      "yaw": {
+       "ab": [
+        178,
+        32
+       ],
+       "t": [
+        0.04,
+        0.3
+       ]
+      },
+      "pitch": {
+       "ab": [
+        4,
+        14
+       ],
+       "t": [
+        0.04,
+        0.4
+       ]
+      },
+      "lit": 0.95,
+      "screen_light": 1.0,
+      "beam": 0.6
+     },
+     "flashlight": {
+      "x": {
+       "ab": [
+        360,
+        330
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "y": {
+       "ab": [
+        640,
+        700
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "r": 300,
+      "dark": 0.62
+     },
+     "cam": {
+      "zoom": 1.0,
+      "sway": 1.0
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.7
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.1,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       0.6,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.45
+       }
+      ],
+      [
+       "breath",
+       0.4,
+       {
+        "d": 3.0,
+        "n": 4,
+        "fast": true,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "set_kw": {
+      "view": "screen",
+      "lit": 0.95,
+      "split": [
+       12.093728574913952,
+       12.770229760894429
+      ]
+     },
+     "film": {
+      "k": 1.0,
+      "seed": 3
+     },
+     "light": 0.92,
+     "vignette": 0.4,
+     "actors": [
+      {
+       "who": "reel",
+       "film": 0.0,
+       "count": 3.0,
+       "dark": 0.85,
+       "x": 363.6,
+       "y": 694.5,
+       "s": 0.378,
+       "hl": [
+        {
+         "ab": [
+          340.92,
+          312.296
+         ],
+         "t": [
+          0.15,
+          0.95
+         ]
+        },
+        {
+         "ab": [
+          627.2160000000001,
+          611.7479999999999
+         ],
+         "t": [
+          0.15,
+          0.95
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          386.28000000000003,
+          364.30400000000003
+         ],
+         "t": [
+          0.15,
+          0.95
+         ]
+        },
+        {
+         "ab": [
+          627.2160000000001,
+          611.7479999999999
+         ],
+         "t": [
+          0.15,
+          0.95
+         ]
+        }
+       ],
+       "part": "all"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "idle",
+       "hold": "flashlight",
+       "eyes": "normal",
+       "look": 0.0,
+       "x": 338.3,
+       "y": 713.4,
+       "s": 0.394
+      }
+     ],
+     "cam": {
+      "zoom": [
+       2.6,
+       3.1
+      ],
+      "cx": [
+       343.3,
+       343.3
+      ],
+      "cy": [
+       563.4,
+       553.4
+      ]
+     },
+     "line": "When he looked back, it was right behind him, *hands rising.*",
+     "pace": 0.92,
+     "pad": 0.5,
+     "trans": "whip",
+     "cap_y": 0.8,
+     "sfx": [
+      [
+       "projector",
+       0.0,
+       {
+        "d": 4.5,
+        "gain": 0.45
+       }
+      ],
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Nico ran for the exit while the film *kept rolling.*",
+     "light": 0.72,
+     "pace": 1.15,
+     "pad": 0.3,
+     "trans": "whip",
+     "set_kw": {
+      "view": "port",
+      "lit": 0.8,
+      "proj": 1.0,
+      "beam": 1.0,
+      "screen_light": 1.0,
+      "film": {
+       "set": "cinema",
+       "set_kw": {
+        "view": "screen",
+        "lit": 0.95
+       },
+       "film": {
+        "k": 1.0,
+        "seed": 3
+       },
+       "light": 0.92,
+       "vignette": 0.4,
+       "band_y": 640,
+       "actors": [
+        {
+         "who": "reel",
+         "film": 0.0,
+         "count": 3.0,
+         "dark": 0.85,
+         "walk": 1.0,
+         "x": {
+          "ab": [
+           355.4,
+           429.0
+          ],
+          "t": [
+           0.0,
+           1.0
+          ],
+          "lin": true
+         },
+         "y": {
+          "ab": [
+           701.7,
+           636.4
+          ],
+          "t": [
+           0.0,
+           1.0
+          ],
+          "lin": true
+         },
+         "s": {
+          "ab": [
+           0.384,
+           0.327
+          ],
+          "t": [
+           0.0,
+           1.0
+          ],
+          "lin": true
+         }
+        }
+       ]
+      },
+      "split": 1.9370108872094942,
+      "cam_x": -4.9,
+      "cam_y": 5.3,
+      "cam_z": 16.85,
+      "tx": -3.6,
+      "ty": 2.5,
+      "tz": 5.0,
+      "F": 560
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "idle",
+       "eyes": "scared",
+       "mouth": "o",
+       "walk": 1.6,
+       "sweat": true,
+       "x": {
+        "ab": [
+         418.4,
+         453.4
+        ],
+        "t": [
+         0.06,
+         0.92
+        ],
+        "lin": true
+       },
+       "y": {
+        "ab": [
+         874.9,
+         1399.8
+        ],
+        "t": [
+         0.06,
+         0.92
+        ],
+        "lin": true
+       },
+       "s": {
+        "ab": [
+         0.45,
+         1.308
+        ],
+        "t": [
+         0.06,
+         0.92
+        ],
+        "lin": true
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.1,
+       1.2
+      ],
+      "cx": [
+       360,
+       380
+      ],
+      "cy": [
+       640,
+       700
+      ],
+      "shake": 1.5
+     },
+     "sfx": [
+      [
+       "run",
+       0.1,
+       {
+        "n": 9,
+        "gap": 0.26,
+        "gain": 0.55
+       }
+      ],
+      [
+       "projector",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 3.0,
+        "n": 5,
+        "fast": true,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "The doors were chained, and in the light, *his shadow wasn't alone.*",
+     "light": 0.8,
+     "pace": 0.93,
+     "pad": 0.6,
+     "trans": "whip",
+     "set_kw": {
+      "view": "doors",
+      "lit": 0.8,
+      "screen_light": 1.0,
+      "cam_x": -4.72,
+      "cam_y": 3.5,
+      "cam_z": 14.7,
+      "tx": -4.8,
+      "ty": 3.35,
+      "tz": 17.0,
+      "F": 620
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "silhouette": {
+        "ab": [
+         0.0,
+         0.66
+        ],
+        "t": [
+         0.25,
+         0.5
+        ]
+       },
+       "sil_blur": 4.0,
+       "film": 0.0,
+       "x": 386.0,
+       "y": 983.4,
+       "s": 1.743,
+       "hl": [
+        {
+         "ab": [
+          159.59000000000003,
+          281.6
+         ],
+         "t": [
+          0.45,
+          0.92
+         ]
+        },
+        {
+         "ab": [
+          548.26,
+          645.868
+         ],
+         "t": [
+          0.45,
+          0.92
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          528.01,
+          406.0
+         ],
+         "t": [
+          0.45,
+          0.92
+         ]
+        },
+        {
+         "ab": [
+          548.26,
+          645.868
+         ],
+         "t": [
+          0.45,
+          0.92
+         ]
+        }
+       ]
+      },
+      {
+       "who": "nico",
+       "silhouette": 0.66,
+       "sil_blur": 4.0,
+       "face": 0,
+       "pose": "push_up",
+       "pose2": "idle",
+       "arm_k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.5
+        ]
+       },
+       "x": 343.8,
+       "y": 982.5,
+       "s": 1.555
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico_rear",
+       "arm": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.3,
+         0.5
+        ]
+       },
+       "shiver": true,
+       "x": 361.4,
+       "y": 1063.7,
+       "s": 1.597
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.25,
+       1.45
+      ],
+      "cx": [
+       361.4,
+       361.4
+      ],
+      "cy": [
+       664.45,
+       616.5400000000001
+      ],
+      "hits": [
+       0.02,
+       0.14
+      ]
+     },
+     "cap_y": 0.86,
+     "sfx": [
+      [
+       "slam",
+       0.05,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "chain",
+       0.15,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slam",
+       0.6,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "chain",
+       0.7,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "riser",
+       1.6,
+       {
+        "d": 2.5,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Two flickering grey hands *settled gently on his shoulders.*",
+     "light": 0.8,
+     "pace": 0.88,
+     "pad": 0.7,
+     "set_kw": {
+      "view": "at_door",
+      "lit": 0.8,
+      "screen_light": 1.0,
+      "beam": 1.0,
+      "proj": 1.0,
+      "screen_white": 1.0,
+      "cam_z": 16.78
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "film": 1.0,
+       "count": 3.0,
+       "x": 296.9,
+       "y": 1261.4,
+       "s": 1.854,
+       "hl": [
+        {
+         "ab": [
+          -28.57499999999999,
+          265.8
+         ],
+         "t": [
+          0.4040000000000001,
+          0.66
+         ]
+        },
+        {
+         "ab": [
+          693.73,
+          889.6
+         ],
+         "t": [
+          0.18,
+          0.44400000000000006
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          748.575,
+          454.2
+         ],
+         "t": [
+          0.4040000000000001,
+          0.66
+         ]
+        },
+        {
+         "ab": [
+          693.73,
+          889.6
+         ],
+         "t": [
+          0.18,
+          0.44400000000000006
+         ]
+        }
+       ],
+       "part": "body"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "idle",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true,
+       "shiver": true,
+       "x": 360.0,
+       "y": 1407.7,
+       "s": 2.355
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "reel",
+       "film": 1.0,
+       "count": 3.0,
+       "x": 296.9,
+       "y": 1261.4,
+       "s": 1.854,
+       "hl": [
+        {
+         "ab": [
+          -28.57499999999999,
+          265.8
+         ],
+         "t": [
+          0.4040000000000001,
+          0.66
+         ]
+        },
+        {
+         "ab": [
+          693.73,
+          889.6
+         ],
+         "t": [
+          0.18,
+          0.44400000000000006
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          748.575,
+          454.2
+         ],
+         "t": [
+          0.4040000000000001,
+          0.66
+         ]
+        },
+        {
+         "ab": [
+          693.73,
+          889.6
+         ],
+         "t": [
+          0.18,
+          0.44400000000000006
+         ]
+        }
+       ],
+       "part": "hands"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.75,
+       1.95
+      ],
+      "cx": 360.0,
+      "cy": [
+       922.5942857142859,
+       885.0851282051283
+      ],
+      "hits": [
+       0.66
+      ]
+     },
+     "cap_y": 0.8,
+     "sfx": [
+      [
+       "sting",
+       1.75,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "gasp",
+       1.8,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 4,
+        "bpm": 120,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "It had stepped out of the film, *still in black and white.*",
+     "light": 0.8,
+     "pace": 0.9,
+     "pad": 0.6,
+     "set_kw": {
+      "view": "at_door",
+      "lit": 0.8,
+      "screen_light": 1.0,
+      "beam": 1.0,
+      "proj": 1.0,
+      "screen_white": 1.0,
+      "cam_z": 16.78
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "film": 1.0,
+       "count": 3.0,
+       "x": 296.9,
+       "y": 1261.4,
+       "s": 1.854,
+       "hl": [
+        {
+         "ab": [
+          265.8,
+          265.8
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        {
+         "ab": [
+          889.6,
+          889.6
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          454.2,
+          454.2
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        {
+         "ab": [
+          889.6,
+          889.6
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "part": "body"
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "face": 0,
+       "pose": "idle",
+       "eyes": "scared",
+       "mouth": "o",
+       "sweat": true,
+       "shiver": true,
+       "x": 360.0,
+       "y": 1407.7,
+       "s": 2.355
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "reel",
+       "film": 1.0,
+       "count": 3.0,
+       "x": 296.9,
+       "y": 1261.4,
+       "s": 1.854,
+       "hl": [
+        {
+         "ab": [
+          265.8,
+          265.8
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        {
+         "ab": [
+          889.6,
+          889.6
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          454.2,
+          454.2
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        {
+         "ab": [
+          889.6,
+          889.6
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "part": "hands"
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.95,
+       1.55
+      ],
+      "cx": [
+       360.0,
+       360.0
+      ],
+      "cy": [
+       885.0851282051283,
+       565.976
+      ]
+     },
+     "cap_y": 0.85,
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "projector",
+       0.0,
+       {
+        "d": 4.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Where its face should be, an old countdown *ticked down to one.*",
+     "light": 0.8,
+     "pace": 0.92,
+     "pad": 0.25,
+     "set_kw": {
+      "view": "at_door",
+      "lit": 0.6,
+      "screen_light": 1.0,
+      "screen_white": 1.0,
+      "cam_z": 16.78
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "mode": "head",
+       "film": 1.0,
+       "x": 360,
+       "y": 640,
+       "s": 6.2,
+       "count": {
+        "ab": [
+         3.0,
+         0.62
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.0,
+       1.18
+      ],
+      "cx": 360,
+      "cy": [
+       640,
+       650
+      ]
+     },
+     "flash_at": [
+      0.965
+     ],
+     "cap_y": 0.86,
+     "sfx": [
+      [
+       "projector",
+       0.0,
+       {
+        "d": 5.0,
+        "gain": 0.7
+       }
+      ],
+      [
+       "tick",
+       0.4,
+       {
+        "n": 4,
+        "gap": 1.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 6,
+        "bpm": 140,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "cinema",
+     "line": "Now Nico is trapped inside the film, *and it took his seat.*",
+     "light": 0.75,
+     "pace": 0.9,
+     "pad": 1.0,
+     "trans": "fade",
+     "set_kw": {
+      "view": "h13_back",
+      "lit": 0.75,
+      "proj": 1.0,
+      "beam": 1.0,
+      "screen_light": 1.0,
+      "film": {
+       "set": "cinema",
+       "set_kw": {
+        "view": "screen",
+        "lit": 0.95,
+        "cam_x": 0.3,
+        "cam_y": 2.45,
+        "cam_z": 0.1,
+        "tx": 0.3,
+        "ty": 2.38,
+        "tz": 10.0,
+        "F": 520
+       },
+       "film": {
+        "k": 1.0,
+        "seed": 3
+       },
+       "light": 0.92,
+       "vignette": 0.4,
+       "band_y": 743.6800000000002,
+       "front_actors": [
+        {
+         "who": "nico",
+         "face": 0,
+         "pose": "push_up",
+         "eyes": "scared",
+         "mouth": "o",
+         "sweat": true,
+         "shiver": true,
+         "x": 368.6,
+         "y": 1301.9,
+         "s": 2.147
+        }
+       ],
+       "cam": {
+        "hits": [
+         0.08,
+         0.2,
+         0.33,
+         0.47,
+         0.6,
+         0.74,
+         0.88
+        ]
+       }
+      },
+      "seats": {
+       "H13": 0.0
+      },
+      "split": 1.8313596218482502
+     },
+     "actors": [
+      {
+       "who": "reel",
+       "mode": "sit_back",
+       "film": 1.0,
+       "x": 580.1,
+       "y": 776.5,
+       "s": 1.404,
+       "count": 1.0,
+       "turn": {
+        "ab": [
+         180,
+         0
+        ],
+        "t": [
+         0.6,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "zoom": [
+       1.2,
+       1.4
+      ],
+      "cx": [
+       360,
+       600.1
+      ],
+      "cy": [
+       560,
+       706.5
+      ]
+     },
+     "cap_y": 0.84,
+     "sfx": [
+      [
+       "projector",
+       0.0,
+       {
+        "d": 6.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "knock",
+       0.3,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "creak",
+       3.4,
+       {
+        "d": 1.4,
+        "f0": 60,
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       4.3,
+       {
+        "gain": 0.9
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
