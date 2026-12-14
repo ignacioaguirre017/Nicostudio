@@ -1,0 +1,19 @@
+{
+  "id": "ep010",
+  "title": "Last Chair",
+  "choice": {
+    "question": "What should Nico do?",
+    "A": "Jump into the deep snow",
+    "B": "Stay still until the lift restarts",
+    "default": "A"
+  },
+  "part1": {
+    "due": "2026-12-14T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b1f6537cc218f1d97e4ebd2",
+      "tiktok": "6b1f6537bee0e9daae1d523a"
+    },
+    "youtube_due": "2026-12-14T16:00:00.000Z"
+  },
+  "ending_at": "2026-12-14T23:00:00.000Z"
+}
