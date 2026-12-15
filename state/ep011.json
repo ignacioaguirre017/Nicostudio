@@ -1,0 +1,16 @@
+{
+  "id": "ep011",
+  "title": "Seat H13",
+  "part1": {
+    "due": "2026-12-15T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b20c0caf0389ed5ed436b11",
+      "tiktok": "6b20c0cbf0389ed5ed436b1a"
+    },
+    "youtube_due": "2026-12-15T16:15:00.000Z"
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
