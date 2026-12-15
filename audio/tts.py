@@ -51,6 +51,9 @@ def speakable(text):
 
 
 def clean(text):
+    # spelled out: "Mr." must never look like the end of a sentence (the splitter would cut the name off)
+    text = re.sub(r"\bMr\.", "Mister", text)
+    text = re.sub(r"\bMrs\.", "Missus", text)
     return re.sub(r"\s+", " ", speakable(text.replace("*", ""))).strip()
 
 

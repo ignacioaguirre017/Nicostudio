@@ -113,6 +113,8 @@ def chunk_line(text, max_words=4):
     chunks, cur = [], []
     for w in words:
         cur.append(w)
+        if w.strip("*") in ("Mr.", "Mrs.", "Dr."):  # never leave a title hanging without its name
+            continue
         if len(cur) >= max_words or w[-1:] in ".,!?:;" and len(cur) >= 2:
             chunks.append(" ".join(cur))
             cur = []
@@ -121,7 +123,13 @@ def chunk_line(text, max_words=4):
             chunks[-1] += " " + cur[0]
         else:
             chunks.append(" ".join(cur))
-    return chunks
+    out, open_ = [], False  # a *highlight* that runs over several chunks stays highlighted in all of them
+    for ch in chunks:
+        n = ch.count("*")
+        out.append(("*" if open_ else "") + ch)
+        if n % 2:
+            open_ = not open_
+    return out
 
 
 # ------------------------------------------------------------------ night vision (nanny cams, ep007)

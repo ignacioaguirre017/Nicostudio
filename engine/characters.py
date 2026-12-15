@@ -37,6 +37,11 @@ POSES = {
     "hold2": ((38, 52), (-38, 52)),  # both hands together in front of the chest (holding the baby monitor)
     "lead": ((-58, 66), (26, 80)),  # facing sideways: the hand behind him reaching back low (holding a child's hand)
     "lap": ((22, 96), (-22, 96)),  # sitting, hands resting in his lap
+    "shush": ((-26, 80), (-38, -22)),  # one hand at the mouth (a finger on his lips)
+    "glass": ((-30, -66), (30, -66)),  # both palms flat on a window pane
+    "bolt": ((-26, 80), (66, -18)),
+    "bolt_hi": ((-26, 80), (62, -100)),
+    "point_up": ((-26, 80), (52, -116)),  # hand forward at chest height (sliding a bolt)
     "bar": ((-4, 92), (4, 92)),  # sitting on the chairlift, both hands forward on the safety bar
 }
 
@@ -44,7 +49,7 @@ POSES = {
 def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat", face=1, s=1.0,
            walk=0.0, hold=None, sweat=False, shiver=False, style=NICO, prop_kw=None, bob=True, pose2=None, arm_k=0.0,
            wave=0.0, sit_knee=None, sit_foot=None, sit_kx=24, sit_fx=26, sit_side=False, swing=0.0, swing_rate=2.6,
-           swing_ph=0.0, legs=True, hands=None):
+           swing_ph=0.0, legs=True, hands=None, part="all"):
     """x, y = point on the floor between the feet. face: 1 right, -1 left, 0 front."""
     f = face if face else 1
     if look is None:
@@ -90,7 +95,8 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
             circ(d, c, kx, ky, 13 * s, fill=shade(style["legs"], 1.08), w=3 * s)  # knee
             ell(d, c, fx_ + side * 2 * s, fy_ - 8 * s, 19 * s, 12 * s, fill=style["shoe"], w=3 * s)  # shoe toe
             line(d, c, [(fx_ - 18 * s, fy_ - 1 * s), (fx_ + 20 * s, fy_ - 1 * s)], w=4 * s, fill=style["sole"])
-    if sit_knee is None:
+    arms_only = part == "arms"  # only the arms (a hand that goes in front of somebody else)
+    if sit_knee is None and not arms_only:
         # legs (walk cycle swings them; otherwise straight and rigid)
         sw = math.sin(t * 9.0) * 26 * s * walk
         for side, phase in ((-1, 1), (1, -1)):
@@ -105,14 +111,19 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
                  w=4 * s, fill=style["sole"])
 
     # hood behind the neck
-    if style["style"] == "nico":
+    if style["style"] == "nico" and not arms_only:
         poly(d, c, [(x0 - 44 * s, sh_y - 4 * s), (x0 + 44 * s, sh_y - 4 * s), (x0 + 36 * s, sh_y + 22 * s),
                     (x0 - 36 * s, sh_y + 22 * s)], style["top_d"], w=3 * s)
 
     # torso
-    poly(d, c, [(x0 - 48 * s, sh_y), (x0 + 48 * s, sh_y), (x0 + 42 * s, hip_y + 6 * s), (x0 - 42 * s, hip_y + 6 * s)],
-         style["top"], w=3 * s)
-    if style["style"] == "nico":
+    if not arms_only:
+        poly(d, c, [(x0 - 48 * s, sh_y), (x0 + 48 * s, sh_y), (x0 + 42 * s, hip_y + 6 * s), (x0 - 42 * s, hip_y + 6 * s)],
+             style["top"], w=3 * s)
+    if arms_only:
+        pass
+    elif style.get("torso"):  # a character with its own clothes (chars_farm.hale)
+        style["torso"](d, c, x0, sh_y, hip_y, s)
+    elif style["style"] == "nico":
         poly(d, c, [(x0 - 42 * s, hip_y - 8 * s), (x0 + 42 * s, hip_y - 8 * s), (x0 + 42 * s, hip_y + 6 * s),
                     (x0 - 42 * s, hip_y + 6 * s)], style["top_d"], w=3 * s)
         poly(d, c, [(x0 - 28 * s, hip_y - 52 * s), (x0 + 28 * s, hip_y - 52 * s), (x0 + 32 * s, hip_y - 14 * s),
@@ -129,8 +140,14 @@ def person(d, c, x, y, t=0.0, look=None, pose="idle", eyes="normal", mouth="flat
             circ(d, c, x0 + 7 * s, sh_y + 22 * s + i * 22 * s, 3 * s, fill=(220, 200, 150), w=1.5 * s)
 
     # neck + head
-    limb(d, c, (x0, neck_y - 6 * s), (x0, sh_y), 8 * s, SKIN)
-    _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t)
+    if not arms_only:
+        limb(d, c, (x0, neck_y - 6 * s), (x0, sh_y), 8 * s, SKIN)
+    if arms_only:
+        pass
+    elif style.get("head"):
+        style["head"](d, c, hx, hy, s)
+    else:
+        _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t)
     if sweat:
         k = (t * 0.9) % 1.0
         poly(d, c, [(hx - f * 66 * s, hy - 14 * s + k * 26 * s), (hx - f * 74 * s, hy + 6 * s + k * 26 * s),
@@ -215,7 +232,7 @@ def _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t):
         if eyes == "closed":
             arc(d, c, ex, ey - 4 * s, 12 * s, 20, 160, w=4 * s)
             continue
-        big = eyes in ("scared", "wide", "blank", "up")
+        big = eyes in ("scared", "wide", "blank", "up", "afraid")
         rx, ry = (17 if big else 14) * s, (23 if big else 19) * s
         if eyes == "sleepy":
             ry *= 0.55
@@ -223,10 +240,13 @@ def _head(d, c, hx, hy, hr, s, f, face, look, eyes, mouth, style, t):
         if eyes == "blank":  # the copy: white, empty eyes with a pin-prick pupil that never moves
             circ(d, c, ex, ey, 2.2 * s, fill=OUT, w=0)
             continue
-        pr = (4 if eyes == "scared" else 7) * s
+        pr = (4 if eyes in ("scared", "afraid") else 7) * s
         circ(d, c, ex + look * 6 * s, ey + (-10 if eyes == "up" else 2) * s, pr, fill=OUT, w=0)
         if eyes == "sleepy":
             line(d, c, [(ex - rx, ey - ry * 0.4), (ex + rx, ey - ry * 0.4)], w=4 * s)
+    if eyes == "afraid":  # worried brows: raised in the middle
+        line(d, c, [(hx - 38 * s, ey - 25 * s), (hx - 10 * s, ey - 33 * s)], w=4 * s)
+        line(d, c, [(hx + 40 * s, ey - 25 * s), (hx + 12 * s, ey - 33 * s)], w=4 * s)
     if eyes == "scared":
         line(d, c, [(hx - 36 * s, ey - 30 * s), (hx - 10 * s, ey - 24 * s)], w=4 * s)
         line(d, c, [(hx + 38 * s, ey - 30 * s), (hx + 12 * s, ey - 24 * s)], w=4 * s)

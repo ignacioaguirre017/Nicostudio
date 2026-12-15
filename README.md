@@ -138,3 +138,19 @@ Rules that come with it (all of them must be true before pushing):
 4. When two objects overlap on screen, the one nearer the camera is drawn on top, in every angle of the place.
 5. Zero unexplained APPEARS / DETACHED / POP lines and every HIDDEN / TOUCH image judged, then a second fresh
    reviewer pass on the FINAL version that finds nothing, before the push.
+
+## Farm toolkit (ep013, Dec 15, 2026)
+
+- **World actors**: in sets listed in `scene.WORLD` (now `farm`) an actor can stand at world metres: `wx`, `wz`, `wy`
+  (floor height; porch / room = 0.5) instead of `x` / `y` / `s`. The engine works out its place and size for that
+  camera in every frame and depth-sorts it with the scenery, so moving cameras and walking actors always match.
+- `engine/sets_farm.py`, set `farm`: field, porch, house and front room in one 3D world; the camera is free
+  (`ex ey ez`, `tx ty tz` or `pitch` / `yaw`, `F`). Every sunflower is a 3D head that faces a point (`hx hz hy`) and
+  can turn to another (`h2x h2z h2y`, `turn` 0..1, `spread`, `wave: near`), bend towards a point (`lean`, `lx lz`,
+  `lean_stop`), be pushed aside (`rk`, `rx rz`, `r0x r0z` trail, `debris`). `skip` / `clear` keep spots and the
+  camera's track free. `lamps` = warm lanterns, `dawn`, `glow`, `note`, `door`, `bolt`, `see_in`, `smear`.
+- Dolly zoom: animate `ez` and `F` together so F / distance stays constant.
+- `engine/chars_farm.py`: `hale` (`smile`, `talk`, `real`, `hat` slides off, `petals`, `open_` folds the face open,
+  `eyes_open`, `blink`, `crouch`, `finger`, `nohead`), `hale_top`, `nico_above`, `nico_crouch`, `cover_arm`, `boots`
+  (`roots`), `bloom` (`stem_to`, `reach`, `close`, `inner`), `new_flower`, `nico_walkaway`, `pov_lantern`.
+- Held lanterns: `prop_kw: {"hang": true}` hangs the lantern from the fist by its handle. Sfx `stems`, `crash`, `unfold`, `slap`.

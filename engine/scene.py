@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -10,6 +10,8 @@ sets.SETS.update(sets_laundry.SETS)
 sets.SETS.update(sets_lift.SETS)
 sets.SETS.update(sets_cinema.SETS)
 sets.SETS.update(sets_kitchen.SETS)
+sets.SETS.update(sets_farm.SETS)
+WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -39,7 +41,7 @@ def _has_ab(v):
     return False
 
 
-POINT_KEYS = ("hl", "hr", "arm_from")  # these hold an (x, y) point, never a [start, end] move
+POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to")  # these hold an (x, y) point, never a [start, end] move
 
 
 def resolve(dct, p):
@@ -65,6 +67,26 @@ def apply_changes(spec, p):
                 set_kw.update(chg["set"])
     spec["_fronts"] = fronts
     return actors, set_kw, overlays
+
+
+def world_actor(a, cam, p):
+    """An actor given in world metres (wx, wz, wy = height of its feet): returns it resolved, with x / y / s on the
+    screen for this camera, plus its (X, Y, Z). None if it is behind the lens."""
+    a = resolve(a, p)
+    X, Y, Z = a.pop("wx"), a.pop("wy", 0.0), a.pop("wz")
+    if cam.depth(X, Y + 0.9, Z) < 0.15:
+        return None, None
+    Yp = Y + a.pop("wh", 0.0)  # height of the drawing's anchor above the feet (top views, busts)
+    (x, y), k = cam.place(X, Z, Y=Yp)
+    if abs(cam.f[1]) < 0.9:  # people are upright cards: one scale for the whole body, taken at chest height
+        k = cam.F / (max(cam.depth(X, Y + 0.9, Z), 0.06) * 200.0)
+        if cam.depth(X, Yp, Z) < 0.3:  # feet behind the lens (extreme close-ups): hang the body from its chest
+            hd = cam.p(X, Y + 0.9, Z)
+            x, y = hd[0], hd[1] + (Y + 0.9 - Yp) * 200 * k
+    a["x"], a["y"] = x + a.get("x", 0.0), y + a.get("y", 0.0)
+    a["s"] = k * a.get("s", 1.0)
+    a["_resolved"] = True
+    return a, (X, Y, Z)
 
 
 def draw_actor(d, c, a, t, p):
@@ -186,6 +208,8 @@ def draw_actor(d, c, a, t, p):
         chci.nico_rear(d, c, x, y, t, **a)
     elif who == "biscuit":
         chd.biscuit(d, c, x, y, t, **a)
+    elif who in chfa.ACTORS:
+        chfa.ACTORS[who](d, c, x, y, t, **a)
     elif who == "pov_feet":
         chd.pov_feet(d, c, x, y, t, **a)
 
@@ -335,19 +359,42 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     actors, set_kw, overlays = apply_changes(spec, p)
     prev_cur = dict(CUR)
     CUR.update(p=p, lt=lt if lt is not None else 0.0, dur=dur or 4.0, ss=ss)
+    tops = spec.get("top_actors", [])
+    cast, wcam = [], None
+    if spec["set"] in WORLD:  # actors standing in the 3D world
+        wcam = WORLD[spec["set"]](resolve(set_kw, p))
+
+        def _to_screen(lst):
+            out = []
+            for a in lst:
+                if "wx" in a:
+                    b, pos = world_actor(a, wcam, p)
+                    out.append(dict(b, _world=pos) if b else {"who": "nico", "until": -1.0, "_resolved": True})
+                else:
+                    out.append(a)
+            return out
+        actors, spec["_fronts"], tops = _to_screen(actors), _to_screen(spec["_fronts"]), _to_screen(tops)
     if only_actor is not None:
         group, idx = only_actor
-        lst = {"actors": actors, "front_actors": spec.get("_fronts", spec.get("front_actors", []))}.get(
-            group, spec.get(group, []))
+        lst = {"actors": actors, "front_actors": spec.get("_fronts", [])}.get(group, tops)
         if idx < len(lst):
-            draw_actor(d, c, lst[idx], t, p)
+            a = dict(lst[idx])
+            a.pop("_world", None)
+            draw_actor(d, c, a, t, p)
         CUR.clear()
         CUR.update(prev_cur)
         return img
     layers = sets.SETS[spec["set"]]
     back, front = layers[0], layers[1]
     top = layers[2] if len(layers) > 2 else None
-    back(d, c, t, **resolve(set_kw, p))
+    if wcam is not None:
+        def _drawer(a):
+            return lambda: draw_actor(d, c, a, t, p)
+        cast = [(*a["_world"], _drawer({k: v for k, v in a.items() if k != "_world"})) for a in actors if a.get("_world")]
+        actors = [a for a in actors if not a.get("_world")]
+        back(d, c, t, _cast=cast, **resolve(set_kw, p))
+    else:
+        back(d, c, t, **resolve(set_kw, p))
     insets = spec.get("inset")
     if insets:
         lt_in = lt
@@ -361,11 +408,11 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     if front:
         front(d, c, t, **resolve(set_kw, p))
     for a in spec.get("_fronts", spec.get("front_actors", [])):
-        draw_actor(d, c, a, t, p)
+        draw_actor(d, c, {k: v for k, v in a.items() if k != "_world"}, t, p)
     if top:
         top(d, c, t, **resolve(set_kw, p))
-    for a in spec.get("top_actors", []):
-        draw_actor(d, c, a, t, p)
+    for a in tops:
+        draw_actor(d, c, {k: v for k, v in a.items() if k != "_world"}, t, p)
     # lighting
     lk = val(spec.get("light", 1.0), p)
     if "light_keys" in spec:  # [[p, value], ...] piecewise linear (blackouts, flickers)

@@ -515,7 +515,59 @@ def unlock():
     return norm(scrape + clack, 0.8)
 
 
-SFX = {"static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
+def stems(d=3.0, n=26, grow=True):
+    """Hundreds of dry stems twisting: small woody creaks and crackles, denser and denser."""
+    L = int(d * SR)
+    out = np.zeros(L + SR)
+    for i in range(n):
+        u = (i + _rng.random()) / n
+        at = (u ** 0.7 if grow else u) * d * 0.94
+        ln = _rng.uniform(0.10, 0.34)
+        x = creak(ln, f0=_rng.uniform(120, 260)) if i % 3 else bandpass(_rng.normal(0, 1, int(0.03 * SR)), 1500, 6000) * np.exp(-np.arange(int(0.03 * SR)) / SR * 130)
+        i0 = int(at * SR)
+        x = x[:len(out) - i0]
+        out[i0:i0 + len(x)] += x * _rng.uniform(0.25, 0.8)
+    return norm(out, 0.6)
+
+
+def crash(d=2.6):
+    """Something heavy shoving through tall stalks, getting closer: snapping stems over a swelling rustle."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    gait = 0.55 + 0.45 * np.sin(2 * np.pi * 2.6 * t) ** 2
+    x = bandpass(_rng.normal(0, 1, n), 500, 5200) * (0.25 + 0.75 * t / d) * gait
+    for i in range(int(d * 7)):
+        i0 = int(_rng.random() ** 0.8 * (n - 0.1 * SR))
+        m = int(0.05 * SR)
+        x[i0:i0 + m] += bandpass(_rng.normal(0, 1, m), 900, 7000) * np.exp(-np.arange(m) / SR * 90) * 2.0
+    e = np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.12)
+    return norm(x * e, 0.7)
+
+
+def unfold(d=2.4):
+    """Petals peeling open: a leathery stretch that rises, full of small soft pops."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = bandpass(_rng.normal(0, 1, n), 250, 1800) * (0.4 + 0.6 * np.sin(2 * np.pi * (9 + 9 * t / d) * t) ** 2) * 0.6
+    for i in range(18):
+        i0 = int((i + _rng.random()) / 19 * (n - 0.08 * SR))
+        m = int(0.07 * SR)
+        tt = np.arange(m) / SR
+        x[i0:i0 + m] += np.sin(2 * np.pi * (170 + 420 * i / 18) * tt * (1 + 3 * tt)) * np.exp(-tt * 55) * 1.6
+    e = np.minimum(1, t / 0.15) * np.minimum(1, (d - t) / 0.2)
+    return norm(x * e, 0.65)
+
+
+def slap():
+    """A wet hand slapping a window pane."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 18) + bandpass(_rng.normal(0, 1, n), 600, 4500) * np.exp(-t * 60) * 1.3
+    x += np.sin(2 * np.pi * 820 * t) * np.exp(-t * 26) * 0.12
+    return norm(x, 0.9)
+
+
+SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
        "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle,

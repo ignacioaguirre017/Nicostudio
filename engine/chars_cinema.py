@@ -219,7 +219,7 @@ def _drape_hand(d, c, x, y, s, side):
     ell(d, c, x, y - 2 * s, 15 * s, 10 * s, fill=SKIN, w=0)
 
 
-def nico_rear(d, c, x, y, t=0.0, s=1.0, walk=0.0, run=False, beam=0.0, beam_ang=0.0, look=0.0, arm=0.0, shiver=False):
+def nico_rear(d, c, x, y, t=0.0, s=1.0, walk=0.0, run=False, beam=0.0, beam_ang=0.0, look=0.0, arm=0.0, shiver=False, lantern=0):
     """Nico from behind, full body (same proportions as characters.person): hood, the back of the cap,
     a flashlight held forward in his right hand (beam > 0 draws the light going away from us)."""
     jit = math.sin(t * 55) * 2.2 * s if shiver else 0.0
@@ -252,7 +252,13 @@ def nico_rear(d, c, x, y, t=0.0, s=1.0, walk=0.0, run=False, beam=0.0, beam_ang=
     limb(d, c, (x0 - 44 * s, sh_y + 14 * s), (x0 - 54 * s - swing * 0.2, sh_y + 92 * s + swing * 0.3), 22 * s, HOOD)
     circ(d, c, x0 - 54 * s - swing * 0.2, sh_y + 96 * s + swing * 0.3, 11 * s, fill=(250, 250, 250), w=3 * s)
     ex, ey = x0 + 50 * s, sh_y + 62 * s - arm * 40 * s
+    if lantern:  # carried out at his side (ep013)
+        from .props import lantern as _lan
+        ex, ey = x0 + 84 * s, sh_y + 52 * s + math.sin(t * rate) * 4 * s * walk
+        _lan(d, c, ex, ey + 88 * s, s=0.9 * s, t=t, on=True)
     limb(d, c, (x0 + 44 * s, sh_y + 14 * s), (ex, ey), 22 * s, HOOD)
+    if lantern:
+        circ(d, c, ex, ey + 4 * s, 11 * s, fill=(250, 250, 250), w=3 * s)
     # head from behind: hair, ears, cap turned with the brim to the side
     for sx in (-1, 1):
         ell(d, c, hx + sx * 56 * s, hy + 8 * s, 9 * s, 15 * s, fill=(250, 250, 250), w=3 * s)

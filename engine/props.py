@@ -120,7 +120,7 @@ def held(d, c, name, x, y, s, f, t, **kw):
         if lt:
             line(d, c, [tip, (lt[0], lt[1])], w=1.2, fill=(220, 220, 230), round_caps=False)
     elif name == "lantern":
-        lantern(d, c, x + f * 4 * s, y + 34 * s, s=0.9 * s, t=t, on=kw.get("on", True))
+        lantern(d, c, x + (0 if kw.get("hang") else f * 4 * s), y + (88 if kw.get("hang") else 34) * s, s=0.9 * s, t=t, on=kw.get("on", True))
     elif name == "monitor":  # handheld baby monitor; seen from the back unless kw['screen'] (facing us)
         mx, my = x - f * 6 * s, y - 14 * s
         line(d, c, [(mx - 14 * s, my - 30 * s), (mx - 14 * s, my - 50 * s)], w=5 * s, fill=OUT)

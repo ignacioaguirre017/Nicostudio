@@ -269,7 +269,7 @@ def main():
                 cap = None
                 if shot.get("line") and not shot.get("no_caption"):
                     ch = fx.chunk_line(shot["line"]); cap = ch[min(len(ch) - 1, int(p * len(ch)))]
-                tiles.append(render_frame(shot, T + p * dur, p, cap, 1.0, lt=p * dur, dur=dur, ss=1).resize((270, 480)))
+                tiles.append(render_frame(shot, T + p * dur, p, cap, 1.0, lt=p * dur, dur=dur, ss=2 if cap else 1).resize((270, 480)))
             sheet = Image.new("RGB", (270 * 5, 480))
             for k, tl in enumerate(tiles):
                 sheet.paste(tl, (270 * k, 0))
