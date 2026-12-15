@@ -17,6 +17,15 @@ What it checks (it cannot judge taste, it points you at places to judge):
      decide for each one, and fix the ones that are not.
   3. OFF-FRAME / TINY: an actor mostly outside the frame or so small it can't be read.
   4. TIMING: estimated narration length vs shot length (lines that won't fit what is on screen).
+  5. APPEARS (Dec 15): a piece of a character shows up between two frames 1/15 s apart in the MIDDLE of the
+     picture, not attached to where it was a moment before and not entering from a frame edge (an arm that
+     appears out of nothing, a body popping in). appear_*.png shows the two frames with the new piece in red.
+  6. DETACHED (Dec 15): a character's drawing (drawn alone) falls apart into separate pieces inside the frame
+     (a floating hand, a cut-off arm, a prop hovering away from the hand). detached_*.png colours each piece.
+  7. HIDDEN (Dec 15): which part of each character is covered by the set (furniture, doors, seats, walls).
+     hidden_*.png tints the covered part red on the real frame: check that the RIGHT thing covers it (a leg
+     behind a table it stands behind = fine; a leg vanishing into a couch it sits on = glitch; a body covered
+     by something that is really behind it = glitch). A character that ends up almost invisible is flagged.
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -80,6 +89,142 @@ def actor_masks(spec, t, p, lt, dur):
     return out
 
 
+def _small_mask(img):
+    return np.asarray(img.convert("L").resize((360, 640))) > 8
+
+
+def _edge(bbox, w=360, h=640, m=3):
+    y0, x0, y1, x1 = bbox
+    return x0 <= m or y0 <= m or x1 >= w - 1 - m or y1 >= h - 1 - m
+
+
+def _tag(ev, p0, p1):
+    return [e[2] for e in ev if e[0] - 0.01 <= p1 and p0 <= e[1]]
+
+
+def appear_and_detached(shot, T, dur, fps, out, vname, si, rep, ev):
+    """APPEARS + DETACHED for every actor of the shot (each drawn alone, so nothing else hides it)."""
+    from scipy import ndimage
+    n = max(6, int(dur * fps))
+    groups = [(g, i, a) for g in ("actors", "front_actors", "top_actors") for i, a in enumerate(shot.get(g, []))]
+    na = nd = 0
+    for g, i, a in groups:
+        name = f"{g}[{i}] {a.get('who')}"
+        prev, prev_img = None, None
+        shown_app = shown_det = 0
+        det_ps = []
+        for k in range(n + 1):
+            p = k / n
+            img = render_frame(shot, T + p * dur, p, lt=p * dur, dur=dur, ss=1, only_actor=(g, i))
+            m = _small_mask(img)
+            if prev is not None and m.sum() > 0:
+                near = ndimage.binary_dilation(prev, iterations=6) if prev.any() else prev
+                new = m & ~near
+                if new.sum() > 60:
+                    lab, nl = ndimage.label(new)
+                    for j, sl in enumerate(ndimage.find_objects(lab)):
+                        if sl is None:
+                            continue
+                        size = int((lab[sl] == j + 1).sum())
+                        bbox = (sl[0].start, sl[1].start, sl[0].stop - 1, sl[1].stop - 1)
+                        grew = int(m.sum()) - int(prev.sum())  # a part that just moved fast keeps the area the same
+                        big = size > 60 + 0.12 * int(prev.sum())  # large compared with what was already there
+                        if big and not _edge(bbox) and grew >= 0.5 * size:
+                            tag = _tag(ev, (k - 1) / n, p)
+                            na += 1
+                            rep.append(f"   APPEARS {name} at p={(k - 1) / n:.2f}->{p:.2f}: a {size * 4} px piece appears in the middle"
+                                       f" of the frame (x{bbox[1] * 2}-{bbox[3] * 2} y{bbox[0] * 2}-{bbox[2] * 2})"
+                                       + (f"  expected? {', '.join(tag)}" if tag else "  <-- where does it come from? show it entering")
+                                       + f" -> appear_{vname}_{si:02d}_{na}.png")
+                            if shown_app < 4:
+                                shown_app += 1
+                                full = render_frame(shot, T + p * dur, p, lt=p * dur, dur=dur, ss=1)
+                                before = render_frame(shot, T + (k - 1) / n * dur, (k - 1) / n, lt=(k - 1) / n * dur, dur=dur, ss=1)
+                                red = Image.new("RGB", full.size, (255, 0, 0))
+                                mk = Image.fromarray((new * 255).astype(np.uint8)).resize(full.size)
+                                after = Image.composite(Image.blend(full, red, 0.6), full, mk)
+                                pair = Image.new("RGB", (540, 480))
+                                pair.paste(before.resize((270, 480)), (0, 0))
+                                pair.paste(after.resize((270, 480)), (270, 0))
+                                ImageDraw.Draw(pair).text((4, 4), f"{name} p={p:.2f}", fill=(255, 255, 0))
+                                pair.save(os.path.join(out, f"appear_{vname}_{si:02d}_{na}.png"))
+                            break
+            # detached pieces (checked on 6 moments of the shot)
+            if k in {int(n * q) for q in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)} and m.any():
+                lab, nl = ndimage.label(ndimage.binary_closing(m, iterations=1))
+                objs = [sl for sl in ndimage.find_objects(lab) if sl is not None]
+                sizes = [int((lab[sl] == j + 1).sum()) for j, sl in enumerate(objs)]
+                pieces = [(sz, (sl[0].start, sl[1].start, sl[0].stop - 1, sl[1].stop - 1))
+                          for sz, sl in zip(sizes, objs) if sz > 25]
+                loose = [pc for pc in pieces if not _edge(pc[1])]
+                if len(pieces) > 1 and loose:
+                    det_ps.append(p)
+                    if shown_det < 2:
+                        shown_det += 1
+                        nd += 1
+                        full = render_frame(shot, T + p * dur, p, lt=p * dur, dur=dur, ss=1)
+                        cols = [(255, 60, 60), (60, 200, 255), (255, 220, 40), (120, 255, 120), (255, 120, 255)]
+                        over = full.copy()
+                        for j in range(nl):
+                            mk = Image.fromarray(((lab == j + 1) * 255).astype(np.uint8)).resize(full.size)
+                            over = Image.composite(Image.blend(over, Image.new("RGB", full.size, cols[j % 5]), 0.55), over, mk)
+                        pair = Image.new("RGB", (540, 480))
+                        pair.paste(img.resize((270, 480)), (0, 0))
+                        pair.paste(over.resize((270, 480)), (270, 0))
+                        ImageDraw.Draw(pair).text((4, 4), f"{name} p={p:.2f} {len(pieces)} pieces", fill=(255, 255, 0))
+                        pair.save(os.path.join(out, f"detached_{vname}_{si:02d}_{nd}.png"))
+            prev = m
+        if det_ps:
+            rep.append(f"   DETACHED {name}: drawn alone it falls into separate pieces at p={', '.join(f'{q:.2f}' for q in det_ps)}"
+                       f" - a floating hand / arm / prop? (an eye glow or two feet coming in from the frame edge can be fine)"
+                       f" -> detached_{vname}_{si:02d}_*.png")
+
+
+def hidden_check(shot, T, dur, out, vname, si, rep):
+    """HIDDEN: what part of each actor the set (and the other actors) cover, tinted red on the real frame."""
+    nh = 0
+    for g in ("actors", "front_actors", "top_actors"):
+        for i, a in enumerate(shot.get(g, [])):
+            name = f"{g}[{i}] {a.get('who')}"
+            fracs = []
+            worst = None
+            for p in (0.1, 0.5, 0.9):
+                alone = render_frame(shot, T + p * dur, p, lt=p * dur, dur=dur, ss=1, only_actor=(g, i))
+                m = np.asarray(alone.convert("L")) > 8
+                if m.sum() < 200:
+                    continue
+                spec2 = json.loads(json.dumps(shot))
+                spec2[g][i]["until"] = -1.0
+                for chg in spec2.get("changes", []):
+                    key = {"actors": "actor", "front_actors": "front_actor"}.get(g)
+                    if key and chg.get(key) == i:
+                        chg["set"]["until"] = -1.0
+                full = render_frame(shot, T + p * dur, p, lt=p * dur, dur=dur, ss=1)
+                without = render_frame(spec2, T + p * dur, p, lt=p * dur, dur=dur, ss=1)
+                diff = np.abs(np.asarray(full, np.int16) - np.asarray(without, np.int16)).sum(axis=2) > 24
+                vis = (diff & m).sum() / m.sum()
+                fracs.append((p, vis))
+                hid = m & ~diff
+                if worst is None or vis < worst[1]:
+                    worst = (p, vis, full, hid)
+            if not fracs or worst is None:
+                continue
+            minvis = min(v for _, v in fracs)
+            if minvis < 0.93:
+                nh += 1
+                p, vis, full, hid = worst
+                mk = Image.fromarray((hid * 255).astype(np.uint8))
+                over = Image.composite(Image.blend(full, Image.new("RGB", full.size, (255, 0, 0)), 0.55), full, mk)
+                pair = Image.new("RGB", (540, 480))
+                pair.paste(full.resize((270, 480)), (0, 0))
+                pair.paste(over.resize((270, 480)), (270, 0))
+                ImageDraw.Draw(pair).text((4, 4), f"{name} p={p:.2f} visible {vis:.0%}", fill=(255, 255, 0))
+                pair.save(os.path.join(out, f"hidden_{vname}_{si:02d}_{nh}.png"))
+                flag = "  <-- ALMOST INVISIBLE" if minvis < 0.2 else ""
+                rep.append(f"   HIDDEN {name}: only {minvis:.0%} visible at worst (p={p:.2f}) - is the RIGHT thing in front of it?"
+                           f" (red = covered){flag} -> hidden_{vname}_{si:02d}_{nh}.png")
+
+
 def sub_specs(shot):
     """The shot itself plus every inset feed (they have their own actors)."""
     yield "main", shot
@@ -93,6 +238,7 @@ def main():
     ap.add_argument("story")
     ap.add_argument("--video")
     ap.add_argument("--fps", type=float, default=15)
+    ap.add_argument("--shots", help="only these shot numbers, e.g. 3,7,12 (fast re-check after a fix)")
     a = ap.parse_args()
     story = json.load(open(a.story))
     out = os.path.join("qc", story["id"])
@@ -106,8 +252,12 @@ def main():
         T = 0.0
         total = sum(est(s)[0] for s in video["shots"])
         rep.append(f"\n===== {vname}: {len(video['shots'])} shots, about {total:.1f} s =====")
+        only = {int(x) for x in a.shots.split(",")} if a.shots else None
         for si, shot in enumerate(video["shots"]):
             dur, vd = est(shot)
+            if only is not None and si not in only:
+                T += dur
+                continue
             rep.append(f"\n-- shot {si} [{shot['set']}] {dur:.1f}s  \"{(shot.get('line') or '')[:70]}\"")
             if vd > dur - shot.get("lead", 0.25) + 0.01:
                 rep.append("   TIMING: the line is longer than the shot")
@@ -151,6 +301,8 @@ def main():
                         pair.paste(frames[k].resize((270, 480)), (0, 0))
                         pair.paste(frames[k + 1].resize((270, 480)), (270, 0))
                         pair.save(os.path.join(out, f"pop_{vname}_{si:02d}_{npop}.png"))
+            appear_and_detached(shot, T, dur, a.fps, out, vname, si, rep, ev)
+            hidden_check(shot, T, dur, out, vname, si, rep)
             # touches (summarised per pair: when, how much, and a zoom at the worst moment)
             ntouch = 0
             for tag, spec in sub_specs(shot):

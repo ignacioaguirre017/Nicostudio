@@ -116,3 +116,25 @@ It points at places to judge; the judging is still done by looking.
 - Character `dryer_man` (`engine/chars_laundry.py`): mode `pose` k 0..1 pours out of the door and folds onto the
   floor, 1..2 unfolds to full height; `stand` (`bow`, hands `hl_/hr_`, part `hands` for top_actors); `arm`;
   `head`; `talk` animates the mouth. Voice `dryer` in audio/tts.py.
+
+## Zero-glitch rules (Dec 15, 2026 - owner feedback: things appearing from nothing, floating, on top of each other)
+
+The glitch finder now also reports, for every character drawn alone:
+- **APPEARS**: a piece shows up in the middle of the frame from one frame to the next (an arm that pops in next to
+  the pet flap instead of sliding out of it). `appear_*.png` shows it in red.
+- **DETACHED**: the drawing falls apart into separate pieces inside the frame (a floating hand, a mug hanging in the
+  air because the rest of Nico is cut off by the frame edge). `detached_*.png` colours each piece.
+- **HIDDEN**: which part of each character the set covers (red). Check that the RIGHT object is in front.
+- `--shots 3,7,12` re-checks only those shots after a fix (fast).
+
+Rules that come with it (all of them must be true before pushing):
+1. Nothing appears or disappears in view. Never use an actor's `from`/`until` to make it pop in: it must enter
+   from a frame edge, from behind something that hides it at that moment, or through an opening it visibly
+   passes (an arm grows out of the flap: start with only the fingertips at the opening and extend the arm).
+2. Every limb is attached to a visible body or leaves the frame at an edge; every held thing is in a hand.
+   Never frame a character so that only a hand or a prop is left inside the picture.
+3. Everything rests on something: feet on the floor at the place's floor height, objects on surfaces, seats
+   under sitters. Furniture never stands on other furniture (draw order follows the camera: far things first).
+4. When two objects overlap on screen, the one nearer the camera is drawn on top, in every angle of the place.
+5. Zero unexplained APPEARS / DETACHED / POP lines and every HIDDEN / TOUCH image judged, then a second fresh
+   reviewer pass on the FINAL version that finds nothing, before the push.
