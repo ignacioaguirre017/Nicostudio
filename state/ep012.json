@@ -1,0 +1,16 @@
+{
+  "id": "ep012",
+  "title": "Biscuit",
+  "part1": {
+    "due": "2026-12-15T23:00:00.000Z",
+    "posts": {
+      "youtube": "6b20c13c832793e4d40fe912",
+      "tiktok": "6b20c13c68aa17b8659a4a93"
+    },
+    "youtube_due": "2026-12-16T00:45:00.000Z"
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
