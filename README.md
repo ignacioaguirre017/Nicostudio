@@ -154,3 +154,19 @@ Rules that come with it (all of them must be true before pushing):
   `eyes_open`, `blink`, `crouch`, `finger`, `nohead`), `hale_top`, `nico_above`, `nico_crouch`, `cover_arm`, `boots`
   (`roots`), `bloom` (`stem_to`, `reach`, `close`, `inner`), `new_flower`, `nico_walkaway`, `pov_lantern`.
 - Held lanterns: `prop_kw: {"hang": true}` hangs the lantern from the fist by its handle. Sfx `stems`, `crash`, `unfold`, `slap`.
+
+## X-ray + toll road toolkit (ep014-015, Dec 16, 2026)
+
+- **Lit places**: a world set can give `LIGHTS[set] = fn(set_kw) -> fn(x, y, z) -> (r, g, b)` (scene.LIGHTS): every world actor is
+  then multiplied by the light of the spot it stands on (`tint` on any actor does it by hand).
+- `engine/xfilm.py`: X-ray pictures drawn as density (tissue, bone, bone over bone) and mapped to cold blue-white film. Kinds
+  `wrist` (`n` lights up the eleven fingers one by one), `folded`, `last`, `bodies`. Full-screen set `xfilm`.
+- `engine/sets_xray.py`: set `xroom` (free camera; `lamp`, `box` + `film` on the light box, `door`, `bolt`, `tube`, `panel` = the
+  fluoroscope: `bodies` are the skeletons of whoever stands behind it, at the same `wx` / `wz`) and `xhall` (`off` = lamps beyond it dead).
+- `engine/chars_xray.py`: `nicox` (Nico with the bandage, hands `hl` / `hr` relative to his feet, `rear`), `nurse` (`fingers` + `sill`,
+  `creep`), `wheelchair`, `doctor` (`mask`, `grin`, `glare`), `unfolded` (`k` joint by joint, `press`, `reach`), `hold_arm`.
+- `engine/sets_toll.py`: set `toll`: booth (seen from inside, outside or above through its skylight), gate, lamp post and a
+  parametric `car` (`z`, `n` passengers, `turn` + `look`, `peek`, `crane`, `dome`, `back` door, `empty`), `peer` (heads at the window),
+  `crawl` (the creature on any 3D `path`: `adv`, `heads`, `step`, `tail`, `from_car`). Set `tollwall` = the photographs.
+- `engine/chars_toll.py`: `thead` = heads that are little globes and can look any way (`yaw`), `kind: nico` + `grow` grows his face.
+- `whip` transitions are now one smeared picture that goes on past its edges (no double image, no black bar).

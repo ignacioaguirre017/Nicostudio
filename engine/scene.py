@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -11,7 +11,12 @@ sets.SETS.update(sets_lift.SETS)
 sets.SETS.update(sets_cinema.SETS)
 sets.SETS.update(sets_kitchen.SETS)
 sets.SETS.update(sets_farm.SETS)
+sets.SETS.update(sets_xray.SETS)
+sets.SETS.update(sets_toll.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
+WORLD.update(sets_xray.WORLD)
+WORLD.update(sets_toll.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -27,6 +32,10 @@ def val(v, p):
         return lerp(v["ab"][0], v["ab"][1], u if v.get("lin") else ease(u))  # lin: constant speed (walks)
     if isinstance(v, list) and _has_ab(v):  # e.g. a list of hand positions, some of them animated
         return [val(x, p) if (isinstance(x, dict) and "ab" in x) or (isinstance(x, list) and _has_ab(x)) else x for x in v]
+    if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):  # a list of groups (the bodies on an X-ray screen)
+        return [val(x, p) for x in v]
+    if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x or isinstance(x, list) and _has_ab(x) for x in v.values()):
+        return {k: (val(x, p) if isinstance(x, dict) and "ab" in x or isinstance(x, list) and _has_ab(x) else x) for k, x in v.items()}
     if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x for x in v.values()):
         # a nested group (e.g. set_kw "legs": {...}): only its {"ab"} windows are animated
         return {k: (val(x, p) if isinstance(x, dict) and "ab" in x else x) for k, x in v.items()}
@@ -41,7 +50,7 @@ def _has_ab(v):
     return False
 
 
-POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to")  # these hold an (x, y) point, never a [start, end] move
+POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to", "neck_to")  # these hold an (x, y) point, never a [start, end] move
 
 
 def resolve(dct, p):
@@ -110,6 +119,19 @@ def draw_actor(d, c, a, t, p):
         img.paste(dark, (0, 0), al)
         return
     a.pop("shade_k", None)
+    tint = a.pop("tint", None)
+    if tint is not None and min(tint) < 0.985:  # the light of the place falls on the figure (multiplied colour)
+        from PIL import Image as _I, ImageDraw as _D
+        img = d._image
+        layer = _I.new("RGBA", img.size, (0, 0, 0, 0))
+        draw_actor(_D.Draw(layer), c, dict(a, _resolved=True), t, p)
+        bb = layer.getbbox()
+        if bb:
+            part = layer.crop(bb)
+            r, g, b, al = part.split()
+            r, g, b = (q.point(lambda v, k=k: int(v * min(1.0, k))) for q, k in zip((r, g, b), tint))
+            img.paste(_I.merge("RGB", (r, g, b)), bb[:2], al)
+        return
     if "silhouette" in a and a["silhouette"] <= 0:
         return
     if a.get("silhouette", 0) > 0:  # a shadow cast on a wall: the figure as a soft dark shape
@@ -210,6 +232,10 @@ def draw_actor(d, c, a, t, p):
         chd.biscuit(d, c, x, y, t, **a)
     elif who in chfa.ACTORS:
         chfa.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chto.ACTORS:
+        chto.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chxr.ACTORS:
+        chxr.ACTORS[who](d, c, x, y, t, **a)
     elif who == "pov_feet":
         chd.pov_feet(d, c, x, y, t, **a)
 
@@ -363,12 +389,15 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     cast, wcam = [], None
     if spec["set"] in WORLD:  # actors standing in the 3D world
         wcam = WORLD[spec["set"]](resolve(set_kw, p))
+        lit = LIGHTS[spec["set"]](resolve(set_kw, p)) if spec["set"] in LIGHTS and only_actor is None else None
 
         def _to_screen(lst):
             out = []
             for a in lst:
                 if "wx" in a:
                     b, pos = world_actor(a, wcam, p)
+                    if b and lit and "tint" not in b:
+                        b["tint"] = lit(pos[0], pos[1] + 1.2, pos[2])
                     out.append(dict(b, _world=pos) if b else {"who": "nico", "until": -1.0, "_resolved": True})
                 else:
                     out.append(a)
@@ -558,11 +587,13 @@ def _transition(img, kind, lt):
     if kind in ("whip", "whip_left") and lt < 0.22:
         k = 1 - lt / 0.22
         w, h = img.size
-        shift = int(w * 0.35 * k) * (1 if kind == "whip" else -1)
-        small = img.resize((max(1, w // 8), h)).resize((w, h))  # horizontal smear
+        shift = int(w * 0.35 * k * k) * (1 if kind == "whip" else -1)
+        from PIL import ImageOps as _IO
+        small = img.resize((max(1, int(w / (1 + 46 * k))), h)).resize((w, h), Image.BILINEAR)  # horizontal smear, one picture (no ghost)
         moved = Image.new("RGB", img.size)
+        moved.paste(_IO.mirror(small), (shift - w if shift > 0 else shift + w, 0))  # it goes on past its edges (no black bar)
         moved.paste(small, (shift, 0))
-        return Image.blend(img, moved, k)
+        return moved
     if kind == "fade" and lt < 0.4:
         return Image.blend(Image.new("RGB", img.size, (0, 0, 0)), img, ease(lt / 0.4))
     return img
