@@ -15,5 +15,15 @@
     },
     "youtube_due": "2026-12-16T16:30:00.000Z"
   },
-  "ending_at": "2026-12-16T23:00:00.000Z"
+  "ending_at": "2026-12-16T23:00:00.000Z",
+  "ending": {
+    "winner": "B",
+    "votes": null,
+    "posts": {
+      "youtube": "6b23229e9d055cc19dac5d94",
+      "tiktok": "6b23229e5124c03760ecd203"
+    },
+    "at": "2026-12-16T23:45:29.000Z",
+    "youtube_due": "2026-12-17T01:00:34.000Z"
+  }
 }
