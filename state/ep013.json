@@ -1,0 +1,19 @@
+{
+  "id": "ep013",
+  "title": "They Face Her",
+  "choice": {
+    "question": "What should Nico do?",
+    "A": "Run to Mr. Hale",
+    "B": "Hide in the sunflowers",
+    "default": "B"
+  },
+  "part1": {
+    "due": "2026-12-16T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b22399dad98db79675b968d",
+      "tiktok": "6b22399edb649da37ed9e18f"
+    },
+    "youtube_due": "2026-12-16T16:30:00.000Z"
+  },
+  "ending_at": "2026-12-16T23:00:00.000Z"
+}
