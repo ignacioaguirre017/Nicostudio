@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -13,10 +13,12 @@ sets.SETS.update(sets_kitchen.SETS)
 sets.SETS.update(sets_farm.SETS)
 sets.SETS.update(sets_xray.SETS)
 sets.SETS.update(sets_toll.SETS)
+sets.SETS.update(sets_aqua.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_aqua.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -30,12 +32,20 @@ def val(v, p):
         t0, t1 = v.get("t", [0.0, 1.0])
         u = max(0.0, min(1.0, (p - t0) / max(1e-6, t1 - t0)))
         return lerp(v["ab"][0], v["ab"][1], u if v.get("lin") else ease(u))  # lin: constant speed (walks)
+    if isinstance(v, dict) and "keys" in v:  # {"keys": [[p, value], ...]}: eased from key to key (up, hold, down...)
+        ks = v["keys"]
+        if p <= ks[0][0]:
+            return ks[0][1]
+        for (p0, v0), (p1, v1) in zip(ks, ks[1:]):
+            if p < p1:
+                return lerp(v0, v1, ease((p - p0) / max(1e-6, p1 - p0)))
+        return ks[-1][1]
     if isinstance(v, list) and _has_ab(v):  # e.g. a list of hand positions, some of them animated
-        return [val(x, p) if (isinstance(x, dict) and "ab" in x) or (isinstance(x, list) and _has_ab(x)) else x for x in v]
+        return [val(x, p) if (isinstance(x, dict) and ("ab" in x or "keys" in x)) or (isinstance(x, list) and _has_ab(x)) else x for x in v]
     if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):  # a list of groups (the bodies on an X-ray screen)
         return [val(x, p) for x in v]
-    if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x or isinstance(x, list) and _has_ab(x) for x in v.values()):
-        return {k: (val(x, p) if isinstance(x, dict) and "ab" in x or isinstance(x, list) and _has_ab(x) else x) for k, x in v.items()}
+    if isinstance(v, dict) and any(isinstance(x, dict) and ("ab" in x or "keys" in x) or isinstance(x, list) and _has_ab(x) for x in v.values()):
+        return {k: (val(x, p) if isinstance(x, dict) and ("ab" in x or "keys" in x) or isinstance(x, list) and _has_ab(x) else x) for k, x in v.items()}
     if isinstance(v, dict) and any(isinstance(x, dict) and "ab" in x for x in v.values()):
         # a nested group (e.g. set_kw "legs": {...}): only its {"ab"} windows are animated
         return {k: (val(x, p) if isinstance(x, dict) and "ab" in x else x) for k, x in v.items()}
@@ -44,7 +54,7 @@ def val(v, p):
 
 def _has_ab(v):
     if isinstance(v, dict):
-        return "ab" in v
+        return "ab" in v or "keys" in v
     if isinstance(v, list):
         return any(_has_ab(x) for x in v)
     return False
@@ -94,6 +104,11 @@ def world_actor(a, cam, p):
             x, y = hd[0], hd[1] + (Y + 0.9 - Yp) * 200 * k
     a["x"], a["y"] = x + a.get("x", 0.0), y + a.get("y", 0.0)
     a["s"] = k * a.get("s", 1.0)
+    if "hr_at" in a:  # a hand that holds something in the world: {"x", "y", "z", "k"} (k 0..1 = from hanging to holding)
+        h = a.pop("hr_at")
+        hx, hy = cam.p(h["x"], h["y"], h["z"])
+        q = h.get("k", 1.0)
+        a["hr"] = (lerp(70, (hx - a["x"]) / a["s"], q), lerp(-112, (hy - a["y"]) / a["s"] - 4, q))
     a["_resolved"] = True
     return a, (X, Y, Z)
 
@@ -236,6 +251,8 @@ def draw_actor(d, c, a, t, p):
         chto.ACTORS[who](d, c, x, y, t, **a)
     elif who in chxr.ACTORS:
         chxr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chaq.ACTORS:
+        chaq.ACTORS[who](d, c, x, y, t, **a)
     elif who == "pov_feet":
         chd.pov_feet(d, c, x, y, t, **a)
 
@@ -308,11 +325,11 @@ def _beat(t, bpm):
     return _m.exp(-ph * 14) + 0.6 * _m.exp(-max(0.0, ph - 0.22) * 16) * (ph > 0.22)
 
 
-def choice_clock(d, o, t_live, p):
+def choice_clock(d, o, t_live, p, ss=None):
     """Time-freeze A/B card: A above, a ticking clock in the middle, B below."""
     import math as _m
     from .draw import rrect, circ, line, ell, poly, OUT
-    c = Cam(1.0)
+    c = Cam(1.0, ss=ss)
     k_a = ease((p - o.get("a_from", 0.05)) / 0.08)
     k_b = ease((p - o.get("b_from", 0.3)) / 0.08)
     k_c = ease((p - o.get("clock_from", 0.0)) / 0.06)
@@ -497,12 +514,12 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     if fl_a > 0:
         img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), min(1.0, fl_a) * 0.85)
     d = ImageDraw.Draw(img)
-    ov = Cam(1.0)  # overlays ignore the scene camera
+    ov = Cam(1.0, ss=ss)  # overlays ignore the scene camera
     for o in overlays:
         if o.get("type") == "choice_clock":
             o = dict(o)
             o["_t0"] = t_live - (lt or 0.0) + o.get("clock_from", 0.0) * (dur or 0.0)
-            choice_clock(d, o, t_live, p)
+            choice_clock(d, o, t_live, p, ss)
             continue
         draw_overlay(d, ov, o, t, p)
     if caption_text:

@@ -170,3 +170,15 @@ Rules that come with it (all of them must be true before pushing):
   `crawl` (the creature on any 3D `path`: `adv`, `heads`, `step`, `tail`, `from_car`). Set `tollwall` = the photographs.
 - `engine/chars_toll.py`: `thead` = heads that are little globes and can look any way (`yaw`), `kind: nico` + `grow` grows his face.
 - `whip` transitions are now one smeared picture that goes on past its edges (no double image, no black bar).
+
+## Aquarium toolkit (ep016, Dec 17, 2026)
+
+- `engine/sets_aqua.py`, set `aqua`: viewing hall + deep tank + dive lock in one 3D world, free camera in the hall, in the tank looking
+  back at the hall, or `inlock` (both directions). `divers` (hose to a 3D point, lamp, bubbles), `beast`, `eye`, `lure` (light on a stalk),
+  `door`, `hatch` + `gush`, `lockw` (water level), `lever`, `lockhose` (`hoist` = over the pulley), `beam`, `puddle`, `ink`, `power`, `sun`.
+  Set `tunnel`: glass tunnel with `belly` (+ `hang` divers), `sign`, `realexit`, `jaws`, `dead` (lamps die behind him). Sets `boardpov`, `lastlight`.
+- `engine/chars_aqua.py`: `diver` (`tag`, `board`, `pound`, `tap`, `no`, `limp`, `toes`, `fall` + `drag`, `pour`, `visor: light`, `fog` + `wipe`, `open_`,
+  `refl`, `rear`), `wipe_hand`, `nico_spell` (pupils grow, `smile`), `nicoh` (exact hands), `cap_lost`; functions `eye`, `maw`.
+- Any value can be `{"keys": [[p, v], ...]}` (eased from key to key: up, hold, down). `hr_at: {x, y, z, k}` on a world actor = his hand stays on
+  that 3D point (a lever) whatever the camera does.
+- Captions: use `cap_y` (0.13 or 0.78) whenever the default place would cover a sign, a visor or a name plate.
