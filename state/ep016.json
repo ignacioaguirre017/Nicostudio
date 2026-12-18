@@ -1,0 +1,19 @@
+{
+  "id": "ep016",
+  "title": "Two Divers",
+  "choice": {
+    "question": "Which diver should Nico save?",
+    "A": "Save the one with the name",
+    "B": "Save the one who is breathing",
+    "default": "B"
+  },
+  "part1": {
+    "due": "2026-12-21T16:00:00.000Z",
+    "posts": {
+      "youtube": "6b25abda025ce1998cbbda47",
+      "tiktok": "6b25abda54df89886e65c7e4"
+    },
+    "youtube_due": "2026-12-21T16:00:00.000Z"
+  },
+  "ending_at": "2026-12-21T23:00:00.000Z"
+}
