@@ -1,0 +1,1739 @@
+{
+ "id": "ep017",
+ "title": "Who Built the Snowman?",
+ "for_date": "2026-12-19",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "The snowman turned toward his window every night... nobody built it",
+   "description": "Never wave at a snowman nobody built. \u2603\ufe0f Follow for more. #horrorstory #scary #animation #snowman",
+   "shots": [
+    {
+     "set": "snow",
+     "line": "Every night, the snowman across the street *turned a little more toward Nico's window.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.62,
+        0.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.95,
+        1.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        23.0,
+        22.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.25,
+      "ty": 3.0,
+      "tz": 0.0,
+      "F": {
+       "ab": [
+        600,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "sman": {
+       "x": 0.0,
+       "z": 21.0,
+       "yaw": 0,
+       "hyaw": {
+        "ab": [
+         78,
+         4
+        ],
+        "t": [
+         0.12,
+         0.72
+        ]
+       },
+       "breath": 0.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.05,
+       "wz": -0.55,
+       "wy": 3.0,
+       "face": 0,
+       "pose": "idle",
+       "eyes": "normal"
+      }
+     ],
+     "lead": 0.35,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "sting",
+       0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 6.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "snowcrunch",
+       0.7,
+       {
+        "d": 2.4,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Nico waved at it as a joke and texted the Millers about it.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.5,
+        0.42
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 4.4,
+      "ez": {
+       "ab": [
+        -2.1,
+        -1.95
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.15,
+      "ty": 4.12,
+      "tz": 0.2,
+      "F": 560,
+      "sman": {
+       "x": 0.0,
+       "z": 21.0,
+       "yaw": 0,
+       "hyaw": 4
+      },
+      "room": 1.0,
+      "fog": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -0.42,
+       "wz": -0.5,
+       "wy": 3.0,
+       "face": 1,
+       "pose": "wave",
+       "pose2": "hold",
+       "arm_k": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.46,
+         0.62
+        ]
+       },
+       "wave": {
+        "ab": [
+         1,
+         0
+        ],
+        "t": [
+         0.4,
+         0.5
+        ]
+       },
+       "mouth": "smile",
+       "eyes": "normal"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.62,
+       "actor": 0,
+       "set": {
+        "hold": "phone"
+       }
+      }
+     ],
+     "lead": 0.25,
+     "pace": 1.02,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "typing",
+       2.6,
+       {
+        "n": 7,
+        "gap": 0.12,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Mrs. Miller wrote back that *they had left before it even snowed.*",
+     "set_kw": {
+      "ex": 1.2,
+      "ey": 4.35,
+      "ez": -1.9,
+      "tx": -0.2,
+      "ty": 4.15,
+      "tz": 0.2,
+      "F": 560,
+      "sman": {
+       "x": 0.0,
+       "z": 21.0,
+       "yaw": 0,
+       "hyaw": 4
+      },
+      "room": 1.0
+     },
+     "light": 0.55,
+     "overlay": [
+      {
+       "type": "texts",
+       "x": 360,
+       "y": 690,
+       "s": 1.0,
+       "name": "Mrs. Miller",
+       "sub": "11:42 PM",
+       "msgs": [
+        [
+         "Did you build that snowman? lol",
+         "out",
+         0.0
+        ],
+        [
+         "What snowman?? We left Friday, before it snowed.",
+         "in",
+         0.42
+        ]
+       ],
+       "typing": false
+      }
+     ],
+     "cap_y": 0.13,
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "pop",
+       0.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       1.95,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       2.2,
+       {
+        "n": 4,
+        "bpm": 84,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "There was not a single footprint in the snow around it.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        -1.5,
+        -0.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        9.0,
+        6.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        13.0,
+        15.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.0,
+      "ty": 0.4,
+      "tz": 20.6,
+      "F": {
+       "ab": [
+        520,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "sman": {
+       "x": 0.0,
+       "z": 21.0,
+       "yaw": 0,
+       "hyaw": 4
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.94,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 3.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "At midnight it was gone, and a trail led across the street.",
+     "set_kw": {
+      "ex": 0.0,
+      "ey": 4.42,
+      "ez": -0.55,
+      "pitch": {
+       "ab": [
+        11.5,
+        34
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "yaw": {
+       "ab": [
+        0.5,
+        -2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        1000,
+        560
+       ],
+       "t": [
+        0.25,
+        1.0
+       ]
+      },
+      "trail": 1,
+      "spot_a": 1,
+      "fog": 1.0,
+      "fogx": 0.08,
+      "fogy": 4.05,
+      "room": 0.6
+     },
+     "cam": {
+      "sway": 0.6
+     },
+     "trans": "blink",
+     "lead": 0.35,
+     "pace": 0.95,
+     "pad": 0.2,
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 5,
+        "bpm": 92,
+        "gain": 0.55
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 3.0,
+        "n": 2,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "It stood right under his window, *with its face turned up at him.*",
+     "set_kw": {
+      "ex": 0.0,
+      "ey": 4.6,
+      "ez": {
+       "ab": [
+        -0.55,
+        -0.12
+       ],
+       "t": [
+        0,
+        0.55
+       ]
+      },
+      "pitch": {
+       "ab": [
+        34,
+        63
+       ],
+       "t": [
+        0,
+        0.55
+       ]
+      },
+      "yaw": -2,
+      "F": {
+       "ab": [
+        560,
+        820
+       ],
+       "t": [
+        0.45,
+        1
+       ]
+      },
+      "trail": 1,
+      "spot_a": 1,
+      "fog": 1.0,
+      "fogx": 0.08,
+      "fogy": 4.05,
+      "room": 0.6,
+      "sman": {
+       "x": 0.0,
+       "z": 1.15,
+       "yaw": -35,
+       "hyaw": 35,
+       "hpitch": 68,
+       "hroll": {
+        "ab": [
+         0,
+         16
+        ],
+        "t": [
+         0.55,
+         0.85
+        ]
+       },
+       "breath": 1.0,
+       "mouth_breath": 1.0
+      }
+     },
+     "cam": {
+      "sway": 0.6,
+      "hits": [
+       0.45
+      ]
+     },
+     "pulse": {
+      "bpm": 110,
+      "k": 0.8
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 7,
+        "bpm": 110,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Nico decided it was only snow and went out to knock it down.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        3.3,
+        1.25
+       ],
+       "t": [
+        0.04,
+        0.8
+       ]
+      },
+      "ey": 1.45,
+      "ez": 5.0,
+      "tx": {
+       "ab": [
+        2.7,
+        0.55
+       ],
+       "t": [
+        0.04,
+        0.8
+       ]
+      },
+      "ty": 1.05,
+      "tz": 0.9,
+      "F": 560,
+      "trail": 1,
+      "spot_a": 1,
+      "door": 0.8,
+      "room": 1.0,
+      "nprints": {
+       "ab": [
+        0.0,
+        0.97
+       ],
+       "t": [
+        0.04,
+        0.8
+       ],
+       "lin": true
+      },
+      "flash": [
+       {
+        "ab": [
+         2.6,
+         0.75
+        ],
+        "t": [
+         0.04,
+         0.8
+        ],
+        "lin": true
+       },
+       1.0,
+       1.15,
+       0.9,
+       1.0
+      ],
+      "sman": {
+       "x": 0.0,
+       "z": 1.15,
+       "yaw": -35,
+       "hyaw": 35,
+       "hpitch": 68,
+       "breath": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         3.05,
+         1.25
+        ],
+        "t": [
+         0.04,
+         0.8
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         0.7,
+         1.25
+        ],
+        "t": [
+         0.04,
+         0.8
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.76,
+          0.9
+         ],
+         [
+          0.84,
+          0
+         ]
+        ]
+       },
+       "pose": "hold",
+       "hold": "flashlight",
+       "eyes": "afraid"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "snowsteps",
+       0.1,
+       {
+        "n": 7,
+        "gap": 0.68,
+        "gain": 0.55
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Up close, he heard a slow, wet breath *coming from inside the snow.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.12,
+        0.05
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        2.05,
+        2.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        0.6,
+        0.66
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.0,
+      "ty": 1.62,
+      "tz": 1.12,
+      "F": {
+       "ab": [
+        820,
+        980
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "trail": 1,
+      "room": 1.0,
+      "flash": [
+       0.25,
+       1.9,
+       0.7,
+       1.3,
+       0.9
+      ],
+      "sman": {
+       "x": 0.0,
+       "z": 1.15,
+       "yaw": -35,
+       "hyaw": 35,
+       "hpitch": 68,
+       "breath": 1.0,
+       "mouth_breath": 1.0
+      }
+     },
+     "cam": {
+      "sway": 0.5
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.2,
+       {
+        "d": 2.4,
+        "gain": 0.75
+       }
+      ],
+      [
+       "deepbreath",
+       2.8,
+       {
+        "d": 2.4,
+        "gain": 0.75
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "He shoved it, and a chunk of snow fell away *from grey skin.*",
+     "set_kw": {
+      "ex": 1.05,
+      "ey": 1.35,
+      "ez": 3.9,
+      "tx": 0.42,
+      "ty": 1.05,
+      "tz": 1.2,
+      "F": {
+       "ab": [
+        620,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "trail": 1,
+      "room": 1.0,
+      "nprints": 1.0,
+      "flash": [
+       0.6,
+       1.2,
+       1.6,
+       0.8,
+       1.2
+      ],
+      "sman": {
+       "x": 0.0,
+       "z": 1.15,
+       "yaw": -35,
+       "hyaw": 35,
+       "hpitch": 68,
+       "breath": 1.0,
+       "shudder": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.24,
+          0
+         ],
+         [
+          0.28,
+          1
+         ],
+         [
+          0.5,
+          0.2
+         ],
+         [
+          0.7,
+          0.6
+         ],
+         [
+          1,
+          0.2
+         ]
+        ]
+       },
+       "chunk_a": 2.6,
+       "chunk_b": 0.05,
+       "chunk_k": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.3,
+         0.62
+        ]
+       }
+      }
+     },
+     "actors": [
+      {
+       "who": "nicoh",
+       "wx": {
+        "ab": [
+         0.86,
+         1.4
+        ],
+        "t": [
+         0.38,
+         0.62
+        ]
+       },
+       "wz": {
+        "ab": [
+         1.3,
+         1.45
+        ],
+        "t": [
+         0.38,
+         0.62
+        ]
+       },
+       "face": 1,
+       "eyes": "afraid",
+       "hl": [
+        {
+         "ab": [
+          80,
+          40
+         ],
+         "t": [
+          0.38,
+          0.55
+         ]
+        },
+        {
+         "ab": [
+          -140,
+          -124
+         ],
+         "t": [
+          0.38,
+          0.55
+         ]
+        }
+       ],
+       "hr": [
+        {
+         "ab": [
+          96,
+          58
+         ],
+         "t": [
+          0.38,
+          0.55
+         ]
+        },
+        {
+         "ab": [
+          -150,
+          -132
+         ],
+         "t": [
+          0.38,
+          0.55
+         ]
+        }
+       ],
+       "walk": {
+        "ab": [
+         0,
+         0.5
+        ],
+        "t": [
+         0.38,
+         0.45
+        ]
+       },
+       "shiver": true
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.28,
+       0.4
+      ]
+     },
+     "lead": 0.25,
+     "pace": 1.05,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "slam",
+       1.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "snowslide",
+       1.3,
+       {
+        "d": 1.2,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "gasp",
+       1.7,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Nico ran back inside and locked the door behind him.",
+     "set_kw": {
+      "ex": -1.2,
+      "ey": 1.78,
+      "ez": {
+       "ab": [
+        3.1,
+        3.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 2.2,
+      "ty": 1.25,
+      "tz": 0.4,
+      "F": {
+       "ab": [
+        520,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "trail": 1,
+      "room": 1.0,
+      "nprints": 1.0,
+      "door": {
+       "keys": [
+        [
+         0,
+         0.85
+        ],
+        [
+         0.72,
+         0.85
+        ],
+        [
+         0.86,
+         0
+        ]
+       ]
+      },
+      "sman": {
+       "x": 0.0,
+       "z": 1.15,
+       "yaw": -35,
+       "hpitch": {
+        "ab": [
+         68,
+         14
+        ],
+        "t": [
+         0.25,
+         0.9
+        ]
+       },
+       "hyaw": {
+        "ab": [
+         35,
+         101
+        ],
+        "t": [
+         0.25,
+         0.9
+        ]
+       },
+       "breath": 1.0,
+       "chunk_a": 2.6,
+       "chunk_b": 0.05,
+       "chunk_k": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "keys": [
+         [
+          0,
+          1.4
+         ],
+         [
+          0.5,
+          3.1
+         ],
+         [
+          0.7,
+          3.1
+         ]
+        ]
+       },
+       "wz": {
+        "keys": [
+         [
+          0,
+          1.45
+         ],
+         [
+          0.45,
+          0.55
+         ],
+         [
+          0.68,
+          -0.9
+         ]
+        ]
+       },
+       "face": 1,
+       "walk": 1.4,
+       "pose": "scared",
+       "eyes": "scared",
+       "until": 0.92
+      }
+     ],
+     "lead": 0.2,
+     "pace": 1.15,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 6,
+        "gap": 0.28,
+        "gain": 0.5
+       }
+      ],
+      [
+       "slam",
+       2.4,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "unlock",
+       2.75,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "From his window, he saw the snowman was gone again.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.75,
+        0.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        2.7,
+        2.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        3.6,
+        3.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.05,
+      "ty": 2.1,
+      "tz": 0.3,
+      "F": {
+       "ab": [
+        500,
+        540
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "trail": 2,
+      "spot_a": 1,
+      "spot_b": 1,
+      "room": 1.0,
+      "lump_x": 0.44,
+      "lump_z": 1.74,
+      "nprints": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.0,
+       "wz": -0.32,
+       "wy": 3.0,
+       "face": 0,
+       "pose": "glass",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "cap_y": 0.7,
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.4
+       }
+      ],
+      [
+       "breath",
+       0.4,
+       {
+        "d": 2.6,
+        "n": 3,
+        "fast": true,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "Then he heard water dripping, *somewhere inside his room.*",
+     "set_kw": {
+      "ex": -0.85,
+      "ey": 3.2,
+      "ez": {
+       "ab": [
+        -1.55,
+        -1.75
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.0,
+      "ty": 3.4,
+      "tz": -3.2,
+      "F": 520,
+      "room": 0.8,
+      "bdoor": 0.75,
+      "slush": 1.0
+     },
+     "lead": 0.4,
+     "pace": 0.9,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "drip",
+       0.3,
+       {
+        "n": 4,
+        "gap": 0.8,
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "The snowman stood in the corner, melting in the warm air.",
+     "set_kw": {
+      "ex": 0.05,
+      "ey": 4.55,
+      "ez": -0.75,
+      "pitch": {
+       "ab": [
+        18,
+        6
+       ],
+       "t": [
+        0,
+        0.6
+       ]
+      },
+      "yaw": {
+       "ab": [
+        228,
+        168
+       ],
+       "t": [
+        0.05,
+        0.62
+       ]
+      },
+      "F": 520,
+      "room": 0.8,
+      "bdoor": 0.75,
+      "slush": 1.0,
+      "puddle": 0.6,
+      "sman": {
+       "x": 1.42,
+       "z": -3.42,
+       "y": 3.0,
+       "yaw": 212,
+       "hyaw": {
+        "ab": [
+         -45,
+         0
+        ],
+        "t": [
+         0.66,
+         0.9
+        ]
+       },
+       "wet": 1.0,
+       "droop": 0.7,
+       "breath": 1.0
+      }
+     },
+     "cam": {
+      "sway": 0.5
+     },
+     "pulse": {
+      "bpm": 118,
+      "k": 0.7
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.75,
+     "sfx": [
+      [
+       "drip",
+       0,
+       {
+        "n": 3,
+        "gap": 0.9,
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0.8,
+       {
+        "n": 7,
+        "bpm": 118,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       2.3,
+       {
+        "gain": 0.85
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "The snow slid off its face. *The coal smile was its real teeth.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.98,
+        1.04
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 4.58,
+      "ez": {
+       "ab": [
+        -2.5,
+        -2.62
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 1.42,
+      "ty": 4.5,
+      "tz": -3.42,
+      "F": 600,
+      "room": 0.8,
+      "slush": 1.0,
+      "puddle": 0.7,
+      "sman": {
+       "x": 1.42,
+       "z": -3.42,
+       "y": 3.0,
+       "yaw": 212,
+       "hyaw": 0,
+       "wet": 1.0,
+       "droop": 0.7,
+       "breath": 1.0,
+       "headoff": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.12,
+         0.48
+        ]
+       },
+       "eyes": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.45,
+         0.6
+        ]
+       },
+       "blink": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.64,
+          0
+         ],
+         [
+          0.68,
+          1
+         ],
+         [
+          0.73,
+          0
+         ]
+        ]
+       },
+       "grin": {
+        "ab": [
+         0,
+         0.6
+        ],
+        "t": [
+         0.72,
+         0.92
+        ]
+       }
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "snowslide",
+       0.45,
+       {
+        "d": 1.1,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       0.9,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "deepbreath",
+       2.6,
+       {
+        "d": 2.0,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "It lifted one long hand and waved, *just the way Nico had.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        -0.05,
+        0.05
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 4.5,
+      "ez": -0.95,
+      "tx": 1.35,
+      "ty": 4.35,
+      "tz": -3.42,
+      "F": {
+       "ab": [
+        600,
+        900
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "room": 0.8,
+      "slush": 1.0,
+      "puddle": 1.0,
+      "bdoor": 0.75,
+      "sman": {
+       "x": 1.42,
+       "z": -3.42,
+       "y": 3.0,
+       "yaw": 205,
+       "hyaw": 0,
+       "hroll": {
+        "ab": [
+         0,
+         14
+        ],
+        "t": [
+         0.4,
+         0.7
+        ]
+       },
+       "wet": 1.0,
+       "headoff": 1.0,
+       "eyes": 1.0,
+       "grin": 0.6,
+       "slump": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0,
+         0.4
+        ]
+       },
+       "rise": {
+        "ab": [
+         0,
+         0.22
+        ],
+        "t": [
+         0.15,
+         0.45
+        ]
+       },
+       "wave": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.45,
+         0.62
+        ]
+       }
+      }
+     },
+     "top_actors": [
+      {
+       "who": "nico_back",
+       "x": {
+        "ab": [
+         170,
+         120
+        ],
+        "t": [
+         0.3,
+         1.0
+        ]
+       },
+       "y": {
+        "ab": [
+         1050,
+         1110
+        ],
+        "t": [
+         0.3,
+         1.0
+        ]
+       },
+       "s": {
+        "ab": [
+         1.2,
+         1.35
+        ],
+        "t": [
+         0.3,
+         1.0
+        ]
+       },
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "snowslide",
+       0.1,
+       {
+        "d": 1.3,
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 6,
+        "bpm": 126,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.35,
+        1.05
+       ],
+       "t": [
+        0,
+        0.35
+       ]
+      },
+      "ey": {
+       "ab": [
+        4.5,
+        4.78
+       ],
+       "t": [
+        0,
+        0.35
+       ]
+      },
+      "ez": {
+       "ab": [
+        -1.3,
+        -2.68
+       ],
+       "t": [
+        0,
+        0.35
+       ]
+      },
+      "tx": 1.42,
+      "ty": 4.75,
+      "tz": -3.42,
+      "F": 560,
+      "room": 0.8,
+      "slush": 1.0,
+      "puddle": 1.0,
+      "sman": {
+       "x": 1.42,
+       "z": -3.42,
+       "y": 3.0,
+       "yaw": 212,
+       "hyaw": 0,
+       "hroll": {
+        "ab": [
+         14,
+         0
+        ],
+        "t": [
+         0,
+         0.3
+        ]
+       },
+       "wet": 1.0,
+       "headoff": 1.0,
+       "eyes": 1.0,
+       "slump": 1.0,
+       "rise": 0.22,
+       "grin": {
+        "ab": [
+         0.6,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.5
+        ]
+       },
+       "reach": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.08,
+         0.34
+        ]
+       }
+      },
+      "frost": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.42,
+        0.97
+       ]
+      },
+      "frost_x": 360,
+      "frost_y": 610
+     },
+     "cam": {
+      "hits": [
+       0.3
+      ]
+     },
+     "pulse": {
+      "bpm": 140,
+      "k": 0.6
+     },
+     "min": 4.2,
+     "lead": 0.0,
+     "pad": 0.0,
+     "sfx": [
+      [
+       "whoosh",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       0.5,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "deepbreath",
+       1.6,
+       {
+        "d": 2.0,
+        "gain": 0.8
+       }
+      ],
+      [
+       "frost",
+       1.8,
+       {
+        "d": 2.3,
+        "gain": 0.8
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

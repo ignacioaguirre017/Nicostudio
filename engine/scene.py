@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -14,11 +14,15 @@ sets.SETS.update(sets_farm.SETS)
 sets.SETS.update(sets_xray.SETS)
 sets.SETS.update(sets_toll.SETS)
 sets.SETS.update(sets_aqua.SETS)
+sets.SETS.update(sets_snow.SETS)
+sets.SETS.update(sets_fun.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
 WORLD.update(sets_aqua.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_snow.WORLD)
+WORLD.update(sets_fun.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -102,6 +106,11 @@ def world_actor(a, cam, p):
         if cam.depth(X, Yp, Z) < 0.3:  # feet behind the lens (extreme close-ups): hang the body from its chest
             hd = cam.p(X, Y + 0.9, Z)
             x, y = hd[0], hd[1] + (Y + 0.9 - Yp) * 200 * k
+        if "anchor" in a:  # pin the drawing at this height above its feet (its head): close, tilted cameras
+            an = a.pop("anchor")
+            k = cam.F / (max(cam.depth(X, Y + an, Z), 0.06) * 200.0)
+            hd = cam.p(X, Y + an, Z)
+            x, y = hd[0], hd[1] + (an - (Yp - Y)) * 200 * k
     a["x"], a["y"] = x + a.get("x", 0.0), y + a.get("y", 0.0)
     a["s"] = k * a.get("s", 1.0)
     if "hr_at" in a:  # a hand that holds something in the world: {"x", "y", "z", "k"} (k 0..1 = from hanging to holding)
@@ -213,6 +222,8 @@ def draw_actor(d, c, a, t, p):
         ch.santa(d, c, x, y, t, **a)
     elif who == "drowned":
         ch.drowned(d, c, x, y, t, **a)
+    elif who in chfu.ACTORS:
+        chfu.ACTORS[who](d, c, x, y, t, **a)
     elif who == "kid":
         ch.kid(d, c, x, y, t, **a)
     elif who == "watcher":
@@ -253,6 +264,7 @@ def draw_actor(d, c, a, t, p):
         chxr.ACTORS[who](d, c, x, y, t, **a)
     elif who in chaq.ACTORS:
         chaq.ACTORS[who](d, c, x, y, t, **a)
+
     elif who == "pov_feet":
         chd.pov_feet(d, c, x, y, t, **a)
 

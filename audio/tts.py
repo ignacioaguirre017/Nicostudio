@@ -250,6 +250,8 @@ def speak(text, voice="narrator"):
         x = _resample(_kokoro(text, "am_onyx", 0.86), int(SR * 0.84))
     elif voice == "dryer":  # the man from dryer nine: slow, low, a little hoarse
         x = _resample(_kokoro(text, "bm_lewis", 0.8), int(SR * 0.9))
+    elif voice == "child":  # the thing in the play tubes: a little girl's whisper, pitched up, a bit too slow
+        x = _resample(_kokoro(text, "af_nicole", 0.8), int(SR * 1.18))
     elif voice == "phone":
         x = phone_fx(_kokoro(text, "am_puck", 0.9)) * 0.9
     else:

@@ -567,6 +567,126 @@ def slap():
     return norm(x, 0.9)
 
 
+def snowcrunch(d=1.4):
+    """Packed snow grinding as something heavy turns inside it: dense, slow, dry crunches."""
+    out = np.zeros(int(d * SR))
+    k = int(d * 34)
+    for i in range(k):
+        m = int(0.05 * SR)
+        tt = np.arange(m) / SR
+        g = bandpass(_rng.normal(0, 1, m), 500, 5000) * np.exp(-tt * 70) * (0.4 + _rng.random())
+        i0 = int((i / k) * (d - 0.06) * SR + _rng.random() * 0.01 * SR)
+        out[i0:i0 + m] += g
+    t = _t(d)
+    out += lowpass(_rng.normal(0, 1, len(t)), 300) * 0.6 * np.sin(np.pi * t / d)
+    return norm(out * np.sin(np.pi * t / d) ** 0.5, 0.6)
+
+
+def snowsteps(n=5, gap=0.62, heavy=1.0):
+    """Footsteps in fresh snow: a soft squeaky crunch each."""
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        m = int(0.22 * SR)
+        tt = np.arange(m) / SR
+        x = bandpass(_rng.normal(0, 1, m), 700, 6000) * np.exp(-tt * 18) * (1 - np.exp(-tt * 200))
+        x += np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 30) * 0.4 * heavy
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += x * (0.8 + 0.2 * _rng.random())
+    return norm(out, 0.55)
+
+
+def drip(n=3, gap=0.9):
+    """Single water drops falling into a puddle."""
+    out = np.zeros(int((n * gap + 0.5) * SR))
+    for i in range(n):
+        m = int(0.18 * SR)
+        tt = np.arange(m) / SR
+        f = 900 + 700 * np.exp(-tt * 40) + _rng.random() * 200
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 28)
+        i0 = int((i * gap + _rng.random() * 0.15) * SR)
+        out[i0:i0 + m] += x
+    return norm(out, 0.5)
+
+
+def snowslide(d=1.2):
+    """A slab of wet snow sliding off and landing: a soft rush and a heavy thud."""
+    t = _t(d)
+    x = lowpass(_rng.normal(0, 1, len(t)), 1400) * np.sin(np.pi * np.minimum(1, t / (d * 0.75))) * (t < d * 0.75)
+    tt = np.maximum(0, t - d * 0.72)
+    x += np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 14) * (t > d * 0.72) * 2.0
+    x += bandpass(_rng.normal(0, 1, len(t)), 300, 3000) * np.exp(-tt * 20) * (t > d * 0.72)
+    return norm(x, 0.7)
+
+
+def deepbreath(d=2.6, n=1):
+    """A slow, wet, very low breath from something big (in and out)."""
+    out = np.zeros(int(d * SR))
+    seg = d / n
+    for i in range(n):
+        m = int(seg * SR)
+        tt = np.arange(m) / SR
+        x = lowpass(_rng.normal(0, 1, m), 700) + 0.35 * bandpass(_rng.normal(0, 1, m), 900, 2200)
+        x += 0.25 * np.sin(2 * np.pi * 52 * tt) * (_rng.random(m) > 0.9)
+        e = np.sin(np.pi * tt / seg) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * tt) ** 2)
+        i0 = int(i * seg * SR)
+        out[i0:i0 + m] += x * e
+    return norm(out, 0.6)
+
+
+def frost(d=2.0):
+    """Ice crystals growing over glass: a rising field of tiny crackles and a thin glassy whine."""
+    t = _t(d)
+    dens = (t / d) ** 1.2
+    clicks = (_rng.random(len(t)) < 0.002 + 0.02 * dens) * _rng.normal(0, 1, len(t))
+    x = bandpass(clicks, 2500, 12000) * 3
+    x += 0.12 * np.sin(2 * np.pi * np.cumsum(2400 + 1800 * t / d) / SR) * dens
+    return norm(x * np.minimum(1, (d - t) / 0.15), 0.6)
+
+
+def tubethump(n=4, gap=0.35, heavy=1.0):
+    """Hands and knees banging inside a hollow plastic tube: a boomy, ringing thump each."""
+    out = np.zeros(int((n * gap + 0.6) * SR))
+    for i in range(n):
+        m = int(0.4 * SR)
+        tt = np.arange(m) / SR
+        f = 110 + 30 * _rng.random()
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 9) + 0.5 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 14)
+        x += lowpass(_rng.normal(0, 1, m), 2000) * np.exp(-tt * 60) * 0.6
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += x * heavy * (0.75 + 0.25 * _rng.random())
+    return norm(out, 0.7)
+
+
+def balls(d=1.5, n=60):
+    """Hundreds of hollow plastic balls rolling and clacking against each other."""
+    out = np.zeros(int(d * SR))
+    for i in range(n):
+        m = int(0.03 * SR)
+        tt = np.arange(m) / SR
+        f = 1800 + 1800 * _rng.random()
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 160)
+        i0 = int(_rng.random() * (d - 0.04) * SR)
+        out[i0:i0 + m] += x * (0.3 + 0.7 * _rng.random())
+    t = _t(d)
+    out += bandpass(_rng.normal(0, 1, len(t)), 1200, 5000) * 0.08
+    return norm(out * np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.2), 0.5)
+
+
+def squeak(d=0.5):
+    """Skin dragging on plastic."""
+    t = _t(d)
+    f = 900 + 500 * np.sin(2 * np.pi * 3 * t)
+    x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 40 * t))
+    return norm(bandpass(x, 600, 4000) * np.sin(np.pi * t / d), 0.35)
+
+
+def buzzer(d=1.0):
+    """A play-centre closing buzzer / fluorescent lights clunking off."""
+    t = _t(d)
+    x = signal.square(2 * np.pi * 120 * t) * 0.4 + signal.sawtooth(2 * np.pi * 241 * t) * 0.3
+    return norm(lowpass(x, 2500) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.05), 0.45)
+
+
 SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
@@ -576,4 +696,5 @@ SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static":
        "bells": bells, "musicbox": musicbox, "flash": flash, "printer": printer, "ice_knock": ice_knock,
        "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain, "tick": tick,
        "timestop": timestop, "projector": projector, "scratch": scratch, "jingle": jingle, "ring": ring,
-       "unlock": unlock}
+       "unlock": unlock, "snowcrunch": snowcrunch, "snowsteps": snowsteps, "drip": drip, "snowslide": snowslide,
+       "deepbreath": deepbreath, "frost": frost, "tubethump": tubethump, "balls": balls, "squeak": squeak, "buzzer": buzzer}

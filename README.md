@@ -182,3 +182,23 @@ Rules that come with it (all of them must be true before pushing):
 - Any value can be `{"keys": [[p, v], ...]}` (eased from key to key: up, hold, down). `hr_at: {x, y, z, k}` on a world actor = his hand stays on
   that 3D point (a lever) whatever the camera does.
 - Captions: use `cap_y` (0.13 or 0.78) whenever the default place would cover a sign, a visor or a name plate.
+
+## Snow + play center toolkit (ep017-018, Dec 18, 2026)
+
+- `engine/sets_snow.py`, set `snow`: Maple Court in one 3D world (street, Nico's house with his upstairs bedroom at floor y = 3.0,
+  the Millers' house across the street). The camera can be anywhere, including inside the bedroom looking out of its window (the street
+  is drawn through it), or outside looking in (the room shows through the window). `sman` = the snowman (3D spheres, coal on the
+  sphere surface, `yaw` / `hyaw` / `hpitch` / `hroll`, `breath`, `mouth_breath`, `chunk_k` (a slab falls off: grey skin), `wet`, `droop`,
+  `headoff` (the head snow splits in two and falls; the coal stays: eyes + teeth), `slump` (the body snow sinks; the thin thing inside
+  stands, arms folded until then), `rise`, `grin`, `eyes`, `blink`, `wave`, `reach` (its fingers curl in over the frame edges)).
+  `trail` (1 = groove across the street, 2 = on to the front door), `spot_a` / `spot_b` dents, `nprints`, `lump_x/z`, `door`, `bdoor`, `slush`,
+  `puddle`, `fog` (breath on the window), `flash` (flashlight), top layer `frost` + `frost_x/y` (ice grows over the lens, a last clear hole).
+- `engine/sets_fun.py`, set `fun`: the play center. Two tubes (`TUBES`) are real cylinders with round bubble windows that show what is
+  behind them, from inside or outside; actors inside a tube are clipped to it. `prints` (handprints growing deeper in), `phone` light,
+  ball pit with ~2000 balls in 3D: actors standing in the pit are hidden below the surface; `hole` / `hole2` (balls part round a body),
+  `ripple` = {"path", "u", "k"} (a hump moves under the balls and leaves a dark furrow), `bulge`, `splash`. Set `clipboard` (closing sheet).
+- `engine/chars_fun.py`: `funkid` (modes stand / face / hand / crawl / crawl_front; `cover` hands over its eyes, `peek`, `lunge`, `balls`
+  roll off its hat, `open_`), `nico_crawl`, `pov_crawl` (first-person crawling hands with the phone), `pov_press` (his hand pressed on
+  glass), `nico_peek`. World actors can take `anchor` (metres above the feet where the drawing is pinned, for close tilted cameras).
+- Voice `child` (a little girl's whisper) in audio/tts.py. Sfx `snowcrunch`, `snowsteps`, `drip`, `snowslide`, `deepbreath`, `frost`, `tubethump`,
+  `balls`, `squeak`, `buzzer`.
