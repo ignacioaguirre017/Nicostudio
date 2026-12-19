@@ -306,7 +306,7 @@ def cmd_status():
                                                   or not sub[n]) + " }" if sub else ""))
     q = "query($i: PostId!) { post(input: {id: $i}) { id status dueAt sentAt externalLink " + " ".join(extra) + " } }"
     d = os.path.join(ROOT, "state")
-    for f in sorted(x for x in os.listdir(d) if x.endswith(".json"))[-3:]:
+    for f in sorted(x for x in os.listdir(d) if x.endswith(".json"))[-int(sys.argv[2] if len(sys.argv) > 2 else 3):]:
         st = json.load(open(os.path.join(d, f)))
         for part in ("part1", "ending"):
             for svc, pid in ((st.get(part) or {}).get("posts") or {}).items():
