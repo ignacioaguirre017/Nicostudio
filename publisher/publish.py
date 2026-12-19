@@ -109,7 +109,7 @@ def video_meta(ep, story, name):
 
 
 FMT = "%Y-%m-%dT%H:%M:%S.000Z"
-YT_LIMIT = 2  # Buffer free plan: at most 2 YouTube Shorts per channel in any 24 hours
+YT_LIMIT = 1  # Buffer free plan (Dec 2026): at most 1 YouTube Short per channel in any 24 hours
 YT_WINDOW = dt.timedelta(hours=24, minutes=15)  # 24 h + margin (Buffer sends a few minutes late)
 
 
@@ -177,8 +177,13 @@ def post_everywhere(ep, video_name, meta, due_at=None, part=None, only=None):
             if slot > want + dt.timedelta(minutes=1):
                 log(f"⏳ YouTube moved to {slot.astimezone(ZoneInfo(CONFIG['timezone'])).strftime('%I:%M %p')} "
                     f"(Buffer free plan allows 2 YouTube posts per 24 h)")
-        p = buffer.create_video_post(chans[service], service, asset, meta["description"], meta["title"],
-                                     due_at=when, ai_label=CONFIG["ai_label"].get(service, False))
+        try:
+            p = buffer.create_video_post(chans[service], service, asset, meta["description"], meta["title"],
+                                         due_at=when, ai_label=CONFIG["ai_label"].get(service, False))
+        except Exception as e:  # one network refusing must never stop the others
+            log(f"⚠️ {service} refused this post: {e}")
+            posts.pop("youtube_due", None) if service == "youtube" else None
+            continue
         posts[service] = p["id"]
         log(f"✅ {video_name} → {service} ({'scheduled ' + when if when else 'posting now'})")
     return posts
