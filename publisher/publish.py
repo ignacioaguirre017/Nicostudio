@@ -378,6 +378,15 @@ def cmd_cancel(ep, part, service):
     log(f"🗑️ Cancelled the scheduled {service} post of {ep} {part}.")
 
 
+def cmd_typeinfo(name, sample=None):
+    t = buffer.gql('query($n: String!) { __type(name: $n) { kind fields { name type { name kind ofType { name kind ofType { name } } } } } }',
+                   {"n": name})["__type"]
+    print(name, json.dumps(t)[:3000])
+    if sample:
+        r = buffer.gql("query($i: PostId!) { post(input: {id: $i}) { id metricsUpdatedAt metrics { __typename } } }", {"i": sample})
+        print("sample", r)
+
+
 def cmd_mutations():
     r = buffer.gql('{ __schema { mutationType { fields { name args { name type { name kind ofType { name } } } } } } }')
     for f in r["__schema"]["mutationType"]["fields"]:
@@ -463,6 +472,8 @@ def main():
         cmd_post_now(sys.argv[2])
     elif cmd == "cancel":
         cmd_cancel(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "typeinfo":
+        cmd_typeinfo(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     elif cmd == "mutations":
         cmd_mutations()
     elif cmd == "status":
