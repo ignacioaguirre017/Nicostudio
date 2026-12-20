@@ -24,8 +24,42 @@
   },
   "youtube": {
     "per_24h": 1,
-    "time": "18:00",
-    "single_slot": "17:00",
-    "note": "Buffer free plan: 1 YouTube Short per 24 h. YouTube gets the 5 PM story on single days and the complete story (Part 1 + winning ending in one video) on two-part days, around 6 PM. TikTok gets everything."
+    "time": "10:00",
+    "decide_from": "07:00",
+    "note": "TikTok gets everything first. YouTube (1 per 24 h on Buffer free) gets: Mon Part 1 of Monday's story, Tue its winning ending, Wed the best Tuesday story on TikTok, Thu Part 1 of Wednesday's story, Fri its ending, Sat the best of Thursday's stories and Friday's story (complete version). Sunday off.",
+    "plan": {
+      "monday": {
+        "type": "part1",
+        "src": 0
+      },
+      "tuesday": {
+        "type": "ending",
+        "src": -1
+      },
+      "wednesday": {
+        "type": "best",
+        "from": [
+          -1
+        ]
+      },
+      "thursday": {
+        "type": "part1",
+        "src": -1
+      },
+      "friday": {
+        "type": "ending",
+        "src": -2
+      },
+      "saturday": {
+        "type": "best",
+        "from": [
+          -2,
+          -1
+        ]
+      },
+      "sunday": {
+        "type": "off"
+      }
+    }
   }
 }

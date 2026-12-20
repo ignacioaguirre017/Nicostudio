@@ -47,7 +47,7 @@ def _booked():
     days = {}
     d = os.path.join(ROOT, "state")
     for f in os.listdir(d) if os.path.isdir(d) else []:
-        if not f.endswith(".json"):
+        if not f.endswith(".json") or f == "youtube.json":
             continue
         st = json.load(open(os.path.join(d, f)))
         due = (st.get("part1") or {}).get("due")
@@ -134,7 +134,7 @@ def _yt_times(skip=None):
     out = []
     sdir = os.path.join(ROOT, "state")
     for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
-        if not fn.endswith(".json"):
+        if not fn.endswith(".json") or fn == "youtube.json":
             continue
         st = json.load(open(os.path.join(sdir, fn)))
         for part in ("part1", "ending"):
@@ -150,9 +150,16 @@ def _yt_times(skip=None):
     return out
 
 
+YT_LOG = os.path.join(ROOT, "state", "youtube.json")
+
+
+def yt_log():
+    return json.load(open(YT_LOG)) if os.path.exists(YT_LOG) else {}
+
+
 def yt_slot(want, skip=None):
     """Earliest time >= want that keeps every 24 h window at <= 2 YouTube posts (Buffer free-plan limit)."""
-    times = _yt_times(skip)
+    times = _yt_times(skip) + [_p(e["due"]) for e in yt_log().values() if e.get("due")]
     c = want
     for _ in range(2000):
         allt = sorted(times + [c])
@@ -245,18 +252,14 @@ def cmd_approve(ep):
                   ending_at=end_at)
         save_state(ep, st)
         log(f"📅 {ep} Part 1 scheduled for {local} on TikTok. Reply /ending A or /ending B before the ending goes "
-            f"out at {_p(end_at).astimezone(tz).strftime('%I:%M %p')}. The complete story (Part 1 + the ending) "
-            f"goes to YouTube that evening.")
+            f"out at {_p(end_at).astimezone(tz).strftime('%I:%M %p')}. YouTube gets it on its own schedule.")
     else:  # complete story in one video; YouTube only takes the 5 PM story of the day (1 per 24 h)
-        to_yt = day.strftime("%H:%M") == CONFIG["youtube"]["single_slot"]
-        posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), due_at=due, part="part1",
-                                only=None if to_yt else "tiktok", yt_want=youtube_time(day) if to_yt else None)
+        posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), due_at=due, part="part1", only="tiktok")
         yd = posts.pop("youtube_due", None)
         st.update(title=story["title"], part1={"due": due, "posts": posts, **({"youtube_due": yd} if yd else {})},
                   ending={"winner": None, "single": True})
         save_state(ep, st)
-        where = "TikTok + YouTube" if "youtube" in posts else "TikTok"
-        log(f"📅 {ep} scheduled for {local} ({where}). Nothing else to do for this one.")
+        log(f"📅 {ep} scheduled for {local} on TikTok. If it does well there, it can be picked for YouTube.")
 
 
 def count_votes(youtube_post_id):
@@ -331,7 +334,7 @@ def cmd_status():
                                                   or not sub[n]) + " }" if sub else ""))
     q = "query($i: PostId!) { post(input: {id: $i}) { id status dueAt sentAt externalLink " + " ".join(extra) + " } }"
     d = os.path.join(ROOT, "state")
-    for f in sorted(x for x in os.listdir(d) if x.endswith(".json"))[-int(sys.argv[2] if len(sys.argv) > 2 else 3):]:
+    for f in sorted(x for x in os.listdir(d) if x.endswith(".json") and x != "youtube.json")[-int(sys.argv[2] if len(sys.argv) > 2 else 3):]:
         st = json.load(open(os.path.join(d, f)))
         for part in ("part1", "ending"):
             for svc, pid in ((st.get(part) or {}).get("posts") or {}).items():
@@ -344,6 +347,118 @@ def cmd_status():
                 print(f"{f[:-5]} {part} {svc}: {r}")
 
 
+def _states():
+    d = os.path.join(ROOT, "state")
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json") and f != "youtube.json":
+            yield f[:-5], json.load(open(os.path.join(d, f)))
+
+
+def _tiktok_score(pids):
+    """How well posts did on TikTok: reach (log of views) + quality (likes, comments x2, shares x3 per view)."""
+    import math
+    tot = {"views": 0.0, "likes": 0.0, "comments": 0.0, "shares": 0.0}
+    for pid in pids:
+        r = buffer.gql("query($i: PostId!) { post(input: {id: $i}) { status metrics { name type value } } }",
+                       {"i": pid})["post"]
+        for m in r.get("metrics") or []:
+            key = (m.get("type") or m.get("name") or "").lower()
+            for k in tot:
+                if k.rstrip("s") in key:
+                    tot[k] += m["value"] or 0
+    v = tot["views"]
+    score = math.log10(1 + v) + 10 * (tot["likes"] + 2 * tot["comments"] + 3 * tot["shares"]) / max(v, 50)
+    return score, tot
+
+
+def _yt_meta(ep, story, name):
+    m = dict(video_meta(ep, story, "part1" if name == "part1_yt" else name))
+    d = m["description"]
+    if name in ("part1", "part1_yt"):
+        d = re.sub(r"Comment A or B", "What would you do?", d)
+    d = re.sub(r"^You chose ([AB])\.", r"Ending \1.", d)
+    m["description"] = d
+    return m
+
+
+def _exists(ep, name):
+    try:
+        req = urllib.request.Request(video_url(ep, name), method="HEAD")
+        urllib.request.urlopen(req, timeout=30)
+        return True
+    except Exception:  # noqa
+        return False
+
+
+def cmd_youtube():
+    """Once a day: choose what YouTube gets (config youtube.plan) and schedule it around 10 AM."""
+    tz = ZoneInfo(CONFIG["timezone"])
+    now_l = dt.datetime.now(tz)
+    today = now_l.date()
+    ylog = yt_log()
+    if today.isoformat() in ylog:
+        return
+    plan = CONFIG["youtube"]["plan"].get(today.strftime("%A").lower(), {"type": "off"})
+    if plan["type"] == "off" or now_l.strftime("%H:%M") < CONFIG["youtube"]["decide_from"]:
+        return
+    def day_of(st):
+        due = (st.get("part1") or {}).get("due")
+        return _p(due).astimezone(tz).date() if due else None
+    pick = None
+    if plan["type"] in ("part1", "ending"):
+        src = today + dt.timedelta(days=plan["src"])
+        for ep, st in _states():
+            if day_of(st) == src and not (st.get("ending") or {}).get("single") and "tiktok" in st["part1"]["posts"]:
+                if plan["type"] == "part1":
+                    pick = (ep, "part1_yt" if _exists(ep, "part1_yt") else "part1", "Part 1")
+                elif (st.get("ending") or {}).get("winner"):
+                    w = st["ending"]["winner"]
+                    pick = (ep, "end" + w, f"ending {w}")
+                else:
+                    log(f"YouTube: waiting for the ending of {ep} to be decided.")
+                    return
+    else:  # best of TikTok
+        days = {today + dt.timedelta(days=k) for k in plan["from"]}
+        cands = []
+        for ep, st in _states():
+            if day_of(st) not in days or (st.get("part1") or {}).get("extra"):
+                continue
+            ids = [v for k, v in (st["part1"].get("posts") or {}).items() if k == "tiktok"]
+            single = (st.get("ending") or {}).get("single")
+            if not single:
+                w = (st.get("ending") or {}).get("winner")
+                if not w or not _exists(ep, "complete_" + w):
+                    continue
+                ids += [v for k, v in (st["ending"].get("posts") or {}).items() if k == "tiktok"]
+            if not ids:
+                continue
+            sc, tot = _tiktok_score(ids)
+            log(f"YouTube candidate {ep}: score {sc:.2f} ({int(tot['views'])} views, {int(tot['likes'])} likes, "
+                f"{int(tot['comments'])} comments, {int(tot['shares'])} shares)")
+            cands.append((sc, ep, "full" if single else "complete_" + st["ending"]["winner"]))
+        if cands:
+            sc, ep, name = max(cands)
+            pick = (ep, name, "best on TikTok")
+    if not pick:
+        log("YouTube: nothing to post today.")
+        ylog[today.isoformat()] = {"skipped": True}
+        json.dump(ylog, open(YT_LOG, "w"), indent=2)
+        return
+    ep, name, why = pick
+    story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+    hh, mm = map(int, CONFIG["youtube"]["time"].split(":"))
+    want = max(dt.datetime(today.year, today.month, today.day, hh, mm, tzinfo=tz).astimezone(dt.timezone.utc),
+               dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=3))
+    posts = post_everywhere(ep, name, _yt_meta(ep, story, name), only="youtube", yt_want=want)
+    if "youtube" not in posts:
+        return  # refused; try again next hour
+    ylog[today.isoformat()] = {"ep": ep, "video": name, "why": why, "post": posts["youtube"],
+                               "due": posts.get("youtube_due")}
+    json.dump(ylog, open(YT_LOG, "w"), indent=2)
+    log(f"▶️ YouTube today: {ep} {name} ({why}) at "
+        f"{_p(posts['youtube_due']).astimezone(tz).strftime('%I:%M %p')}.")
+
+
 def cmd_post_now(ep):
     """Owner-approved catch-up: a complete story goes out on TikTok right now and on YouTube at the first
     time Buffer's 24 h limit allows, without taking any of the regular slots."""
@@ -353,7 +468,8 @@ def cmd_post_now(ep):
         return
     story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
     now = dt.datetime.now(dt.timezone.utc)
-    posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), part="part1", yt_want=now + dt.timedelta(minutes=5))
+    posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), part="part1", only="tiktok",
+                            due_at=(now + dt.timedelta(minutes=3)).strftime(FMT))
     yd = posts.pop("youtube_due", None)
     st.update(title=story["title"], part1={"due": now.strftime(FMT), "posts": posts, "youtube_due": yd, "extra": True},
               ending={"winner": None, "single": True})
@@ -403,7 +519,7 @@ def cmd_sync():
     now = dt.datetime.now(dt.timezone.utc)
     sdir = os.path.join(ROOT, "state")
     for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
-        if not fn.endswith(".json"):
+        if not fn.endswith(".json") or fn == "youtube.json":
             continue
         st = load_state(fn[:-5])
         p1 = st.get("part1")
@@ -419,14 +535,10 @@ def cmd_sync():
 
 
 def _post_ending(ep, story, letter, due_at, at):
-    """Ending video on TikTok at the ending time; the complete story (Part 1 + this ending) on YouTube."""
+    """Ending video on TikTok at the ending time (YouTube picks it up the next day, see cmd_youtube)."""
     posts = post_everywhere(ep, "end" + letter, video_meta(ep, story, "end" + letter), due_at=due_at, part="ending",
                             only="tiktok")
     posts.pop("youtube_due", None)
-    tz = ZoneInfo(CONFIG["timezone"])
-    yt = post_everywhere(ep, "complete_" + letter, video_meta(ep, story, "complete_" + letter), part="ending",
-                         only="youtube", yt_want=max(youtube_time(at.astimezone(tz)), dt.datetime.now(dt.timezone.utc)))
-    posts.update(yt)
     return posts
 
 
@@ -468,6 +580,8 @@ def main():
         cmd_vote()
     elif cmd == "retry":
         cmd_retry(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "youtube":
+        cmd_youtube()
     elif cmd == "post_now":
         cmd_post_now(sys.argv[2])
     elif cmd == "cancel":

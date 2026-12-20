@@ -129,8 +129,12 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python -m publisher.publish vote
+      - name: Choose and schedule today's YouTube video
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish youtube
       - name: Save state
         run: |
           git config user.name "nicostudio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/ 2>/dev/null && git commit -m "Post winning endings" && git push || true
+          git add state/ 2>/dev/null && git commit -m "Post endings / YouTube pick" && git push || true

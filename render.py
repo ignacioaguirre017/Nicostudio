@@ -1,3 +1,4 @@
+import re
 """Render one episode (all of its videos) from a story JSON.
 
     python render.py stories/ep001.json [--only part1] [--preview]
@@ -135,6 +136,22 @@ def render_video(video, out_dir, name, preview=False):
     return final, total, plan
 
 
+def youtube_part1(part1):
+    """YouTube copy of Part 1: votes are decided on TikTok, so it asks "What would you do?" instead of
+    "Comment A or B" (the ending follows on YouTube the next day)."""
+    import copy
+    v = copy.deepcopy(part1)
+    last = v["shots"][-1]
+    if last.get("line"):
+        last["line"] = re.sub(r"\s*\*?Comment\*? \*?A\*? or \*?B\.?\*?\s*$", " What would *you* do?", last["line"]).strip()
+        if "What would" not in last["line"]:
+            last["line"] = last["line"].rstrip() + " What would *you* do?"
+    for o in last.get("overlay", []) or []:
+        if o.get("type") == "choice_clock":
+            o["cta"] = "WHAT WOULD YOU DO?"
+    return v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -145,7 +162,10 @@ def main():
     story = json.load(open(a.story))
     ep_dir = os.path.join(a.out, story["id"])
     meta = {"id": story["id"], "title": story["title"], "videos": {}}
-    for name, video in story["videos"].items():
+    videos = dict(story["videos"])
+    if "part1" in videos and "part1_yt" not in videos:
+        videos["part1_yt"] = youtube_part1(videos["part1"])
+    for name, video in videos.items():
         if a.only and name != a.only:
             continue
         path, total, _ = render_video(video, ep_dir, name, a.preview)
