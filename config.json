@@ -21,5 +21,11 @@
     "friday": "two_part",
     "saturday": "single",
     "sunday": "off"
+  },
+  "youtube": {
+    "per_24h": 1,
+    "time": "18:00",
+    "single_slot": "17:00",
+    "note": "Buffer free plan: 1 YouTube Short per 24 h. YouTube gets the 5 PM story on single days and the complete story (Part 1 + winning ending in one video) on two-part days, around 6 PM. TikTok gets everything."
   }
 }

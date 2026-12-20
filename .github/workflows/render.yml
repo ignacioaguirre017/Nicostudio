@@ -82,6 +82,12 @@ jobs:
         run: |
           for f in ${{ steps.which.outputs.files }}; do
             id=$(python -c "import json,sys; print(json.load(open('$f'))['id'])")
+            if [ -f "out/$id/part1.mp4" ]; then  # YouTube gets one video a day: Part 1 + ending in one piece
+              for L in A B; do
+                printf "file 'part1.mp4'\nfile 'end$L.mp4'\n" > "out/$id/list$L.txt"
+                ffmpeg -loglevel error -y -f concat -safe 0 -i "out/$id/list$L.txt" -c copy "out/$id/complete_$L.mp4"
+              done
+            fi
             gh release delete "$id" -y --cleanup-tag 2>/dev/null || true
             url=$(gh release create "$id" out/$id/meta.json --draft \
               --title "$id — ready for review (private draft)" \
