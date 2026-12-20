@@ -344,6 +344,22 @@ def cmd_status():
                 print(f"{f[:-5]} {part} {svc}: {r}")
 
 
+def cmd_cancel(ep, part, service):
+    """Delete one still-scheduled post from Buffer (never touches a post that already went out)."""
+    st = load_state(ep)
+    blk = st[part]
+    pid = blk["posts"].get(service)
+    info = buffer.gql("query($i: PostId!) { post(input: {id: $i}) { id status } }", {"i": pid})["post"]
+    if info["status"] != "scheduled":
+        log(f"⚠️ {ep} {part} {service} is '{info['status']}', not scheduled; left alone.")
+        return
+    buffer.gql("mutation($i: PostId!) { deletePost(input: {id: $i}) { __typename } }", {"i": pid})
+    blk["posts"].pop(service)
+    blk.pop(f"{service}_due", None)
+    save_state(ep, st)
+    log(f"🗑️ Cancelled the scheduled {service} post of {ep} {part}.")
+
+
 def cmd_mutations():
     r = buffer.gql('{ __schema { mutationType { fields { name args { name type { name kind ofType { name } } } } } } }')
     for f in r["__schema"]["mutationType"]["fields"]:
@@ -425,6 +441,8 @@ def main():
         cmd_vote()
     elif cmd == "retry":
         cmd_retry(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "cancel":
+        cmd_cancel(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "mutations":
         cmd_mutations()
     elif cmd == "status":
