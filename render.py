@@ -143,7 +143,8 @@ def youtube_part1(part1):
     v = copy.deepcopy(part1)
     last = v["shots"][-1]
     if last.get("line"):
-        last["line"] = re.sub(r"\s*\*?Comment\*? \*?A\*? or \*?B\.?\*?\s*$", " What would *you* do?", last["line"]).strip()
+        last["line"] = re.sub(r"\s*\*?Comment\b[^.!?]*\bA\b[^.!?]*\bB\b[^.!?]*[.!?]?\*?", " What would *you* do?",
+                              last["line"], flags=re.I).strip()
         if "What would" not in last["line"]:
             last["line"] = last["line"].rstrip() + " What would *you* do?"
     for o in last.get("overlay", []) or []:
