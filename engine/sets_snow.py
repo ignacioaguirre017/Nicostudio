@@ -442,9 +442,13 @@ def _room(P, d, c, t, kw, cast, from_out=False):
     if not from_out:
         items.append((P.depth(0, 4.3, -.05) + 9, lambda: _win_inside(P, d, c, t, L, kw)))
     # posters on the back wall
-    for (a, b, g, h, col) in ((-1.2, -.4, 3.9, 5.0, (40, 60, 110)), (.1, .7, 4.0, 4.8, (150, 60, 40))):
+    for (a, b, g, h, col) in (() if kw.get("pegs") else ((-1.2, -.4, 3.9, 5.0, (40, 60, 110)), (.1, .7, 4.0, 4.8, (150, 60, 40)))):
         _q(P, d, c, L, [(a, g, RZ0 + .01), (b, g, RZ0 + .01), (b, h, RZ0 + .01), (a, h, RZ0 + .01)], col, w=1.4)
         _q(P, d, c, L, [(a + .1, g + .15, RZ0 + .015), (b - .1, g + .15, RZ0 + .015), (b - .1, g + .4, RZ0 + .015), (a + .1, g + .4, RZ0 + .015)], shade(col, 1.5), w=0)
+    if kw.get("pegs"):  # a wooden peg rail on the back wall (his jacket and backpack hang from it)
+        _box(P, d, c, L, -1.1, FLOOR_Y + 1.62, RZ0, 1.7, FLOOR_Y + 1.76, RZ0 + .03, (150, 112, 74), w=1.4)
+        for xx in (-.75, -.4, -.05, .6, 1.25):
+            _box(P, d, c, L, xx - .025, FLOOR_Y + 1.66, RZ0 + .03, xx + .025, FLOOR_Y + 1.72, RZ0 + .12, (120, 88, 58), w=1.0)
     _slush(P, d, c, t, L, kw)
     for q in cast:
         if inside(q[0], q[1] + .5, q[2]):

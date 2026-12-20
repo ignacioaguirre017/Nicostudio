@@ -687,6 +687,66 @@ def buzzer(d=1.0):
     return norm(lowpass(x, 2500) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.05), 0.45)
 
 
+
+def cowbell(n=1, gap=0.5, accel=1.0, low=1.0):
+    """A big iron cowbell on a belt: a hollow, slightly out-of-tune clank (n of them, gap shrinking by accel)."""
+    tot, g = 0.0, gap
+    times = []
+    for i in range(n):
+        times.append(tot)
+        tot += g
+        g *= accel
+    out = np.zeros(int((tot + 1.6) * SR))
+    for i, at in enumerate(times):
+        m = int(1.4 * SR)
+        tt = np.arange(m) / SR
+        f0 = (520 + _rng.random() * 60) * low
+        x = sum(a * np.sin(2 * np.pi * f0 * r * tt + _rng.random()) * np.exp(-tt * dk) for r, a, dk in
+                ((1.0, 1.0, 3.2), (1.48, .6, 4.5), (2.12, .45, 6.0), (2.9, .25, 9.0), (4.1, .15, 14.0)))
+        x += _rng.normal(0, 1, m) * np.exp(-tt * 60) * .5  # the clapper hit
+        i0 = int(at * SR)
+        out[i0:i0 + m] += x * (0.7 + 0.3 * _rng.random())
+    return norm(out, 0.6)
+
+
+def hooves(n=4, gap=0.55, wood=False):
+    """Hooves on concrete (or wooden stairs): a hard, dry double clop each."""
+    out = np.zeros(int((n * gap + 0.5) * SR))
+    for i in range(n):
+        for j, dt in enumerate((0.0, 0.045)):
+            m = int(0.12 * SR)
+            tt = np.arange(m) / SR
+            f = 900 if not wood else 260
+            x = bandpass(_rng.normal(0, 1, m), f * .6, f * 3) * np.exp(-tt * (70 if not wood else 35))
+            if wood:
+                x += np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 30) * .8
+            i0 = int((i * gap + dt + _rng.random() * .02) * SR)
+            out[i0:i0 + m] += x * (1.0 if j == 0 else .6)
+    return norm(out, 0.6)
+
+
+def claw(n=3, gap=0.6):
+    """A long claw tapping a hard carved mask: a sharp little tock."""
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        m = int(0.08 * SR)
+        tt = np.arange(m) / SR
+        x = (np.sin(2 * np.pi * 1350 * tt) + .5 * np.sin(2 * np.pi * 2900 * tt)) * np.exp(-tt * 90)
+        x += bandpass(_rng.normal(0, 1, m), 2000, 6000) * np.exp(-tt * 200) * .4
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += x
+    return norm(out, 0.55)
+
+
+def tube(d=3.0):
+    """An old fluorescent tube: a 120 Hz buzz that stutters and clicks."""
+    t = _t(d)
+    x = signal.sawtooth(2 * np.pi * 120 * t) * .25 + np.sin(2 * np.pi * 240 * t) * .2
+    gate = (np.sin(2 * np.pi * 7.3 * t) * np.sin(2 * np.pi * 2.1 * t + 1) > -.2).astype(float)
+    gate = np.convolve(gate, np.ones(200) / 200, mode="same")
+    x = lowpass(x * gate, 3000)
+    return norm(x * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .1), 0.3)
+
 SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
@@ -697,4 +757,5 @@ SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static":
        "ice_crack": ice_crack, "wind": wind, "water": water, "glass": glass, "chain": chain, "tick": tick,
        "timestop": timestop, "projector": projector, "scratch": scratch, "jingle": jingle, "ring": ring,
        "unlock": unlock, "snowcrunch": snowcrunch, "snowsteps": snowsteps, "drip": drip, "snowslide": snowslide,
-       "deepbreath": deepbreath, "frost": frost, "tubethump": tubethump, "balls": balls, "squeak": squeak, "buzzer": buzzer}
+       "deepbreath": deepbreath, "frost": frost, "tubethump": tubethump, "balls": balls, "squeak": squeak, "buzzer": buzzer,
+       "cowbell": cowbell, "hooves": hooves, "claw": claw, "tube": tube}

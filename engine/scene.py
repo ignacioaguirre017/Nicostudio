@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -16,13 +16,15 @@ sets.SETS.update(sets_toll.SETS)
 sets.SETS.update(sets_aqua.SETS)
 sets.SETS.update(sets_snow.SETS)
 sets.SETS.update(sets_fun.SETS)
+sets.SETS.update(sets_krampus.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
 WORLD.update(sets_aqua.WORLD)
 WORLD.update(sets_snow.WORLD)
 WORLD.update(sets_fun.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_krampus.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -224,6 +226,8 @@ def draw_actor(d, c, a, t, p):
         ch.drowned(d, c, x, y, t, **a)
     elif who in chfu.ACTORS:
         chfu.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chkr.ACTORS:
+        chkr.ACTORS[who](d, c, x, y, t, **a)
     elif who == "kid":
         ch.kid(d, c, x, y, t, **a)
     elif who == "watcher":
@@ -506,8 +510,9 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
         from PIL import ImageOps
         g = ImageOps.grayscale(img).convert("RGB")
         g = Image.blend(g, Image.new("RGB", g.size, (40, 60, 110)), 0.18)
-        img = Image.blend(img, g, 0.85 * frozen_k)
-        img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 0.3 * frozen_k)  # cards stay readable
+        fdim = fr.get("dim", 1.0)
+        img = Image.blend(img, g, 0.85 * frozen_k * fdim)
+        img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 0.3 * frozen_k * fdim)  # cards stay readable
         img = fx.vignette(img, 0.35 * frozen_k)
     tilt = cam.get("tilt", 0.0)  # dutch angle in degrees
     if abs(tilt) > 0.01:

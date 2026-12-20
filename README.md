@@ -202,3 +202,17 @@ Rules that come with it (all of them must be true before pushing):
   glass), `nico_peek`. World actors can take `anchor` (metres above the feet where the drawing is pinned, for close tilted cameras).
 - Voice `child` (a little girl's whisper) in audio/tts.py. Sfx `snowcrunch`, `snowsteps`, `drip`, `snowslide`, `deepbreath`, `frost`, `tubethump`,
   `balls`, `squeak`, `buzzer`.
+
+## Krampus toolkit (ep019, Dec 20, 2026)
+
+- `engine/sets_krampus.py`, set `basement`: the fire hall basement in one 3D world (free camera): the costume rack (bar at 2.75 m,
+  13 slots `SLOT(i)` at z 5.6), wooden stairs up the right wall to the only door (`door`, `stairs_light`), mask shelves, boiler,
+  table, banner, small window. `lamp` / `flick` (old tube), `night` (tube off: cold dim light), `flash` (phone light),
+  `count` 0..13 = numbers popping over the slots (13th in red). Set `basket`: first person inside the wicker basket on its back
+  (`turn` its head round, `tongue` hangs down to us).
+- `engine/chars_krampus.py`: `krampus` (`hang` 1 = an empty costume on its `hanger` with a `tag`, 0 = standing on its hooves;
+  `eyes` 0 empty holes / 1 yellow goat eyes, `blink`, `turn` = real 3D head yaw incl. the back of the head, `drop`, `loll`, `steam`,
+  `sniff`, `tongue`, `walk`, `crouch`, `rear`, `basket` + `basket_nico`, `hl` / `hr`, `ring` (cowbells swing), `nico_in` = Nico in a
+  costume (his eyes in the holes, his sneakers, `kick`)), `kmask`, `pov_phone`, `kgrab`, `eyeholes` (`down` = mask pulled over the
+  head), `pov_blanket`, `coat`, `backpack`, `badge`.
+- Sfx `cowbell`, `hooves` (`wood`), `claw`, `tube`.
