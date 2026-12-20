@@ -1,0 +1,17 @@
+{
+  "id": "ep018",
+  "title": "Ready or Not",
+  "part1": {
+    "due": "2026-12-20T03:45:29.000Z",
+    "posts": {
+      "youtube": "6b274f5dcdca2b4c2a593ecd",
+      "tiktok": "6b274f5e425e7504c47b5b2f"
+    },
+    "youtube_due": "2026-12-20T23:15:29.000Z",
+    "extra": true
+  },
+  "ending": {
+    "winner": null,
+    "single": true
+  }
+}
