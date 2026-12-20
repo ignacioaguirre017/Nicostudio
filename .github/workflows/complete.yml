@@ -1,0 +1,29 @@
+name: Build complete versions
+# YouTube (1 video a day on Buffer's free plan) gets two-part stories as ONE video: Part 1 + the ending.
+# New stories get these files from the render workflow; this one adds them to older releases.
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode id, e.g. ep016"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Join Part 1 with each ending
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ inputs.ep }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          gh release download "$EP" -R "$GITHUB_REPOSITORY" -p part1.mp4 -p endA.mp4 -p endB.mp4
+          for L in A B; do
+            printf "file 'part1.mp4'\nfile 'end$L.mp4'\n" > list$L.txt
+            ffmpeg -loglevel error -y -f concat -safe 0 -i list$L.txt -c copy complete_$L.mp4
+            gh release upload "$EP" complete_$L.mp4 --clobber -R "$GITHUB_REPOSITORY"
+          done
