@@ -1,0 +1,17 @@
+{
+  "id": "ep019",
+  "title": "Thirteen Came Back",
+  "choice": {
+    "question": "What should Nico do?",
+    "A": "Hide on the rack in a costume",
+    "B": "Run past it for the stairs",
+    "default": "A"
+  },
+  "part1": {
+    "due": "2026-12-23T16:00:00.000Z",
+    "posts": {
+      "tiktok": "6b286aca69ca630ae25cc2fb"
+    }
+  },
+  "ending_at": "2026-12-23T23:00:00.000Z"
+}
