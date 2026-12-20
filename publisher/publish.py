@@ -51,7 +51,7 @@ def _booked():
             continue
         st = json.load(open(os.path.join(d, f)))
         due = (st.get("part1") or {}).get("due")
-        if not due:
+        if not due or (st.get("part1") or {}).get("extra"):
             continue
         t = dt.datetime.strptime(due, "%Y-%m-%dT%H:%M:%S.000Z").replace(tzinfo=dt.timezone.utc).astimezone(tz)
         day = days.setdefault(t.date(), {"two_part": False, "times": set()})
@@ -344,6 +344,24 @@ def cmd_status():
                 print(f"{f[:-5]} {part} {svc}: {r}")
 
 
+def cmd_post_now(ep):
+    """Owner-approved catch-up: a complete story goes out on TikTok right now and on YouTube at the first
+    time Buffer's 24 h limit allows, without taking any of the regular slots."""
+    st = load_state(ep)
+    if st.get("part1"):
+        log(f"{ep} is already scheduled; nothing to do.")
+        return
+    story = json.load(open(os.path.join(ROOT, "stories", f"{ep}.json")))
+    now = dt.datetime.now(dt.timezone.utc)
+    posts = post_everywhere(ep, "full", video_meta(ep, story, "full"), part="part1", yt_want=now + dt.timedelta(minutes=5))
+    yd = posts.pop("youtube_due", None)
+    st.update(title=story["title"], part1={"due": now.strftime(FMT), "posts": posts, "youtube_due": yd, "extra": True},
+              ending={"winner": None, "single": True})
+    save_state(ep, st)
+    when = _p(yd).astimezone(ZoneInfo(CONFIG["timezone"])).strftime("%A %I:%M %p") if yd else "-"
+    log(f"🚀 {ep} posting now on TikTok; YouTube at {when}.")
+
+
 def cmd_cancel(ep, part, service):
     """Delete one still-scheduled post from Buffer (never touches a post that already went out)."""
     st = load_state(ep)
@@ -441,6 +459,8 @@ def main():
         cmd_vote()
     elif cmd == "retry":
         cmd_retry(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "post_now":
+        cmd_post_now(sys.argv[2])
     elif cmd == "cancel":
         cmd_cancel(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == "mutations":
