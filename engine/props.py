@@ -91,6 +91,12 @@ def held(d, c, name, x, y, s, f, t, **kw):
         circ(d, c, px_ - 9 * s, py_ - 26 * s, 3.5 * s, fill=(70, 80, 100), w=1 * s)
     elif name == "flashlight":
         flashlight(d, c, x, y - 14 * s, s=1.15 * s, f=f)
+    elif name == "flash_side":  # a flashlight held level, pointing the way he faces (lens against a window)
+        rrect(d, c, min(x - f * 26 * s, x + f * 30 * s), y - 9 * s, max(x - f * 26 * s, x + f * 30 * s), y + 11 * s, 5 * s, fill=(70, 74, 86), w=3 * s)
+        poly(d, c, [(x + f * 28 * s, y - 10 * s), (x + f * 46 * s, y - 18 * s), (x + f * 46 * s, y + 20 * s), (x + f * 28 * s, y + 12 * s)], (50, 52, 62), w=3 * s)
+        ell(d, c, x + f * 47 * s, y + 1 * s, 5 * s, 18 * s, fill=(255, 246, 206), w=2.4 * s)
+        from .draw import glow as _gl
+        _gl(d, c, [(x + f * 48 * s, y - 16 * s), (x + f * 48 * s, y + 18 * s), (x + f * 190 * s, y + 62 * s), (x + f * 190 * s, y - 62 * s)], col=(255, 246, 210), alpha=.22, blur=8 * s)
     elif name == "mug":
         rrect(d, c, x - 12 * s, y - 30 * s, x + 14 * s, y + 2 * s, 3 * s, fill=(236, 236, 230), w=3 * s)
         arc(d, c, x + 16 * s, y - 14 * s, 9 * s, -80, 80, w=3 * s)

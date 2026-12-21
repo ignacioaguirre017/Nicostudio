@@ -216,3 +216,15 @@ Rules that come with it (all of them must be true before pushing):
   costume (his eyes in the holes, his sneakers, `kick`)), `kmask`, `pov_phone`, `kgrab`, `eyeholes` (`down` = mask pulled over the
   head), `pov_blanket`, `coat`, `backpack`, `badge`.
 - Sfx `cowbell`, `hooves` (`wood`), `claw`, `tube`.
+
+## Paper calendar + Yule Cat toolkit (ep020-021, Dec 21, 2026)
+
+- `engine/chars_paper.py`: the paper man, a flat sheet in the 3D world. `sheet` (any world set can draw it: `pman` = `x z y yaw`, `edge` = only a thin
+  line, `curl` + `cexp` bend the page over, `split` = z of somebody it folds over, arm angles `al ar bl br`, `grin`, `eyes` = real eyes behind the holes),
+  `flat` (`slide`: he slides over the floor from under a door), `paper_arm`.
+- `engine/sets_paper.py`: sets `phall` (hall with stairs, front door with mail `slot`, `drift`), `pbed` (bedroom: desk, `cal` = the calendar with its real
+  pictures, `bolt`, `crack`, `dawn`, `cap_x/z`), `calendar` (face on: `open`, `tape`, `tear`, `hand_x/y`, `tint`, `you_*`, `reach`; `DOOR(n)` = centre of a door;
+  the pictures are real renders listed in `pic_specs()`), `youpic`. Set `snow` also takes `pman` and `slotk`.
+- `engine/sets_yule.py`, set `cottage`: log cabin inside and outside in one world (`door`, `sash`, `day`, `lamp`, `boots`, `sweater`, `ripple`, `pprints`, `lights`,
+  `mound`), the cat: `cat` (curled round the cabin), `mass` + `slide` (fur passing the windows), `flash` on fur, `claw`, `eye` in the window, `burst` (paw through the wall).
+  Set `cateye`: its eye fills the frame (`pupil`, `lid`, `refl`). Sfx `purr` (`stop` = the second it dies). Prop `flash_side`.

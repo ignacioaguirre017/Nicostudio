@@ -289,6 +289,9 @@ def _front_door(P, d, c, L, kw):
     _q(P, d, c, L, [D(a, 0), D(b, 0), D(b, h), D(a, h)], (120, 40, 44), w=1.8)
     for yy in (.5, 1.4):
         _q(P, d, c, L, [D(a + .14, yy), D(b - .14, yy), D(b - .14, yy + .62), D(a + .14, yy + .62)], (104, 34, 38), w=1.2)
+    if kw.get("slotk"):  # the brass mail slot (ep020)
+        _q(P, d, c, L, [D(a + .28, 1.13), D(b - .28, 1.13), D(b - .28, 1.27), D(a + .28, 1.27)], (206, 170, 90), w=1.4)
+        _q(P, d, c, L, [D(a + .33, 1.17), D(b - .33, 1.17), D(b - .33, 1.23), D(a + .33, 1.23)], (90, 70, 40), w=1)
     q = D(b - .12, 1.05)
     if P.depth(*q) > .2:
         circ(d, c, *P.p(q[0], q[1], q[2] + .02), P.F * .03 / P.depth(*q), fill=(200, 176, 90), w=1.2)
@@ -1157,6 +1160,10 @@ def snow(d, c, t=0.0, _cast=(), **kw):
     sm = kw.get("sman")
     if sm and not inside(sm.get("x", 0), sm.get("y", 0) + .5, sm.get("z", 0)):
         items.append((P.depth(sm.get("x", 0), 1.0, sm.get("z", 21)), lambda: snowman(P, d, c, Lo, t, sm, kw)))
+    pm = kw.get("pman")
+    if pm:  # the paper man in the yard (ep020)
+        from .chars_paper import sheet
+        items.append((P.depth(pm["x"], 1.0, pm["z"]), lambda: sheet(d, c, P, Lo, pm)))
     for q in _cast:
         if q[2] >= 0 or cam_in and not inside(q[0], q[1] + .5, q[2]):
             x, y, z, fn = q

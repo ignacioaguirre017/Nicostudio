@@ -747,7 +747,21 @@ def tube(d=3.0):
     x = lowpass(x * gate, 3000)
     return norm(x * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .1), 0.3)
 
-SFX = {"stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
+
+def purr(d=4.0, stop=None):
+    """A purr far too big and too low: a 24 Hz flutter of breathy noise over a sub-bass hum, in and out like breathing.
+    stop = second at which it suddenly dies."""
+    t = _t(d)
+    fl = np.clip(signal.sawtooth(2 * np.pi * 24 * t, 0.35), -0.4, 1.0) * 0.5 + 0.35
+    x = lowpass(_rng.normal(0, 1, len(t)), 420) * fl * 2.2 + 0.5 * np.sin(2 * np.pi * 48 * t) * fl + 0.35 * np.sin(2 * np.pi * 96 * t) * fl
+    e = 0.75 + 0.25 * np.sin(2 * np.pi * 0.55 * t)
+    e = e * np.minimum(1, t / 0.35) * np.minimum(1, (d - t) / 0.35)
+    if stop is not None:
+        e = e * np.clip((stop - t) / 0.12, 0, 1)
+    return norm(x * e, 0.6)
+
+
+SFX = {"purr": purr, "stems": stems, "crash": crash, "unfold": unfold, "slap": slap, "static": static, "creak": creak, "footsteps": footsteps, "steps_above": lambda **k: footsteps(above=True, **k),
        "knock": knock, "slam": slam, "breath": breath, "gasp": gasp, "heartbeat": heartbeat, "buzz": buzz,
        "click": click, "sting": sting, "riser": riser, "whoosh": whoosh, "ladder": ladder, "springs": springs,
        "ding": ding, "hum": hum, "slide": slide, "typing": typing, "pop": pop, "engine": engine_idle,
