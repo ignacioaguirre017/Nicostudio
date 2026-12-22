@@ -266,3 +266,39 @@ def film(img, t, k=1.0, scratches=1.0, seed=0, weave=True):
     if k < 1:
         rgb = Image.blend(img, rgb, k)
     return rgb
+
+
+def glasseye(img, t, k=1.0, r=0.44, seed=0):
+    """Looking out through the old green bottle-glass eye of the skull: the world bulges and turns bottle green,
+    a little bubbly and blurred, inside a round socket of bone (r = radius as a fraction of the width)."""
+    import numpy as np
+    from PIL import ImageDraw
+    w, h = img.size
+    a = np.asarray(img).astype(np.float32) / 255.0
+    sx, sy, valid = _fisheye_map((w, h), 0.32)
+    a = a[sy, sx] * valid[..., None]
+    lum = a.mean(axis=2, keepdims=True)
+    green = np.concatenate([lum * .55 + a[..., :1] * .15, lum * 1.05 + a[..., 1:2] * .2, lum * .6 + a[..., 2:3] * .1], axis=2)
+    a = a * (1 - .85 * k) + green * .85 * k
+    out = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(w / 900))
+    # bubbles in the glass
+    d = ImageDraw.Draw(out, "RGBA")
+    rng = np.random.default_rng(seed)
+    for i in range(18):
+        bx, by = rng.random() * w, h * .2 + rng.random() * h * .6
+        br = w * (.004 + .012 * rng.random())
+        d.ellipse([bx - br, by - br, bx + br, by + br], outline=(200, 255, 210, 70), width=max(1, int(w / 700)))
+    # the socket: everything outside a wobbly round hole is the dark inside of the skull, rimmed with bone
+    m = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(m)
+    cx, cy, R = w / 2, h * .47, w * r
+    pts = [(cx + math.cos(q) * R * (1 + .05 * math.sin(q * 5 + 1)) * 1.08, cy + math.sin(q) * R * (1 + .05 * math.sin(q * 3)) * 1.25)
+           for q in [i / 48 * 2 * math.pi for i in range(48)]]
+    md.polygon(pts, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(w / 160))
+    dark = Image.new("RGB", (w, h), (14, 10, 8))
+    res = Image.composite(out, dark, m)
+    d2 = ImageDraw.Draw(res)
+    d2.line(pts + [pts[0]], fill=(150, 136, 108), width=int(w / 40))
+    d2.line(pts + [pts[0]], fill=(60, 50, 40), width=int(w / 160))
+    return vignette(res, .3)

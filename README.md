@@ -228,3 +228,23 @@ Rules that come with it (all of them must be true before pushing):
 - `engine/sets_yule.py`, set `cottage`: log cabin inside and outside in one world (`door`, `sash`, `day`, `lamp`, `boots`, `sweater`, `ripple`, `pprints`, `lights`,
   `mound`), the cat: `cat` (curled round the cabin), `mass` + `slide` (fur passing the windows), `flash` on fur, `claw`, `eye` in the window, `burst` (paw through the wall).
   Set `cateye`: its eye fills the frame (`pupil`, `lid`, `refl`). Sfx `purr` (`stop` = the second it dies). Prop `flash_side`.
+
+## Pub + Mari Lwyd toolkit (ep022, Dec 22, 2026)
+
+- `engine/sets_pub.py`, set `pub`: The Grey Mare, an old village pub, in one 3D world (free camera): the bar counter (x -3.2..2.0, z 6.6..7.3,
+  top 1.1 m), back-bar bottles, the old skull on its hook over them (`skull` = {yaw, pitch, jaw, eyes, blink, look} or {"gone": 1}),
+  frosted small-paned windows and the street door on the left wall (`fdoor`, `bolt`, letterbox), the back door on the right wall (`bdoor`,
+  `latch` lifts), the sepia photo of the old Mari Lwyd party, fireplace (`fire`), tree and lights (`xmas`), `street`, `frost_blur`.
+  An actor standing OUTSIDE the left wall (wx < -4.5) is seen only blurred through the frosted glass (or directly through the open door);
+  one outside the right wall through the open back door. The long counter is depth-sorted by side (who is on the camera's side of it is in
+  front); an actor above the counter top over its footprint, or with `over_bar: true`, is drawn in front of it (an arm reaching over it).
+  `TABLES` / `BARSTOOLS` keep the walking paths clear.
+- `engine/chars_mari.py`: `skull()` = a horse skull built from ellipsoid cross-sections so it turns smoothly (`yaw` 0 = facing us, `pitch`,
+  `jaw` opens on its hinge, `eyes` 0 green bottle glass / 1 wet real eye, `blink` lid). Actors `mari` (the sheet: `head` 0 empty neck hole /
+  1 skull, `tall`, `bend` + `bend_dir`, `walk` steps under the hem, `hands` + `hl`/`hr` + `grip` (long grey hands out of slits), `drop` +
+  `gallop` (four long grey legs), `feet: "nico"` (his sneakers dangling under the hem), `ribbons`), `skull`, `nico_skull` (holding it,
+  `hold_y`, `out`), `nico_crouch_skull` (`clamp` = hands over its jaw), `nico_top_skull`, `mari_top`, `mari_hang` (upside down from a beam),
+  `mari_neck` (first person: the neck hole coming down at us past the counter edge; `sheet: 0` = only the edge), `sheet_fall`, `pov_sheet`
+  (inside the sheet lifting the skull), `mari_lunge` (+ `grab`).
+- Shot `"glasseye": {"k", "r"}` = looking through the skull's old green glass eye (bulging, green, bubbles, a bone socket round it).
+- Sfx `carol` (wordless men's voices, the old Welsh tune 'Nos Galan'; `muffle`, `start`, `pitch`, `voices`) and `clack` (a bony jaw).

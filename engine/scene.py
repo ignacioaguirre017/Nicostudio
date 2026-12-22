@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -19,6 +19,7 @@ sets.SETS.update(sets_fun.SETS)
 sets.SETS.update(sets_krampus.SETS)
 sets.SETS.update(sets_paper.SETS)
 sets.SETS.update(sets_yule.SETS)
+sets.SETS.update(sets_pub.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -28,7 +29,8 @@ WORLD.update(sets_fun.WORLD)
 WORLD.update(sets_krampus.WORLD)
 WORLD.update(sets_paper.WORLD)
 WORLD.update(sets_yule.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_pub.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -203,7 +205,7 @@ def draw_actor(d, c, a, t, p):
             img.paste(layer.crop((0, 0, img.size[0], Y)), (0, 0), layer.crop((0, 0, img.size[0], Y)))
         return
     who = a.pop("who")
-    for k in ("from", "until"):
+    for k in ("from", "until", "over_bar"):
         a.pop(k, None)
     x, y = a.pop("x", 360), a.pop("y", 1100)
     if who == "nico":
@@ -232,6 +234,8 @@ def draw_actor(d, c, a, t, p):
         chfu.ACTORS[who](d, c, x, y, t, **a)
     elif who in chkr.ACTORS:
         chkr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chma.ACTORS:
+        chma.ACTORS[who](d, c, x, y, t, **a)
     elif who == "kid":
         ch.kid(d, c, x, y, t, **a)
     elif who == "watcher":
@@ -455,7 +459,10 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     top = layers[2] if len(layers) > 2 else None
     if wcam is not None:
         def _drawer(a):
-            return lambda: draw_actor(d, c, a, t, p)
+            fn = lambda: draw_actor(d, c, a, t, p)
+            fn._draw = lambda dd: draw_actor(dd, c, dict(a), t, p)  # the same actor drawn onto another layer (sets_pub)
+            fn._actor = a
+            return fn
         cast = [(*a["_world"], _drawer({k: v for k, v in a.items() if k != "_world"})) for a in actors if a.get("_world")]
         actors = [a for a in actors if not a.get("_world")]
         back(d, c, t, _cast=cast, **resolve(set_kw, p))
@@ -510,6 +517,9 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
             fx.hud(img, (0, 0, img.size[0], img.size[1]), h.get("label", ""), h.get("time", "11:52:00 PM"),
                    0.0 if h.get("still") else (lt or 0.0) + h.get("t0", 0.0), style=h.get("style", "cam"),
                    extra=h.get("extra", ""))
+    ge = spec.get("glasseye")  # looking through the skull's old green glass eye
+    if ge:
+        img = fx.glasseye(img, t, k=ge.get("k", 1.0), r=ge.get("r", .44))
     if frozen_k > 0:  # frozen time: colour drains to a cold blue-grey
         from PIL import ImageOps
         g = ImageOps.grayscale(img).convert("RGB")

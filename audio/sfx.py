@@ -773,3 +773,66 @@ SFX = {"purr": purr, "stems": stems, "crash": crash, "unfold": unfold, "slap": s
        "unlock": unlock, "snowcrunch": snowcrunch, "snowsteps": snowsteps, "drip": drip, "snowslide": snowslide,
        "deepbreath": deepbreath, "frost": frost, "tubethump": tubethump, "balls": balls, "squeak": squeak, "buzzer": buzzer,
        "cowbell": cowbell, "hooves": hooves, "claw": claw, "tube": tube}
+
+
+def carol(d=6.0, muffle=1.0, start=0.0, tempo=0.62, voices=3, pitch=1.0):
+    """Voices singing an old Welsh carol tune without words ('Nos Galan', 1700s, public domain), slow and a little out of
+    tune - several men, an 'ooh' vowel, through a closed door (muffle 1) or right here (0). start = where in the tune."""
+    tune = [(392, 1.5), (349, .5), (330, 1), (294, 1), (262, 1), (294, 1), (330, 1), (262, 1),
+            (294, .5), (330, .5), (349, .5), (294, .5), (330, 1.5), (294, .5), (262, 1), (247, 1), (262, 2)]
+    n = int(d * SR)
+    out = np.zeros(n + SR)
+    # unroll the tune (looping) from `start` beats
+    seq, tt_ = [], 0.0
+    i, beat = 0, 0.0
+    while tt_ < d + 1.0:
+        f, b = tune[i % len(tune)]
+        if beat >= start:
+            seq.append((tt_, f, b * tempo))
+            tt_ += b * tempo
+        beat += b
+        i += 1
+    rng = np.random.default_rng(22)
+    for v in range(voices):
+        det = 1.0 + (v - (voices - 1) / 2) * 0.012 + rng.normal(0, .004)
+        oct_ = 0.5 if v == voices - 1 and voices > 2 else 1.0
+        for at, f, dur in seq:
+            m = int((dur + 0.25) * SR)
+            tt = np.arange(m) / SR
+            ff = f * pitch * det * oct_ * (1 + 0.006 * np.sin(2 * np.pi * 5.2 * tt + v))
+            ph = 2 * np.pi * np.cumsum(ff) / SR
+            x = sum(np.sin(k * ph) / k ** 1.4 for k in range(1, 12))
+            x = bandpass(x, 220, 1100, 2) + .4 * bandpass(x, 2300, 3000, 2)  # 'ooh'
+            e = np.minimum(1, tt / .09) * np.minimum(1, np.maximum(0, dur + .2 - tt) / .2)
+            i0 = int((at + v * .03) * SR)
+            if i0 >= len(out):
+                continue
+            seg = (x * e)[:len(out) - i0]
+            out[i0:i0 + len(seg)] += seg
+    out = out[:n]
+    if muffle > 0:
+        out = (1 - muffle) * out + muffle * lowpass(out, 900) * 1.4
+    # a little room echo
+    dl = int(0.09 * SR)
+    out[dl:] += 0.3 * out[:-dl]
+    t = _t(len(out) / SR)
+    out *= np.minimum(1, t / .3) * np.minimum(1, (d - t) / .4)
+    return norm(out, 0.5)
+
+
+def clack(n=4, gap=0.42, jitter=0.0):
+    """An old bony jaw snapping shut: a dry hollow clack (wood on wood with a bony rattle)."""
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    rng = np.random.default_rng(5)
+    for i in range(n):
+        m = int(0.09 * SR)
+        tt = np.arange(m) / SR
+        x = (np.sin(2 * np.pi * 620 * tt) + .7 * np.sin(2 * np.pi * 1530 * tt) + .4 * np.sin(2 * np.pi * 2480 * tt)) * np.exp(-tt * 75)
+        x += bandpass(rng.normal(0, 1, m), 1200, 5000) * np.exp(-tt * 160) * .6
+        i0 = int((i * gap + rng.random() * jitter) * SR)
+        out[i0:i0 + m] += x * (.8 + .2 * rng.random())
+    return norm(out, 0.6)
+
+
+SFX["carol"] = carol
+SFX["clack"] = clack
