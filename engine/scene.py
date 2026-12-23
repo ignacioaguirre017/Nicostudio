@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -20,6 +20,8 @@ sets.SETS.update(sets_krampus.SETS)
 sets.SETS.update(sets_paper.SETS)
 sets.SETS.update(sets_yule.SETS)
 sets.SETS.update(sets_pub.SETS)
+sets.SETS.update(sets_xmas.SETS)
+sets.SETS.update(sets_bus.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -30,7 +32,9 @@ WORLD.update(sets_krampus.WORLD)
 WORLD.update(sets_paper.WORLD)
 WORLD.update(sets_yule.WORLD)
 WORLD.update(sets_pub.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_xmas.WORLD)
+WORLD.update(sets_bus.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -234,6 +238,10 @@ def draw_actor(d, c, a, t, p):
         chfu.ACTORS[who](d, c, x, y, t, **a)
     elif who in chkr.ACTORS:
         chkr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chbu.ACTORS:
+        chbu.ACTORS[who](d, c, x, y, t, **a)
+    elif who == "nico_tab":
+        chxm.nico_tab(d, c, x, y, t, **a)
     elif who in chma.ACTORS:
         chma.ACTORS[who](d, c, x, y, t, **a)
     elif who == "kid":
@@ -425,7 +433,7 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
     d = ImageDraw.Draw(img)
     actors, set_kw, overlays = apply_changes(spec, p)
     prev_cur = dict(CUR)
-    CUR.update(p=p, lt=lt if lt is not None else 0.0, dur=dur or 4.0, ss=ss)
+    CUR.update(p=p, lt=lt if lt is not None else 0.0, dur=dur or 4.0, ss=ss, t=t)
     tops = spec.get("top_actors", [])
     cast, wcam = [], None
     if spec["set"] in WORLD:  # actors standing in the 3D world

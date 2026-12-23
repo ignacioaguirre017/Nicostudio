@@ -106,8 +106,15 @@ def _hshell(P, d, c, L, kw):
         if k:
             _q(P, d, c, L, pts, shade(WALL, k), w=1.2)
     _grid(P, d, c, L, CEILC, "y", HCEIL, HX0, HX1, 0, HZ1, 20, 22, holes=[(SX, HX1 + .01, 2.7, HZ1 + .01)])
-    _grid(P, d, c, L, WALL, "x", HX0, 0, HZ1, 0, HCEIL, 33, 14, pat=wl)
+    arch = kw.get("arch")  # ep023: the lit archway to the living room in the left wall
+    if arch:
+        _arch(P, d, c, L, kw, frame=False)
+    _grid(P, d, c, L, WALL, "x", HX0, 0, HZ1, 0, HCEIL, 33, 14, pat=wl, holes=[(ARCHZ[0], ARCHZ[1], 0, ARCHZ[2])] if arch else ())
     _grid(P, d, c, L, WALL, "x", HX1, 0, HZ1, 0, HCEIL, 33, 14, pat=wl)
+    if arch:
+        _arch(P, d, c, L, kw, frame=True)
+    if kw.get("mdoor") is not None:
+        _mdoor(P, d, c, L, kw)
     if P.pos[2] < HZ1:
         _grid(P, d, c, L, WALL, "z", HZ1, HX0, HX1, 0, HCEIL, 18, 14, holes=[(-1.25, -.3, 0, 2.1)], pat=wl)
         # the kitchen beyond, dark
@@ -126,11 +133,59 @@ def _hshell(P, d, c, L, kw):
         for a, b in ((-1.1, -1.04), (-.26, -.2)):
             _q(P, d, c, L, [(a, .008, z0), (b, .008, z0), (b, .008, z1), (a, .008, z1)], (214, 176, 96), w=0)
     # frames on the left wall
-    for z, y, w_, h_, col in ((1.2, 1.55, .42, .5, (84, 112, 120)), (4.3, 1.55, .5, .62, (120, 96, 72))):
+    for z, y, w_, h_, col in ((1.2, 1.55, .42, .5, (84, 112, 120)),) + ((() if arch else ((4.3, 1.55, .5, .62, (120, 96, 72)),))):
         x = HX0 + .015
         _q(P, d, c, L, [(x, y - h_ / 2, z - w_ / 2), (x, y - h_ / 2, z + w_ / 2), (x, y + h_ / 2, z + w_ / 2), (x, y + h_ / 2, z - w_ / 2)], (70, 48, 34), w=1.6)
         _q(P, d, c, L, [(x + .004, y - h_ / 2 + .05, z - w_ / 2 + .05), (x + .004, y - h_ / 2 + .05, z + w_ / 2 - .05), (x + .004, y + h_ / 2 - .05, z + w_ / 2 - .05), (x + .004, y + h_ / 2 - .05, z - w_ / 2 + .05)], col, w=1.2)
         _q(P, d, c, L, [(x + .006, y - h_ / 2 + .05, z - w_ / 2 + .05), (x + .006, y - h_ / 2 + .05, z + w_ / 2 - .05), (x + .006, y - .02, z + w_ / 2 - .05), (x + .006, y - .08, z - w_ / 2 + .05)], shade(col, .6), w=0)
+
+
+ARCHZ = (3.7, 4.9, 2.15)
+
+
+def _arch(P, d, c, L, kw, frame=True):
+    """ep023: an archway in the left wall into the living room (warm lamp light and the tree's colours beyond)."""
+    z0, z1, h = ARCHZ
+    x = HX0
+    if P.pos[0] > x and not frame:
+        warm = (150, 104, 70)
+        _q(P, d, c, None, [(x - 2.0, 0, z1 + .3), (x - .01, 0, z1), (x - .01, h, z1), (x - 2.0, h, z1 + .3)], shade(warm, .9), w=0)
+        _q(P, d, c, None, [(x - 2.0, 0, z0 - .3), (x - 2.0, 0, z1 + .3), (x - 2.0, 2.6, z1 + .3), (x - 2.0, 2.6, z0 - .3)], warm, w=0)
+        _q(P, d, c, None, [(x - 2.0, .002, z0 - .3), (x - .01, .002, z0), (x - .01, .002, z1), (x - 2.0, .002, z1 + .3)], (112, 80, 56), w=0)
+        _q(P, d, c, None, [(x - 2.0, 0, z0 - .3), (x - .01, 0, z0), (x - .01, h, z0), (x - 2.0, h, z0 - .3)], shade(warm, .8), w=0)
+        q = (x - 1.6, 1.0, z0 + .3)
+        if P.depth(*q) > .3:
+            sx, sy = P.p(*q)
+            glow(d, c, circle=(sx, sy, P.F * .5 / P.depth(*q)), col=(255, 200, 130), alpha=.2, blur=P.F * .2 / P.depth(*q))
+        for i, col in enumerate(FAIRY * 2):
+            q = (x - 1.7, .5 + i * .2, z1 + .1 - (i % 3) * .12)
+            _bulb(P, d, c, *q, col, .8, r=.02)
+    if not frame:
+        return
+    for a, b, g, k in ((z0 - .1, z0, 0, h + .1), (z1, z1 + .1, 0, h + .1), (z0, z1, h, h + .1)):
+        _box(P, d, c, L, x, g, a, x + .04, k, b, TRIM, w=1.4)
+
+
+def _mdoor(P, d, c, L, kw):
+    """ep023: Mia's door on the landing (back wall upstairs), with a paper star taped on it. mdoor 0..1 = how far it is open."""
+    x0, x1, y0, y1, z = .82, 1.5, STEP(NST - 1)[0], STEP(NST - 1)[0] + 2.0, HZ1 - .01
+    _q(P, d, c, L, [(x0 - .07, y0, z), (x1 + .07, y0, z), (x1 + .07, y1 + .07, z), (x0 - .07, y1 + .07, z)], TRIM, w=1.4)
+    op = kw.get("mdoor", 0.0)
+    _q(P, d, c, None, [(x0, y0, z - .005), (x1, y0, z - .005), (x1, y1, z - .005), (x0, y1, z - .005)], (14, 12, 20), w=1.2)
+    a = math.radians(80 * op)
+    xe = x0 + (x1 - x0) * math.cos(a)
+    ze = z - .006 - (x1 - x0) * math.sin(a)
+    _q(P, d, c, L, [(x0, y0, z - .006), (xe, y0, ze), (xe, y1, ze), (x0, y1, z - .006)], (226, 212, 196), w=1.6)
+    if op < .2:
+        m = ((x0 + x1) / 2, y0 + 1.45, z - .008)
+        if P.depth(*m) > .3:
+            sx, sy = P.p(*m)
+            r = P.F * .11 / P.depth(*m)
+            poly(d, c, [(sx + math.cos(-math.pi / 2 + j * math.pi / 5) * r * (1 if j % 2 == 0 else .45),
+                         sy + math.sin(-math.pi / 2 + j * math.pi / 5) * r * (1 if j % 2 == 0 else .45)) for j in range(10)], L.tone((255, 214, 90), *m), w=1.4)
+        q = (x1 - .08, y0 + 1.0, z - .02)
+        if P.depth(*q) > .3:
+            circ(d, c, *P.p(*q), P.F * .03 / P.depth(*q), fill=L.tone((206, 172, 92), *q), w=1.4)
 
 
 def _fdoor(P, d, c, L, kw, t):

@@ -1,0 +1,1311 @@
+{
+ "id": "ep024",
+ "title": "Don't Untie It",
+ "for_date": "2026-12-24",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "\"Don't untie it\"... the sack on the last bus kept begging him to",
+   "description": "Some sacks are tied for a reason. 🎁 Follow for more. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "bus",
+     "line": "On the last bus home on Christmas Eve, *the Santa's sack was moving.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        -0.05,
+        -0.12
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.42,
+      "ez": {
+       "ab": [
+        7.75,
+        7.95
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.42,
+      "ty": 0.3,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        600,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "squirm": {
+        "keys": [
+         [
+          0,
+          0.3
+         ],
+         [
+          0.3,
+          1.0
+         ],
+         [
+          0.5,
+          0.2
+         ],
+         [
+          1,
+          0.3
+         ]
+        ]
+       },
+       "bulge": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.15,
+          0
+         ],
+         [
+          0.28,
+          1.0
+         ],
+         [
+          0.45,
+          0.75
+         ],
+         [
+          0.55,
+          1.0
+         ],
+         [
+          0.85,
+          1.0
+         ],
+         [
+          0.95,
+          0.3
+         ]
+        ]
+       },
+       "hand": 1,
+       "bx": 0.35,
+       "by": -0.05
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap"
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.3
+      ]
+     },
+     "lead": 0.2,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "engine",
+       0,
+       {
+        "d": 6,
+        "gain": 0.3
+       }
+      ],
+      [
+       "rustle",
+       1.2,
+       {
+        "d": 1.4,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "The man in the Santa suit across from Nico never looked up.",
+     "set_kw": {
+      "ex": 0.05,
+      "ey": 1.55,
+      "ez": {
+       "ab": [
+        6.2,
+        6.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.0,
+      "ty": 0.8,
+      "tz": 9.0,
+      "F": 430
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 1.0,
+       "wz": 8.35,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": -1,
+       "pose": "lap",
+       "eyes": "normal"
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.0,
+       "wz": 8.75,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": 1,
+       "pose": "lap",
+       "lift": 0.8
+      },
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "squirm": 0.25
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 6,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "voice": "child",
+     "line": "Please help me. He took me from my house.",
+     "set_kw": {
+      "ex": -0.05,
+      "ey": 0.7,
+      "ez": 7.9,
+      "tx": -0.4,
+      "ty": 0.35,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        820,
+        980
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "face": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.3
+        ]
+       },
+       "squirm": 0.15
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap"
+      }
+     ],
+     "lead": 0.5,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 5,
+        "gain": 0.25
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 2.0,
+        "n": 2,
+        "gain": 0.25
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "voice": "old",
+     "line": "Don't listen to it. And whatever you do, don't untie it.",
+     "set_kw": {
+      "ex": 0.55,
+      "ey": 1.15,
+      "ez": 8.75,
+      "tx": -1.0,
+      "ty": 1.05,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        560,
+        620
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "lift": 0.8
+      },
+      {
+       "who": "sack",
+       "wx": -0.45,
+       "wz": 8.75,
+       "squirm": 0.1
+      }
+     ],
+     "lead": 0.35,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 5,
+        "gain": 0.25
+       }
+      ]
+     ]
+    },
+    {
+     "set": "busout",
+     "line": "It was a long ride, and Nico was the only other passenger.",
+     "set_kw": {
+      "ex": 9.0,
+      "ey": 0.9,
+      "ez": -4.6,
+      "tx": {
+       "ab": [
+        -2.0,
+        5.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 1.9,
+      "tz": 0.0,
+      "F": 480,
+      "bx": {
+       "ab": [
+        -2,
+        11
+       ],
+       "t": [
+        0,
+        1
+       ],
+       "lin": true
+      },
+      "lit": 1.0
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 5,
+        "gain": 0.45
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "After a few stops, the man fell asleep with his hand on the rope.",
+     "set_kw": {
+      "ex": 0.6,
+      "ey": 1.25,
+      "ez": 8.6,
+      "tx": -1.0,
+      "ty": 0.8,
+      "tz": 8.75,
+      "F": 480
+     },
+     "actors": [
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "sleep": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.7
+        ]
+       },
+       "lift": {
+        "ab": [
+         0.8,
+         0.55
+        ],
+        "t": [
+         0.3,
+         0.7
+        ]
+       }
+      },
+      {
+       "who": "sack",
+       "wx": -0.45,
+       "wz": 8.75,
+       "squirm": 0.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 6,
+        "gain": 0.25
+       }
+      ],
+      [
+       "breath",
+       2.6,
+       {
+        "d": 2.4,
+        "n": 2,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "voice": "child",
+     "line": "Nico, please. I can't breathe in here.",
+     "set_kw": {
+      "ex": 0.1,
+      "ey": 0.6,
+      "ez": 8.15,
+      "tx": -0.4,
+      "ty": 0.35,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        900,
+        1050
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "face": 1.0,
+       "swell": 1.0,
+       "squirm": 0.1
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "sleep": 1.0,
+       "lift": 0.55
+      }
+     ],
+     "lead": 0.5,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 5,
+        "gain": 0.2
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "Nico had never told anyone on that bus his name.",
+     "set_kw": {
+      "ex": -0.45,
+      "ey": 1.2,
+      "ez": 8.35,
+      "tx": 1.0,
+      "ty": 1.15,
+      "tz": 8.35,
+      "F": {
+       "ab": [
+        560,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 1.02,
+       "wz": 8.35,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "eyes": "afraid",
+       "mouth": "o"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 4,
+        "bpm": 96,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "He slipped the rope from under the man's hand and *loosened the knot.*",
+     "set_kw": {
+      "ex": -0.38,
+      "ey": 1.25,
+      "ez": 8.75,
+      "pitch": 89.5,
+      "yaw": 0,
+      "F": 560,
+      "untie": {
+       "k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.35,
+         0.9
+        ]
+       },
+       "slip": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.1,
+         0.4
+        ]
+       }
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "top": 1,
+       "squirm": 0.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "rustle",
+       0.5,
+       {
+        "d": 2.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "engine",
+       0,
+       {
+        "d": 5,
+        "gain": 0.2
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "The sack went still, then sank flat, *as if nothing was inside.*",
+     "set_kw": {
+      "ex": 0.1,
+      "ey": 0.55,
+      "ez": 7.95,
+      "tx": -0.4,
+      "ty": 0.3,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        820,
+        900
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "tied": 0.0,
+       "empty": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.35,
+         0.85
+        ]
+       }
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "sleep": 1.0,
+       "lift": 0.55
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "rustle",
+       1.4,
+       {
+        "d": 1.2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       2.4,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "Under the seats, *something pale crawled toward the sleeping man.*",
+     "set_kw": {
+      "ex": 0.45,
+      "ey": 0.3,
+      "ez": 9.2,
+      "tx": -1.1,
+      "ty": 0.3,
+      "tz": 9.2,
+      "F": 520,
+      "lights": 0.9
+     },
+     "actors": [
+      {
+       "who": "crawler",
+       "wx": -1.1,
+       "wz": 9.95,
+       "s": 1.5,
+       "adv": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.15,
+         0.95
+        ]
+       },
+       "dim": 0.08
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "sleep": 1.0,
+       "lift": 0.55
+      },
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "tied": 0.0,
+       "empty": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "squeak",
+       0.8,
+       {
+        "d": 0.6,
+        "gain": 0.4
+       }
+      ],
+      [
+       "scratch",
+       1.6,
+       {
+        "n": 3,
+        "gap": 0.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "The bus went under a bridge, and every light went out.",
+     "set_kw": {
+      "ex": 0.05,
+      "ey": 1.55,
+      "ez": 6.35,
+      "tx": 0.0,
+      "ty": 0.8,
+      "tz": 9.0,
+      "F": 430,
+      "under": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.1,
+        0.4
+       ]
+      },
+      "flick": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.35,
+        0.55
+       ]
+      },
+      "lights": {
+       "ab": [
+        1.0,
+        0.0
+       ],
+       "t": [
+        0.55,
+        0.72
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 1.0,
+       "wz": 8.35,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": -1,
+       "pose": "scared",
+       "eyes": "scared"
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.0,
+       "wz": 8.75,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": 1,
+       "pose": "lap",
+       "sleep": 1.0,
+       "lift": 0.55
+      },
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "tied": 0.0,
+       "empty": 1.0
+      }
+     ],
+     "light_keys": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.7,
+       1.0
+      ],
+      [
+       0.75,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lead": 0.3,
+     "pace": 1.05,
+     "pad": 1.4,
+     "sfx": [
+      [
+       "tube",
+       1.4,
+       {
+        "d": 1.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "buzzer",
+       2.4,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "rustle",
+       3.0,
+       {
+        "d": 1.2,
+        "gain": 0.7
+       }
+      ],
+      [
+       "gasp",
+       3.4,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "When the lights came back, the sack was full again, *and tied.*",
+     "set_kw": {
+      "ex": 0.05,
+      "ey": 1.55,
+      "ez": 6.35,
+      "tx": 0.0,
+      "ty": 0.8,
+      "tz": 9.0,
+      "F": 430,
+      "lights": {
+       "keys": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.06,
+         1.0
+        ]
+       ]
+      },
+      "flick": {
+       "ab": [
+        0.6,
+        0.0
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 1.0,
+       "wz": 8.35,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": -1,
+       "pose": "scared",
+       "eyes": "scared",
+       "shiver": true
+      },
+      {
+       "who": "santa_man",
+       "wx": -1.0,
+       "wz": 8.75,
+       "sit_knee": -22,
+       "sit_foot": 70,
+       "sit_side": true,
+       "sit_kx": 62,
+       "face": 1,
+       "pose": "lap",
+       "thing": 1.0,
+       "beard": 1.0,
+       "lift": 0.0,
+       "fingers": 1
+      },
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "man": 1,
+       "squirm": 1.0,
+       "tied": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "buzzer",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "rustle",
+       0.4,
+       {
+        "d": 3.0,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "voice": "old",
+     "line": "Kid, help me. It's wearing my suit.",
+     "set_kw": {
+      "ex": -0.05,
+      "ey": 0.7,
+      "ez": 7.85,
+      "tx": -0.4,
+      "ty": 0.4,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        760,
+        880
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "sack",
+       "wx": -0.38,
+       "wz": 8.75,
+       "man": 1,
+       "squirm": 1.0,
+       "bulge": {
+        "keys": [
+         [
+          0,
+          0.3
+         ],
+         [
+          0.4,
+          1.0
+         ],
+         [
+          0.7,
+          0.4
+         ]
+        ]
+       },
+       "hand": 1,
+       "bx": -0.3,
+       "by": 0.1
+      }
+     ],
+     "lead": 0.4,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "rustle",
+       0.0,
+       {
+        "d": 2.5,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "line": "The Santa in the seat slowly lifted its head and smiled at him.",
+     "set_kw": {
+      "ex": 0.55,
+      "ey": 1.15,
+      "ez": 8.75,
+      "tx": -1.0,
+      "ty": {
+       "ab": [
+        1.0,
+        1.15
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        540,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "thing": 1.0,
+       "beard": 1.0,
+       "fingers": 1,
+       "lift": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.25,
+         0.7
+        ]
+       },
+       "grin": {
+        "ab": [
+         0.0,
+         0.5
+        ],
+        "t": [
+         0.6,
+         0.95
+        ]
+       }
+      },
+      {
+       "who": "sack",
+       "wx": -0.45,
+       "wz": 8.75,
+       "man": 1,
+       "squirm": 0.8
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.5,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "rustle",
+       0.2,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bus",
+     "voice": "old",
+     "line": "Don't listen to it. And whatever you do, don't untie it.",
+     "set_kw": {
+      "ex": 0.6,
+      "ey": 1.2,
+      "ez": 8.75,
+      "tx": -1.0,
+      "ty": 1.2,
+      "tz": 8.75,
+      "F": {
+       "ab": [
+        700,
+        1050
+       ],
+       "t": [
+        0.0,
+        0.9
+       ]
+      },
+      "flick": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.8,
+        0.95
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "santa_man",
+       "wx": -1.02,
+       "wz": 8.75,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "face": 0,
+       "pose": "lap",
+       "thing": 1.0,
+       "beard": 1.0,
+       "fingers": 1,
+       "lift": 1.0,
+       "grin": {
+        "ab": [
+         0.5,
+         1.0
+        ],
+        "t": [
+         0.6,
+         0.9
+        ]
+       },
+       "hush": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.25
+        ]
+       }
+      },
+      {
+       "who": "sack",
+       "wx": -0.45,
+       "wz": 8.75,
+       "man": 1,
+       "squirm": 0.9
+      }
+     ],
+     "light_keys": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.9,
+       1.0
+      ],
+      [
+       0.96,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "lead": 0.6,
+     "pace": 0.92,
+     "pad": 1.1,
+     "sfx": [
+      [
+       "deepbreath",
+       0.0,
+       {
+        "d": 1.6,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       3.6,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "tube",
+       4.2,
+       {
+        "d": 0.6,
+        "gain": 0.6
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

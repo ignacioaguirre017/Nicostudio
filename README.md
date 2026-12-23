@@ -248,3 +248,18 @@ Rules that come with it (all of them must be true before pushing):
   (inside the sheet lifting the skull), `mari_lunge` (+ `grab`).
 - Shot `"glasseye": {"k", "r"}` = looking through the skull's old green glass eye (bulging, green, bubbles, a bone socket round it).
 - Sfx `carol` (wordless men's voices, the old Welsh tune 'Nos Galan'; `muffle`, `start`, `pitch`, `voices`) and `clack` (a bony jaw).
+
+## Santa tracker + night bus toolkit (ep023-024, Dec 23, 2026)
+
+- `engine/sets_xmas.py`: set `lroom` (living room on Christmas Eve in one 3D world: fireplace with a real firebox, tree, couch, coffee table
+  with the plate of cookies (`bite`) and the glass of milk (`prints`), pendant lamp (`swing`), roof steps shaking plaster `dust` down,
+  `soot`/`pile`, `inside` = camera in the firebox looking out), `xhall` = sets_paper.phall + `arch` (lit archway to the living room),
+  `mdoor` (Mia's door on the landing) + `ash` (the thing on the ceiling), `tracker` (the Santa-tracker app full screen: street map with the
+  sleigh landing, floor plan with YOU / SANTA dots moving along a `trail`), `flue` (straight up the chimney, `climb`). Any world set here
+  takes `tab` = first-person tablet in Nico's hands (the baby-monitor hands) showing the app, `drop` on the glass; `grab` = hands on the lens.
+- `engine/chars_xmas.py`: `ash()` = a 3D ceiling crawler (limbs with IK, `walk`, `neck` lowers the head, `look` turns the face to a point,
+  `grin`/`jaw`, matted beard, ragged Santa hat), `nico_tab` (Nico holding the tablet, sitting or walking), `pov_tablet`, `grab`.
+- `engine/sets_bus.py`: set `bus` (city bus interior, the street streams past the windows, `lights`/`flick`, `under` = a bridge swallows the
+  street, back benches facing each other, `untie` overhead hands), set `busout` (the bus driving through the snowy street).
+- `engine/chars_bus.py`: `santa_man` (cheap Santa suit; `sleep`, `lift`, `beard`, `thing` = grey face, `grin`, `hush` = finger to the lips),
+  `sack` (`squirm`, `bulge` + `hand`, `face`, `empty`, `top`, `man`), `crawler`.

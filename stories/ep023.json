@@ -1,0 +1,1519 @@
+{
+ "id": "ep023",
+ "title": "Santa Is in Your House",
+ "for_date": "2026-12-24",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "The Santa tracker said Santa was in his house... the map couldn't show up",
+   "description": "Never trust a Santa tracker after midnight. 🎅 Follow for more. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "lroom",
+     "line": "At 11:58, the tracker app said Santa had just landed *on Nico's roof.*",
+     "set_kw": {
+      "ex": 0.0,
+      "ey": 1.12,
+      "ez": 2.3,
+      "tx": 0.0,
+      "ty": {
+       "ab": [
+        1.0,
+        1.25
+       ],
+       "t": [
+        0.5,
+        0.9
+       ]
+      },
+      "tz": 5.4,
+      "F": 520,
+      "swing": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         0
+        ],
+        [
+         0.56,
+         14
+        ],
+        [
+         1,
+         8
+        ]
+       ]
+      },
+      "dust": {
+       "u": {
+        "ab": [
+         0.0,
+         0.35
+        ],
+        "t": [
+         0.5,
+         1.0
+        ],
+        "lin": true
+       },
+       "k": 1.0
+      },
+      "tab": {
+       "app": {
+        "mode": "street",
+        "time": "11:58 PM",
+        "u": {
+         "ab": [
+          0.18,
+          1.0
+         ],
+         "t": [
+          0.0,
+          0.5
+         ]
+        },
+        "banner": "Santa is on his way!",
+        "sub": "2 streets from Mia's house"
+       },
+       "shake": 0.15
+      }
+     },
+     "changes": [
+      {
+       "at": 0.5,
+       "set": {
+        "tab": {
+         "app": {
+          "mode": "street",
+          "time": "11:58 PM",
+          "u": 1.0,
+          "banner": "Santa has landed on your roof!",
+          "sub": "14 Birch Lane",
+          "alert": 1.0
+         },
+         "shake": 0.5
+        }
+       }
+      }
+     ],
+     "cam": {
+      "sway": 0.4,
+      "hits": [
+       0.5
+      ]
+     },
+     "lead": 0.2,
+     "pace": 1.0,
+     "pad": 0.5,
+     "cap_y": 0.12,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "bells",
+       0.1,
+       {
+        "n": 5,
+        "gap": 0.3,
+        "gain": 0.35
+       }
+      ],
+      [
+       "slam",
+       2.3,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "pop",
+       2.35,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "steps_above",
+       2.7,
+       {
+        "n": 2,
+        "gap": 0.6,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "His little sister had made him promise to watch it while she slept.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        1.05,
+        0.85
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.5,
+        1.42
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        4.75,
+        4.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.1,
+      "ty": 0.8,
+      "tz": 2.0,
+      "F": {
+       "ab": [
+        500,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "swing": 3
+     },
+     "actors": [
+      {
+       "who": "nico_tab",
+       "wx": 0.0,
+       "wz": 2.3,
+       "face": 0,
+       "sit_knee": 30,
+       "sit_foot": 104,
+       "sit_kx": 30,
+       "sit_fx": 30,
+       "eyes": "normal",
+       "mouth": "flat"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.62,
+       "actor": 0,
+       "set": {
+        "eyes": "up",
+        "mouth": "o"
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "steps_above",
+       2.6,
+       {
+        "n": 2,
+        "gap": 0.7,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "Then something heavy walked slowly across the roof.",
+     "set_kw": {
+      "ex": 0.1,
+      "ey": 1.1,
+      "ez": 2.3,
+      "pitch": {
+       "ab": [
+        -58,
+        -66
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "yaw": {
+       "ab": [
+        -14,
+        8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": 360,
+      "dust": {
+       "u": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "k": 1.0
+      },
+      "swing": {
+       "ab": [
+        6,
+        14
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "steps_above",
+       0.2,
+       {
+        "n": 6,
+        "gap": 0.55,
+        "gain": 0.7
+       }
+      ],
+      [
+       "creak",
+       1.6,
+       {
+        "d": 1.2,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "voice": "phone",
+     "line": "Santa is coming down your chimney!",
+     "set_kw": {
+      "ex": 0.0,
+      "ey": 1.12,
+      "ez": 2.1,
+      "tx": -0.2,
+      "ty": 0.75,
+      "tz": 5.4,
+      "F": 560,
+      "soot": {
+       "ab": [
+        0.0,
+        0.5
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "tab": {
+       "app": {
+        "mode": "street",
+        "time": "11:58 PM",
+        "u": 1.0,
+        "banner": "Santa is coming down your chimney!",
+        "sub": "Be good, Mia!",
+        "alert": 1.0
+       },
+       "shake": 0.25
+      }
+     },
+     "cam": {
+      "sway": 0.5
+     },
+     "lead": 0.3,
+     "pad": 0.6,
+     "cap_y": 0.12,
+     "sfx": [
+      [
+       "pop",
+       0.1,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "scratch",
+       1.4,
+       {
+        "n": 3,
+        "gap": 0.4,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "flue",
+     "line": "Soot rained into the cold fireplace as *something climbed down inside.*",
+     "set_kw": {
+      "climb": {
+       "k": {
+        "ab": [
+         0.02,
+         0.62
+        ],
+        "t": [
+         0.12,
+         1.0
+        ]
+       },
+       "walk": 1.0
+      },
+      "soot": {
+       "ab": [
+        0.4,
+        1.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.08
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "scratch",
+       0.3,
+       {
+        "n": 7,
+        "gap": 0.45,
+        "gain": 0.6
+       }
+      ],
+      [
+       "riser",
+       0.8,
+       {
+        "d": 2.8,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "Then the scraping stopped, and the house went completely quiet.",
+     "set_kw": {
+      "inside": 1,
+      "ex": -0.2,
+      "ey": 0.34,
+      "ez": {
+       "ab": [
+        5.55,
+        5.42
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.2,
+      "ty": 0.85,
+      "tz": 2.8,
+      "F": 340,
+      "soot": 0.6,
+      "pile": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico_tab",
+       "wx": {
+        "ab": [
+         0.1,
+         -0.15
+        ],
+        "t": [
+         0.0,
+         0.6
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         2.9,
+         3.6
+        ],
+        "t": [
+         0.0,
+         0.6
+        ],
+        "lin": true
+       },
+       "face": 0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.6
+         ],
+         [
+          0.55,
+          0.6
+         ],
+         [
+          0.62,
+          0
+         ]
+        ]
+       },
+       "eyes": "afraid",
+       "lift": 0.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "footsteps",
+       0.2,
+       {
+        "n": 3,
+        "gap": 0.6,
+        "heavy": 0.4,
+        "gain": 0.4
+       }
+      ],
+      [
+       "drip",
+       2.6,
+       {
+        "n": 1,
+        "gain": 0.0
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "The app switched to a map of his own house, *with two dots on it.*",
+     "set_kw": {
+      "ex": -0.15,
+      "ey": 1.5,
+      "ez": 4.0,
+      "tx": 0.4,
+      "ty": 0.7,
+      "tz": 1.2,
+      "F": 520,
+      "pile": 1.0,
+      "tab": {
+       "app": {
+        "mode": "plan",
+        "time": "12:01 AM",
+        "blue": [
+         0.3,
+         0.55
+        ],
+        "trail": [
+         [
+          0.12,
+          0.9
+         ],
+         [
+          0.26,
+          0.7
+         ],
+         [
+          0.4,
+          0.45
+         ]
+        ],
+        "tu": {
+         "ab": [
+          0.0,
+          1.0
+         ],
+         "t": [
+          0.3,
+          0.85
+         ]
+        },
+        "banner": "Santa is in your house!",
+        "sub": "Living room"
+       },
+       "shake": 0.2
+      }
+     },
+     "cam": {
+      "sway": 0.5
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "cap_y": 0.12,
+     "sfx": [
+      [
+       "pop",
+       0.1,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       1.0,
+       {
+        "n": 4,
+        "bpm": 96,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "The red dot was right beside Nico, but the room was empty.",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        1.0,
+        0.85
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.3,
+      "ez": {
+       "ab": [
+        2.85,
+        3.05
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": {
+       "ab": [
+        1.6,
+        -0.15
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 0.85,
+      "tz": {
+       "ab": [
+        4.9,
+        4.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        540,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pile": 1.0
+     },
+     "actors": [
+      {
+       "who": "nico_tab",
+       "wx": -0.15,
+       "wz": 4.1,
+       "face": 0,
+       "look": {
+        "ab": [
+         -1.0,
+         1.0
+        ],
+        "t": [
+         0.5,
+         0.9
+        ]
+       },
+       "eyes": "scared",
+       "glow_k": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "breath",
+       0.3,
+       {
+        "d": 2.8,
+        "n": 3,
+        "fast": true,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "lroom",
+     "line": "On the plate for Santa, *one cookie had a bite missing.*",
+     "set_kw": {
+      "ex": -0.02,
+      "ey": 0.8,
+      "ez": 3.05,
+      "tx": -0.09,
+      "ty": 0.43,
+      "tz": 3.5,
+      "F": {
+       "ab": [
+        780,
+        980
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "bite": 1.0,
+      "prints": 1.0,
+      "pile": 1.0
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       1.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "tracker",
+     "voice": "phone",
+     "line": "Santa is visiting Mia's room!",
+     "set_kw": {
+      "app": {
+       "mode": "plan",
+       "time": "12:01 AM",
+       "blue": [
+        0.3,
+        0.55
+       ],
+       "trail": [
+        [
+         0.4,
+         0.45
+        ],
+        [
+         0.45,
+         0.62
+        ],
+        [
+         0.62,
+         0.74
+        ],
+        [
+         0.74,
+         0.86
+        ],
+        [
+         0.9,
+         0.86
+        ],
+        [
+         0.9,
+         0.3
+        ],
+        [
+         0.8,
+         0.22
+        ],
+        [
+         0.69,
+         0.15
+        ]
+       ],
+       "tu": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.8
+        ]
+       },
+       "banner": "Santa is visiting Mia's room!",
+       "sub": "Shh! Stay in bed!",
+       "alert": 1.0
+      }
+     },
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "lead": 0.5,
+     "pad": 1.0,
+     "cap_y": 0.86,
+     "sfx": [
+      [
+       "pop",
+       0.05,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "steps_above",
+       1.0,
+       {
+        "n": 4,
+        "gap": 0.45,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "line": "Nico ran to the stairs, with the tablet shaking in his hands.",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": -1.25,
+      "ey": 1.5,
+      "ez": {
+       "ab": [
+        0.35,
+        0.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": {
+       "ab": [
+        0.2,
+        0.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 1.45,
+      "tz": 3.2,
+      "F": 470
+     },
+     "actors": [
+      {
+       "who": "nico_tab",
+       "wx": {
+        "ab": [
+         -1.2,
+         0.0
+        ],
+        "t": [
+         0.0,
+         0.7
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         4.3,
+         1.75
+        ],
+        "t": [
+         0.0,
+         0.7
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          1.4
+         ],
+         [
+          0.66,
+          1.4
+         ],
+         [
+          0.74,
+          0
+         ]
+        ]
+       },
+       "eyes": "scared",
+       "pose": "scared"
+      }
+     ],
+     "lead": 0.2,
+     "pace": 1.12,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 6,
+        "gap": 0.28,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "line": "Her door was still shut, and the stairs were empty.",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": 1.1,
+      "ey": 0.75,
+      "ez": {
+       "ab": [
+        0.75,
+        1.05
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 1.15,
+      "ty": 3.9,
+      "tz": 6.2,
+      "F": 520,
+      "lamp": 0.8
+     },
+     "lead": 0.3,
+     "pace": 0.94,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 4,
+        "bpm": 100,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "line": "Then the red dot started back down the stairs, *straight toward him.*",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": 0.85,
+      "ey": 1.55,
+      "ez": 1.05,
+      "tx": 1.1,
+      "ty": 2.45,
+      "tz": 5.0,
+      "F": 480,
+      "tab": {
+       "app": {
+        "mode": "plan",
+        "time": "12:01 AM",
+        "blue": [
+         0.74,
+         0.86
+        ],
+        "trail": [
+         [
+          0.69,
+          0.15
+         ],
+         [
+          0.8,
+          0.22
+         ],
+         [
+          0.9,
+          0.3
+         ],
+         [
+          0.9,
+          0.86
+         ],
+         [
+          0.74,
+          0.86
+         ]
+        ],
+        "tu": {
+         "ab": [
+          0.0,
+          0.92
+         ],
+         "t": [
+          0.05,
+          0.95
+         ]
+        },
+        "banner": "Santa is on the stairs!",
+        "sub": "Coming down..."
+       },
+       "shake": 0.5
+      }
+     },
+     "cam": {
+      "sway": 0.7
+     },
+     "pulse": {
+      "bpm": 118,
+      "k": 0.7
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "cap_y": 0.1,
+     "sfx": [
+      [
+       "creak",
+       0.4,
+       {
+        "d": 0.5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "creak",
+       1.3,
+       {
+        "d": 0.5,
+        "gain": 0.55
+       }
+      ],
+      [
+       "creak",
+       2.2,
+       {
+        "d": 0.5,
+        "gain": 0.6
+       }
+      ],
+      [
+       "creak",
+       3.1,
+       {
+        "d": 0.5,
+        "gain": 0.65
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 8,
+        "bpm": 118,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "tracker",
+     "line": "It stopped *exactly on top of his own dot.*",
+     "set_kw": {
+      "app": {
+       "mode": "plan",
+       "time": "12:01 AM",
+       "blue": [
+        0.74,
+        0.86
+       ],
+       "trail": [
+        [
+         0.9,
+         0.86
+        ],
+        [
+         0.74,
+         0.86
+        ]
+       ],
+       "tu": {
+        "ab": [
+         0.2,
+         1.0
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "banner": "Santa is right here!",
+       "sub": "Merry Christmas!",
+       "alert": 1.0
+      }
+     },
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.1,
+        1.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cx": {
+       "ab": [
+        400,
+        496
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": {
+       "ab": [
+        760,
+        1000
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "cap_y": 0.2,
+     "sfx": [
+      [
+       "pop",
+       0.9,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.0,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "line": "He spun around, and a cold drop landed on the screen.",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": 0.25,
+      "ey": 1.55,
+      "ez": 1.35,
+      "pitch": {
+       "ab": [
+        8,
+        30
+       ],
+       "t": [
+        0.6,
+        0.85
+       ]
+      },
+      "yaw": {
+       "keys": [
+        [
+         0,
+         8
+        ],
+        [
+         0.12,
+         8
+        ],
+        [
+         0.34,
+         185
+        ],
+        [
+         0.5,
+         185
+        ],
+        [
+         0.66,
+         8
+        ]
+       ]
+      },
+      "F": 460,
+      "tab": {
+       "app": {
+        "mode": "plan",
+        "time": "12:01 AM",
+        "blue": [
+         0.74,
+         0.86
+        ],
+        "red": [
+         0.74,
+         0.86
+        ],
+        "banner": "Santa is right here!",
+        "sub": "Merry Christmas!",
+        "alert": 1.0
+       },
+       "shake": 0.4,
+       "drop": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.72,
+         0.8
+        ]
+       },
+       "drop_xy": [
+        330,
+        900
+       ]
+      }
+     },
+     "cam": {
+      "sway": 0.6
+     },
+     "lead": 0.2,
+     "pace": 1.05,
+     "pad": 0.7,
+     "cap_y": 0.12,
+     "sfx": [
+      [
+       "whoosh",
+       0.3,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "whoosh",
+       1.9,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "drip",
+       2.75,
+       {
+        "n": 1,
+        "gain": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "line": "The map was flat, so it could never show *what was above him.*",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": -0.45,
+      "ey": {
+       "ab": [
+        1.0,
+        0.55
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "ez": {
+       "ab": [
+        2.35,
+        2.75
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "tx": 0.2,
+      "ty": {
+       "ab": [
+        1.12,
+        2.35
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "tz": {
+       "ab": [
+        1.36,
+        0.9
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "F": {
+       "ab": [
+        1100,
+        400
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "ash": {
+       "x": 0.2,
+       "z": 0.75,
+       "yaw": 0,
+       "look": 0.0,
+       "grin": 0.2,
+       "drip": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_tab",
+       "wx": 0.2,
+       "wz": 1.35,
+       "face": 0,
+       "eyes": "afraid",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.9,
+     "sfx": [
+      [
+       "drip",
+       0.2,
+       {
+        "n": 2,
+        "gap": 1.2,
+        "gain": 0.6
+       }
+      ],
+      [
+       "deepbreath",
+       1.6,
+       {
+        "d": 2.4,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.85
+       }
+      ]
+     ]
+    },
+    {
+     "set": "xhall",
+     "voice": "phone",
+     "line": "Santa is right here, Nico!",
+     "set_kw": {
+      "arch": 1,
+      "mdoor": 0.0,
+      "ex": 0.2,
+      "ey": 1.55,
+      "ez": 1.62,
+      "pitch": {
+       "ab": [
+        -62,
+        -4
+       ],
+       "t": [
+        0.0,
+        0.5
+       ]
+      },
+      "yaw": 180,
+      "F": 520,
+      "ash": {
+       "x": 0.2,
+       "z": 0.75,
+       "yaw": 0,
+       "look": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.45
+        ]
+       },
+       "grin": {
+        "ab": [
+         0.2,
+         1.0
+        ],
+        "t": [
+         0.45,
+         0.65
+        ]
+       },
+       "drip": 0.0,
+       "neck": {
+        "ab": [
+         0.0,
+         0.68
+        ],
+        "t": [
+         0.05,
+         0.5
+        ]
+       },
+       "lx": 0.2,
+       "ly": 1.55,
+       "lz": 1.62,
+       "jaw": {
+        "ab": [
+         0.0,
+         0.7
+        ],
+        "t": [
+         0.66,
+         0.8
+        ]
+       }
+      },
+      "grab": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.78,
+        0.92
+       ]
+      }
+     },
+     "cam": {
+      "sway": 0.5,
+      "hits": [
+       0.8
+      ]
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.8
+     },
+     "lead": 1.6,
+     "pad": 1.2,
+     "cap_y": 0.82,
+     "sfx": [
+      [
+       "deepbreath",
+       0.0,
+       {
+        "d": 1.8,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       1.5,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "gasp",
+       1.6,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slam",
+       3.4,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
