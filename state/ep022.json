@@ -1,0 +1,17 @@
+{
+  "id": "ep022",
+  "title": "Sing It Back",
+  "choice": {
+    "question": "What should Nico do?",
+    "A": "Give the skull back",
+    "B": "Keep it and stay hidden",
+    "default": "A"
+  },
+  "part1": {
+    "due": "2026-12-25T16:00:00.000Z",
+    "posts": {
+      "tiktok": "6b2bfb50f32c7232f938e05e"
+    }
+  },
+  "ending_at": "2026-12-25T23:00:00.000Z"
+}
