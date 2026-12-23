@@ -13,5 +13,14 @@
       "tiktok": "6b286aca69ca630ae25cc2fb"
     }
   },
-  "ending_at": "2026-12-23T23:00:00.000Z"
+  "ending_at": "2026-12-23T23:00:00.000Z",
+  "ending": {
+    "winner": "A",
+    "votes": null,
+    "posts": {
+      "tiktok": "6b2c5e1ecf4001168b3fd7b7"
+    },
+    "at": "2026-12-23T23:49:47.000Z",
+    "youtube_due": null
+  }
 }
