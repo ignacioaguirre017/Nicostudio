@@ -580,7 +580,8 @@ def pbed(d, c, t=0.0, _cast=(), **kw):
             items.append((.01, lambda: cp.sheet(d, c, P, L, dict(pm, over=1))))
     for x, y, z, fn in _cast:
         def go(x=x, y=y, z=z, fn=fn):
-            _shadow(P, d, c, x, y, z)
+            if not getattr(fn, "_noshadow", False):
+                _shadow(P, d, c, x, y, z)
             fn()
         items.append((P.depth(x, y + .9, z), go))
     for _, fn in sorted(items, key=lambda v: -v[0]):

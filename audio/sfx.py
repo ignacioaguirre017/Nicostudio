@@ -836,3 +836,25 @@ def clack(n=4, gap=0.42, jitter=0.0):
 
 SFX["carol"] = carol
 SFX["clack"] = clack
+
+
+def elfbell(n=1, gap=0.5, soft=1.0):
+    """The one small brass bell on the tip of a felt hat: a single thin, bright tinkle per step (n of them), a little uneven."""
+    rng = np.random.default_rng(25)
+    out = np.zeros(int((n * gap + 1.4) * SR))
+    for i in range(n):
+        m = int(1.2 * SR)
+        tt = np.arange(m) / SR
+        f0 = 3150 * (1 + rng.normal(0, .01))
+        x = sum(a * np.sin(2 * np.pi * f0 * r * tt + rng.random()) * np.exp(-tt * dk) for r, a, dk in
+                ((1, 1.0, 5.5), (2.32, .45, 9.0), (3.98, .22, 14.0), (5.2, .1, 20.0)))
+        x *= np.minimum(1.0, tt / .002)
+        x2 = np.zeros_like(x)  # the clapper hits twice
+        k = int((0.06 + 0.03 * rng.random()) * SR)
+        x2[k:] = x[:-k] * .45
+        i0 = int((i * gap + rng.random() * 0.06) * SR)
+        out[i0:i0 + m] += (x + x2) * (0.7 + 0.3 * rng.random())
+    return norm(out, 0.42 * soft)
+
+
+SFX["elfbell"] = elfbell

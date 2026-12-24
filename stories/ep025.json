@@ -1,0 +1,4190 @@
+{
+ "id": "ep025",
+ "title": "Who Moves the Elf?",
+ "for_date": "2026-12-25",
+ "version": 1,
+ "choice": {
+  "question": "What should Nico do?",
+  "A": "Run out the back door",
+  "B": "Walk past it to the front door",
+  "default": "B"
+ },
+ "videos": {
+  "part1": {
+   "title": "They took their elf to Florida... so who keeps moving the one in their kitchen? (Part 1)",
+   "description": "It only moves when nobody is looking. \ud83e\udddd A: run out the back door. B: walk right past it to the front door. Comment A or B \ud83d\udc47 #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "pkit",
+     "line": "The Parkers were in Florida, *so who kept moving their Christmas elf?*",
+     "set_kw": {
+      "lamp": 0.4,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        -1.08,
+        -1.17
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.15,
+      "ez": {
+       "ab": [
+        1.82,
+        1.92
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.5,
+      "ty": {
+       "ab": [
+        0.62,
+        0.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 3.4,
+      "F": {
+       "ab": [
+        520,
+        580
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": {
+       "keys": [
+        [
+         0,
+         0.13
+        ],
+        [
+         0.62,
+         0.13
+        ],
+        [
+         0.9,
+         0.0
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": -1.5,
+       "wz": 2.2,
+       "wy": 0.06,
+       "pose": "sit",
+       "arms": "edge",
+       "look": 1.0,
+       "wet": 0.6
+      },
+      {
+       "who": "ecat",
+       "wx": -1.95,
+       "wz": 2.45,
+       "mode": "hiss",
+       "face": -1,
+       "s": 1.0
+      },
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -2.78,
+       "wz": 3.12,
+       "face": 0,
+       "arms": "down",
+       "look": -1.0,
+       "breath": 0.0,
+       "tint": [
+        0.55,
+        0.55,
+        0.62
+       ]
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.98,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "sting",
+       0,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "creak",
+       3.2,
+       {
+        "d": 1.2,
+        "gain": 0.45
+       }
+      ],
+      [
+       "elfbell",
+       4.3,
+       {
+        "n": 1,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Nico was cat-sitting for them over Christmas break.",
+     "set_kw": {
+      "lamp": 0.6,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -3.0,
+      "ey": 1.55,
+      "ez": 1.32,
+      "tx": -6.0,
+      "ty": 1.1,
+      "tz": 1.3,
+      "F": {
+       "ab": [
+        470,
+        520
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fdoor": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         0.85
+        ]
+       ]
+      },
+      "bolt": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -6.25,
+         -4.6
+        ],
+        "t": [
+         0.22,
+         0.95
+        ],
+        "lin": true
+       },
+       "wz": 1.3,
+       "face": 0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.9,
+          0.9
+         ],
+         [
+          0.97,
+          0
+         ]
+        ]
+       },
+       "eyes": "normal"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "unlock",
+       0.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "creak",
+       0.35,
+       {
+        "d": 1.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "wind",
+       0.4,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "footsteps",
+       1.0,
+       {
+        "n": 4,
+        "gap": 0.45,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Their note said, *Pepper hates the pantry lately, ignore her.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        1.95,
+        2.02
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.48,
+      "ez": {
+       "ab": [
+        3.2,
+        3.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 2.2,
+      "ty": 1.45,
+      "tz": 4.3,
+      "F": 520
+     },
+     "actors": [],
+     "overlay": [
+      {
+       "type": "note",
+       "x": 360,
+       "y": 640,
+       "s": 1.6,
+       "from": 0.12,
+       "text": "Nico! Feed Pepper at 9. Lights turn off by themselves at midnight. PS: Pepper hates the pantry lately, ignore her :)"
+      }
+     ],
+     "cap_y": 0.78,
+     "lead": 0.35,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "pop",
+       0.5,
+       {
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Every night, the elf was waiting somewhere new.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": 0.1,
+      "ey": 2.1,
+      "ez": 2.46,
+      "pitch": 89.5,
+      "yaw": {
+       "ab": [
+        -20,
+        8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        820,
+        960
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "flour": 1.0,
+      "angel": 1.0
+     },
+     "actors": [
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": 0.1,
+       "wz": 2.47,
+       "wy": 0.93,
+       "pose": "lie",
+       "look": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.0,
+        "gain": 0.25
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Nico video-called the Parkers to ask who was moving it.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        1.5,
+        1.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.45,
+      "ez": {
+       "ab": [
+        0.55,
+        0.75
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.5,
+      "ty": 1.25,
+      "tz": 2.4,
+      "F": 560
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -0.05,
+       "wz": 1.55,
+       "face": 1,
+       "pose": "hold",
+       "hold": "phone",
+       "mouth": "smile",
+       "eyes": "normal"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.02,
+     "pad": 0.35,
+     "sfx": [
+      [
+       "ring",
+       1.2,
+       {
+        "n": 1,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pphone",
+     "line": "Lily held up her elf on the beach. *It went to Florida too.*",
+     "set_kw": {
+      "mode": "call",
+      "clock": "9:04",
+      "bg": {
+       "lamp": 1.0,
+       "tree": 1.0,
+       "hall": 0.6,
+       "ex": -0.2,
+       "ey": 1.5,
+       "ez": 1.3,
+       "tx": -1.5,
+       "ty": 0.5,
+       "tz": 2.6,
+       "F": 500
+      }
+     },
+     "actors": [],
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.18
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": {
+       "ab": [
+        640,
+        610
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "cap_y": 0.8,
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "pop",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       2.3,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Their kitchen elf was handmade, *and its paint was still wet.*",
+     "set_kw": {
+      "lamp": 0.8,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        -1.28,
+        -1.36
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.36,
+      "ez": {
+       "ab": [
+        1.82,
+        1.94
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -1.5,
+      "ty": 0.2,
+      "tz": 2.3,
+      "F": {
+       "ab": [
+        620,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.13
+     },
+     "actors": [
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": -1.5,
+       "wz": 2.2,
+       "wy": 0.06,
+       "pose": "sit",
+       "arms": "edge",
+       "look": 1.0,
+       "wet": 1.0,
+       "thumb": 1.0
+      }
+     ],
+     "cap_y": 0.8,
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "heartbeat",
+       0.6,
+       {
+        "n": 4,
+        "bpm": 80,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.4
+     }
+    },
+    {
+     "set": "pkit",
+     "line": "Next night, it wore a tiny black cap, *just like his.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": 0.12,
+      "ey": {
+       "ab": [
+        1.06,
+        1.02
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        1.4,
+        1.62
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.1,
+      "ty": 1.0,
+      "tz": 2.1,
+      "F": {
+       "ab": [
+        600,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": 0.1,
+       "wz": 2.06,
+       "wy": 0.92,
+       "pose": "sit",
+       "arms": "edge",
+       "cap": 1.0,
+       "look": -1.0,
+       "tilt": {
+        "ab": [
+         0,
+         -8
+        ],
+        "t": [
+         0.5,
+         0.9
+        ]
+       }
+      }
+     ],
+     "cap_y": 0.8,
+     "lead": 0.35,
+     "pace": 0.95,
+     "pad": 0.55,
+     "trans": "fade",
+     "sfx": [
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Mr. Parker sent him the kitchen camera login.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        2.0,
+        1.55
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.4,
+        1.95
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        3.7,
+        1.05
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": {
+       "ab": [
+        2.2,
+        2.44
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": {
+       "ab": [
+        1.7,
+        2.38
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": {
+       "ab": [
+        0.6,
+        0.18
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "keys": [
+        [
+         0,
+         380
+        ],
+        [
+         0.5,
+         520
+        ],
+        [
+         1.0,
+         1500
+        ]
+       ]
+      },
+      "led": 1.0
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "click",
+       1.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pphone",
+     "line": "He scrolled through last night's empty kitchen, hour after hour.",
+     "set_kw": {
+      "mode": "app",
+      "scrub": {
+       "keys": [
+        [
+         0,
+         0.18
+        ],
+        [
+         0.16,
+         0.31
+        ],
+        [
+         0.32,
+         0.44
+        ],
+        [
+         0.48,
+         0.57
+        ],
+        [
+         0.64,
+         0.71
+        ],
+        [
+         0.8,
+         0.83
+        ],
+        [
+         1.0,
+         0.85
+        ]
+       ]
+      },
+      "time": "11:04 PM",
+      "clock": "11:51",
+      "bg": {
+       "lamp": 1.0,
+       "tree": 1.0,
+       "hall": 0.6,
+       "ex": 1.0,
+       "ey": 1.5,
+       "ez": 1.2,
+       "tx": -0.5,
+       "ty": 1.0,
+       "tz": 3.0,
+       "F": 500
+      }
+     },
+     "actors": [],
+     "inset": {
+      "rect": [
+       160,
+       300,
+       560,
+       760
+      ],
+      "shot": {
+       "set": "pkit",
+       "set_kw": {
+        "lamp": 0.5,
+        "tree": 0.5,
+        "hall": 0.0,
+        "led": 0.0,
+        "ex": 2.42,
+        "ey": 2.36,
+        "ez": 0.18,
+        "tx": -1.6,
+        "ty": 0.6,
+        "tz": 2.85,
+        "F": 640
+       },
+       "actors": [],
+       "nightvision": {
+        "fisheye": 0.16
+       }
+      }
+     },
+     "changes": [
+      {
+       "at": 0.16,
+       "set": {
+        "time": "11:51 PM"
+       }
+      },
+      {
+       "at": 0.32,
+       "set": {
+        "time": "12:40 AM"
+       }
+      },
+      {
+       "at": 0.48,
+       "set": {
+        "time": "1:27 AM"
+       }
+      },
+      {
+       "at": 0.64,
+       "set": {
+        "time": "2:16 AM"
+       }
+      },
+      {
+       "at": 0.8,
+       "set": {
+        "time": "2:58 AM"
+       }
+      }
+     ],
+     "cap_y": 0.84,
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "typing",
+       0.2,
+       {
+        "n": 12,
+        "gap": 0.22,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "At 3:12 a.m., *the pantry door opened from the inside.*",
+     "set_kw": {
+      "lamp": 0.5,
+      "tree": 0.5,
+      "hall": 0.0,
+      "led": 0.0,
+      "ex": 2.42,
+      "ey": 2.36,
+      "ez": 0.18,
+      "tx": -1.6,
+      "ty": 0.6,
+      "tz": 2.85,
+      "F": 640,
+      "pantry": {
+       "ab": [
+        0.0,
+        0.62
+       ],
+       "t": [
+        0.3,
+        0.95
+       ]
+      }
+     },
+     "actors": [],
+     "nightvision": {
+      "fisheye": 0.16,
+      "hud": {
+       "label": "KITCHEN",
+       "time": "03:12:07 AM"
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.6,
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.12
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cx": {
+       "ab": [
+        360,
+        300
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": {
+       "ab": [
+        640,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "sfx": [
+      [
+       "creak",
+       0.8,
+       {
+        "d": 2.0,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Something tall stepped out, *dressed exactly like the elf.*",
+     "set_kw": {
+      "lamp": 0.5,
+      "tree": 0.5,
+      "hall": 0.0,
+      "led": 0.0,
+      "ex": 2.42,
+      "ey": 2.36,
+      "ez": 0.18,
+      "tx": -1.6,
+      "ty": 0.6,
+      "tz": 2.85,
+      "F": 640,
+      "pantry": 0.62
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": {
+        "ab": [
+         -2.45,
+         -0.85
+        ],
+        "t": [
+         0.1,
+         0.9
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         3.45,
+         1.7
+        ],
+        "t": [
+         0.1,
+         0.9
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.8
+         ],
+         [
+          0.88,
+          0.8
+         ],
+         [
+          0.96,
+          0
+         ]
+        ]
+       },
+       "doll": 1,
+       "doll_cap": 1,
+       "arms": "carry",
+       "jingle": 0.6
+      }
+     ],
+     "nightvision": {
+      "fisheye": 0.16,
+      "hud": {
+       "label": "KITCHEN",
+       "time": "03:12:21 AM"
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.5,
+     "cam": {
+      "zoom": 1.12,
+      "cx": 300,
+      "cy": 600
+     },
+     "sfx": [
+      [
+       "elfbell",
+       0.3,
+       {
+        "n": 4,
+        "gap": 0.55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "footsteps",
+       0.3,
+       {
+        "n": 4,
+        "gap": 0.55,
+        "gain": 0.25
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "It left the elf on the island, *then turned its face up to the camera.*",
+     "set_kw": {
+      "lamp": 0.5,
+      "tree": 0.5,
+      "hall": 0.0,
+      "led": 0.0,
+      "ex": 2.42,
+      "ey": 2.36,
+      "ez": 0.18,
+      "tx": -1.6,
+      "ty": 0.6,
+      "tz": 2.85,
+      "F": 640,
+      "pantry": 0.62
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -0.85,
+       "wz": 1.7,
+       "face": 1,
+       "tilt": {
+        "ab": [
+         0,
+         -16
+        ],
+        "t": [
+         0.55,
+         0.8
+        ]
+       },
+       "look": {
+        "ab": [
+         1,
+         -1
+        ],
+        "t": [
+         0.5,
+         0.7
+        ]
+       }
+      },
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": -0.45,
+       "wz": 2.03,
+       "wy": 0.92,
+       "pose": "sit",
+       "arms": "edge",
+       "cap": 1.0
+      }
+     ],
+     "nightvision": {
+      "fisheye": 0.16,
+      "hud": {
+       "label": "KITCHEN",
+       "time": "03:13:02 AM"
+      },
+      "glitch": [
+       0.405
+      ]
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "changes": [
+      {
+       "at": 0.42,
+       "actor": 0,
+       "set": {
+        "face": 0
+       }
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "keys": [
+        [
+         0,
+         1.12
+        ],
+        [
+         0.5,
+         1.12
+        ],
+        [
+         0.82,
+         1.6
+        ]
+       ]
+      },
+      "cx": {
+       "keys": [
+        [
+         0,
+         300
+        ],
+        [
+         0.5,
+         300
+        ],
+        [
+         0.82,
+         280
+        ]
+       ]
+      },
+      "cy": {
+       "keys": [
+        [
+         0,
+         600
+        ],
+        [
+         0.5,
+         600
+        ],
+        [
+         0.82,
+         540
+        ]
+       ]
+      }
+     },
+     "sfx": [
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 0.85
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Then it went back into the pantry, *and never came out.*",
+     "set_kw": {
+      "lamp": 0.5,
+      "tree": 0.5,
+      "hall": 0.0,
+      "led": 0.0,
+      "ex": 2.42,
+      "ey": 2.36,
+      "ez": 0.18,
+      "tx": -1.6,
+      "ty": 0.6,
+      "tz": 2.85,
+      "F": 640,
+      "pantry": {
+       "ab": [
+        0.62,
+        0.0
+       ],
+       "t": [
+        0.74,
+        0.95
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": {
+        "ab": [
+         -0.85,
+         -2.9
+        ],
+        "t": [
+         0.05,
+         0.66
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         1.7,
+         3.45
+        ],
+        "t": [
+         0.05,
+         0.66
+        ],
+        "lin": true
+       },
+       "face": -1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.8
+         ],
+         [
+          0.64,
+          0.8
+         ],
+         [
+          0.7,
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "who": "doll",
+       "s": 1.0,
+       "ref_h": 0.15,
+       "wx": -0.4,
+       "wz": 2.03,
+       "wy": 0.92,
+       "pose": "sit",
+       "arms": "edge",
+       "cap": 1.0
+      }
+     ],
+     "nightvision": {
+      "fisheye": 0.16,
+      "hud": {
+       "label": "KITCHEN",
+       "time": "03:20:44 AM"
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "cam": {
+      "zoom": 1.12,
+      "cx": 300,
+      "cy": 600
+     },
+     "sfx": [
+      [
+       "elfbell",
+       0.2,
+       {
+        "n": 3,
+        "gap": 0.6,
+        "gain": 0.4
+       }
+      ],
+      [
+       "slam",
+       2.4,
+       {
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Nico was standing three steps from that door.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -3.15,
+      "ey": 1.6,
+      "ez": {
+       "ab": [
+        3.5,
+        3.42
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.6,
+      "ty": 1.25,
+      "tz": 2.0,
+      "F": {
+       "ab": [
+        560,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.22
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": -0.6,
+       "wz": 2.0,
+       "arm": 0.6,
+       "look": 0.2
+      }
+     ],
+     "lead": 0.4,
+     "pace": 0.9,
+     "pad": 0.6,
+     "light": 0.85,
+     "sfx": [
+      [
+       "deepbreath",
+       0.2,
+       {
+        "d": 2.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       1.0,
+       {
+        "n": 4,
+        "bpm": 96,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "A little bell rang behind him. *It froze the moment he turned.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -0.55,
+      "ey": 1.55,
+      "ez": 2.0,
+      "tx": -2.0,
+      "ty": 1.4,
+      "tz": 2.9,
+      "F": {
+       "ab": [
+        470,
+        540
+       ],
+       "t": [
+        0.3,
+        1
+       ]
+      },
+      "pantry": 0.75,
+      "yaw": {
+       "keys": [
+        [
+         0,
+         60
+        ],
+        [
+         0.22,
+         60
+        ],
+        [
+         0.38,
+         -44
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.55,
+       "wz": 2.9,
+       "face": 1,
+       "step": 1.0,
+       "arms": "reach",
+       "jingle": {
+        "keys": [
+         [
+          0,
+          1
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.6,
+          0
+         ]
+        ]
+       },
+       "look": -0.6
+      }
+     ],
+     "cam": {
+      "sway": 0.6,
+      "hits": [
+       0.38
+      ]
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.8
+     },
+     "lead": 0.25,
+     "pace": 1.0,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "elfbell",
+       0.3,
+       {
+        "n": 2,
+        "gap": 0.3,
+        "gain": 0.7
+       }
+      ],
+      [
+       "whoosh",
+       0.9,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.05,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "heartbeat",
+       1.2,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "It only moves when nobody looks. Run, or walk past it? *Comment A or B.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -1.5,
+      "ey": 1.0,
+      "ez": 0.4,
+      "tx": -0.55,
+      "ty": 1.0,
+      "tz": 2.5,
+      "F": 420,
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.55,
+       "wz": 2.9,
+       "face": 1,
+       "step": 1.0,
+       "arms": "reach",
+       "look": -0.6
+      },
+      {
+       "who": "nico",
+       "wx": 0.35,
+       "wz": 1.7,
+       "face": -1,
+       "look": -1.0,
+       "pose": "scared",
+       "eyes": "scared",
+       "hold": "phone_back",
+       "shiver": true
+      }
+     ],
+     "light": 0.75,
+     "lead": 0.25,
+     "pace": 1.0,
+     "pad": 1.4,
+     "no_caption": true,
+     "cam": {
+      "cy": 330
+     },
+     "freeze": {
+      "from": 0.0,
+      "ramp": 0.06,
+      "dim": 0.55
+     },
+     "overlay": [
+      {
+       "type": "choice_clock",
+       "a": "TURN AROUND AND RUN OUT THE BACK DOOR",
+       "b": "WALK RIGHT PAST IT TO THE FRONT DOOR",
+       "a_from": 0.2,
+       "b_from": 0.46,
+       "clock_from": 0.06,
+       "seconds": 10,
+       "cta": "COMMENT A OR B",
+       "cta_from": 0.8,
+       "a_y": 200,
+       "clock_y": 410,
+       "b_y": 620,
+       "cta_y": 1236
+      }
+     ],
+     "sfx": [
+      [
+       "timestop",
+       0,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "tick",
+       1.2,
+       {
+        "n": 10,
+        "gap": 1.0,
+        "gain": 0.5
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "endA": {
+   "title": "He turned his back on the elf and ran... it got home before him (Part 2, Ending A)",
+   "description": "You chose A. \ud83e\udddd Follow for the next story. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "pkit",
+     "line": "Nico turned his back on it and ran for the back door.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -1.5,
+      "ey": 1.1,
+      "ez": 0.4,
+      "tx": {
+       "ab": [
+        -0.55,
+        0.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 1.05,
+      "tz": 2.6,
+      "F": {
+       "ab": [
+        420,
+        440
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": {
+        "ab": [
+         -1.55,
+         -0.7
+        ],
+        "t": [
+         0.22,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         2.9,
+         3.55
+        ],
+        "t": [
+         0.22,
+         1.0
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "step": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.1,
+         0.25
+        ]
+       },
+       "arms": "reach",
+       "walk": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.2,
+          0
+         ],
+         [
+          0.3,
+          0.9
+         ]
+        ]
+       },
+       "jingle": 1.0,
+       "look": -0.6
+      },
+      {
+       "who": "nico_rear",
+       "wx": {
+        "keys": [
+         [
+          0,
+          0.35
+         ],
+         [
+          0.35,
+          1.25
+         ],
+         [
+          0.95,
+          1.2
+         ]
+        ]
+       },
+       "wz": {
+        "keys": [
+         [
+          0,
+          1.75
+         ],
+         [
+          0.35,
+          2.05
+         ],
+         [
+          0.95,
+          4.3
+         ]
+        ]
+       },
+       "walk": 1.0,
+       "run": true
+      }
+     ],
+     "lead": 0.2,
+     "pace": 1.15,
+     "pad": 0.35,
+     "trans": "whip",
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 6,
+        "gap": 0.28,
+        "gain": 0.55
+       }
+      ],
+      [
+       "elfbell",
+       0.6,
+       {
+        "n": 4,
+        "gap": 0.42,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Behind him, the little bell rang closer with every step.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": 0.2,
+      "ey": 0.32,
+      "ez": 3.0,
+      "tx": 1.1,
+      "ty": 0.75,
+      "tz": 4.9,
+      "F": 440,
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": 1.12,
+       "wz": 4.62,
+       "arm": {
+        "keys": [
+         [
+          0,
+          1.0
+         ],
+         [
+          0.12,
+          0.3
+         ],
+         [
+          0.25,
+          1.0
+         ],
+         [
+          0.37,
+          0.3
+         ],
+         [
+          0.5,
+          1.0
+         ],
+         [
+          0.62,
+          0.3
+         ],
+         [
+          0.75,
+          1.0
+         ],
+         [
+          0.87,
+          0.3
+         ],
+         [
+          1.0,
+          1.0
+         ]
+        ]
+       },
+       "look": {
+        "ab": [
+         0.0,
+         -0.6
+        ],
+        "t": [
+         0.6,
+         0.8
+        ]
+       },
+       "shiver": true
+      },
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": {
+        "ab": [
+         -0.75,
+         0.55
+        ],
+        "t": [
+         0.0,
+         0.92
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         3.95,
+         4.05
+        ],
+        "t": [
+         0.0,
+         0.92
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.9,
+          0.9
+         ],
+         [
+          0.96,
+          0
+         ]
+        ]
+       },
+       "jingle": 1.0
+      }
+     ],
+     "cap_y": 0.8,
+     "lead": 0.25,
+     "pace": 1.05,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "chain",
+       0.2,
+       {
+        "gain": 0.45
+       }
+      ],
+      [
+       "elfbell",
+       0.0,
+       {
+        "n": 5,
+        "gap": 0.4,
+        "gain": 0.65
+       }
+      ],
+      [
+       "footsteps",
+       0.0,
+       {
+        "n": 5,
+        "gap": 0.4,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "He looked back once. *It was frozen right behind him, reaching.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": 1.12,
+      "ey": 1.62,
+      "ez": 4.82,
+      "tx": 0.62,
+      "ty": 1.6,
+      "tz": 3.4,
+      "F": {
+       "ab": [
+        620,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75,
+      "bdoor": 0.85
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": 0.75,
+       "wz": 3.72,
+       "face": 0,
+       "arms": "reach_f",
+       "look": -1.0,
+       "tilt": -12
+      }
+     ],
+     "cam": {
+      "sway": 0.7,
+      "hits": [
+       0.05
+      ]
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.9
+     },
+     "trans": "whip_left",
+     "cap_y": 0.82,
+     "lead": 0.25,
+     "pace": 1.0,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 3.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       0.1,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "He ran home across the snowy street, as fast as he could.",
+     "set_kw": {
+      "snowfall": 1.0,
+      "room": 0.0,
+      "ex": 2.6,
+      "ey": 1.3,
+      "ez": 6.6,
+      "tx": 0.6,
+      "ty": 1.3,
+      "tz": 17.0,
+      "F": {
+       "ab": [
+        760,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -3.2,
+         2.2
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         19.0,
+         8.6
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "face": 0,
+       "walk": 1.6,
+       "pose": "scared",
+       "eyes": "scared"
+      },
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": {
+        "ab": [
+         -8.6,
+         -4.6
+        ],
+        "t": [
+         0.25,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         22.0,
+         18.5
+        ],
+        "t": [
+         0.25,
+         1.0
+        ],
+        "lin": true
+       },
+       "face": 1,
+       "walk": 0.9,
+       "jingle": 1.0
+      }
+     ],
+     "lead": 0.25,
+     "pace": 1.1,
+     "pad": 0.35,
+     "sfx": [
+      [
+       "snowsteps",
+       0.0,
+       {
+        "n": 8,
+        "gap": 0.34,
+        "gain": 0.55
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "elfbell",
+       0.4,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "He looked back again. *It was standing in the street, closer.*",
+     "set_kw": {
+      "snowfall": 1.0,
+      "room": 0.0,
+      "ex": 2.5,
+      "ey": 1.62,
+      "ez": 8.4,
+      "tx": 0.9,
+      "ty": 1.5,
+      "tz": 15.0,
+      "F": {
+       "ab": [
+        520,
+        760
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": 1.0,
+       "wz": 12.6,
+       "face": 0,
+       "arms": "reach_f",
+       "look": -1.0,
+       "tilt": -12
+      }
+     ],
+     "cam": {
+      "sway": 0.8
+     },
+     "pulse": {
+      "bpm": 136,
+      "k": 0.8
+     },
+     "trans": "whip",
+     "lead": 0.25,
+     "pace": 1.0,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 2.5,
+        "n": 3,
+        "fast": true,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "snow",
+     "line": "He locked his front door and ran upstairs to his room.",
+     "set_kw": {
+      "snowfall": 1.0,
+      "room": 0.0,
+      "ex": 5.3,
+      "ey": 1.6,
+      "ez": 4.2,
+      "tx": 3.0,
+      "ty": 1.1,
+      "tz": 0.0,
+      "F": 480,
+      "door": {
+       "keys": [
+        [
+         0,
+         0.85
+        ],
+        [
+         0.6,
+         0.85
+        ],
+        [
+         0.76,
+         0.0
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": {
+        "ab": [
+         4.4,
+         3.1
+        ],
+        "t": [
+         0.0,
+         0.5
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         3.4,
+         -0.7
+        ],
+        "t": [
+         0.0,
+         0.58
+        ],
+        "lin": true
+       },
+       "walk": 1.0,
+       "run": true,
+       "until": 0.6
+      }
+     ],
+     "lead": 0.2,
+     "pace": 1.1,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "snowsteps",
+       0.0,
+       {
+        "n": 4,
+        "gap": 0.3,
+        "gain": 0.5
+       }
+      ],
+      [
+       "slam",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "unlock",
+       1.9,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "run",
+       2.3,
+       {
+        "n": 5,
+        "gap": 0.25,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "His room was quiet, exactly how he had left it.",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": 1.4,
+      "ey": 1.5,
+      "ez": 0.75,
+      "tx": -1.5,
+      "ty": 1.1,
+      "tz": 3.5,
+      "F": {
+       "ab": [
+        380,
+        410
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "desk_doll": {
+       "x": -1.05,
+       "z": 3.97,
+       "cap": 1.0,
+       "look": -1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -2.5,
+         -0.5
+        ],
+        "t": [
+         0.05,
+         0.7
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         1.45,
+         2.2
+        ],
+        "t": [
+         0.05,
+         0.7
+        ],
+        "lin": true
+       },
+       "face": -1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.66,
+          0.9
+         ],
+         [
+          0.74,
+          0
+         ]
+        ]
+       },
+       "eyes": "afraid"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "creak",
+       0.2,
+       {
+        "d": 1.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "Except for the little elf on his desk, *wearing its tiny cap.*",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": {
+       "ab": [
+        -1.0,
+        -1.04
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.86,
+      "ez": {
+       "ab": [
+        3.3,
+        3.45
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -1.05,
+      "ty": 0.8,
+      "tz": 4.0,
+      "F": {
+       "ab": [
+        640,
+        720
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "desk_doll": {
+       "x": -1.05,
+       "z": 3.97,
+       "cap": 1.0,
+       "look": -1.0,
+       "tilt": {
+        "ab": [
+         0,
+         8
+        ],
+        "t": [
+         0.4,
+         0.9
+        ]
+       }
+      }
+     },
+     "actors": [],
+     "cap_y": 0.82,
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "sting",
+       1.2,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pphone",
+     "line": "Then his phone buzzed: a photo of Nico, in his room, *taken from above.*",
+     "set_kw": {
+      "mode": "msg",
+      "clock": "12:41",
+      "msgtime": "12:41 AM"
+     },
+     "actors": [],
+     "inset": {
+      "rect": [
+       168,
+       350,
+       552,
+       846
+      ],
+      "shot": {
+       "set": "ebed",
+       "set_kw": {
+        "lamp": 0.85,
+        "fairy": 1.0,
+        "gone": 1.0,
+        "crack": 1.0,
+        "ex": -1.5,
+        "ey": 2.52,
+        "ez": 0.75,
+        "tx": -0.4,
+        "ty": 0.2,
+        "tz": 2.25,
+        "F": 600
+       },
+       "actors": [
+        {
+         "who": "nico",
+         "wx": -0.4,
+         "wz": 2.25,
+         "face": 1,
+         "pose": "hold",
+         "hold": "phone_back",
+         "eyes": "sleepy"
+        }
+       ],
+       "light": 0.9
+      },
+      "from": 0.12
+     },
+     "cap_y": 0.88,
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "buzz",
+       0.0,
+       {
+        "n": 2,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       1.4,
+       {
+        "n": 5,
+        "bpm": 110,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "Something was sitting on top of his wardrobe, *perfectly still.*",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": -0.4,
+      "ey": 1.6,
+      "ez": 2.25,
+      "yaw": {
+       "ab": [
+        -135,
+        -150
+       ],
+       "t": [
+        0.0,
+        0.8
+       ]
+      },
+      "pitch": {
+       "ab": [
+        50,
+        -21
+       ],
+       "t": [
+        0.05,
+        0.85
+       ]
+      },
+      "F": {
+       "ab": [
+        430,
+        520
+       ],
+       "t": [
+        0.4,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.66,
+       "wz": 0.62,
+       "wy": 2.0,
+       "sit": 1.0,
+       "hunch": 1.0,
+       "face": 0,
+       "arms": "edge",
+       "look": 1.0,
+       "ref_h": 0.5,
+       "dscale": true
+      }
+     ],
+     "cam": {
+      "sway": 0.5
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.8
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.7,
+     "trans": "blink",
+     "sfx": [
+      [
+       "riser",
+       0.0,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 7,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "Nico stared at it. *It could not move while he watched.*",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": 0.25,
+      "ey": 1.55,
+      "ez": 3.25,
+      "tx": -1.6,
+      "ty": 2.05,
+      "tz": 0.6,
+      "F": {
+       "ab": [
+        430,
+        470
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": -0.4,
+       "wz": 2.25,
+       "look": -0.3,
+       "shiver": true
+      },
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.66,
+       "wz": 0.62,
+       "wy": 2.0,
+       "sit": 1.0,
+       "hunch": 1.0,
+       "face": 0,
+       "arms": "edge",
+       "look": 1.0,
+       "ref_h": 0.5,
+       "dscale": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "Then, while he was watching, *it slowly tilted its head.*",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": -1.15,
+      "ey": 2.0,
+      "ez": 2.0,
+      "tx": -1.66,
+      "ty": 2.5,
+      "tz": 0.62,
+      "F": {
+       "ab": [
+        560,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.66,
+       "wz": 0.62,
+       "wy": 2.0,
+       "sit": 1.0,
+       "hunch": 1.0,
+       "face": 0,
+       "arms": "edge",
+       "look": 1.0,
+       "ref_h": 0.5,
+       "dscale": true,
+       "tilt": {
+        "ab": [
+         0,
+         -30
+        ],
+        "t": [
+         0.45,
+         0.95
+        ]
+       },
+       "jingle": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "creak",
+       1.4,
+       {
+        "d": 1.5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "elfbell",
+       1.6,
+       {
+        "n": 1,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "Its painted smile split open, *and real eyes opened under the paint.*",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": -1.62,
+      "ey": 2.45,
+      "ez": 1.28,
+      "tx": -1.68,
+      "ty": 2.48,
+      "tz": 0.62,
+      "F": {
+       "ab": [
+        560,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.66,
+       "wz": 0.62,
+       "wy": 2.0,
+       "sit": 1.0,
+       "hunch": 1.0,
+       "face": 0,
+       "arms": "edge",
+       "look": 1.0,
+       "ref_h": 0.5,
+       "dscale": true,
+       "tilt": -30,
+       "grin": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.15,
+         0.6
+        ]
+       },
+       "eyes_open": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.5,
+         0.85
+        ]
+       },
+       "crack": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.15,
+         0.7
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "unfold",
+       0.4,
+       {
+        "d": 1.6,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "set": "ebed",
+     "line": "It had never needed him to look away.",
+     "set_kw": {
+      "lamp": 0.85,
+      "fairy": 1.0,
+      "gone": 1.0,
+      "crack": 1.0,
+      "ex": -0.4,
+      "ey": 1.6,
+      "ez": 2.25,
+      "yaw": -150,
+      "pitch": -21,
+      "F": 520
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.66,
+       "wz": 0.62,
+       "wy": 2.0,
+       "sit": 1.0,
+       "hunch": 1.0,
+       "face": 0,
+       "arms": "edge",
+       "look": 1.0,
+       "ref_h": 0.5,
+       "dscale": true,
+       "grin": 1.0,
+       "eyes_open": 1.0,
+       "crack": 1.0,
+       "tilt": -30,
+       "until": 0.62
+      }
+     ],
+     "top_actors": [
+      {
+       "who": "elfhead",
+       "x": {
+        "keys": [
+         [
+          0,
+          425
+         ],
+         [
+          0.6,
+          425
+         ],
+         [
+          0.645,
+          372
+         ],
+         [
+          0.7,
+          360
+         ]
+        ]
+       },
+       "y": {
+        "keys": [
+         [
+          0,
+          600
+         ],
+         [
+          0.6,
+          600
+         ],
+         [
+          0.645,
+          690
+         ],
+         [
+          0.7,
+          700
+         ]
+        ]
+       },
+       "s": {
+        "keys": [
+         [
+          0,
+          0.75
+         ],
+         [
+          0.6,
+          0.75
+         ],
+         [
+          0.645,
+          4.2
+         ],
+         [
+          0.7,
+          5.2
+         ]
+        ]
+       },
+       "grin": 1.0,
+       "eyes_open": 1.0,
+       "crack": 1.0,
+       "tilt": {
+        "ab": [
+         -30,
+         0
+        ],
+        "t": [
+         0.6,
+         0.7
+        ]
+       },
+       "look": 0.0,
+       "from": 0.63
+      },
+      {
+       "who": "egrab",
+       "k": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.66,
+         0.8
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "sway": 0.4,
+      "hits": [
+       0.62,
+       0.72
+      ]
+     },
+     "lead": 0.2,
+     "pace": 0.95,
+     "pad": 1.3,
+     "light_keys": [
+      [
+       0,
+       1
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.612,
+       0.0
+      ],
+      [
+       0.648,
+       0.0
+      ],
+      [
+       0.66,
+       1
+      ],
+      [
+       0.95,
+       1
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       1.85,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       1.95,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "elfbell",
+       1.9,
+       {
+        "n": 2,
+        "gap": 0.1,
+        "gain": 0.8
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "endB": {
+   "title": "He walked right past the elf... then every light went out at midnight (Part 2, Ending B)",
+   "description": "You chose B. \ud83d\udd26 Follow for the next story. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "pkit",
+     "line": "Nico kept his eyes on it and slid along the island, right past it.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -2.35,
+      "ey": 1.4,
+      "ez": 0.5,
+      "tx": {
+       "ab": [
+        -0.4,
+        -0.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 1.2,
+      "tz": 2.4,
+      "F": {
+       "ab": [
+        400,
+        440
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.55,
+       "wz": 2.9,
+       "face": 1,
+       "step": 1.0,
+       "arms": "reach",
+       "look": -0.6
+      },
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         0.3,
+         -1.2
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         1.75,
+         1.85
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "face": -1,
+       "walk": 0.45,
+       "eyes": "scared",
+       "look": -1.0,
+       "pose": "scared",
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.5,
+        "n": 4,
+        "fast": true,
+        "gain": 0.45
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 6,
+        "bpm": 104,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Up close, he could hear it breathing *through its painted smile.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        -1.2,
+        -1.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.72,
+      "ez": 1.95,
+      "tx": -1.45,
+      "ty": 1.85,
+      "tz": 2.9,
+      "F": {
+       "ab": [
+        560,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.55,
+       "wz": 2.9,
+       "face": 1,
+       "step": 1.0,
+       "arms": "reach",
+       "look": -0.6,
+       "breath": 2.5
+      }
+     ],
+     "cam": {
+      "sway": 0.4
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.2,
+       {
+        "d": 2.4,
+        "gain": 0.7
+       }
+      ],
+      [
+       "deepbreath",
+       2.7,
+       {
+        "d": 2.4,
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Its eyes were only paint, *painted right onto its closed eyelids.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -1.3,
+      "ey": 1.86,
+      "ez": 2.46,
+      "tx": -1.38,
+      "ty": 1.84,
+      "tz": 2.9,
+      "F": {
+       "ab": [
+        700,
+        820
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -1.55,
+       "wz": 2.9,
+       "face": 1,
+       "step": 1.0,
+       "arms": "reach",
+       "look": -0.6,
+       "eyes_open": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.62,
+          0
+         ],
+         [
+          0.7,
+          0.32
+         ],
+         [
+          0.84,
+          0.0
+         ]
+        ]
+       }
+      }
+     ],
+     "cap_y": 0.82,
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.95,
+       {
+        "gain": 0.6,
+        "low": false
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "He backed slowly into the hall, where he could not see it anymore.",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -5.75,
+      "ey": 1.5,
+      "ez": 1.3,
+      "tx": -2.6,
+      "ty": 1.15,
+      "tz": 1.25,
+      "F": {
+       "ab": [
+        470,
+        500
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "pantry": 0.75
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": {
+        "ab": [
+         -2.75,
+         -4.7
+        ],
+        "t": [
+         0.05,
+         0.9
+        ],
+        "lin": true
+       },
+       "wz": 1.3,
+       "walk": 0.5,
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "footsteps",
+       0.3,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "He felt behind him for the deadbolt, *and glanced down for one second.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": {
+       "ab": [
+        -2.8,
+        -3.6
+       ],
+       "t": [
+        0.38,
+        0.62
+       ]
+      },
+      "ey": 1.95,
+      "ez": {
+       "ab": [
+        1.2,
+        0.95
+       ],
+       "t": [
+        0.38,
+        0.62
+       ]
+      },
+      "tx": -5.8,
+      "ty": 1.3,
+      "tz": 1.55,
+      "F": 500
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -5.62,
+       "wz": 1.55,
+       "face": 0,
+       "pose": "idle",
+       "eyes": "afraid",
+       "shiver": true
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.36,
+       "actor": 0,
+       "set": {
+        "eyes": "sleepy",
+        "pose": "idle"
+       }
+      },
+      {
+       "at": 0.7,
+       "actor": 0,
+       "set": {
+        "eyes": "scared",
+        "pose": "idle"
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "elfbell",
+       1.3,
+       {
+        "n": 3,
+        "gap": 0.22,
+        "gain": 0.7
+       }
+      ],
+      [
+       "unlock",
+       1.0,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "When he looked up, *it was standing in the hall, closer.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "tx": -3.9,
+      "ty": 1.55,
+      "tz": 0.95,
+      "F": {
+       "ab": [
+        480,
+        620
+       ],
+       "t": [
+        0.2,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -3.6,
+       "wz": 0.95,
+       "face": 0,
+       "arms": "down",
+       "look": -1.0
+      }
+     ],
+     "cam": {
+      "sway": 0.6
+     },
+     "pulse": {
+      "bpm": 128,
+      "k": 0.8
+     },
+     "trans": "blink",
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 6,
+        "bpm": 128,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Then the light timer clicked. *Every light in the house went out.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.6,
+      "ex": -5.55,
+      "ey": 2.45,
+      "ez": 0.75,
+      "tx": -3.9,
+      "ty": 0.9,
+      "tz": 1.3,
+      "F": 420
+     },
+     "actors": [
+      {
+       "who": "nico_rear",
+       "wx": -5.25,
+       "wz": 1.55,
+       "shiver": true
+      },
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -3.6,
+       "wz": 0.95,
+       "face": 0,
+       "arms": "down"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.5,
+       "set": {
+        "night": 1.0
+       }
+      }
+     ],
+     "light_keys": [
+      [
+       0,
+       1
+      ],
+      [
+       0.49,
+       1
+      ],
+      [
+       0.5,
+       0.06
+      ],
+      [
+       1.0,
+       0.06
+      ]
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "click",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       1.7,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "He switched on his phone light. *The hall in front of him was empty.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.0,
+      "night": 1.0,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "F": 480,
+      "tx": -3.9,
+      "ty": 1.0,
+      "tz": 1.1,
+      "flash": [
+       -4.7,
+       1.4,
+       1.35,
+       2.8,
+       2.8
+      ]
+     },
+     "actors": [],
+     "flashlight": {
+      "x": 360,
+      "y": 760,
+      "r": 320,
+      "dark": 0.88
+     },
+     "cam": {
+      "sway": 0.6
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "click",
+       0.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "The little bell rang again, *somewhere very close to him.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.0,
+      "night": 1.0,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "F": 480,
+      "yaw": {
+       "ab": [
+        88,
+        150
+       ],
+       "t": [
+        0.3,
+        0.95
+       ]
+      },
+      "pitch": 8,
+      "flash": [
+       -5.2,
+       1.3,
+       0.9,
+       2.2,
+       2.0
+      ]
+     },
+     "actors": [],
+     "flashlight": {
+      "x": 360,
+      "y": 640,
+      "r": 230,
+      "dark": 0.9
+     },
+     "cam": {
+      "sway": 0.6
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "elfbell",
+       0.5,
+       {
+        "n": 1,
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "It crouched right beside him, *holding its empty hand up, just like him.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.0,
+      "night": 1.0,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "F": {
+       "ab": [
+        420,
+        470
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "yaw": 138,
+      "pitch": {
+       "ab": [
+        2,
+        6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "flash": [
+       -5.3,
+       1.3,
+       1.1,
+       2.4,
+       2.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -5.0,
+       "wz": 0.85,
+       "face": 0,
+       "crouch": 1.0,
+       "arms": "phone",
+       "look": -1.0
+      }
+     ],
+     "flashlight": {
+      "x": 360,
+      "y": 640,
+      "r": 260,
+      "dark": 0.9
+     },
+     "cam": {
+      "sway": 0.5,
+      "hits": [
+       0.05
+      ]
+     },
+     "pulse": {
+      "bpm": 140,
+      "k": 0.9
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       0.1,
+       {
+        "gain": 0.95
+       }
+      ],
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 7,
+        "bpm": 140,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pphone",
+     "line": "Then his phone flashed a warning: *one percent battery.*",
+     "set_kw": {
+      "mode": "torch",
+      "batt": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.1,
+        0.3
+       ]
+      },
+      "clock": "12:00",
+      "bg": {
+       "lamp": 1.0,
+       "tree": 1.0,
+       "hall": 0.0,
+       "night": 1.0,
+       "ex": -5.62,
+       "ey": 1.62,
+       "ez": 1.55,
+       "F": 470,
+       "yaw": 138,
+       "pitch": 6,
+       "flash": [
+        -5.3,
+        1.3,
+        1.1,
+        2.4,
+        2.0
+       ]
+      },
+      "bg_dim": 0.35,
+      "low": 1
+     },
+     "actors": [],
+     "cap_y": 0.66,
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "buzz",
+       0.1,
+       {
+        "n": 1,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "With every flicker, it was closer, *and its smile was wider.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.0,
+      "night": 1.0,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "F": 470,
+      "yaw": 138,
+      "pitch": {
+       "ab": [
+        4,
+        20
+       ],
+       "t": [
+        0.15,
+        0.9
+       ]
+      },
+      "flash": [
+       -5.3,
+       1.3,
+       1.1,
+       2.4,
+       2.0
+      ]
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -5.0,
+       "wz": 0.85,
+       "face": 0,
+       "crouch": 1.0,
+       "arms": "phone",
+       "look": -1.0,
+       "grin": 0.0
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.18,
+       "actor": 0,
+       "set": {
+        "wx": -5.09,
+        "wz": 0.95,
+        "crouch": 0.86,
+        "arms": "reach_f",
+        "grin": 0.25
+       }
+      },
+      {
+       "at": 0.39,
+       "actor": 0,
+       "set": {
+        "wx": -5.16,
+        "wz": 1.03,
+        "crouch": 0.84,
+        "grin": 0.5,
+        "tilt": -14
+       }
+      },
+      {
+       "at": 0.61,
+       "actor": 0,
+       "set": {
+        "wx": -5.22,
+        "wz": 1.1,
+        "crouch": 0.82,
+        "grin": 0.75,
+        "tilt": 10
+       }
+      },
+      {
+       "at": 0.83,
+       "actor": 0,
+       "set": {
+        "wx": -5.27,
+        "wz": 1.16,
+        "crouch": 0.8,
+        "grin": 1.0,
+        "tilt": 0
+       }
+      }
+     ],
+     "flashlight": {
+      "x": 360,
+      "y": 560,
+      "r": 340,
+      "dark": 0.92
+     },
+     "light_keys": [
+      [
+       0.0,
+       0.55
+      ],
+      [
+       0.16,
+       0.55
+      ],
+      [
+       0.17,
+       0.0
+      ],
+      [
+       0.2,
+       0.55
+      ],
+      [
+       0.36,
+       0.55
+      ],
+      [
+       0.37,
+       0.0
+      ],
+      [
+       0.42,
+       0.55
+      ],
+      [
+       0.58,
+       0.55
+      ],
+      [
+       0.59,
+       0.0
+      ],
+      [
+       0.64,
+       0.55
+      ],
+      [
+       0.8,
+       0.55
+      ],
+      [
+       0.81,
+       0.0
+      ],
+      [
+       0.86,
+       0.55
+      ],
+      [
+       1.0,
+       0.55
+      ]
+     ],
+     "cam": {
+      "sway": 0.5
+     },
+     "cap_y": 0.9,
+     "lead": 0.25,
+     "pace": 1.0,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "buzz",
+       0.0,
+       {
+        "n": 4,
+        "gain": 0.35
+       }
+      ],
+      [
+       "elfbell",
+       0.5,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "pkit",
+     "line": "Then the light died, *and its breath was right against his face.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "tree": 1.0,
+      "hall": 0.0,
+      "night": 1.0,
+      "ex": -5.62,
+      "ey": 1.62,
+      "ez": 1.55,
+      "F": {
+       "ab": [
+        520,
+        900
+       ],
+       "t": [
+        0.2,
+        0.75
+       ]
+      },
+      "yaw": 138,
+      "pitch": {
+       "ab": [
+        16,
+        6
+       ],
+       "t": [
+        0.2,
+        0.75
+       ]
+      },
+      "flash": [
+       -5.4,
+       1.3,
+       1.35,
+       1.6,
+       1.2
+      ]
+     },
+     "actors": [
+      {
+       "who": "elfman",
+       "s": 0.95,
+       "wx": -5.27,
+       "wz": 1.16,
+       "face": 0,
+       "crouch": 0.8,
+       "arms": "reach_f",
+       "grin": 1.0,
+       "crack": {
+        "ab": [
+         0.3,
+         1.0
+        ],
+        "t": [
+         0.2,
+         0.7
+        ]
+       },
+       "eyes_open": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.25,
+         0.5
+        ]
+       },
+       "look": 0.0,
+       "tilt": {
+        "ab": [
+         0,
+         -18
+        ],
+        "t": [
+         0.3,
+         0.7
+        ]
+       },
+       "jingle": 0.3
+      }
+     ],
+     "flashlight": {
+      "x": 360,
+      "y": {
+       "ab": [
+        560,
+        520
+       ],
+       "t": [
+        0.2,
+        0.75
+       ]
+      },
+      "r": {
+       "keys": [
+        [
+         0,
+         300
+        ],
+        [
+         0.6,
+         300
+        ],
+        [
+         0.75,
+         380
+        ],
+        [
+         0.8,
+         140
+        ],
+        [
+         0.84,
+         380
+        ],
+        [
+         0.9,
+         90
+        ]
+       ]
+      },
+      "dark": 0.93
+     },
+     "cam": {
+      "sway": 0.4,
+      "hits": [
+       0.75
+      ]
+     },
+     "cap_y": 0.13,
+     "light_keys": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.74,
+       0.5
+      ],
+      [
+       0.76,
+       0.8
+      ],
+      [
+       0.8,
+       0.25
+      ],
+      [
+       0.84,
+       0.7
+      ],
+      [
+       0.9,
+       0.15
+      ],
+      [
+       0.93,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lead": 0.25,
+     "pace": 0.95,
+     "pad": 1.3,
+     "sfx": [
+      [
+       "deepbreath",
+       0.4,
+       {
+        "d": 2.4,
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       2.5,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "buzz",
+       2.6,
+       {
+        "n": 2,
+        "gain": 0.4
+       }
+      ],
+      [
+       "elfbell",
+       3.0,
+       {
+        "n": 1,
+        "gain": 0.9
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -22,6 +22,7 @@ sets.SETS.update(sets_yule.SETS)
 sets.SETS.update(sets_pub.SETS)
 sets.SETS.update(sets_xmas.SETS)
 sets.SETS.update(sets_bus.SETS)
+sets.SETS.update(sets_elf.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -34,7 +35,8 @@ WORLD.update(sets_yule.WORLD)
 WORLD.update(sets_pub.WORLD)
 WORLD.update(sets_xmas.WORLD)
 WORLD.update(sets_bus.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_elf.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -109,15 +111,20 @@ def world_actor(a, cam, p):
     screen for this camera, plus its (X, Y, Z). None if it is behind the lens."""
     a = resolve(a, p)
     X, Y, Z = a.pop("wx"), a.pop("wy", 0.0), a.pop("wz")
-    if cam.depth(X, Y + 0.9, Z) < 0.15:
+    rh = a.pop("ref_h", 0.9)  # height of the point that decides visibility and scale (0.9 = a person's chest; small things lower)
+    if cam.depth(X, Y + rh, Z) < 0.15:
         return None, None
     Yp = Y + a.pop("wh", 0.0)  # height of the drawing's anchor above the feet (top views, busts)
     (x, y), k = cam.place(X, Z, Y=Yp)
+    dsc = a.pop("dscale", False)  # scale by straight distance (stays the same while the camera tilts / pans past it)
     if abs(cam.f[1]) < 0.9:  # people are upright cards: one scale for the whole body, taken at chest height
-        k = cam.F / (max(cam.depth(X, Y + 0.9, Z), 0.06) * 200.0)
+        k = cam.F / (max(cam.depth(X, Y + rh, Z), 0.06) * 200.0)
+        if dsc:
+            import math as _mm
+            k = cam.F / (max(_mm.dist(cam.pos, (X, Y + rh, Z)), 0.06) * 200.0)
         if cam.depth(X, Yp, Z) < 0.3:  # feet behind the lens (extreme close-ups): hang the body from its chest
-            hd = cam.p(X, Y + 0.9, Z)
-            x, y = hd[0], hd[1] + (Y + 0.9 - Yp) * 200 * k
+            hd = cam.p(X, Y + rh, Z)
+            x, y = hd[0], hd[1] + (Y + rh - Yp) * 200 * k
         if "anchor" in a:  # pin the drawing at this height above its feet (its head): close, tilted cameras
             an = a.pop("anchor")
             k = cam.F / (max(cam.depth(X, Y + an, Z), 0.06) * 200.0)
@@ -238,6 +245,8 @@ def draw_actor(d, c, a, t, p):
         chfu.ACTORS[who](d, c, x, y, t, **a)
     elif who in chkr.ACTORS:
         chkr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chel.ACTORS:
+        chel.ACTORS[who](d, c, x, y, t, **a)
     elif who in chbu.ACTORS:
         chbu.ACTORS[who](d, c, x, y, t, **a)
     elif who == "nico_tab":
