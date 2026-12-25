@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -23,6 +23,8 @@ sets.SETS.update(sets_pub.SETS)
 sets.SETS.update(sets_xmas.SETS)
 sets.SETS.update(sets_bus.SETS)
 sets.SETS.update(sets_elf.SETS)
+sets.SETS.update(sets_gran.SETS)
+sets.SETS.update(sets_deer.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -36,7 +38,9 @@ WORLD.update(sets_pub.WORLD)
 WORLD.update(sets_xmas.WORLD)
 WORLD.update(sets_bus.WORLD)
 WORLD.update(sets_elf.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_gran.WORLD)
+WORLD.update(sets_deer.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -78,7 +82,7 @@ def _has_ab(v):
     return False
 
 
-POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to", "neck_to")  # these hold an (x, y) point, never a [start, end] move
+POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to", "neck_to", "hand_xy")  # these hold an (x, y) point, never a [start, end] move
 
 
 def resolve(dct, p):
@@ -137,6 +141,11 @@ def world_actor(a, cam, p):
         hx, hy = cam.p(h["x"], h["y"], h["z"])
         q = h.get("k", 1.0)
         a["hr"] = (lerp(70, (hx - a["x"]) / a["s"], q), lerp(-112, (hy - a["y"]) / a["s"] - 4, q))
+    if "hl_at" in a:  # the same for the left-of-screen hand (ep026: a hand on somebody's shoulder)
+        h = a.pop("hl_at")
+        hx, hy = cam.p(h["x"], h["y"], h["z"])
+        q = h.get("k", 1.0)
+        a["hl"] = (lerp(-70, (hx - a["x"]) / a["s"], q), lerp(-112, (hy - a["y"]) / a["s"] - 4, q))
     a["_resolved"] = True
     return a, (X, Y, Z)
 
@@ -247,6 +256,10 @@ def draw_actor(d, c, a, t, p):
         chkr.ACTORS[who](d, c, x, y, t, **a)
     elif who in chel.ACTORS:
         chel.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chgr.ACTORS:
+        chgr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chde.ACTORS:
+        chde.ACTORS[who](d, c, x, y, t, **a)
     elif who in chbu.ACTORS:
         chbu.ACTORS[who](d, c, x, y, t, **a)
     elif who == "nico_tab":
@@ -534,6 +547,9 @@ def render_frame(spec, t, p, caption_text=None, caption_k=1.0, lt=None, dur=None
             fx.hud(img, (0, 0, img.size[0], img.size[1]), h.get("label", ""), h.get("time", "11:52:00 PM"),
                    0.0 if h.get("still") else (lt or 0.0) + h.get("t0", 0.0), style=h.get("style", "cam"),
                    extra=h.get("extra", ""))
+    ph = spec.get("peephole")  # looking out through the front door's viewer (ep026)
+    if ph:
+        img = sets_gran.peephole(img, k=val(ph.get("k", 1.0), p))
     ge = spec.get("glasseye")  # looking through the skull's old green glass eye
     if ge:
         img = fx.glasseye(img, t, k=ge.get("k", 1.0), r=ge.get("r", .44))

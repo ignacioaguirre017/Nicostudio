@@ -263,3 +263,21 @@ Rules that come with it (all of them must be true before pushing):
   street, back benches facing each other, `untie` overhead hands), set `busout` (the bus driving through the snowy street).
 - `engine/chars_bus.py`: `santa_man` (cheap Santa suit; `sleep`, `lift`, `beard`, `thing` = grey face, `grin`, `hush` = finger to the lips),
   `sack` (`squirm`, `bulge` + `hand`, `face`, `empty`, `top`, `man`), `crawler`.
+
+## Grandma's house + reindeer farm toolkit (ep026-027, Dec 25, 2026)
+
+- `engine/sets_gran.py`, set `gran`: Grandma's front room + front yard in one 3D world (door with peephole / deadbolt `bolt` / mail slot
+  `flap` + `mail` = a card pushed through that falls face up, window with lace curtains, closet `closet` 0..1 (the camera can stand inside it),
+  tree, armchair, fireplace with cards; outside: porch light `porch`, shovelled path, smooth snow, fence, the empty lot with the lone chimney).
+  Camera outside looks into the lit room through the window (the room and the people in it are drawn on a layer masked by the glass).
+  Set `hcard` (one card full screen: `card` spec, `back` text, `lid` text, surface floor / mat / lid, light night / morning), `hcards`
+  (overhead: the shoebox + cards by year). `card_img(spec)` renders a card (its photo is `chars_gran.draw_photo`, live: eyes can move).
+  Shot `"peephole": {"k": 1}` = looking out through a door viewer (fisheye in a round brass hole).
+- `engine/chars_gran.py`: `hollis` (`m` = father / mother / girl / boy; same fixed smile, never blink; mother's camera `cam_k`; `hl` / `hr`,
+  `hands_world` with `hl_at` / `hr_at`; `part: arms`), `hollis_rear` (seen from behind: `walk`, `arm_out` + `arm_dir`, `cam_k`, `hr`), `extra`.
+  World actors now also take `hl_at` (like `hr_at`, for the left-of-screen hand).
+- `engine/sets_deer.py`, set `rfarm`: the Christmas tree farm at night (pen fence with string lights, `gate`, barn with lamp, trough, tree
+  rows, `clean` = [x, z, r] untouched snow circle, hoof prints, `beam`), top layer `grab` = {"k", "hx", "hy", "hs"}: its antler-arms grip the lens.
+- `engine/chars_deer.py`: `reindeer` (profile: `head` down, `shake`, `shiver`, `walk`), `fifth` (`rise` onto its hind legs, `walk`, face-on head
+  with forward human eyes `blink` / `look_x` / `look_y`, `smile` (the head stretches), antlers `curl` like fingers and `hands` 0..1 = they open into
+  two long grey hands, `snow` on its back, `ant` False hides them; use `anchor` ~2.6 for close upward shots of it standing).

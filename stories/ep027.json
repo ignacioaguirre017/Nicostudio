@@ -1,0 +1,1857 @@
+{
+ "id": "ep027",
+ "title": "The Fifth Reindeer",
+ "for_date": "2026-12-26",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "The farm had four reindeer... tonight there were five in the pen",
+   "description": "Count the reindeer before you lock up. \ud83e\udd8c Follow for more. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "rfarm",
+     "line": "Holly Hill Farm had four reindeer, *but tonight there were five in the pen.*",
+     "cap_y": 0.8,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 0.0,
+      "ex": {
+       "ab": [
+        -0.2,
+        -0.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.55,
+        1.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        0.9,
+        1.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.9,
+      "ty": {
+       "ab": [
+        1.15,
+        1.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 6.5,
+      "F": {
+       "ab": [
+        470,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.98,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "wind",
+       0.0,
+       {
+        "d": 6.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "jingle",
+       2.4,
+       {
+        "n": 1,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "It was Nico's last shift of the season, *and he was closing up alone.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        2.7,
+        1.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.4,
+      "ez": -0.4,
+      "tx": {
+       "ab": [
+        2.9,
+        1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 1.05,
+      "tz": 3.0,
+      "F": 540
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0
+      },
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         3.6,
+         1.2
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": 2.15,
+       "face": -1,
+       "walk": 1.0,
+       "hold": "flashlight",
+       "eyes": "normal"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "snowsteps",
+       0.0,
+       {
+        "n": 7,
+        "gap": 0.6,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "The real reindeer were pressed into a corner, *shaking and too scared to eat.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        -2.85,
+        -2.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.1,
+      "ez": {
+       "ab": [
+        5.0,
+        5.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.9,
+      "ty": 0.85,
+      "tz": 8.7,
+      "F": {
+       "ab": [
+        500,
+        540
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.4,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.4,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.4,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.4,
+       "s": 0.95
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "breath",
+       0.5,
+       {
+        "d": 2.4,
+        "n": 3,
+        "fast": true,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "The fifth one stood alone, *with snow piled on its back.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        0.2,
+        0.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.3,
+      "ez": {
+       "ab": [
+        3.4,
+        3.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.2,
+      "ty": 1.6,
+      "tz": 5.4,
+      "F": 480
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.94,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "wind",
+       0.0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "There were no tracks around it, *as if it had stood there for hours.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 0.3,
+      "ey": {
+       "ab": [
+        6.4,
+        6.8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        1.6,
+        2.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.6,
+      "ty": 0.0,
+      "tz": {
+       "ab": [
+        6.4,
+        6.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        520,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.2,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.2,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.2,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.2,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.94,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "riser",
+       0.4,
+       {
+        "d": 3.2,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "He texted Mrs Dale, *and she answered in seconds.*",
+     "cap_y": 0.86,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 0.85,
+      "ey": 1.25,
+      "ez": 0.1,
+      "tx": 0.9,
+      "ty": 1.45,
+      "tz": 3.0,
+      "F": 470
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0
+      },
+      {
+       "who": "nico",
+       "wx": 0.95,
+       "wz": 2.2,
+       "face": 0,
+       "hold": "phone",
+       "pose": "hold",
+       "eyes": "afraid"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "texts",
+       "x": 360,
+       "y": 300,
+       "s": 0.78,
+       "name": "Mrs. Dale",
+       "sub": "10:58 PM",
+       "msgs": [
+        [
+         "Did you get a 5th reindeer?",
+         "out",
+         0.0
+        ],
+        [
+         "No. We have four. Do not go in the pen.",
+         "in",
+         0.45
+        ]
+       ]
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.9,
+     "sfx": [
+      [
+       "typing",
+       0.1,
+       {
+        "n": 6,
+        "gap": 0.12,
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       2.09,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       2.55,
+       {
+        "n": 3,
+        "bpm": 96,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "When the real ones shook their heads, *the fifth one did the same.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        0.0,
+        -0.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.3,
+      "ez": 3.5,
+      "tx": -0.7,
+      "ty": 1.4,
+      "tz": 8.0,
+      "F": {
+       "ab": [
+        430,
+        460
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.3,
+       "shiver": true,
+       "shake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.6,
+          1
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       },
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.3,
+       "shiver": true,
+       "shake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.6,
+          1
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       },
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.3,
+       "shiver": true,
+       "shake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.6,
+          1
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       },
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.3,
+       "shiver": true,
+       "shake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.36,
+          1
+         ],
+         [
+          0.6,
+          1
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       },
+       "s": 0.95
+      },
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0,
+       "shake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.46,
+          1
+         ],
+         [
+          0.7,
+          1
+         ],
+         [
+          0.76,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "jingle",
+       2.64,
+       {
+        "n": 3,
+        "gap": 0.2,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "Its eyes faced forward like a person's, *and it blinked slowly.*",
+     "cap_y": 0.82,
+     "set_kw": {
+      "lamp": 0.7,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 0.5,
+      "ey": 1.6,
+      "ez": 2.4,
+      "tx": -0.22,
+      "ty": 1.82,
+      "tz": 5.4,
+      "F": {
+       "ab": [
+        1350,
+        1550
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0,
+       "blink": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.62,
+          0
+         ],
+         [
+          0.67,
+          1
+         ],
+         [
+          0.74,
+          0
+         ]
+        ]
+       },
+       "look_x": 0.4
+      }
+     ],
+     "flashlight": {
+      "x": 360,
+      "y": 640,
+      "r": 300,
+      "dark": 0.7
+     },
+     "cam": {
+      "sway": 0.45
+     },
+     "pulse": {
+      "bpm": 112,
+      "k": 0.6
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 8,
+        "bpm": 112,
+        "gain": 0.55
+       }
+      ],
+      [
+       "sting",
+       3.53,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "The real ones had shed their antlers, *but its antlers were enormous.*",
+     "cap_y": 0.86,
+     "set_kw": {
+      "lamp": 0.7,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 0.5,
+      "ey": 1.6,
+      "ez": 2.4,
+      "tx": -0.22,
+      "ty": {
+       "ab": [
+        1.85,
+        2.6
+       ],
+       "t": [
+        0.1,
+        0.85
+       ]
+      },
+      "tz": 5.4,
+      "F": {
+       "ab": [
+        1150,
+        1250
+       ],
+       "t": [
+        0.1,
+        0.85
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0,
+       "look_x": 0.4
+      }
+     ],
+     "flashlight": {
+      "x": 360,
+      "y": {
+       "ab": [
+        640,
+        900
+       ],
+       "t": [
+        0.1,
+        0.8
+       ]
+      },
+      "r": 320,
+      "dark": 0.55
+     },
+     "cam": {
+      "sway": 0.4
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "Then the antlers twitched, *and slowly curled like fingers.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 0.7,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 0.3,
+      "ey": 2.2,
+      "ez": 3.0,
+      "tx": -0.22,
+      "ty": 2.55,
+      "tz": 5.4,
+      "F": {
+       "ab": [
+        900,
+        1000
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 0.6,
+       "wz": 5.4,
+       "face": -1,
+       "snow": 1.0,
+       "s": 1.0,
+       "look_x": 0.4,
+       "curl": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.25,
+         0.85
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.24
+      ]
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "claw",
+       1.42,
+       {
+        "n": 3,
+        "gap": 0.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.14,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "Nico backed away along the fence, *and it stepped after him.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        1.8,
+        2.7
+       ],
+       "t": [
+        0.05,
+        1.0
+       ]
+      },
+      "ey": 1.9,
+      "ez": {
+       "ab": [
+        5.2,
+        4.0
+       ],
+       "t": [
+        0.05,
+        1.0
+       ]
+      },
+      "tx": {
+       "ab": [
+        2.8,
+        3.9
+       ],
+       "t": [
+        0.05,
+        1.0
+       ]
+      },
+      "ty": 1.1,
+      "tz": 2.0,
+      "F": 540
+     },
+     "actors": [
+      {
+       "who": "reindeer",
+       "wx": -3.45,
+       "wz": 8.4,
+       "face": 1,
+       "ph": 0.0,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.75,
+       "wz": 8.95,
+       "face": -1,
+       "ph": 1.3,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -3.8,
+       "wz": 9.35,
+       "face": 1,
+       "ph": 2.1,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "reindeer",
+       "wx": -2.55,
+       "wz": 7.9,
+       "face": 1,
+       "ph": 3.4,
+       "head": 0.35,
+       "shiver": true,
+       "shake": 0.0,
+       "s": 0.95
+      },
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         2.7,
+         3.7
+        ],
+        "t": [
+         0.1,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": 2.1,
+       "face": 0,
+       "walk": 1.0,
+       "hold": "flashlight",
+       "eyes": "scared"
+      }
+     ],
+     "cam": {
+      "sway": 0.6
+     },
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "hooves",
+       0.3,
+       {
+        "n": 4,
+        "gap": 0.7,
+        "gain": 0.4
+       }
+      ],
+      [
+       "jingle",
+       1.2,
+       {
+        "n": 1,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "It copied him exactly, *one step for every step.*",
+     "cap_y": 0.12,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": {
+       "ab": [
+        3.15,
+        4.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.3,
+      "ez": 0.6,
+      "tx": {
+       "ab": [
+        3.15,
+        4.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 0.45,
+      "tz": 3.0,
+      "F": 400
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         3.9,
+         5.1
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": 2.0,
+       "face": -1,
+       "walk": 1.0,
+       "hold": "flashlight",
+       "eyes": "scared"
+      },
+      {
+       "who": "fifth",
+       "wx": {
+        "ab": [
+         1.6,
+         2.8
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": 3.5,
+       "face": 1,
+       "snow": 0.6,
+       "s": 1.0,
+       "walk": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "snowsteps",
+       0.2,
+       {
+        "n": 5,
+        "gap": 0.55,
+        "gain": 0.45
+       }
+      ],
+      [
+       "hooves",
+       0.25,
+       {
+        "n": 5,
+        "gap": 0.55,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "Then it stood up on its back legs *and looked down at him.*",
+     "cap_y": 0.86,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 3.3,
+      "ey": 0.45,
+      "ez": 1.5,
+      "tx": 3.5,
+      "ty": {
+       "ab": [
+        1.3,
+        2.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 3.5,
+      "F": {
+       "ab": [
+        440,
+        420
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 3.8,
+       "wz": 3.5,
+       "face": 1,
+       "snow": 0.6,
+       "s": 1.0,
+       "rise": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.1,
+         0.6
+        ]
+       },
+       "look_x": 0.6,
+       "look_y": 0.6
+      }
+     ],
+     "cam": {
+      "tilt": {
+       "ab": [
+        0,
+        -6
+       ],
+       "t": [
+        0.1,
+        0.6
+       ]
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "unfold",
+       0.3,
+       {
+        "d": 2.2,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "Its antlers opened wide, *and they were never antlers at all.*",
+     "cap_y": 0.86,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 3.35,
+      "ey": 2.5,
+      "ez": 1.4,
+      "tx": 3.29,
+      "ty": 3.0,
+      "tz": 3.5,
+      "F": {
+       "ab": [
+        680,
+        740
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 3.8,
+       "wz": 3.5,
+       "face": 1,
+       "snow": 0.6,
+       "s": 1.0,
+       "rise": 1.0,
+       "anchor": 2.6,
+       "look_x": 0.4,
+       "look_y": 0.5,
+       "hands": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.3,
+         0.8
+        ]
+       },
+       "smile": {
+        "ab": [
+         0.0,
+         0.5
+        ],
+        "t": [
+         0.6,
+         1.0
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "unfold",
+       1.63,
+       {
+        "d": 2.0,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       3.0,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "line": "They were two long grey hands, *and they reached for Nico.*",
+     "cap_y": 0.86,
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 3.45,
+      "ey": 1.7,
+      "ez": 2.15,
+      "tx": 3.29,
+      "ty": 2.65,
+      "tz": 3.5,
+      "F": 520,
+      "grab": {
+       "k": {
+        "ab": [
+         0.0,
+         0.3
+        ],
+        "t": [
+         0.55,
+         1.0
+        ]
+       },
+       "hx": 360,
+       "hy": 633,
+       "hs": 1.24
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 3.8,
+       "wz": 3.5,
+       "face": 1,
+       "snow": 0.6,
+       "s": 1.0,
+       "rise": 1.0,
+       "anchor": 2.6,
+       "look_x": 0.3,
+       "look_y": 0.7,
+       "hands": 1.0,
+       "smile": {
+        "ab": [
+         0.5,
+         1.0
+        ],
+        "t": [
+         0.1,
+         0.6
+        ]
+       },
+       "ant": false
+      }
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.15
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cx": 360,
+      "cy": 634
+     },
+     "pulse": {
+      "bpm": 140,
+      "k": 0.7
+     },
+     "lead": 0.3,
+     "pace": 1.05,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "heartbeat",
+       0.0,
+       {
+        "n": 8,
+        "bpm": 140,
+        "gain": 0.6
+       }
+      ],
+      [
+       "whoosh",
+       2.83,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "rfarm",
+     "set_kw": {
+      "lamp": 1.0,
+      "post": 1.0,
+      "lights": 1.0,
+      "clean": [
+       0.6,
+       5.4,
+       0.95
+      ],
+      "gate": 1.0,
+      "ex": 3.45,
+      "ey": 1.7,
+      "ez": 2.15,
+      "tx": 3.29,
+      "ty": 2.65,
+      "tz": 3.5,
+      "F": 520,
+      "grab": {
+       "k": {
+        "ab": [
+         0.3,
+         1.0
+        ],
+        "t": [
+         0.0,
+         0.45
+        ]
+       },
+       "hx": 360,
+       "hy": 633,
+       "hs": 1.24
+      }
+     },
+     "actors": [
+      {
+       "who": "fifth",
+       "wx": 3.8,
+       "wz": 3.5,
+       "face": 1,
+       "snow": 0.6,
+       "s": 1.0,
+       "rise": 1.0,
+       "anchor": 2.6,
+       "look_x": 0.3,
+       "look_y": 0.8,
+       "hands": 1.0,
+       "smile": 1.0,
+       "ant": false,
+       "blink": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.2,
+          0
+         ],
+         [
+          0.25,
+          1
+         ],
+         [
+          0.3,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.42
+      ],
+      "zoom": {
+       "ab": [
+        1.15,
+        1.9
+       ],
+       "t": [
+        0.0,
+        0.9
+       ]
+      },
+      "cx": 360,
+      "cy": 634
+     },
+     "pulse": {
+      "bpm": 150,
+      "k": 0.7
+     },
+     "min": 3.4,
+     "lead": 0.0,
+     "pad": 0.0,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "deepbreath",
+       1.2,
+       {
+        "d": 2.0,
+        "gain": 0.7
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

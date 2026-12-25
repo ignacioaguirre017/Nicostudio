@@ -281,7 +281,7 @@ def nico_top(d, c, x, y, t=0.0, s=1.0, walk=0.0, ang=0.0, hold="monitor"):
     circ(d, c, cx_, cy_, 4 * s, fill=(70, 70, 80), w=1.5 * s)
 
 
-def nico_back(d, c, x, y, t=0.0, s=1.0, shiver=False, look=0.0):
+def nico_back(d, c, x, y, t=0.0, s=1.0, shiver=False, look=0.0, hand_xy=None):
     """Nico's head and shoulders from behind (over-the-shoulder shots). (x, y) = the back of his neck."""
     jit = math.sin(t * 55) * 2.5 * s if shiver else 0.0
     hx, hy = x + jit + look * 10 * s, y - 60 * s
@@ -306,6 +306,11 @@ def nico_back(d, c, x, y, t=0.0, s=1.0, shiver=False, look=0.0):
     rrect(d, c, hx - 22 * s, hy - 30 * s, hx + 22 * s, hy - 8 * s, 8 * s, fill=HAIR, w=3 * s)
     line(d, c, [(hx - 22 * s, hy - 19 * s), (hx + 22 * s, hy - 19 * s)], w=3 * s, fill=(50, 50, 58))
     circ(d, c, hx - 4 * s, hy - 82 * s, 5 * s, fill=(70, 70, 80), w=2 * s)
+    hand = hand_xy
+    if hand is not None:  # one arm reaching forward to a point on screen (a lock, a door handle)
+        sh = (hx - 110 * s, y + 96 * s)
+        limb(d, c, sh, (hand[0], hand[1] + 14 * s), 44 * s, HOOD)
+        circ(d, c, hand[0], hand[1], 20 * s, fill=SKIN, w=3 * s)
 
 
 PJ = (186, 156, 222)
