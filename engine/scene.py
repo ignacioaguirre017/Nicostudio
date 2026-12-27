@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, sets_bakery, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, chars_perchta as chpe, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -25,6 +25,7 @@ sets.SETS.update(sets_bus.SETS)
 sets.SETS.update(sets_elf.SETS)
 sets.SETS.update(sets_gran.SETS)
 sets.SETS.update(sets_deer.SETS)
+sets.SETS.update(sets_bakery.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -40,7 +41,8 @@ WORLD.update(sets_bus.WORLD)
 WORLD.update(sets_elf.WORLD)
 WORLD.update(sets_gran.WORLD)
 WORLD.update(sets_deer.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_bakery.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS, **sets_bakery.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -225,7 +227,7 @@ def draw_actor(d, c, a, t, p):
             img.paste(layer.crop((0, 0, img.size[0], Y)), (0, 0), layer.crop((0, 0, img.size[0], Y)))
         return
     who = a.pop("who")
-    for k in ("from", "until", "over_bar"):
+    for k in ("from", "until", "over_bar", "refl", "zbias", "noshadow"):
         a.pop(k, None)
     x, y = a.pop("x", 360), a.pop("y", 1100)
     if who == "nico":
@@ -258,6 +260,8 @@ def draw_actor(d, c, a, t, p):
         chel.ACTORS[who](d, c, x, y, t, **a)
     elif who in chgr.ACTORS:
         chgr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chpe.ACTORS:
+        chpe.ACTORS[who](d, c, x, y, t, **a)
     elif who in chde.ACTORS:
         chde.ACTORS[who](d, c, x, y, t, **a)
     elif who in chbu.ACTORS:

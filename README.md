@@ -281,3 +281,25 @@ Rules that come with it (all of them must be true before pushing):
 - `engine/chars_deer.py`: `reindeer` (profile: `head` down, `shake`, `shiver`, `walk`), `fifth` (`rise` onto its hind legs, `walk`, face-on head
   with forward human eyes `blink` / `look_x` / `look_y`, `smile` (the head stretches), antlers `curl` like fingers and `hands` 0..1 = they open into
   two long grey hands, `snow` on its back, `ant` False hides them; use `anchor` ~2.6 for close upward shots of it standing).
+
+## Bakery + Frau Perchta toolkit (ep028, Dec 27, 2026)
+
+- `engine/sets_bakery.py`, set `bakery`: old Mr. Hofer's bakery in one 3D world (free camera `ex ey ez` / `tx ty tz` or `pitch` / `yaw`, `F`).
+  Kitchen x -3..3, z 0..6.5: the old brick bread oven on the back wall (arched opening, iron door `oven` 0..1 swings flat against the bricks;
+  an actor standing inside the oven (z > 5.45) is only seen through the opening; `workers` 0..1 = pale faces of the old workers coming forward
+  in its dark), the sink counter + the night window over it (actors with `"refl": true` are drawn faintly IN the glass: give them the mirrored
+  z = 13 - z, face 0), steel worktable with the porridge `bowl`, `dirty` / `clean` bowls, `coins` n on the counter, flour sacks, bread shelves,
+  the clock on the left wall (`clock` = hours, e.g. 3.17), the walk-in cooler (`cooler` 0..1; the camera can stand inside it: x < -3, the
+  kitchen shows through its small window; `frost` 0..1, `wipe` 0..1 = a round hole melting in the frost, `breath` = his breath clouds, `phone`),
+  the back door (`bdoor` 0..1: the yard is drawn through the doorway and its window; actors outside are clipped to it, the light on them blends
+  across the threshold), `lamp` / `sink` / `xmas` lights, `flour` + `fprints` = [[x, z, "goose"|"boot"|"sneaker", yaw], ...] (`track_prints()`
+  makes a walking line). Outside (camera x > 3): the yard in the snow, the stump with its bowl (`sbowl`), pines, `track` / `track2` (her prints
+  out and back), `ntrack` (Nico's), `day`, `snow`, `porch`.
+- Sets `bphone` (the folklore article on his phone: `lines`, `hl` + `hl_k` = a marker sweeping over a line, `scroll`; don't zoom it with the
+  camera - the text would re-wrap), `bcoins` (the silver coins with old dates), `sink_pov` (looking down into the sink: his hands on the sponge,
+  `k` = her long hands closing over them, `scrub`).
+- `engine/chars_perchta.py`: `perchta` (2.5 m; `rear`, `walk`, `bend` 0..1.3 (over 1 she crouches), `look`, `sniff`, `grin`, `eyes`, `blink`,
+  `hl` / `hr` or `hl_at` / `hr_at`, `curl_l` / `curl_r`, `hold` "bowl", `arms_over` "l" / "r" / "lr" = raised arms drawn in front of her face,
+  `mode` "head" (+ `neck_to`, `rot` = upside down) / "feet", `foot_k` = how flat the goose foot looks), `phand` (a long arm from a frame edge,
+  `coin` under the fingertips), `pgrab` (her face + both hands gripping the lens, `k`), `nico_bowl`, `nico_sink` (from behind, scrubbing),
+  `nico_sleep`. `long_hand()` = one solid bony hand. Sfx `bootslap` (one boot, one wet slap; `snow`).

@@ -858,3 +858,30 @@ def elfbell(n=1, gap=0.5, soft=1.0):
 
 
 SFX["elfbell"] = elfbell
+
+
+def bootslap(n=4, gap=0.62, start="boot", snow=False):
+    """Her walk (ep028): one heavy old boot, then one wet, fleshy slap of a big webbed foot, again and again.
+    snow=True muffles both into packed snow."""
+    out = np.zeros(int((n * gap + 0.6) * SR))
+    first_boot = start == "boot"
+    for i in range(n):
+        boot = (i % 2 == 0) == first_boot
+        m = int(0.4 * SR)
+        tt = np.arange(m) / SR
+        if boot:
+            x = np.sin(2 * np.pi * (58 + 50 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 16)
+            x += bandpass(_rng.normal(0, 1, m), 300, 2200) * np.exp(-tt * 50) * 0.5   # hard heel on tiles
+            x += bandpass(_rng.normal(0, 1, m), 2000, 6000) * np.exp(-tt * 120) * 0.25
+        else:
+            x = np.sin(2 * np.pi * 85 * tt) * np.exp(-tt * 22) * 0.7
+            x += bandpass(_rng.normal(0, 1, m), 500, 4000) * np.exp(-tt * 45) * 1.1    # wet skin flattening
+            x += bandpass(_rng.normal(0, 1, m), 1500, 3500) * np.exp(-((tt - .06) / .025) ** 2) * .5  # the toes peeling off
+        if snow:
+            x = lowpass(x, 900) + bandpass(_rng.normal(0, 1, m), 700, 5000) * np.exp(-tt * 22) * .3
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += x * (0.9 + 0.1 * _rng.random())
+    return norm(out, 0.8)
+
+
+SFX["bootslap"] = bootslap

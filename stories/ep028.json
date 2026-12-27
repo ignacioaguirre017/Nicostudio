@@ -1,0 +1,5393 @@
+{
+ "id": "ep028",
+ "title": "Leave Her the Bowl",
+ "for_date": "2026-12-28",
+ "version": 1,
+ "choice": {
+  "question": "What should Nico do?",
+  "A": "Start working where she can see him",
+  "B": "Hide in the walk-in cooler",
+  "default": "B"
+ },
+ "videos": {
+  "part1": {
+   "title": "Every night something ate the porridge behind the bakery... the tracks came from inside (Part 1)",
+   "description": "Never forget her bowl. \ud83e\udd63 A: start working where she can see him. B: hide in the walk-in cooler. Comment A or B \ud83d\udc47 #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "bakery",
+     "line": "Every night at 3:12, *something ate the porridge out back.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "ex": 3.6,
+      "ey": 2.7,
+      "ez": 3.1,
+      "tx": 7.1,
+      "ty": 0.6,
+      "tz": 4.3,
+      "F": 700,
+      "track": 0.55,
+      "track2": 0.0,
+      "ntrack": 1.0,
+      "sbowl": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.44,
+         1
+        ],
+        [
+         0.445,
+         0
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": 7.0,
+       "wz": 4.6,
+       "rear": true,
+       "bend": {
+        "keys": [
+         [
+          0,
+          0.1
+         ],
+         [
+          0.3,
+          0.55
+         ],
+         [
+          0.5,
+          0.55
+         ],
+         [
+          0.75,
+          0.2
+         ]
+        ]
+       },
+       "hr_at": {
+        "x": 7.33,
+        "y": 0.55,
+        "z": 4.05,
+        "k": {
+         "keys": [
+          [
+           0,
+           0
+          ],
+          [
+           0.12,
+           0
+          ],
+          [
+           0.42,
+           1
+          ],
+          [
+           0.5,
+           1
+          ],
+          [
+           0.8,
+           0.25
+          ]
+         ]
+        }
+       },
+       "hold": null
+      }
+     ],
+     "lead": 0.35,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "sting",
+       0,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "static",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.18
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "nightvision": {
+      "fisheye": 0.16,
+      "hud": {
+       "label": "CAM 3  BACK YARD",
+       "time": "3:12:07 AM"
+      }
+     },
+     "changes": [
+      {
+       "at": 0.445,
+       "actor": 0,
+       "set": {
+        "hold": "bowl"
+       }
+      }
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Nico closed Mr. Hofer's bakery alone over Christmas break.",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 0.4,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 8.9,
+      "cooler": 0.0,
+      "snow": 0.6,
+      "porch": 1.0,
+      "ex": {
+       "ab": [
+        2.45,
+        2.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.55,
+      "ez": {
+       "ab": [
+        4.0,
+        3.75
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.2,
+      "ty": 1.15,
+      "tz": 0.3,
+      "F": {
+       "ab": [
+        500,
+        540
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -0.05,
+         0.45
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         0.75,
+         1.75
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "face": 0,
+       "walk": 0.45,
+       "pose": "mop",
+       "hold": "mop",
+       "eyes": "normal",
+       "mouth": "smile"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "footsteps",
+       0.2,
+       {
+        "n": 5,
+        "gap": 0.45,
+        "gain": 0.35
+       }
+      ],
+      [
+       "creak",
+       0.0,
+       {
+        "d": 0.8,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Mr. Hofer's rule was *a bowl of porridge on the stump out back.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 0.4,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 8.9,
+      "cooler": 0.0,
+      "snow": 0.6,
+      "porch": 1.0,
+      "ex": -1.6,
+      "ey": 1.52,
+      "ez": {
+       "ab": [
+        1.15,
+        0.95
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -1.72,
+      "ty": 1.5,
+      "tz": 0.0,
+      "F": 600
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "pop",
+       0.25,
+       {
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.8,
+     "overlay": [
+      {
+       "type": "note",
+       "x": 360,
+       "y": 600,
+       "s": 1.75,
+       "text": "Nico! Every night before you go, put a bowl of porridge on the stump out back. NEVER forget. - Mr. H"
+      }
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Nico thought it fed a raccoon, until he saw the tracks.",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 0.4,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 8.9,
+      "cooler": 0.0,
+      "snow": 0.6,
+      "porch": 1.0,
+      "ex": 8.9,
+      "ey": 1.1,
+      "ez": {
+       "ab": [
+        5.5,
+        5.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 4.6,
+      "ty": 0.9,
+      "tz": 4.3,
+      "F": 520,
+      "sbowl": 0.0,
+      "ntrack": {
+       "ab": [
+        0.0,
+        0.8
+       ],
+       "t": [
+        0.05,
+        0.95
+       ],
+       "lin": true
+      },
+      "track": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico_bowl",
+       "wx": {
+        "ab": [
+         3.5,
+         6.35
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         4.57,
+         4.75
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "face": -1,
+       "walk": 0.9,
+       "eyes": "normal",
+       "pose": "hold2"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "snowsteps",
+       0.25,
+       {
+        "n": 6,
+        "gap": 0.5,
+        "gain": 0.45
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "One boot print, then one huge webbed goose print.",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 7.5,
+      "cooler": 0.0,
+      "snow": 0.0,
+      "porch": 0.0,
+      "day": 1.0,
+      "ex": {
+       "ab": [
+        6.45,
+        5.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "ey": 1.75,
+      "ez": 4.05,
+      "pitch": 89.5,
+      "yaw": -90.0,
+      "F": 560,
+      "track": 1.0,
+      "track2": 0.0,
+      "ntrack": 0.0,
+      "sbowl": 1.0,
+      "sfull": 0.0
+     },
+     "actors": [],
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "riser",
+       0.2,
+       {
+        "d": 3.0,
+        "gain": 0.25
+       }
+      ]
+     ],
+     "cap_y": 0.8
+    },
+    {
+     "set": "bakery",
+     "line": "They didn't come from the woods. *They came from the bakery.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 7.5,
+      "cooler": 0.0,
+      "snow": 0.0,
+      "porch": 0.0,
+      "day": 1.0,
+      "ex": {
+       "ab": [
+        5.2,
+        6.6
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.75,
+        2.0
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "ez": 4.05,
+      "pitch": {
+       "ab": [
+        89.5,
+        24.0
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "yaw": -90.0,
+      "F": 560,
+      "track": 1.0,
+      "track2": 0.0,
+      "ntrack": 0.0,
+      "sbowl": 1.0,
+      "sfull": 0.0
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "cap_y": 0.8
+    },
+    {
+     "set": "bakery",
+     "line": "Floury prints led to the old brick oven, unused for years.",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 7.5,
+      "cooler": 0.0,
+      "snow": 0.2,
+      "porch": 0.0,
+      "ex": {
+       "ab": [
+        1.7,
+        -0.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.5,
+      "ez": {
+       "ab": [
+        3.95,
+        4.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -1.6,
+      "ty": 0.6,
+      "tz": 5.45,
+      "F": 560,
+      "fprints": [
+       [
+        2.451942947751011,
+        3.971632591710709,
+        "boot",
+        -83.80670895142215
+       ],
+       [
+        2.1396622626071644,
+        4.309405642666907,
+        "goose",
+        -66.50412855079016
+       ],
+       [
+        1.7291899526078465,
+        4.165519799715478,
+        "boot",
+        -74.3139258636192
+       ],
+       [
+        1.4684353310948084,
+        4.530481502757173,
+        "goose",
+        -68.70332183948598
+       ],
+       [
+        1.0538809127839315,
+        4.344276559459349,
+        "boot",
+        -82.21649613413287
+       ],
+       [
+        0.7788897083654615,
+        4.693726797499934,
+        "goose",
+        -69.07372135037407
+       ],
+       [
+        0.34186466228173,
+        4.53794995168782,
+        "boot",
+        -84.36997622386811
+       ],
+       [
+        0.0651720588398188,
+        4.8760682809712765,
+        "goose",
+        -74.10150243250213
+       ],
+       [
+        -0.33988413577687215,
+        4.73535297864539,
+        "boot",
+        -81.58293249411476
+       ],
+       [
+        -0.6369915109113188,
+        5.0728935038857506,
+        "goose",
+        -74.29483729708922
+       ],
+       [
+        -1.0592763249996668,
+        4.91652860389523,
+        "boot",
+        -85.41639720136631
+       ],
+       [
+        -1.3463997268675285,
+        5.288762881683601,
+        "goose",
+        -74.77715584235524
+       ]
+      ]
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.94,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "creak",
+       1.0,
+       {
+        "d": 1.0,
+        "gain": 0.2
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Its iron door was warm, *and something inside was breathing.*",
+     "set_kw": {
+      "lamp": 1.0,
+      "sink": 1.0,
+      "xmas": 1.0,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 0.0,
+      "clock": 7.5,
+      "cooler": 0.0,
+      "snow": 0.2,
+      "porch": 0.0,
+      "ex": {
+       "ab": [
+        -1.5,
+        -1.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.2,
+      "ez": {
+       "ab": [
+        2.6,
+        2.85
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -1.35,
+      "ty": 0.95,
+      "tz": 5.45,
+      "F": {
+       "ab": [
+        560,
+        620
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fprints": [
+       [
+        2.451942947751011,
+        3.971632591710709,
+        "boot",
+        -83.80670895142215
+       ],
+       [
+        2.1396622626071644,
+        4.309405642666907,
+        "goose",
+        -66.50412855079016
+       ],
+       [
+        1.7291899526078465,
+        4.165519799715478,
+        "boot",
+        -74.3139258636192
+       ],
+       [
+        1.4684353310948084,
+        4.530481502757173,
+        "goose",
+        -68.70332183948598
+       ],
+       [
+        1.0538809127839315,
+        4.344276559459349,
+        "boot",
+        -82.21649613413287
+       ],
+       [
+        0.7788897083654615,
+        4.693726797499934,
+        "goose",
+        -69.07372135037407
+       ],
+       [
+        0.34186466228173,
+        4.53794995168782,
+        "boot",
+        -84.36997622386811
+       ],
+       [
+        0.0651720588398188,
+        4.8760682809712765,
+        "goose",
+        -74.10150243250213
+       ],
+       [
+        -0.33988413577687215,
+        4.73535297864539,
+        "boot",
+        -81.58293249411476
+       ],
+       [
+        -0.6369915109113188,
+        5.0728935038857506,
+        "goose",
+        -74.29483729708922
+       ],
+       [
+        -1.0592763249996668,
+        4.91652860389523,
+        "boot",
+        -85.41639720136631
+       ],
+       [
+        -1.3463997268675285,
+        5.288762881683601,
+        "goose",
+        -74.77715584235524
+       ]
+      ],
+      "puff": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         0
+        ],
+        [
+         0.6,
+         1
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -0.72,
+       "wz": 5.2,
+       "face": -1,
+       "pose": "idle",
+       "pose2": "give",
+       "arm_k": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.15,
+          0
+         ],
+         [
+          0.4,
+          1
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.68,
+          0.25
+         ]
+        ]
+       },
+       "eyes": "normal",
+       "mouth": "flat"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       1.6,
+       {
+        "d": 2.6,
+        "gain": 0.75
+       }
+      ],
+      [
+       "gasp",
+       2.1,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "changes": [
+      {
+       "at": 0.6,
+       "actor": 0,
+       "set": {
+        "eyes": "afraid",
+        "mouth": "open"
+       }
+      }
+     ]
+    },
+    {
+     "set": "bphone",
+     "line": "Online he found Frau Perchta, a Christmas witch with a goose foot.",
+     "set_kw": {
+      "lines": [
+       "She visits in the twelve nights after Christmas.",
+       "One of her feet is a goose foot.",
+       "People leave her food OUTSIDE, so she leaves the house.",
+       "Hard workers get a silver coin.",
+       "The lazy ones are taken away."
+      ],
+      "hl": 1,
+      "hl_k": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.55,
+        0.85
+       ]
+      },
+      "scroll": {
+       "ab": [
+        -60,
+        0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "pop",
+       0.1,
+       {
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cap_y": 0.82
+    },
+    {
+     "set": "bakery",
+     "line": "People leave her food outside, *so she leaves the house.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "ex": {
+       "ab": [
+        9.4,
+        8.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.9,
+      "ez": {
+       "ab": [
+        4.6,
+        4.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 4.0,
+      "ty": 1.1,
+      "tz": 3.9,
+      "F": {
+       "ab": [
+        520,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "sbowl": 1.0,
+      "track": 0.0,
+      "track2": 0.0,
+      "ntrack": 1.0
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bphone",
+     "line": "She rewards hard workers, *and she takes the lazy ones away.*",
+     "set_kw": {
+      "lines": [
+       "She visits in the twelve nights after Christmas.",
+       "One of her feet is a goose foot.",
+       "People leave her food OUTSIDE, so she leaves the house.",
+       "Hard workers get a silver coin.",
+       "The lazy ones are taken away."
+      ],
+      "hl": 4,
+      "hl_k": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.45,
+        0.8
+       ]
+      },
+      "scroll": {
+       "ab": [
+        260,
+        300
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.93,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "heartbeat",
+       1.6,
+       {
+        "n": 3,
+        "bpm": 80,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "cap_y": 0.15
+    },
+    {
+     "set": "bakery",
+     "line": "Three nights after Christmas, a blizzard trapped him, and he forgot the bowl.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "blizzard": 1.0,
+      "ex": 0.6,
+      "ey": 1.55,
+      "ez": 2.0,
+      "tx": {
+       "ab": [
+        1.35,
+        0.72
+       ],
+       "t": [
+        0.1,
+        0.9
+       ]
+      },
+      "ty": {
+       "ab": [
+        1.25,
+        0.95
+       ],
+       "t": [
+        0.1,
+        0.9
+       ]
+      },
+      "tz": {
+       "ab": [
+        6.1,
+        3.1
+       ],
+       "t": [
+        0.1,
+        0.9
+       ]
+      },
+      "F": {
+       "ab": [
+        560,
+        820
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "At 3:10, he woke to the oven door creaking.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "ex": -0.3,
+      "ey": 1.25,
+      "ez": 1.2,
+      "tx": -2.6,
+      "ty": 1.3,
+      "tz": 1.45,
+      "F": {
+       "ab": [
+        760,
+        840
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_sleep",
+       "wx": -2.45,
+       "wz": 1.25,
+       "face": 0,
+       "eyes": "closed",
+       "look": 0.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "creak",
+       1.2,
+       {
+        "d": 1.6,
+        "gain": 0.6
+       }
+      ],
+      [
+       "tick",
+       0,
+       {
+        "n": 3,
+        "gap": 1.0,
+        "gain": 0.2
+       }
+      ]
+     ],
+     "changes": [
+      {
+       "at": 0.5,
+       "actor": 0,
+       "set": {
+        "eyes": "normal",
+        "look": 0.8
+       }
+      },
+      {
+       "at": 0.72,
+       "actor": 0,
+       "set": {
+        "eyes": "afraid",
+        "look": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "He heard one heavy boot, *then one wet slap on the tiles.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "ex": -1.35,
+      "ey": 0.2,
+      "ez": 3.5,
+      "tx": -1.6,
+      "ty": 0.32,
+      "tz": 5.45,
+      "F": 1500,
+      "oven": {
+       "ab": [
+        0.0,
+        0.8
+       ],
+       "t": [
+        0.0,
+        0.3
+       ]
+      },
+      "fprints": [
+       [
+        2.451942947751011,
+        3.971632591710709,
+        "boot",
+        -83.80670895142215
+       ],
+       [
+        2.1396622626071644,
+        4.309405642666907,
+        "goose",
+        -66.50412855079016
+       ],
+       [
+        1.7291899526078465,
+        4.165519799715478,
+        "boot",
+        -74.3139258636192
+       ],
+       [
+        1.4684353310948084,
+        4.530481502757173,
+        "goose",
+        -68.70332183948598
+       ],
+       [
+        1.0538809127839315,
+        4.344276559459349,
+        "boot",
+        -82.21649613413287
+       ],
+       [
+        0.7788897083654615,
+        4.693726797499934,
+        "goose",
+        -69.07372135037407
+       ],
+       [
+        0.34186466228173,
+        4.53794995168782,
+        "boot",
+        -84.36997622386811
+       ],
+       [
+        0.0651720588398188,
+        4.8760682809712765,
+        "goose",
+        -74.10150243250213
+       ],
+       [
+        -0.33988413577687215,
+        4.73535297864539,
+        "boot",
+        -81.58293249411476
+       ],
+       [
+        -0.6369915109113188,
+        5.0728935038857506,
+        "goose",
+        -74.29483729708922
+       ],
+       [
+        -1.0592763249996668,
+        4.91652860389523,
+        "boot",
+        -85.41639720136631
+       ],
+       [
+        -1.3463997268675285,
+        5.288762881683601,
+        "goose",
+        -74.77715584235524
+       ]
+      ]
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -1.62,
+       "wz": {
+        "ab": [
+         6.0,
+         5.05
+        ],
+        "t": [
+         0.3,
+         0.92
+        ],
+        "lin": true
+       },
+       "bend": 1.0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.34,
+          0.9
+         ],
+         [
+          0.88,
+          0.9
+         ],
+         [
+          0.95,
+          0
+         ]
+        ]
+       },
+       "foot_k": 0.3,
+       "hl": [
+        -60,
+        -120
+       ],
+       "hr": [
+        70,
+        -110
+       ],
+       "curl_l": 0.3,
+       "curl_r": 0.5
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "creak",
+       0.0,
+       {
+        "d": 1.4,
+        "gain": 0.7
+       }
+      ],
+      [
+       "bootslap",
+       1.6,
+       {
+        "n": 3,
+        "gap": 0.6,
+        "gain": 0.9
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "From behind the table, he watched her sniff his dirty dishes.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 0.25,
+      "ey": 1.12,
+      "ez": 2.45,
+      "tx": 0.1,
+      "ty": 1.55,
+      "tz": 5.4,
+      "F": {
+       "ab": [
+        600,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.05,
+       "wz": 5.5,
+       "bend": 1.0,
+       "look": 0.9,
+       "sniff": 1.0,
+       "hr_at": {
+        "x": 0.55,
+        "y": 1.15,
+        "z": 6.0,
+        "k": 0.95
+       },
+       "curl_r": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.93,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 6,
+        "bpm": 110,
+        "gain": 0.5
+       }
+      ],
+      [
+       "deepbreath",
+       1.0,
+       {
+        "d": 2.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.6
+     },
+     "pulse": {
+      "bpm": 110,
+      "k": 0.6
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "Then her long nose turned toward his hiding place.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": -0.05,
+      "ey": 1.85,
+      "ez": {
+       "ab": [
+        3.6,
+        4.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -0.05,
+      "ty": 2.0,
+      "tz": 5.5,
+      "F": {
+       "ab": [
+        560,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.05,
+       "wz": 5.5,
+       "bend": 1.0,
+       "look": {
+        "ab": [
+         0.9,
+         0.0
+        ],
+        "t": [
+         0.25,
+         0.8
+        ]
+       },
+       "sniff": {
+        "ab": [
+         1.0,
+         0.3
+        ],
+        "t": [
+         0.3,
+         0.8
+        ]
+       },
+       "grin": {
+        "ab": [
+         0,
+         0.35
+        ],
+        "t": [
+         0.7,
+         0.95
+        ]
+       },
+       "hr_at": {
+        "x": 0.55,
+        "y": 1.15,
+        "z": 6.0,
+        "k": 0.95
+       },
+       "curl_r": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.8,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Work where she can see him, or hide in the cooler? *Comment A or B.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 0.1,
+      "ey": 1.1,
+      "ez": 2.45,
+      "tx": -0.1,
+      "ty": 1.2,
+      "tz": 4.5,
+      "F": 500
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": {
+        "ab": [
+         -0.05,
+         -0.15
+        ],
+        "t": [
+         0,
+         0.38
+        ]
+       },
+       "wz": {
+        "ab": [
+         5.5,
+         3.85
+        ],
+        "t": [
+         0.0,
+         0.38
+        ],
+        "lin": true
+       },
+       "bend": {
+        "ab": [
+         0.75,
+         0.55
+        ],
+        "t": [
+         0,
+         0.38
+        ]
+       },
+       "look": 0.0,
+       "grin": {
+        "ab": [
+         0.35,
+         0.7
+        ],
+        "t": [
+         0,
+         0.35
+        ]
+       },
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.8
+         ],
+         [
+          0.34,
+          0.8
+         ],
+         [
+          0.38,
+          0
+         ]
+        ]
+       },
+       "hl_at": {
+        "x": -0.7,
+        "y": 0.93,
+        "z": 3.48,
+        "k": {
+         "ab": [
+          0,
+          1
+         ],
+         "t": [
+          0.2,
+          0.38
+         ]
+        }
+       },
+       "hr_at": {
+        "x": 0.4,
+        "y": 0.93,
+        "z": 3.48,
+        "k": {
+         "ab": [
+          0,
+          1
+         ],
+         "t": [
+          0.2,
+          0.38
+         ]
+        }
+       },
+       "curl_l": {
+        "ab": [
+         0,
+         0.7
+        ],
+        "t": [
+         0.3,
+         0.38
+        ]
+       },
+       "curl_r": {
+        "ab": [
+         0,
+         0.7
+        ],
+        "t": [
+         0.3,
+         0.38
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 2.8,
+     "sfx": [
+      [
+       "bootslap",
+       0.0,
+       {
+        "n": 3,
+        "gap": 0.55,
+        "gain": 0.7
+       }
+      ],
+      [
+       "timestop",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "tick",
+       2.0,
+       {
+        "n": 8,
+        "gap": 1.0,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "min": 9.0,
+     "cam": {
+      "sway": 0.3
+     },
+     "freeze": {
+      "from": 0.38
+     },
+     "overlay": [
+      {
+       "type": "choice_clock",
+       "a": "Start working where she can see him",
+       "b": "Hide in the walk-in cooler",
+       "a_y": 610,
+       "clock_y": 850,
+       "b_y": 1085,
+       "cta_y": 1205,
+       "a_from": 0.46,
+       "b_from": 0.58,
+       "clock_from": 0.4,
+       "seconds": 10,
+       "cta": "COMMENT A OR B",
+       "cta_from": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  "endA": {
+   "title": "He worked so she could see he wasn't lazy... she liked him too much (Part 2, Ending A)",
+   "description": "You chose A. \ud83e\ude99 Follow for the next story. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "bakery",
+     "line": "Nico jumped up and started scrubbing the dirty bowls as fast as he could.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 1.42,
+      "ey": 1.65,
+      "ez": 6.38,
+      "tx": 0.62,
+      "ty": 1.5,
+      "tz": 4.6,
+      "F": 520,
+      "win_snow": 0.0
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.15,
+       "wz": 3.85,
+       "bend": 0.9,
+       "look": 0.3,
+       "grin": 0.2
+      },
+      {
+       "who": "nico",
+       "wx": {
+        "keys": [
+         [
+          0,
+          1.55
+         ],
+         [
+          0.55,
+          1.4
+         ]
+        ]
+       },
+       "wz": {
+        "ab": [
+         2.5,
+         5.5
+        ],
+        "t": [
+         0.0,
+         0.55
+        ],
+        "lin": true
+       },
+       "face": 0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          1.4
+         ],
+         [
+          0.52,
+          1.4
+         ],
+         [
+          0.58,
+          0
+         ]
+        ]
+       },
+       "eyes": "afraid",
+       "mouth": "open",
+       "pose": "bar",
+       "shiver": true
+      }
+     ],
+     "lead": 0.2,
+     "pace": 1.1,
+     "pad": 0.3,
+     "sfx": [
+      [
+       "run",
+       0.1,
+       {
+        "n": 6,
+        "gap": 0.26,
+        "gain": 0.45
+       }
+      ],
+      [
+       "drip",
+       2.4,
+       {
+        "n": 3,
+        "gap": 0.3,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "One boot and one wet slap stopped right behind him.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 2.7,
+      "ey": 0.2,
+      "ez": 4.0,
+      "tx": 1.2,
+      "ty": 0.22,
+      "tz": 5.4,
+      "F": 1250
+     },
+     "actors": [
+      {
+       "who": "nico_sink",
+       "wx": 1.4,
+       "wz": 5.5,
+       "scrub": 1.0
+      },
+      {
+       "who": "perchta",
+       "wx": {
+        "ab": [
+         0.0,
+         1.05
+        ],
+        "t": [
+         0.0,
+         0.7
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         4.5,
+         4.7
+        ],
+        "t": [
+         0,
+         0.7
+        ]
+       },
+       "face": 1,
+       "foot_k": 0.35,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.66,
+          0.9
+         ],
+         [
+          0.72,
+          0
+         ]
+        ]
+       },
+       "bend": 0.5
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "bootslap",
+       0.2,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.85
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "In the black window, *he could see her bending over him.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 1.55,
+      "ey": 2.15,
+      "ez": {
+       "ab": [
+        4.55,
+        4.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 1.4,
+      "ty": 1.72,
+      "tz": 6.5,
+      "F": 560,
+      "refl_k": 0.8,
+      "win_snow": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico_sink",
+       "wx": 1.4,
+       "wz": 5.5,
+       "scrub": 1.0,
+       "look": 0.0
+      },
+      {
+       "who": "nico",
+       "wx": 1.4,
+       "wz": 7.5,
+       "refl": true,
+       "face": 0,
+       "pose": "bar",
+       "eyes": "afraid",
+       "mouth": "flat",
+       "shiver": true
+      },
+      {
+       "who": "perchta",
+       "wx": 1.0,
+       "wz": {
+        "ab": [
+         8.3,
+         7.95
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "refl": true,
+       "bend": {
+        "ab": [
+         0.6,
+         1.0
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "look": 0.0,
+       "grin": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.6,
+       {
+        "d": 2.4,
+        "gain": 0.45
+       }
+      ],
+      [
+       "drip",
+       0.0,
+       {
+        "n": 4,
+        "gap": 0.8,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "He did not turn around, and he kept on scrubbing.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 1.5,
+      "ey": 2.15,
+      "ez": 4.7,
+      "tx": 1.35,
+      "ty": {
+       "ab": [
+        1.75,
+        1.95
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 6.5,
+      "F": {
+       "ab": [
+        560,
+        720
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "refl_k": 0.8,
+      "win_snow": 0.0
+     },
+     "actors": [
+      {
+       "who": "nico_sink",
+       "wx": 1.4,
+       "wz": 5.5,
+       "scrub": 1.4,
+       "shiver": true
+      },
+      {
+       "who": "nico",
+       "wx": 1.4,
+       "wz": 7.5,
+       "refl": true,
+       "face": 0,
+       "pose": "bar",
+       "eyes": "afraid",
+       "mouth": "flat",
+       "shiver": true
+      },
+      {
+       "who": "perchta",
+       "wx": 1.0,
+       "wz": 7.95,
+       "refl": true,
+       "bend": 1.0,
+       "look": {
+        "ab": [
+         0.0,
+         0.25
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "sniff": 1.0,
+       "grin": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 5,
+        "bpm": 116,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "A long grey hand set a silver coin beside the sink.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 2.3,
+      "ey": 1.35,
+      "ez": 5.3,
+      "tx": 1.95,
+      "ty": 0.92,
+      "tz": 6.05,
+      "F": 1100,
+      "coins": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.55,
+         0
+        ],
+        [
+         0.56,
+         1
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "phand",
+       "x": {
+        "keys": [
+         [
+          0,
+          -260
+         ],
+         [
+          0.5,
+          222.68462658004637
+         ],
+         [
+          0.6,
+          222.68462658004637
+         ],
+         [
+          0.95,
+          -300
+         ]
+        ]
+       },
+       "y": {
+        "keys": [
+         [
+          0,
+          520
+         ],
+         [
+          0.5,
+          626.7721044346736
+         ],
+         [
+          0.6,
+          626.7721044346736
+         ],
+         [
+          0.95,
+          560
+         ]
+        ]
+       },
+       "ax": -300,
+       "ay": 420,
+       "fang": 8,
+       "curl": {
+        "keys": [
+         [
+          0,
+          0.2
+         ],
+         [
+          0.5,
+          0.35
+         ],
+         [
+          0.56,
+          0.15
+         ]
+        ]
+       },
+       "coin": {
+        "keys": [
+         [
+          0,
+          1
+         ],
+         [
+          0.555,
+          1
+         ],
+         [
+          0.56,
+          0
+         ]
+        ]
+       },
+       "coin_r": 47.18096944142953,
+       "coin_flat": 0.5,
+       "s": 1.25
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "click",
+       2.0,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       2.05,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "So the story was true, and she rewarded hard workers.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 1.42,
+      "ey": 1.65,
+      "ez": 6.38,
+      "tx": 0.62,
+      "ty": 1.5,
+      "tz": 4.6,
+      "F": {
+       "ab": [
+        600,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "coins": 1
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.3,
+       "wz": 4.8,
+       "bend": 0.9,
+       "look": 0.0,
+       "grin": 0.25,
+       "hl": [
+        -80,
+        -96
+       ],
+       "hr": [
+        80,
+        -96
+       ]
+      },
+      {
+       "who": "nico",
+       "wx": 1.4,
+       "wz": 5.5,
+       "face": 0,
+       "pose": "bar",
+       "eyes": "normal",
+       "mouth": "smile",
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "drip",
+       0.3,
+       {
+        "n": 3,
+        "gap": 1.0,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Every time he slowed down, *her boot thumped one step closer.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": 1.42,
+      "ey": 1.65,
+      "ez": 6.38,
+      "tx": 0.62,
+      "ty": 1.5,
+      "tz": 4.6,
+      "F": 640,
+      "coins": 2
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.3,
+       "wz": {
+        "ab": [
+         4.8,
+         5.05
+        ],
+        "t": [
+         0.45,
+         0.6
+        ],
+        "lin": true
+       },
+       "bend": 1.0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.44,
+          0
+         ],
+         [
+          0.47,
+          0.9
+         ],
+         [
+          0.58,
+          0.9
+         ],
+         [
+          0.62,
+          0
+         ]
+        ]
+       },
+       "grin": 0.35,
+       "hl": [
+        -80,
+        -96
+       ],
+       "hr": [
+        80,
+        -96
+       ]
+      },
+      {
+       "who": "nico",
+       "wx": 1.4,
+       "wz": 5.5,
+       "face": 0,
+       "pose": "bar",
+       "eyes": "afraid",
+       "mouth": "open",
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "bootslap",
+       2.0,
+       {
+        "n": 1,
+        "gain": 0.9
+       }
+      ]
+     ],
+     "cam": {
+      "hits": [
+       0.6
+      ]
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "So he kept going, past four, then five, then six.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": {
+       "ab": [
+        4.0,
+        6.05
+       ],
+       "t": [
+        0.05,
+        0.95
+       ],
+       "lin": true
+      },
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "ex": -2.1,
+      "ey": 2.2,
+      "ez": 1.95,
+      "tx": -3.0,
+      "ty": 2.25,
+      "tz": 1.95,
+      "F": 1500
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "tick",
+       0,
+       {
+        "n": 5,
+        "gap": 0.8,
+        "gain": 0.35
+       }
+      ],
+      [
+       "breath",
+       0.5,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "By morning every bowl was clean, and his hands were raw.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 1.0,
+      "xmas": 0.4,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 0.2,
+      "porch": 1.0,
+      "oven": 0.8,
+      "day": 1.0,
+      "clean": 1.0,
+      "coins": 9,
+      "ex": {
+       "ab": [
+        2.9,
+        2.85
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 2.0,
+      "ez": {
+       "ab": [
+        4.3,
+        4.45
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 1.2,
+      "ty": 1.05,
+      "tz": 5.4,
+      "F": 560
+     },
+     "actors": [
+      {
+       "who": "nico_sink",
+       "wx": 1.4,
+       "wz": 5.5,
+       "scrub": 0.6
+      },
+      {
+       "who": "perchta",
+       "wx": 1.3,
+       "wz": 4.85,
+       "rear": true,
+       "bend": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "drip",
+       0.2,
+       {
+        "n": 4,
+        "gap": 0.9,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bcoins",
+     "line": "Some of the silver coins were more than a hundred years old.",
+     "set_kw": {
+      "n": 9,
+      "light": 0.6
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cx": {
+       "ab": [
+        360,
+        250
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": {
+       "ab": [
+        640,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "set": "sink_pov",
+     "line": "Nico let go of the sponge to rest, *just for one second.*",
+     "set_kw": {
+      "k": 0.0,
+      "scrub": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.35,
+         1
+        ],
+        [
+         0.5,
+         0
+        ]
+       ]
+      },
+      "release": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.45,
+        0.75
+       ]
+      },
+      "light": 0.6
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "breath",
+       0.4,
+       {
+        "d": 2.4,
+        "n": 1,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.25
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "Her head came down beside his face, *upside down, and very close.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 1.0,
+      "xmas": 0.4,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 0.2,
+      "porch": 1.0,
+      "oven": 0.8,
+      "day": 1.0,
+      "clean": 1.0,
+      "coins": 9,
+      "ex": 1.42,
+      "ey": 1.65,
+      "ez": 6.38,
+      "tx": 0.62,
+      "ty": 1.42,
+      "tz": 4.6,
+      "F": 700
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 1.4,
+       "wz": 5.5,
+       "face": 0,
+       "pose": "bar",
+       "eyes": "sleepy",
+       "mouth": "flat",
+       "x": 60
+      }
+     ],
+     "lead": 0.25,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       0.2,
+       {
+        "gain": 0.95
+       }
+      ],
+      [
+       "gasp",
+       0.35,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "cam": {
+      "hits": [
+       0.22
+      ]
+     },
+     "front_actors": [
+      {
+       "who": "perchta",
+       "mode": "head",
+       "rot": 180,
+       "x": 590,
+       "y": {
+        "keys": [
+         [
+          0,
+          -380
+         ],
+         [
+          0.22,
+          600
+         ],
+         [
+          1,
+          625
+         ]
+        ]
+       },
+       "neck_to": [
+        0,
+        330
+       ],
+       "s": 2.4,
+       "tint": [
+        0.85,
+        0.85,
+        0.9
+       ],
+       "grin": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.7,
+          0.8
+         ]
+        ]
+       },
+       "look": 0.25,
+       "eyes": 1.0
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.22,
+       "actor": 0,
+       "set": {
+        "eyes": "afraid",
+        "mouth": "open",
+        "shiver": true
+       }
+      }
+     ]
+    },
+    {
+     "set": "sink_pov",
+     "line": "Her long fingers closed over his hands *and made them scrub again.*",
+     "set_kw": {
+      "k": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.05,
+        0.45
+       ]
+      },
+      "release": {
+       "ab": [
+        1,
+        0
+       ],
+       "t": [
+        0.3,
+        0.55
+       ]
+      },
+      "scrub": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         0
+        ],
+        [
+         0.65,
+         1.2
+        ]
+       ]
+      },
+      "light": 0.6
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "drip",
+       0,
+       {
+        "n": 2,
+        "gap": 0.8,
+        "gain": 0.3
+       }
+      ],
+      [
+       "water",
+       2.0,
+       {
+        "d": 2.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.3
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "Perchta never takes the good workers away. *She keeps them.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 1.0,
+      "xmas": 0.4,
+      "flour": 1.0,
+      "dirty": 0.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 0.2,
+      "porch": 1.0,
+      "oven": 0.8,
+      "day": 1.0,
+      "clean": 1.0,
+      "coins": 9,
+      "ex": {
+       "ab": [
+        2.4,
+        -0.3
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.6,
+        1.05
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "ez": {
+       "ab": [
+        2.6,
+        3.9
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "tx": {
+       "ab": [
+        1.3,
+        -1.6
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "ty": {
+       "ab": [
+        1.3,
+        0.72
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "tz": {
+       "ab": [
+        5.6,
+        5.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        520,
+        950
+       ],
+       "t": [
+        0.05,
+        0.95
+       ]
+      },
+      "workers": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.55,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_sink",
+       "wx": 1.4,
+       "wz": 5.5,
+       "scrub": 1.0
+      },
+      {
+       "who": "perchta",
+       "wx": 1.3,
+       "wz": 4.85,
+       "rear": true,
+       "bend": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.88,
+     "pad": 1.6,
+     "sfx": [
+      [
+       "riser",
+       0.5,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       3.6,
+       {
+        "gain": 0.9
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "endB": {
+   "title": "He hid in the walk-in cooler... but his floury sneakers left a trail (Part 2, Ending B)",
+   "description": "You chose B. \ud83e\udd76 Follow for the next story. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "bakery",
+     "line": "While she sniffed the porridge, Nico slipped into the walk-in cooler.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": {
+       "keys": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.3,
+         0.0
+        ],
+        [
+         0.45,
+         0.6
+        ],
+        [
+         0.75,
+         0.6
+        ],
+        [
+         0.92,
+         0
+        ]
+       ]
+      },
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": 1.75,
+      "ey": 1.5,
+      "ez": 1.3,
+      "tx": -2.6,
+      "ty": 1.05,
+      "tz": 3.2,
+      "F": 500
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": 0.55,
+       "wz": 3.8,
+       "bend": 1.2,
+       "look": 0.4,
+       "sniff": 1.0,
+       "eyes": 0.35,
+       "hl_at": {
+        "x": 0.2,
+        "y": 0.93,
+        "z": 3.48,
+        "k": 1.0
+       },
+       "hr_at": {
+        "x": 1.0,
+        "y": 0.93,
+        "z": 3.48,
+        "k": 1.0
+       }
+      },
+      {
+       "who": "nico_rear",
+       "wx": {
+        "keys": [
+         [
+          0,
+          0.2
+         ],
+         [
+          0.42,
+          -2.55
+         ],
+         [
+          0.72,
+          -3.6
+         ]
+        ]
+       },
+       "wz": {
+        "keys": [
+         [
+          0,
+          2.0
+         ],
+         [
+          0.42,
+          2.95
+         ],
+         [
+          0.72,
+          3.15
+         ]
+        ]
+       },
+       "walk": {
+        "keys": [
+         [
+          0,
+          1.2
+         ],
+         [
+          0.7,
+          1.2
+         ],
+         [
+          0.74,
+          0
+         ]
+        ]
+       },
+       "look": -0.3
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.08,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "footsteps",
+       0.3,
+       {
+        "n": 5,
+        "gap": 0.32,
+        "gain": 0.3
+       }
+      ],
+      [
+       "creak",
+       1.7,
+       {
+        "d": 0.8,
+        "gain": 0.4
+       }
+      ],
+      [
+       "slam",
+       3.4,
+       {
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Through the frosty little window, *he watched her search the kitchen.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.62,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.52,
+      "tz": 3.2,
+      "F": 1050,
+      "frost": 0.4,
+      "phone": 0.0
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": {
+        "ab": [
+         1.2,
+         -0.7
+        ],
+        "t": [
+         0.1,
+         0.9
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         4.25,
+         4.1
+        ],
+        "t": [
+         0.1,
+         0.9
+        ]
+       },
+       "face": -1,
+       "bend": 0.7,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.7
+         ],
+         [
+          0.88,
+          0.7
+         ],
+         [
+          0.94,
+          0
+         ]
+        ]
+       },
+       "look": -0.4,
+       "sniff": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "hum",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.2
+       }
+      ],
+      [
+       "bootslap",
+       0.5,
+       {
+        "n": 5,
+        "gap": 0.65,
+        "gain": 0.55
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.4
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "His breath came out in white clouds, *so he held it.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 1.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.62,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.52,
+      "tz": 3.2,
+      "F": 950,
+      "frost": 0.4,
+      "breath": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.6,
+         1
+        ],
+        [
+         0.75,
+         0
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -0.7,
+       "wz": 4.1,
+       "face": 0,
+       "bend": 0.8,
+       "look": {
+        "ab": [
+         -0.3,
+         0.9
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "sniff": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "breath",
+       0.0,
+       {
+        "d": 2.0,
+        "n": 2,
+        "fast": true,
+        "gain": 0.45
+       }
+      ],
+      [
+       "heartbeat",
+       1.5,
+       {
+        "n": 4,
+        "bpm": 120,
+        "gain": 0.55
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.4
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.7
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "She found the porridge he forgot, *and slurped it all down.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.3,
+         1
+        ],
+        [
+         0.305,
+         0
+        ]
+       ]
+      },
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": 0.7,
+      "ey": 1.65,
+      "ez": 1.55,
+      "tx": 0.6,
+      "ty": 1.45,
+      "tz": 3.9,
+      "F": 600
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": 0.75,
+       "wz": 3.85,
+       "face": 0,
+       "bend": 0.8,
+       "look": 0.0,
+       "sniff": 1.0,
+       "grin": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.6,
+          0
+         ],
+         [
+          0.75,
+          0.4
+         ]
+        ]
+       },
+       "arms_over": "r",
+       "hr_at": {
+        "x": {
+         "keys": [
+          [
+           0,
+           0.7
+          ],
+          [
+           0.32,
+           0.7
+          ],
+          [
+           0.55,
+           0.86
+          ]
+         ]
+        },
+        "y": {
+         "keys": [
+          [
+           0,
+           0.98
+          ],
+          [
+           0.32,
+           0.98
+          ],
+          [
+           0.55,
+           1.5
+          ]
+         ]
+        },
+        "z": {
+         "keys": [
+          [
+           0,
+           3.1
+          ],
+          [
+           0.32,
+           3.1
+          ],
+          [
+           0.55,
+           3.62
+          ]
+         ]
+        },
+        "k": {
+         "keys": [
+          [
+           0,
+           0
+          ],
+          [
+           0.08,
+           0
+          ],
+          [
+           0.3,
+           1
+          ]
+         ]
+        }
+       },
+       "curl_l": 0.3
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "drip",
+       2.2,
+       {
+        "n": 3,
+        "gap": 0.35,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "changes": [
+      {
+       "at": 0.305,
+       "actor": 0,
+       "set": {
+        "hold": "bowl"
+       }
+      }
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Then she walked to the back door, *and out into the snow.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": 0.0,
+      "ey": 1.6,
+      "ez": 6.0,
+      "tx": 3.0,
+      "ty": 1.1,
+      "tz": 3.9,
+      "F": 520,
+      "bdoor": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.42,
+         0
+        ],
+        [
+         0.58,
+         0.9
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": {
+        "keys": [
+         [
+          0,
+          0.75
+         ],
+         [
+          0.4,
+          2.55
+         ],
+         [
+          0.6,
+          2.55
+         ],
+         [
+          0.95,
+          4.6
+         ]
+        ]
+       },
+       "wz": {
+        "keys": [
+         [
+          0,
+          3.85
+         ],
+         [
+          0.4,
+          3.85
+         ],
+         [
+          0.6,
+          3.95
+         ],
+         [
+          0.95,
+          4.05
+         ]
+        ]
+       },
+       "face": 1,
+       "bend": 0.6,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.8
+         ],
+         [
+          0.38,
+          0.8
+         ],
+         [
+          0.42,
+          0
+         ],
+         [
+          0.58,
+          0
+         ],
+         [
+          0.62,
+          0.8
+         ]
+        ]
+       },
+       "hr_at": {
+        "x": 2.98,
+        "y": 1.0,
+        "z": 3.75,
+        "k": {
+         "keys": [
+          [
+           0,
+           0
+          ],
+          [
+           0.36,
+           0
+          ],
+          [
+           0.44,
+           1
+          ],
+          [
+           0.58,
+           1
+          ],
+          [
+           0.66,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "bootslap",
+       0.2,
+       {
+        "n": 3,
+        "gap": 0.6,
+        "gain": 0.5
+       }
+      ],
+      [
+       "creak",
+       2.2,
+       {
+        "d": 0.9,
+        "gain": 0.5
+       }
+      ],
+      [
+       "wind",
+       2.4,
+       {
+        "d": 3.0,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Nico let out his breath, *because the kitchen was empty.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.62,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.52,
+      "tz": 3.2,
+      "F": 1050,
+      "frost": 0.4,
+      "bdoor": 0.9,
+      "breath": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.15,
+         1.3
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.97,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "breath",
+       0.2,
+       {
+        "d": 2.4,
+        "n": 1,
+        "gain": 0.5
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 4.0,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.3
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "But his floury sneakers had left prints, *right to the cooler.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": {
+       "ab": [
+        0.6,
+        -0.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.42,
+      "ez": {
+       "ab": [
+        1.9,
+        2.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.95,
+      "ty": 0.3,
+      "tz": 3.15,
+      "F": 620,
+      "bdoor": 0.9
+     },
+     "actors": [],
+     "lead": 0.3,
+     "pace": 0.93,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       2.3,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "One boot, then one wet slap, *came back in through the door.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": 1.55,
+      "ey": 0.24,
+      "ez": 4.15,
+      "tx": 3.1,
+      "ty": 0.35,
+      "tz": 4.05,
+      "F": 950,
+      "bdoor": 0.9
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": {
+        "ab": [
+         4.3,
+         2.35
+        ],
+        "t": [
+         0.1,
+         0.85
+        ],
+        "lin": true
+       },
+       "wz": 4.0,
+       "face": -1,
+       "bend": 0.8,
+       "foot_k": 0.35,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.84,
+          0.9
+         ],
+         [
+          0.9,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "bootslap",
+       0.4,
+       {
+        "n": 4,
+        "gap": 0.6,
+        "gain": 0.9
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 4.0,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "She followed his prints, *sniffing her way to the cooler.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -2.8,
+      "ey": 0.28,
+      "ez": 3.1,
+      "tx": 0.2,
+      "ty": 0.45,
+      "tz": 2.45,
+      "F": 620,
+      "bdoor": 0.9
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": {
+        "ab": [
+         0.0,
+         -2.0
+        ],
+        "t": [
+         0.05,
+         0.95
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         2.35,
+         2.85
+        ],
+        "t": [
+         0.05,
+         0.95
+        ]
+       },
+       "face": -1,
+       "bend": 1.25,
+       "foot_k": 0.4,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.7
+         ],
+         [
+          0.9,
+          0.7
+         ],
+         [
+          0.96,
+          0
+         ]
+        ]
+       },
+       "sniff": 1.0,
+       "look": -0.6,
+       "hl": [
+        -105,
+        -70
+       ],
+       "hr": [
+        105,
+        -70
+       ],
+       "curl_l": 0.2,
+       "curl_r": 0.2
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "bootslap",
+       0.3,
+       {
+        "n": 5,
+        "gap": 0.62,
+        "gain": 0.6
+       }
+      ],
+      [
+       "deepbreath",
+       1.0,
+       {
+        "d": 1.6,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Then her warm breath melted a hole in the frost.",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.62,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.5,
+      "tz": 3.2,
+      "F": 900,
+      "frost": 1.0,
+      "wipe": {
+       "ab": [
+        0,
+        1
+       ],
+       "t": [
+        0.35,
+        0.8
+       ]
+      },
+      "bdoor": 0.9
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -2.7,
+       "wz": 3.2,
+       "face": 0,
+       "bend": 1.2,
+       "look": 0.0,
+       "eyes": 1.0,
+       "grin": 0.0,
+       "sniff": 1.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.6,
+       {
+        "d": 2.6,
+        "gain": 0.7
+       }
+      ],
+      [
+       "frost",
+       1.0,
+       {
+        "d": 1.6,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "cam": {
+      "sway": 0.25
+     }
+    },
+    {
+     "set": "bakery",
+     "line": "Her small black eyes looked in at him, *and blinked.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.5,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.5,
+      "tz": 3.2,
+      "F": 1500,
+      "frost": 1.0,
+      "wipe": 1.0,
+      "bdoor": 0.9
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -2.7,
+       "wz": 3.2,
+       "face": 0,
+       "bend": 1.2,
+       "look": 0.0,
+       "eyes": 1.0,
+       "blink": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.6,
+          0
+         ],
+         [
+          0.66,
+          1
+         ],
+         [
+          0.72,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 5,
+        "bpm": 130,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "Hiding was lazy, *and Perchta takes the lazy ones away.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.0,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -3.12,
+      "ey": 1.45,
+      "ez": 3.25,
+      "tx": -4.6,
+      "ty": 1.15,
+      "tz": 3.2,
+      "F": {
+       "ab": [
+        600,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "phone": 0.0,
+      "bdoor": 0.9,
+      "breath": 0.6
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -4.2,
+         -4.5
+        ],
+        "t": [
+         0,
+         0.5
+        ]
+       },
+       "wz": 3.2,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "afraid",
+       "mouth": "flat",
+       "shiver": true
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "breath",
+       0,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "The heavy door swung open, *and she bent down to take him.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": {
+       "ab": [
+        0,
+        0.75
+       ],
+       "t": [
+        0.1,
+        0.55
+       ]
+      },
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -4.3,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.52,
+      "tz": 3.2,
+      "F": 560,
+      "frost": 0.4,
+      "bdoor": 0.9
+     },
+     "actors": [
+      {
+       "who": "perchta",
+       "wx": -2.55,
+       "wz": 3.25,
+       "face": 0,
+       "bend": {
+        "ab": [
+         0.6,
+         1.25
+        ],
+        "t": [
+         0.4,
+         0.9
+        ]
+       },
+       "grin": {
+        "ab": [
+         0.2,
+         0.9
+        ],
+        "t": [
+         0.5,
+         0.9
+        ]
+       },
+       "eyes": 1.0,
+       "hl_at": {
+        "x": -2.8,
+        "y": 1.05,
+        "z": 2.75,
+        "k": {
+         "keys": [
+          [
+           0,
+           1
+          ],
+          [
+           0.5,
+           1
+          ],
+          [
+           0.7,
+           0
+          ]
+         ]
+        }
+       },
+       "hr": [
+        {
+         "ab": [
+          84,
+          70
+         ],
+         "t": [
+          0.6,
+          0.95
+         ]
+        },
+        {
+         "ab": [
+          -100,
+          -230
+         ],
+         "t": [
+          0.6,
+          0.95
+         ]
+        }
+       ]
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       {
+        "d": 1.4,
+        "gain": 0.6
+       }
+      ],
+      [
+       "hum",
+       0,
+       {
+        "d": 4.0,
+        "gain": 0.2
+       }
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "She smiled, *and pulled him out into the dark.*",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.75,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": 0.8,
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -4.3,
+      "ey": 1.52,
+      "ez": 3.2,
+      "tx": -1.0,
+      "ty": 1.52,
+      "tz": 3.2,
+      "F": 560,
+      "frost": 0.4,
+      "bdoor": 0.9
+     },
+     "actors": [],
+     "lead": 0.2,
+     "pace": 1.0,
+     "pad": 0.9,
+     "sfx": [
+      [
+       "sting",
+       0.0,
+       {
+        "gain": 1.0
+       }
+      ],
+      [
+       "gasp",
+       0.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slam",
+       2.6,
+       {
+        "gain": 0.8
+       }
+      ]
+     ],
+     "top_actors": [
+      {
+       "who": "pgrab",
+       "x": 360,
+       "y": 600,
+       "k": {
+        "keys": [
+         [
+          0,
+          0.45
+         ],
+         [
+          0.35,
+          1.0
+         ]
+        ]
+       },
+       "grin": 1.0,
+       "tint": [
+        0.72,
+        0.76,
+        0.88
+       ]
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.3
+      ]
+     },
+     "light_keys": [
+      [
+       0,
+       1.0
+      ],
+      [
+       0.9,
+       1.0
+      ],
+      [
+       0.92,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "set": "bakery",
+     "line": "",
+     "set_kw": {
+      "lamp": 0.0,
+      "sink": 0.85,
+      "xmas": 0.8,
+      "flour": 1.0,
+      "dirty": 1.0,
+      "bowl": 0.0,
+      "clock": 3.17,
+      "cooler": 0.75,
+      "snow": 1.0,
+      "porch": 1.0,
+      "oven": {
+       "keys": [
+        [
+         0,
+         0.9
+        ],
+        [
+         0.45,
+         0.9
+        ],
+        [
+         0.55,
+         0
+        ]
+       ]
+      },
+      "fprints": [
+       [
+        -0.11806378407853056,
+        2.277938380907342,
+        "sneaker",
+        -84.4152193455185
+       ],
+       [
+        -0.38401453100248195,
+        2.5633509825542533,
+        "sneaker",
+        -74.25680210654457
+       ],
+       [
+        -0.737479302141196,
+        2.4140129194210305,
+        "sneaker",
+        -80.33389877637012
+       ],
+       [
+        -1.0338095436683685,
+        2.6769346940002734,
+        "sneaker",
+        -65.38140300947555
+       ],
+       [
+        -1.3724209150811024,
+        2.533855544002731,
+        "sneaker",
+        -87.22240246178546
+       ],
+       [
+        -1.6370835927002985,
+        2.797242759637977,
+        "sneaker",
+        -73.26791202772722
+       ],
+       [
+        -1.9765497534627192,
+        2.685709827197623,
+        "sneaker",
+        -78.34710208525496
+       ],
+       [
+        -2.2655649920151,
+        2.936731610065468,
+        "sneaker",
+        -76.45752161366829
+       ],
+       [
+        -2.6127223273157885,
+        2.8067024009229056,
+        "sneaker",
+        -81.46602031792565
+       ]
+      ],
+      "ex": -1.25,
+      "ey": 0.22,
+      "ez": 3.7,
+      "tx": -1.6,
+      "ty": 0.45,
+      "tz": 5.45,
+      "F": 760,
+      "bdoor": 0.9,
+      "cap_floor": {
+       "x": -1.35,
+       "z": 4.35
+      }
+     },
+     "actors": [],
+     "lead": 0.0,
+     "pace": 1.0,
+     "pad": 0.0,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 2.6,
+        "gain": 0.35
+       }
+      ],
+      [
+       "slam",
+       1.3,
+       {
+        "gain": 1.0
+       }
+      ]
+     ],
+     "min": 2.6,
+     "cam": {
+      "hits": [
+       0.55
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
