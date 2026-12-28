@@ -1,0 +1,17 @@
+{
+  "id": "ep028",
+  "title": "Leave Her the Bowl",
+  "choice": {
+    "question": "What should Nico do?",
+    "A": "Start working where she can see him",
+    "B": "Hide in the walk-in cooler",
+    "default": "B"
+  },
+  "part1": {
+    "due": "2026-12-28T16:00:00.000Z",
+    "posts": {
+      "tiktok": "6b323464db0813d082c26a15"
+    }
+  },
+  "ending_at": "2026-12-28T23:00:00.000Z"
+}
