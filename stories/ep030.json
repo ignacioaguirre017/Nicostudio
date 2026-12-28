@@ -1,0 +1,1497 @@
+{
+ "id": "ep030",
+ "title": "Open Me",
+ "for_date": "2026-12-29",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "A present with no name was in his locked car... and it kept following him",
+   "description": "Some presents open themselves. \ud83c\udf81 Follow for more. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "garage",
+     "line": "The present on Nico's back seat had no name, *and the car was locked.*",
+     "set_kw": {
+      "level": 4,
+      "ex": {
+       "ab": [
+        -5.2,
+        -5.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        1.95,
+        1.85
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        24.4,
+        23.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -5.6,
+      "ty": 0.7,
+      "tz": 22.0,
+      "F": {
+       "ab": [
+        560,
+        760
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "car": {
+       "x": -6.6,
+       "z": 22.0,
+       "yaw": -90
+      },
+      "gift": {
+       "seat": 1,
+       "jolt": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0
+         ],
+         [
+          0.53,
+          1
+         ],
+         [
+          0.62,
+          1
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       }
+      },
+      "flick": 1,
+      "flick_i": 6
+     },
+     "lead": 0.35,
+     "pace": 0.98,
+     "pad": 0.45,
+     "cam": {
+      "hits": [
+       0.53
+      ]
+     },
+     "sfx": [
+      [
+       "sting",
+       0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "tube",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.3
+       }
+      ],
+      [
+       "knock",
+       2.0,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "He had spent all day at the mall *returning gifts.*",
+     "set_kw": {
+      "level": 4,
+      "ex": {
+       "ab": [
+        0.2,
+        0.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.6,
+      "ez": 27.5,
+      "tx": -3.0,
+      "ty": 1.0,
+      "tz": 18.0,
+      "F": 560,
+      "car": {
+       "x": -6.6,
+       "z": 22.0,
+       "yaw": -90
+      },
+      "gift": {
+       "seat": 1
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": {
+        "ab": [
+         14.5,
+         21.0
+        ],
+        "t": [
+         0.0,
+         0.85
+        ],
+        "lin": true
+       },
+       "face": 0,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.9
+         ],
+         [
+          0.82,
+          0.9
+         ],
+         [
+          0.9,
+          0
+         ]
+        ]
+       },
+       "eyes": "normal"
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "footsteps",
+       0.1,
+       {
+        "n": 7,
+        "gap": 0.5,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "gtag",
+     "line": "The tag said only: *open me before you get home.*",
+     "set_kw": {},
+     "cam": {
+      "zoom": {
+       "ab": [
+        1.0,
+        1.12
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "cy": {
+       "ab": [
+        640,
+        760
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "cap_y": 0.13,
+     "sfx": [
+      [
+       "riser",
+       0.8,
+       {
+        "d": 2.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "The box was warm, and something inside it *shifted in his hands.*",
+     "set_kw": {
+      "level": 4,
+      "ex": -5.2,
+      "ey": 1.4,
+      "ez": 25.6,
+      "tx": -4.4,
+      "ty": 0.85,
+      "tz": 22.9,
+      "F": {
+       "ab": [
+        720,
+        820
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "car": {
+       "x": -6.6,
+       "z": 22.0,
+       "yaw": -90
+      },
+      "gift": {
+       "carry": [
+        -4.4,
+        0.46,
+        23.119999999999997
+       ],
+       "jolt": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.55,
+          0
+         ],
+         [
+          0.58,
+          1
+         ],
+         [
+          0.66,
+          1
+         ],
+         [
+          0.7,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -4.4,
+       "wz": 22.9,
+       "face": 0,
+       "pose": "box",
+       "eyes": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       },
+       "shiver": false
+      }
+     ],
+     "front_actors": [
+      {
+       "who": "nico",
+       "wx": -4.4,
+       "wz": 22.9,
+       "face": 0,
+       "pose": "box",
+       "part": "arms"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.58,
+       "actor": 0,
+       "set": {
+        "eyes": "scared",
+        "mouth": "o"
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.5,
+     "cam": {
+      "hits": [
+       0.58
+      ]
+     },
+     "sfx": [
+      [
+       "knock",
+       2.2,
+       {
+        "gain": 0.45
+       }
+      ],
+      [
+       "gasp",
+       2.3,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "gpaper",
+     "line": "Up close, the snowflakes on the paper *were tiny smiling faces.*",
+     "set_kw": {
+      "zoom": {
+       "ab": [
+        1.0,
+        2.4
+       ],
+       "t": [
+        0.0,
+        0.85
+       ]
+      },
+      "faces": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.35,
+        0.8
+       ]
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       2.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "He left it under the Level 4 sign *and drove away.*",
+     "set_kw": {
+      "level": 4,
+      "ex": -2.3,
+      "ey": 0.35,
+      "ez": 21.2,
+      "tx": -1.2,
+      "ty": 0.55,
+      "tz": 31.0,
+      "F": 520,
+      "gift": {
+       "x": -3.0,
+       "z": 23.3
+      },
+      "car": {
+       "x": 1.6,
+       "z": {
+        "ab": [
+         22.0,
+         40.0
+        ],
+        "t": [
+         0.1,
+         0.95
+        ]
+       },
+       "yaw": 0,
+       "lights": 1,
+       "brake": 0.6
+      },
+      "off_from": {
+       "ab": [
+        46,
+        14
+       ],
+       "t": [
+        0.55,
+        0.95
+       ]
+      }
+     },
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "engine",
+       0.0,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "click",
+       2.4,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "On Level 3, the same present sat *in the middle of the lane.*",
+     "set_kw": {
+      "level": 3,
+      "incar": {
+       "F": 500,
+       "pitch": 5
+      },
+      "car": {
+       "x": 0.3,
+       "z": {
+        "ab": [
+         4.0,
+         19.8
+        ],
+        "t": [
+         0.0,
+         0.62
+        ]
+       },
+       "yaw": 0,
+       "lights": 1
+      },
+      "gift": {
+       "x": 0.3,
+       "z": 24.0
+      }
+     },
+     "cam": {
+      "sway": 0.3
+     },
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.55,
+     "trans": "fade",
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 3.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       2.0,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "Nico swerved around it, *and the lid lifted a little.*",
+     "set_kw": {
+      "level": 3,
+      "ex": -1.3,
+      "ey": 0.45,
+      "ez": 25.3,
+      "tx": 0.6,
+      "ty": 0.35,
+      "tz": 22.5,
+      "F": {
+       "ab": [
+        520,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "car": {
+       "x": {
+        "keys": [
+         [
+          0,
+          0.3
+         ],
+         [
+          0.15,
+          0.3
+         ],
+         [
+          0.4,
+          2.3
+         ],
+         [
+          0.9,
+          2.3
+         ]
+        ]
+       },
+       "z": {
+        "ab": [
+         17.0,
+         27.5
+        ],
+        "t": [
+         0.0,
+         0.9
+        ]
+       },
+       "yaw": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.15,
+          0
+         ],
+         [
+          0.27,
+          18
+         ],
+         [
+          0.4,
+          0
+         ]
+        ]
+       },
+       "lights": 1
+      },
+      "gift": {
+       "x": 0.3,
+       "z": 24.0,
+       "lid": {
+        "ab": [
+         0,
+         0.3
+        ],
+        "t": [
+         0.62,
+         0.85
+        ]
+       }
+      }
+     },
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 3.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "whoosh",
+       1.4,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "creak",
+       2.6,
+       {
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "On Level 2 the lid was open, *and grey fingers held the rim.*",
+     "set_kw": {
+      "level": 2,
+      "ex": 0.85,
+      "ey": 0.55,
+      "ez": {
+       "ab": [
+        22.4,
+        22.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.3,
+      "ty": 0.35,
+      "tz": 24.0,
+      "F": {
+       "ab": [
+        560,
+        680
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "car": {
+       "x": 0.3,
+       "z": 32.0,
+       "yaw": 180,
+       "lights": 1
+      },
+      "gift": {
+       "x": 0.3,
+       "z": 24.0,
+       "lid": 1.0,
+       "fingers": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.3,
+         0.7
+        ]
+       }
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "scratch",
+       1.2,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "He floored it to the ramp *and didn't look back.*",
+     "set_kw": {
+      "level": 2,
+      "ex": 1.3,
+      "ey": 1.7,
+      "ez": {
+       "ab": [
+        14.5,
+        34.0
+       ],
+       "t": [
+        0,
+        1
+       ],
+       "lin": true
+      },
+      "tx": 1.5,
+      "ty": 0.8,
+      "tz": {
+       "ab": [
+        22.0,
+        41.5
+       ],
+       "t": [
+        0,
+        1
+       ],
+       "lin": true
+      },
+      "F": 520,
+      "car": {
+       "x": 1.5,
+       "z": {
+        "ab": [
+         19.0,
+         38.5
+        ],
+        "t": [
+         0,
+         1
+        ],
+        "lin": true
+       },
+       "yaw": 0,
+       "lights": 1
+      }
+     },
+     "lead": 0.25,
+     "pace": 1.15,
+     "pad": 0.35,
+     "cam": {
+      "shake": 1.2
+     },
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 3.0,
+        "gain": 0.55
+       }
+      ],
+      [
+       "whoosh",
+       0.8,
+       {
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "At the exit, the gate was down *and the booth was empty.*",
+     "set_kw": {
+      "level": 1,
+      "ex": {
+       "ab": [
+        -1.2,
+        -0.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.6,
+      "ez": 27.5,
+      "tx": -0.5,
+      "ty": 1.1,
+      "tz": 40,
+      "F": 520,
+      "gate": 0,
+      "car": {
+       "x": 0.3,
+       "z": {
+        "ab": [
+         29.0,
+         34.6
+        ],
+        "t": [
+         0.0,
+         0.5
+        ]
+       },
+       "yaw": 0,
+       "lights": 1,
+       "brake": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.4,
+          0
+         ],
+         [
+          0.45,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "engine",
+       0,
+       {
+        "d": 2.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "wind",
+       0.5,
+       {
+        "d": 3.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "In the mirror, the box lay behind him, *open and empty.*",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "F": 640,
+       "pitch": 9,
+       "yaw": 8
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "mframe": [
+       90,
+       330,
+       630,
+       560
+      ]
+     },
+     "inset": {
+      "rect": [
+       90,
+       330,
+       630,
+       560
+      ],
+      "shot": {
+       "set": "garage",
+       "set_kw": {
+        "level": 1,
+        "incar": {
+         "ox": 0.0,
+         "oy": 1.74,
+         "oz": 0.5,
+         "yaw": 180,
+         "pitch": 6,
+         "F": 1000
+        },
+        "car": {
+         "x": 0.3,
+         "z": 34.6,
+         "yaw": 0,
+         "lights": 1,
+         "brake": 1
+        },
+        "mirror": false,
+        "gift": {
+         "x": 0.3,
+         "z": 24.5,
+         "open": 1
+        }
+       }
+      },
+      "flip": true
+     },
+     "cam": {
+      "sway": 0.3
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "cap_y": 0.7,
+     "sfx": [
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 5,
+        "bpm": 100,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "Then he heard paper rustle, *right behind his seat.*",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "ox": {
+        "ab": [
+         -0.35,
+         -0.2
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "oy": 1.62,
+       "oz": 2.55,
+       "yaw": 180,
+       "pitch": -7,
+       "F": {
+        "ab": [
+         900,
+         1000
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       }
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "driver": {
+       "pose": "wheel",
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "rustle",
+       1.4,
+       {
+        "d": 1.6,
+        "gain": 0.7
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 6,
+        "bpm": 110,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "In the mirror, something sat up *in the back seat.*",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "F": 700,
+       "pitch": 9,
+       "yaw": 8
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "mframe": [
+       90,
+       330,
+       630,
+       560
+      ]
+     },
+     "inset": {
+      "rect": [
+       90,
+       330,
+       630,
+       560
+      ],
+      "shot": {
+       "set": "garage",
+       "set_kw": {
+        "level": 1,
+        "incar": {
+         "ox": 0.0,
+         "oy": 1.74,
+         "oz": 0.5,
+         "yaw": 180,
+         "pitch": 6,
+         "F": 1000
+        },
+        "car": {
+         "x": 0.3,
+         "z": 34.6,
+         "yaw": 0,
+         "lights": 1,
+         "brake": 1
+        },
+        "mirror": false,
+        "thing": {
+         "rise": {
+          "ab": [
+           0,
+           1
+          ],
+          "t": [
+           0.2,
+           0.75
+          ]
+         },
+         "smile": {
+          "ab": [
+           0.0,
+           0.25
+          ],
+          "t": [
+           0.6,
+           0.95
+          ]
+         }
+        },
+        "gift": {
+         "x": 0.3,
+         "z": 24.5,
+         "open": 1
+        }
+       }
+      },
+      "flip": true
+     },
+     "cam": {
+      "sway": 0.3
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.7,
+     "cap_y": 0.7,
+     "sfx": [
+      [
+       "rustle",
+       0.6,
+       {
+        "d": 1.4,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.85
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "It was long and grey, *with a red ribbon around its neck.*",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "ox": 0.0,
+       "oy": 1.62,
+       "oz": 2.55,
+       "yaw": 180,
+       "pitch": -7,
+       "F": {
+        "ab": [
+         640,
+         700
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       }
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "driver": {
+       "pose": "wheel",
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      },
+      "thing": {
+       "rise": 1,
+       "lx": 0.15,
+       "smile": 0.0
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.4,
+       {
+        "d": 2.2,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "It leaned forward *and smiled over his shoulder.*",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "ox": 0.0,
+       "oy": 1.62,
+       "oz": 2.55,
+       "yaw": 180,
+       "pitch": -7,
+       "F": {
+        "ab": [
+         700,
+         800
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       }
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "driver": {
+       "pose": "wheel",
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      },
+      "thing": {
+       "rise": 1,
+       "lx": 0.15,
+       "lean": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.1,
+         0.6
+        ]
+       },
+       "smile": {
+        "ab": [
+         0,
+         0.6
+        ],
+        "t": [
+         0.45,
+         0.85
+        ]
+       },
+       "zbias": -0.6
+      }
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "sting",
+       1.8,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 6,
+        "bpm": 126,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "line": "You forgot to open me.",
+     "voice": "child",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "ox": 0.0,
+       "oy": 1.62,
+       "oz": 2.55,
+       "yaw": 180,
+       "pitch": -7,
+       "F": {
+        "ab": [
+         800,
+         900
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       }
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "driver": {
+       "pose": "wheel",
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      },
+      "thing": {
+       "rise": 1,
+       "lx": 0.15,
+       "lean": 1,
+       "smile": 0.6,
+       "wrap": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.2,
+         0.8
+        ]
+       },
+       "zbias": -0.6
+      }
+     },
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.5,
+     "cap_y": 0.13,
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 5,
+        "bpm": 132,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "garage",
+     "set_kw": {
+      "level": 1,
+      "incar": {
+       "ox": {
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.55,
+          0.0
+         ],
+         [
+          0.82,
+          -0.08
+         ]
+        ]
+       },
+       "oy": {
+        "keys": [
+         [
+          0,
+          1.62
+         ],
+         [
+          0.55,
+          1.62
+         ],
+         [
+          0.82,
+          1.5
+         ]
+        ]
+       },
+       "oz": 2.55,
+       "yaw": 180,
+       "pitch": -7,
+       "F": {
+        "keys": [
+         [
+          0,
+          900
+         ],
+         [
+          0.55,
+          950
+         ],
+         [
+          0.82,
+          1900
+         ]
+        ]
+       }
+      },
+      "car": {
+       "x": 0.3,
+       "z": 34.6,
+       "yaw": 0,
+       "lights": 1,
+       "brake": 1
+      },
+      "mirror": false,
+      "driver": {
+       "pose": "wheel",
+       "face": 0,
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      },
+      "thing": {
+       "rise": 1,
+       "lx": 0.15,
+       "lean": 1,
+       "smile": {
+        "ab": [
+         0.6,
+         1.0
+        ],
+        "t": [
+         0.0,
+         0.4
+        ]
+       },
+       "wrap": 1,
+       "lunge": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.45,
+         0.8
+        ]
+       },
+       "lunge_to": [
+        -0.08,
+        1.45,
+        0.5
+       ],
+       "zbias": -2.0
+      }
+     },
+     "cam": {
+      "hits": [
+       0.8
+      ]
+     },
+     "light_keys": [
+      [
+       0,
+       1
+      ],
+      [
+       0.93,
+       1
+      ],
+      [
+       0.97,
+       0
+      ]
+     ],
+     "min": 3.6,
+     "lead": 0.0,
+     "pad": 0.0,
+     "sfx": [
+      [
+       "deepbreath",
+       0.1,
+       {
+        "d": 1.4,
+        "gain": 0.6
+       }
+      ],
+      [
+       "whoosh",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "sting",
+       2.85,
+       {
+        "gain": 1.0
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

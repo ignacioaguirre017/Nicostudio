@@ -44,6 +44,8 @@ POSES = {
     "point_up": ((-26, 80), (52, -116)),  # hand forward at chest height (sliding a bolt)
     "bar": ((-4, 92), (4, 92)),
     "mask_hi": ((-26, -150), (26, -150)),  # both hands holding a mask up over his head (ep019)
+    "ear": ((-26, 80), (16, -40)),
+    "box": ((-4, 70), (4, 70)),  # both hands on the sides of a box held in front of him (ep030)  # a phone held to his ear (ep029)
     "mask_lo": ((-26, -74), (26, -74)),  # ... and pulled down over his face  # sitting on the chairlift, both hands forward on the safety bar
 }
 

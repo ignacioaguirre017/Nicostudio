@@ -1,0 +1,1721 @@
+{
+ "id": "ep029",
+ "title": "Not Me",
+ "for_date": "2026-12-29",
+ "version": 1,
+ "videos": {
+  "full": {
+   "title": "His neighbor's Christmas lights were blinking HELP in Morse code",
+   "description": "Never let it see you reading. \ud83d\udca1 Follow for more. #horrorstory #scary #animation #christmashorror",
+   "shots": [
+    {
+     "set": "court",
+     "line": "The Christmas lights in Mr. Webb's window *kept blinking the same word.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.4,
+        0.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        6.6,
+        6.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": 5.0,
+      "tx": -0.6,
+      "ty": 7.45,
+      "tz": 18,
+      "F": {
+       "ab": [
+        1700,
+        2700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "morse": {
+       "text": "HELP",
+       "unit": 0.11,
+       "t0": 0.25,
+       "gap": 9
+      },
+      "wlamp": 0.8
+     },
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "HELP",
+       "unit": 0.11,
+       "t0": 0.25,
+       "gap": 9
+      }
+     ],
+     "lead": 0.4,
+     "pace": 0.96,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "sting",
+       0,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 6,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Nico knew Morse code, *because old Mr. Webb had taught him.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        1.6,
+        1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        3.8,
+        5.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        8.5,
+        7.8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.0,
+      "ty": 7.3,
+      "tz": 0.0,
+      "F": {
+       "ab": [
+        1300,
+        1550
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "wlights": 1,
+      "morse": {
+       "text": "HELP",
+       "unit": 0.11,
+       "t0": 0.25,
+       "gap": 9
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.0,
+       "wz": -0.42,
+       "wy": 6.0,
+       "face": 0,
+       "pose": "glass",
+       "eyes": "afraid",
+       "look": 0.0
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.4,
+     "sfx": [
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Nico called him, and someone answered *before it even rang.*",
+     "set_kw": {
+      "ex": -0.25,
+      "ey": 7.35,
+      "ez": {
+       "ab": [
+        -2.2,
+        -1.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.1,
+      "ty": 7.4,
+      "tz": 3,
+      "F": 600,
+      "morse": {
+       "text": "HELP",
+       "unit": 0.11,
+       "t0": 0.25,
+       "gap": 9
+      },
+      "lamp": 0.8
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.0,
+       "wz": -0.4,
+       "wy": 6.0,
+       "face": 0,
+       "pose": "ear",
+       "hold": "phone",
+       "eyes": "normal",
+       "look": 0.3
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.62,
+       "actor": 0,
+       "set": {
+        "eyes": "afraid"
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "typing",
+       0.2,
+       {
+        "n": 4,
+        "gap": 0.13,
+        "gain": 0.35
+       }
+      ],
+      [
+       "click",
+       2.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "I'm fine, Nico. Go to bed.",
+     "voice": "phone",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.35,
+        0.25
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 7.6,
+      "ez": {
+       "ab": [
+        -1.9,
+        -1.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.1,
+      "ty": 7.45,
+      "tz": 18,
+      "F": {
+       "ab": [
+        900,
+        1100
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "wlights": 0,
+      "wlamp": 0.15,
+      "lamp": 0.7
+     },
+     "top_actors": [
+      {
+       "who": "nico_back",
+       "x": {
+        "ab": [
+         150,
+         140
+        ],
+        "t": [
+         0.0,
+         1.0
+        ]
+       },
+       "y": 1080,
+       "s": 1.25
+      }
+     ],
+     "lead": 0.5,
+     "pace": 0.92,
+     "pad": 0.6,
+     "cap_y": 0.13,
+     "sfx": [
+      [
+       "static",
+       0.3,
+       {
+        "d": 2.6,
+        "gain": 0.12
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "The voice was slow and flat, *and it never took a breath.*",
+     "set_kw": {
+      "ex": 0.15,
+      "ey": 7.5,
+      "ez": -0.7,
+      "tx": 1.8,
+      "ty": 7.45,
+      "tz": 18,
+      "F": {
+       "ab": [
+        2300,
+        3400
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "wlights": 0,
+      "wlamp": 0.15,
+      "wdark": 0.25
+     },
+     "cam": {
+      "sway": 0.5
+     },
+     "pulse": {
+      "bpm": 96,
+      "k": 0.6
+     },
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "heartbeat",
+       0.2,
+       {
+        "n": 6,
+        "bpm": 96,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Then the lights blinked a new message: *not me.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        -1.4,
+        -1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 4.6,
+      "ez": 7.5,
+      "tx": -0.6,
+      "ty": 7.4,
+      "tz": 18,
+      "F": {
+       "ab": [
+        1500,
+        1800
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "morse": {
+       "text": "NOT ME",
+       "unit": 0.085,
+       "t0": 0.55,
+       "gap": 10
+      },
+      "wlamp": 0.15
+     },
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "NOT ME",
+       "unit": 0.085,
+       "t0": 0.55,
+       "gap": 10
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 4.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "The next words came quickly: *it can't read.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        10.5,
+        10.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.3,
+      "ez": 9.0,
+      "tx": -1.0,
+      "ty": {
+       "ab": [
+        6.0,
+        6.3
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 9.0,
+      "F": 330,
+      "morse": {
+       "text": "IT CANT READ",
+       "unit": 0.055,
+       "t0": 0.5,
+       "gap": 12
+      },
+      "wlamp": 0.15,
+      "lamp": 0.7
+     },
+     "cam": {
+      "tilt": {
+       "ab": [
+        -6,
+        -9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "IT CANT READ",
+       "unit": 0.055,
+       "t0": 0.5,
+       "gap": 12
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 5,
+        "bpm": 100,
+        "gain": 0.45
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "In the dark window beside them, *something stood very still.*",
+     "set_kw": {
+      "ex": 0.2,
+      "ey": 7.5,
+      "ez": -0.7,
+      "tx": {
+       "ab": [
+        -0.6,
+        1.8
+       ],
+       "t": [
+        0.05,
+        0.8
+       ]
+      },
+      "ty": 7.5,
+      "tz": 18,
+      "F": 3300,
+      "wlights": 0,
+      "wlamp": 0.15,
+      "wdark": 0.75
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": 0.45,
+       "look": -0.75
+      }
+     ],
+     "cam": {
+      "sway": 0.35
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "riser",
+       0.6,
+       {
+        "d": 2.8,
+        "gain": 0.35
+       }
+      ],
+      [
+       "sting",
+       2.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "It wore Mr. Webb's cardigan, *but it was too tall for the window.*",
+     "set_kw": {
+      "ex": 0.3,
+      "ey": 7.5,
+      "ez": -0.7,
+      "tx": 1.8,
+      "ty": {
+       "ab": [
+        7.05,
+        7.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": 18,
+      "F": {
+       "ab": [
+        4300,
+        5200
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "wlights": 0,
+      "wlamp": 0.15,
+      "wdark": 0.8
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": 0.5,
+       "look": -0.75
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "deepbreath",
+       0.6,
+       {
+        "d": 2.4,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "It was watching the lights, *and then it turned to Nico.*",
+     "set_kw": {
+      "ex": 0.3,
+      "ey": 7.5,
+      "ez": -0.7,
+      "tx": 1.8,
+      "ty": 7.45,
+      "tz": 18,
+      "F": {
+       "ab": [
+        5400,
+        6600
+       ],
+       "t": [
+        0.45,
+        1.0
+       ]
+      },
+      "wlights": 0,
+      "wlamp": 0.15,
+      "wdark": 0.8
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": {
+        "ab": [
+         0.5,
+         0.75
+        ],
+        "t": [
+         0.45,
+         0.8
+        ]
+       },
+       "look": {
+        "ab": [
+         -0.75,
+         0.05
+        ],
+        "t": [
+         0.45,
+         0.72
+        ]
+       },
+       "glint": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.7,
+          0
+         ],
+         [
+          0.76,
+          1
+         ],
+         [
+          0.9,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.92,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "sting",
+       2.2,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0.4,
+       {
+        "n": 6,
+        "bpm": 116,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "The lights blinked again, *quick and perfect, like a machine.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.9,
+        0.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 4.8,
+      "ez": 9.0,
+      "tx": 0.5,
+      "ty": 7.45,
+      "tz": 18,
+      "F": {
+       "ab": [
+        1250,
+        1500
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "morse": {
+       "text": "I CAN READ NOW NICO",
+       "unit": 0.042,
+       "t0": 0.35,
+       "gap": 8
+      },
+      "wlamp": 0.15,
+      "wdark": 0.8
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": 0.75,
+       "look": 0.05
+      }
+     ],
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "I CAN READ NOW NICO",
+       "unit": 0.042,
+       "t0": 0.35,
+       "gap": 8
+      }
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "click",
+       0.4,
+       {
+        "gain": 0.2
+       }
+      ],
+      [
+       "heartbeat",
+       0.3,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.5
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "This time they spelled: *I can read now, Nico.*",
+     "set_kw": {
+      "ex": 0.4,
+      "ey": 7.3,
+      "ez": 3.0,
+      "tx": 0.6,
+      "ty": 7.4,
+      "tz": 18,
+      "F": {
+       "ab": [
+        2400,
+        2900
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "morse": {
+       "text": "I CAN READ NOW NICO",
+       "unit": 0.042,
+       "t0": -12.0,
+       "gap": 8
+      },
+      "wlamp": 0.15,
+      "wdark": 0.8
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": 0.8,
+       "look": 0.05,
+       "smile": {
+        "ab": [
+         0,
+         0.35
+        ],
+        "t": [
+         0.4,
+         0.8
+        ]
+       }
+      }
+     ],
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "I CAN READ NOW NICO",
+       "unit": 0.042,
+       "t0": -12.0,
+       "gap": 8
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       1.9,
+       {
+        "gain": 0.8
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Then Mr. Webb's windows went dark, *and the thing was gone.*",
+     "set_kw": {
+      "ex": 0.3,
+      "ey": 7.5,
+      "ez": -0.7,
+      "tx": 0.6,
+      "ty": 7.5,
+      "tz": 18,
+      "F": 3000,
+      "morse": {
+       "text": "I CAN READ NOW NICO",
+       "unit": 0.042,
+       "t0": -12.0,
+       "gap": 8
+      },
+      "wlamp": 0.15,
+      "wdark": 0.8
+     },
+     "actors": [
+      {
+       "who": "tallman",
+       "wx": 1.8,
+       "wz": 18.75,
+       "wy": 6.0,
+       "bend": 1.0,
+       "tilt": 26,
+       "eyes": 0.8,
+       "look": 0.05,
+       "smile": 0.35,
+       "shade_k": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.22,
+          0
+         ],
+         [
+          0.25,
+          1
+         ]
+        ]
+       },
+       "until": 0.27
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.24,
+       "set": {
+        "morse": null,
+        "wlights": 0,
+        "wlamp": 0,
+        "wdark": 0
+       }
+      },
+      {
+       "at": 0.62,
+       "set": {
+        "wdark": 0.35
+       }
+      }
+     ],
+     "lead": 0.4,
+     "pace": 0.92,
+     "pad": 0.8,
+     "sfx": [
+      [
+       "click",
+       0.9,
+       {
+        "gain": 0.7
+       }
+      ],
+      [
+       "wind",
+       1.0,
+       {
+        "d": 3.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Then the little lights around Nico's own window *started to blink.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.5,
+        0.25
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        6.6,
+        6.9
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": 5.5,
+      "tx": 0.0,
+      "ty": 7.45,
+      "tz": 0,
+      "F": {
+       "ab": [
+        1700,
+        2200
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "nmorse": {
+       "text": "UNDER",
+       "unit": 0.1,
+       "t0": 0.6,
+       "gap": 9
+      },
+      "wlights": 0,
+      "lamp": 0.6
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.0,
+       "wz": -1.0,
+       "wy": 6.0,
+       "face": 0,
+       "pose": "scared",
+       "eyes": "scared",
+       "shiver": true
+      }
+     ],
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "UNDER",
+       "unit": 0.1,
+       "t0": 0.6,
+       "gap": 9
+      }
+     ],
+     "lead": 0.3,
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "sting",
+       0.6,
+       {
+        "gain": 0.75
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "They spelled one word, *and the word was under.*",
+     "set_kw": {
+      "ex": 0.0,
+      "ey": 7.45,
+      "ez": -1.0,
+      "yaw": {
+       "ab": [
+        0,
+        128
+       ],
+       "t": [
+        0.2,
+        0.85
+       ]
+      },
+      "pitch": {
+       "ab": [
+        0,
+        33
+       ],
+       "t": [
+        0.25,
+        0.9
+       ]
+      },
+      "F": 520,
+      "nmorse": {
+       "text": "UNDER",
+       "unit": 0.1,
+       "t0": -6.0,
+       "gap": 9
+      },
+      "wlights": 0,
+      "lamp": 0.6
+     },
+     "overlay": [
+      {
+       "type": "morse",
+       "y": 150,
+       "text": "UNDER",
+       "unit": 0.1,
+       "t0": -6.0,
+       "gap": 9,
+       "hide_after": 0.35
+      }
+     ],
+     "cam": {
+      "sway": 0.6
+     },
+     "pulse": {
+      "bpm": 120,
+      "k": 0.7
+     },
+     "trans": "blink",
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 8,
+        "bpm": 120,
+        "gain": 0.6
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 3,
+        "n": 3,
+        "fast": true,
+        "gain": 0.35
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "Under his bed, long grey fingers *were working the plug.*",
+     "set_kw": {
+      "ex": {
+       "ab": [
+        0.32,
+        0.45
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 6.14,
+      "ez": -0.62,
+      "tx": 2.0,
+      "ty": 6.18,
+      "tz": -1.45,
+      "F": {
+       "ab": [
+        1450,
+        1700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "plug": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.18,
+         1
+        ],
+        [
+         0.22,
+         0
+        ],
+        [
+         0.34,
+         0
+        ],
+        [
+         0.38,
+         1
+        ],
+        [
+         0.48,
+         1
+        ],
+        [
+         0.52,
+         0
+        ],
+        [
+         0.6,
+         0
+        ],
+        [
+         0.64,
+         1
+        ],
+        [
+         0.84,
+         1
+        ],
+        [
+         0.88,
+         0
+        ],
+        [
+         0.94,
+         0
+        ],
+        [
+         0.98,
+         1
+        ]
+       ]
+      },
+      "nlights": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.18,
+         1
+        ],
+        [
+         0.22,
+         0
+        ],
+        [
+         0.34,
+         0
+        ],
+        [
+         0.38,
+         1
+        ],
+        [
+         0.48,
+         1
+        ],
+        [
+         0.52,
+         0
+        ],
+        [
+         0.6,
+         0
+        ],
+        [
+         0.64,
+         1
+        ],
+        [
+         0.84,
+         1
+        ],
+        [
+         0.88,
+         0
+        ],
+        [
+         0.94,
+         0
+        ],
+        [
+         0.98,
+         1
+        ]
+       ]
+      },
+      "lamp": 0.5
+     },
+     "actors": [
+      {
+       "who": "bedthing",
+       "wx": 1.05,
+       "wz": -2.0,
+       "wy": 6.0,
+       "wh": 0.12,
+       "ref_h": 0.12,
+       "dirx": 1,
+       "eyes": 0.6,
+       "hr_at": {
+        "x": {
+         "keys": [
+          [
+           0,
+           1.93
+          ],
+          [
+           0.18,
+           1.93
+          ],
+          [
+           0.22,
+           1.86
+          ],
+          [
+           0.34,
+           1.86
+          ],
+          [
+           0.38,
+           1.93
+          ],
+          [
+           0.48,
+           1.93
+          ],
+          [
+           0.52,
+           1.86
+          ],
+          [
+           0.6,
+           1.86
+          ],
+          [
+           0.64,
+           1.93
+          ],
+          [
+           0.84,
+           1.93
+          ],
+          [
+           0.88,
+           1.86
+          ],
+          [
+           0.94,
+           1.86
+          ],
+          [
+           0.98,
+           1.93
+          ]
+         ]
+        },
+        "y": 6.18,
+        "z": -1.45
+       },
+       "turn": 0.0,
+       "smile": 0.0
+      }
+     ],
+     "lead": 0.35,
+     "pace": 0.92,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "click",
+       0.6,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "click",
+       1.6,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "click",
+       2.6,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 7,
+        "bpm": 126,
+        "gain": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "line": "It wore Mr. Webb's glasses, *and its eyes filled the lenses.*",
+     "set_kw": {
+      "ex": 0.15,
+      "ey": 6.17,
+      "ez": -2.05,
+      "tx": 1.05,
+      "ty": 6.13,
+      "tz": {
+       "ab": [
+        -2.1,
+        -2.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": {
+       "ab": [
+        560,
+        640
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "plug": 1,
+      "nlights": 1,
+      "lamp": 0.45,
+      "phone": [
+       0.1,
+       6.25,
+       -2.05,
+       0.8
+      ]
+     },
+     "actors": [
+      {
+       "who": "bedthing",
+       "wx": 1.05,
+       "wz": -2.0,
+       "wy": 6.0,
+       "wh": 0.12,
+       "ref_h": 0.12,
+       "dirx": 1,
+       "eyes": {
+        "ab": [
+         0.45,
+         1.0
+        ],
+        "t": [
+         0.5,
+         0.8
+        ]
+       },
+       "hr_at": {
+        "x": 1.93,
+        "y": 6.18,
+        "z": -1.45
+       },
+       "turn": {
+        "ab": [
+         0,
+         1
+        ],
+        "t": [
+         0.1,
+         0.45
+        ]
+       },
+       "smile": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.85,
+          0
+         ],
+         [
+          1.0,
+          0.05
+         ]
+        ]
+       },
+       "tint": [
+        0.6,
+        0.6,
+        0.66
+       ]
+      }
+     ],
+     "cam": {
+      "sway": 0.4
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.6
+     },
+     "lead": 0.35,
+     "pace": 0.9,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "sting",
+       0.9,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 8,
+        "bpm": 130,
+        "gain": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "set": "court",
+     "set_kw": {
+      "ex": 0.15,
+      "ey": 6.17,
+      "ez": -2.05,
+      "tx": {
+       "ab": [
+        1.05,
+        0.6
+       ],
+       "t": [
+        0.55,
+        0.9
+       ]
+      },
+      "ty": 6.13,
+      "tz": -2.0,
+      "F": {
+       "ab": [
+        640,
+        700
+       ],
+       "t": [
+        0.0,
+        0.5
+       ]
+      },
+      "plug": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.28,
+         1
+        ],
+        [
+         0.34,
+         0
+        ]
+       ]
+      },
+      "nlights": {
+       "keys": [
+        [
+         0,
+         1
+        ],
+        [
+         0.28,
+         1
+        ],
+        [
+         0.34,
+         0
+        ]
+       ]
+      },
+      "lamp": 0.45,
+      "phone": [
+       0.1,
+       6.25,
+       -2.05,
+       0.8
+      ]
+     },
+     "actors": [
+      {
+       "who": "bedthing",
+       "wx": {
+        "keys": [
+         [
+          0,
+          1.05
+         ],
+         [
+          0.56,
+          1.05
+         ],
+         [
+          0.9,
+          0.5
+         ]
+        ]
+       },
+       "wz": -2.0,
+       "wy": 6.0,
+       "wh": 0.12,
+       "ref_h": 0.12,
+       "dirx": 1,
+       "eyes": 1,
+       "hr_at": {
+        "x": {
+         "keys": [
+          [
+           0,
+           1.93
+          ],
+          [
+           0.28,
+           1.93
+          ],
+          [
+           0.4,
+           1.6
+          ],
+          [
+           0.56,
+           1.6
+          ],
+          [
+           0.9,
+           0.95
+          ]
+         ]
+        },
+        "y": 6.16,
+        "z": {
+         "keys": [
+          [
+           0,
+           -1.45
+          ],
+          [
+           0.28,
+           -1.45
+          ],
+          [
+           0.4,
+           -1.6
+          ]
+         ]
+        }
+       },
+       "turn": 1,
+       "smile": {
+        "ab": [
+         0.05,
+         1
+        ],
+        "t": [
+         0.1,
+         0.5
+        ]
+       },
+       "tint": [
+        0.6,
+        0.6,
+        0.66
+       ]
+      }
+     ],
+     "cam": {
+      "sway": 0.4,
+      "hits": [
+       0.88
+      ]
+     },
+     "pulse": {
+      "bpm": 140,
+      "k": 0.6
+     },
+     "light_keys": [
+      [
+       0,
+       1
+      ],
+      [
+       0.93,
+       1
+      ],
+      [
+       0.97,
+       0
+      ]
+     ],
+     "min": 4.2,
+     "lead": 0.0,
+     "pad": 0.0,
+     "sfx": [
+      [
+       "click",
+       1.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "deepbreath",
+       0.1,
+       {
+        "d": 1.6,
+        "gain": 0.6
+       }
+      ],
+      [
+       "slide",
+       2.3,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       3.55,
+       {
+        "gain": 1.0
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

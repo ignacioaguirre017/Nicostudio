@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, sets_bakery, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, chars_perchta as chpe, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, sets_bakery, sets_court, sets_garage, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, chars_perchta as chpe, chars_court as chco, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -26,6 +26,8 @@ sets.SETS.update(sets_elf.SETS)
 sets.SETS.update(sets_gran.SETS)
 sets.SETS.update(sets_deer.SETS)
 sets.SETS.update(sets_bakery.SETS)
+sets.SETS.update(sets_court.SETS)
+sets.SETS.update(sets_garage.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -42,7 +44,9 @@ WORLD.update(sets_elf.WORLD)
 WORLD.update(sets_gran.WORLD)
 WORLD.update(sets_deer.WORLD)
 WORLD.update(sets_bakery.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS, **sets_bakery.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_court.WORLD)
+WORLD.update(sets_garage.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS, **sets_bakery.LIGHTS, **sets_court.LIGHTS, **sets_garage.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -84,7 +88,7 @@ def _has_ab(v):
     return False
 
 
-POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to", "neck_to", "hand_xy")  # these hold an (x, y) point, never a [start, end] move
+POINT_KEYS = ("hl", "hr", "arm_from", "lookxy", "stem_to", "neck_to", "hand_xy", "reach_xy")  # these hold an (x, y) point, never a [start, end] move
 
 
 def resolve(dct, p):
@@ -260,6 +264,8 @@ def draw_actor(d, c, a, t, p):
         chel.ACTORS[who](d, c, x, y, t, **a)
     elif who in chgr.ACTORS:
         chgr.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chco.ACTORS:
+        chco.ACTORS[who](d, c, x, y, t, **a)
     elif who in chpe.ACTORS:
         chpe.ACTORS[who](d, c, x, y, t, **a)
     elif who in chde.ACTORS:
@@ -371,6 +377,8 @@ def draw_overlay(d, c, o, t, p):
     elif typ == "band":  # a solid strip (the divider of a split screen)
         from .draw import rect as _r
         _r(d, c, o.get("x0", 0), o["y0"], o.get("x1", 720), o["y1"], fill=tuple(o.get("color", (8, 8, 12))), w=0)
+    elif typ == "morse":  # ep029: letters read off blinking lights
+        sets_court.morse_overlay(d, c, o, p)
     elif typ == "title":
         props.fit_text(d, c, o["text"], 60, o.get("y", 260) - 60, 660, o.get("y", 260) + 60,
                        color=tuple(o.get("color", (255, 255, 255))), max_px=o.get("px", 60))
@@ -632,6 +640,9 @@ def _paste_inset(img, c, ins, t, p, lt, dur):
     sub = render_frame(inner, t, p, lt=lt, dur=dur, ss=1)
     cx0, cy0, cx1, cy1 = ins.get("crop") or _cover_crop(bw / bh)
     sub = sub.crop((int(cx0), int(cy0), int(cx1), int(cy1))).resize((bw, bh), Image.BILINEAR)
+    if ins.get("flip"):  # a mirror shows the world reversed (ep030's rear-view mirror)
+        from PIL import ImageOps
+        sub = ImageOps.mirror(sub)
     nv = inner.get("nightvision") or {}
     h = ins.get("hud") or nv.get("hud")
     if h:

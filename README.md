@@ -303,3 +303,21 @@ Rules that come with it (all of them must be true before pushing):
   `mode` "head" (+ `neck_to`, `rot` = upside down) / "feet", `foot_k` = how flat the goose foot looks), `phand` (a long arm from a frame edge,
   `coin` under the fingertips), `pgrab` (her face + both hands gripping the lens, `k`), `nico_bowl`, `nico_sink` (from behind, scrubbing),
   `nico_sleep`. `long_hand()` = one solid bony hand. Sfx `bootslap` (one boot, one wet slap; `snow`).
+
+## Courtyard + parking garage toolkit (ep029-030, Dec 28, 2026)
+
+- `engine/morse.py`: real Morse timing (`schedule`, `level`, `decoded`). A spec `{"text", "unit", "t0", "loop", "gap"}` drives both the blinking
+  bulbs and the overlay `{"type": "morse", ...same spec}` (the letters being read off the lights, the marks of the letter coming in), both from
+  the shot's local time, so they always agree.
+- `engine/sets_court.py`, set `court`: Grandma's apartment building and Mr. Webb's across a snowy courtyard (one 3D world). Nico's spare room
+  (third floor, window `NW` with the little lights `nlights` / `nmorse`, bed on legs with a dark gap under it, the plug `plug` 0..1 in the socket
+  under the bed), Mr. Webb's lit window with big C9 bulbs (`wlights` / `morse`) and his dark bedroom (`wdark`). Actors under the bed are lit by
+  the phone (`phone`) and the blinking only.
+- `engine/chars_court.py`: `tallman` (2.6 m, Mr. Webb's cardigan and thick glasses; the neck hooks over so the head hangs in front of its chest;
+  `look`, `eyes` = how much the lenses magnify its eyes, `smile` stretches the head), `bedthing` (lying under the bed; `turn`, `hr_at` = the
+  hand on the plug, `reach`, `part`).
+- `engine/sets_garage.py`, set `garage`: a mall parking level (`level` 1..4 changes the colour and painted numbers; level 1 has the exit gate,
+  the booth and the snowy street), Nico's car (`car` = x, z, yaw, lights, brake; `incar` = a camera fixed to the car, inside it or over the
+  bonnet), `gift` (on the floor, `seat`, `carry`, `lid`, `fingers`, `open`, `jolt`), `driver` (Nico at the wheel), `thing` (chars_gift).
+  Rear-view mirror: shot `inset` with `"flip": true` (scene._paste_inset) + set_kw `mframe`. Full-screen `gtag`, `gpaper` (`faces`).
+- Nico poses `ear` (phone at the ear) and `box` (hands on the sides of a box; draw the arms again as a front actor with `"part": "arms"`).
