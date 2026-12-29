@@ -321,3 +321,15 @@ Rules that come with it (all of them must be true before pushing):
   bonnet), `gift` (on the floor, `seat`, `carry`, `lid`, `fingers`, `open`, `jolt`), `driver` (Nico at the wheel), `thing` (chars_gift).
   Rear-view mirror: shot `inset` with `"flip": true` (scene._paste_inset) + set_kw `mframe`. Full-screen `gtag`, `gpaper` (`faces`).
 - Nico poses `ear` (phone at the ear) and `box` (hands on the sides of a box; draw the arms again as a front actor with `"part": "arms"`).
+
+## Fireworks stand toolkit (ep031, Dec 29, 2026)
+
+- `engine/sets_stand.py`, set `stand`: Mr. Dale's roadside fireworks stand by a Texas highway in one 3D world (stand inside/outside with the
+  counter window, back door `door`, generator `GEN` (`gen_run`, `cord_pull`, `spill`), the fan `FAN`, light poles + bulb strings (`lights`,
+  `flick` = the power dies), highway, lot, field, fences). `fw` = fireworks over the town ({"t", "col", "x", "y", "z", "s", "k"}): each burst
+  lights the whole world in its colour for about a second. `truck`, `pickup`, `day`, `drag` marks, `phone`, `roof_dust`. Top layer `pov` =
+  first-person hand on the pull cord.
+- `engine/chars_stand.py`: the tube man as a real 3D tube (`tmen` list in set_kw): modes `dance` / `bend` (curve from its base to a `head`
+  point) / `heap` (`fall` collapses it), `air` (empty and creased .. full), arms droop / flail / reach / spread, painted face (`real` pupils
+  that look, `blink`, `open`, `skin: nico` = Nico's face and cap), `open_end`, `amb_k` (only the flashes light it). Actors `nico_squat`,
+  `nico_top_pour`, `nico_wave2`, `nico_gascan`, `dale`. Sfx `firework`, `nylon`, `blower`, `gen`, `pullcord`, `truck`, `horn`, `inhale`.

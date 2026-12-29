@@ -1,0 +1,4697 @@
+{
+ "id": "ep031",
+ "title": "Keep It Dancing",
+ "for_date": "2026-12-30",
+ "version": 1,
+ "choice": {
+  "question": "What should Nico do?",
+  "A": "Pull the cord one more time",
+  "B": "Run for the highway",
+  "default": "A"
+ },
+ "videos": {
+  "part1": {
+   "title": "The fan died... and the tube man by the fireworks stand stood up anyway (Part 1)",
+   "description": "Never let the fan stop. \ud83c\udf86 A: pull the cord one more time. B: run for the highway. Comment A or B \ud83d\udc47 #horrorstory #scary #animation #newyearshorror",
+   "shots": [
+    {
+     "set": "stand",
+     "line": "Every time a firework lit up the field, *the tall thin man in it was closer.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": 0.35,
+      "ey": 1.3,
+      "ez": 0.5,
+      "tx": -2.6,
+      "ty": 2.7,
+      "tz": -22,
+      "F": {
+       "ab": [
+        760,
+        980
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fw": [
+       {
+        "t": 0.55,
+        "col": [
+         255,
+         70,
+         60
+        ],
+        "s": 2.2,
+        "x": -16,
+        "y": 21,
+        "z": -70,
+        "k": 1.3
+       },
+       {
+        "t": 3.9,
+        "col": [
+         255,
+         200,
+         80
+        ],
+        "s": 1.6,
+        "x": 10,
+        "y": 24,
+        "z": -90,
+        "k": 1.0
+       }
+      ],
+      "tmen": [
+       {
+        "x": -3.0,
+        "z": -22.0,
+        "y": 0.0,
+        "yaw": 0,
+        "mode": "dance",
+        "dance": 0.0,
+        "arms": "droop",
+        "air": 0.12,
+        "L": 5.4,
+        "lean": 4.0,
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": 0.3
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_back",
+       "x": 470,
+       "y": 1160,
+       "s": 1.8,
+       "shiver": true,
+       "look": -0.3,
+       "shade_k": 0.45
+      }
+     ],
+     "pace": 0.95,
+     "lead": 0.45,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "firework",
+       -0.45,
+       {
+        "far": 0.8,
+        "gain": 0.75
+       }
+      ],
+      [
+       "sting",
+       0.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "wind",
+       0,
+       {
+        "d": 6.5,
+        "gain": 0.3
+       }
+      ]
+     ]
+    },
+    {
+     "set": "stand",
+     "line": "Nico was guarding a fireworks stand alone, on an empty Texas highway.",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        -1.9,
+        -1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.05,
+      "ez": -9.5,
+      "tx": {
+       "ab": [
+        1.8,
+        2.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ty": 2.3,
+      "tz": -2.0,
+      "F": 540,
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -0.9,
+       "wz": 0.55,
+       "wy": 0.0,
+       "face": 0,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "normal"
+      }
+     ],
+     "sfx": [
+      [
+       "gen",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.25
+       }
+      ],
+      [
+       "blower",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.3
+       }
+      ],
+      [
+       "nylon",
+       0.3,
+       {
+        "d": 4.5,
+        "n": 10,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "The owner's only rule was *never let the generator run out of gas.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "ex": {
+       "ab": [
+        1.2,
+        0.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.35,
+      "ez": {
+       "ab": [
+        0.9,
+        1.1
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.6,
+      "ty": 0.85,
+      "tz": 1.45,
+      "F": {
+       "ab": [
+        520,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "sleepy"
+      }
+     ],
+     "pace": 0.97,
+     "sfx": [
+      [
+       "gen",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.2
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "At 1 a.m. it died, *and the tube man by the road collapsed.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "flick": {
+       "t0": 0.9,
+       "d": 0.8
+      },
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        9.6,
+        9.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.4,
+      "ez": {
+       "ab": [
+        -10.2,
+        -9.8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 3.2,
+      "ty": 2.3,
+      "tz": -2.0,
+      "F": {
+       "ab": [
+        560,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": {
+         "ab": [
+          1.0,
+          0.3
+         ],
+         "t": [
+          0.3,
+          0.5
+         ]
+        },
+        "arms": "flail",
+        "air": 1.0,
+        "fall": {
+         "ab": [
+          0.0,
+          1.0
+         ],
+         "t": [
+          0.33,
+          0.72
+         ]
+        },
+        "fall_dir": 40
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "lap",
+       "eyes": "closed"
+      }
+     ],
+     "pace": 0.95,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "gen",
+       0,
+       {
+        "d": 3.0,
+        "stop": 0.8,
+        "gain": 0.35
+       }
+      ],
+      [
+       "blower",
+       0,
+       {
+        "d": 3.5,
+        "stop": 0.9,
+        "gain": 0.35
+       }
+      ],
+      [
+       "nylon",
+       1.5,
+       {
+        "d": 1.6,
+        "n": 5,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       2.6,
+       {
+        "gain": 0.5
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Nico woke up in the dark to fireworks popping in town.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": -0.9,
+      "ey": 1.15,
+      "ez": {
+       "ab": [
+        1.75,
+        1.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.6,
+      "ty": 0.95,
+      "tz": 1.3,
+      "F": {
+       "ab": [
+        520,
+        580
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "phone": [
+       -2.3,
+       0.85,
+       1.2,
+       {
+        "ab": [
+         0.0,
+         0.55
+        ],
+        "t": [
+         0.3,
+         0.42
+        ]
+       }
+      ],
+      "fw": [
+       {
+        "t": 1.6,
+        "col": [
+         80,
+         255,
+         120
+        ],
+        "k": 1.0
+       },
+       {
+        "t": 3.6,
+        "col": [
+         120,
+         160,
+         255
+        ],
+        "k": 0.8
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "closed"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.22,
+       "actor": 0,
+       "set": {
+        "eyes": "afraid"
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "firework",
+       0.6,
+       {
+        "far": 1.0,
+        "whistle": false,
+        "gain": 0.5
+       }
+      ],
+      [
+       "firework",
+       2.6,
+       {
+        "far": 1.0,
+        "whistle": false,
+        "gain": 0.4
+       }
+      ],
+      [
+       "heartbeat",
+       1.0,
+       {
+        "n": 4,
+        "bpm": 84,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pace": 1.0,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "In the next flash, *the pile of red nylon by the fan was gone.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": {
+       "ab": [
+        5.9,
+        5.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": {
+       "ab": [
+        2.2,
+        2.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ez": {
+       "ab": [
+        -3.3,
+        -3.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 4.4,
+      "ty": 0.0,
+      "tz": -6.6,
+      "F": {
+       "ab": [
+        540,
+        600
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "drag": [
+       [
+        5.3,
+        -5.1
+       ],
+       [
+        4.6,
+        -5.9
+       ],
+       [
+        3.6,
+        -6.6
+       ],
+       [
+        2.4,
+        -7.3
+       ],
+       [
+        1.2,
+        -8.2
+       ]
+      ],
+      "fw": [
+       {
+        "t": 0.75,
+        "col": [
+         120,
+         255,
+         140
+        ],
+        "k": 1.0
+       }
+      ]
+     },
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "firework",
+       -0.3,
+       {
+        "far": 0.9,
+        "gain": 0.6
+       }
+      ],
+      [
+       "riser",
+       1.2,
+       {
+        "d": 2.4,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Then something tall and thin was standing *in the middle of the highway.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": 0.35,
+      "ey": 1.3,
+      "ez": 0.5,
+      "tx": -1.5,
+      "ty": 2.9,
+      "tz": -14.0,
+      "F": {
+       "ab": [
+        700,
+        860
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fw": [
+       {
+        "t": 0.55,
+        "col": [
+         255,
+         236,
+         170
+        ],
+        "s": 1.6,
+        "x": 14,
+        "y": 22,
+        "z": -80,
+        "k": 1.4
+       }
+      ],
+      "tmen": [
+       {
+        "x": -1.2,
+        "z": -10.2,
+        "y": 0.0,
+        "yaw": 8,
+        "mode": "dance",
+        "dance": 0.0,
+        "arms": "droop",
+        "air": 0.12,
+        "L": 5.4,
+        "lean": 6.0,
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": 0.3
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_back",
+       "x": 450,
+       "y": 1170,
+       "s": 1.8,
+       "shiver": true,
+       "look": -0.2,
+       "shade_k": 0.45
+      }
+     ],
+     "pace": 0.93,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "firework",
+       -0.45,
+       {
+        "far": 0.7,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       0.62,
+       {
+        "gain": 0.75
+       }
+      ],
+      [
+       "heartbeat",
+       1.4,
+       {
+        "n": 5,
+        "bpm": 100,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Mr. Dale texted that while the fan blows, *it has to stay and dance.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": -0.6,
+      "ey": 0.9,
+      "ez": 1.35,
+      "tx": -2.6,
+      "ty": 1.75,
+      "tz": 1.35,
+      "F": {
+       "ab": [
+        470,
+        500
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "phone": [
+       -2.3,
+       0.85,
+       1.2,
+       0.6
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "afraid",
+       "shiver": true
+      }
+     ],
+     "overlay": [
+      {
+       "type": "texts",
+       "x": 360,
+       "y": 420,
+       "s": 0.78,
+       "name": "Mr. Dale",
+       "sub": "1:14 AM",
+       "msgs": [
+        [
+         "generator died. your tube man is gone",
+         "out",
+         0.0
+        ],
+        [
+         "Is the fan off??",
+         "in",
+         0.2
+        ],
+        [
+         "START IT NOW. It has to dance",
+         "in",
+         0.42
+        ]
+       ],
+       "typing": false
+      }
+     ],
+     "cap_y": 0.1,
+     "pace": 0.97,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "pop",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       1.0,
+       {
+        "gain": 0.5
+       }
+      ],
+      [
+       "pop",
+       2.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "The next flash showed a painted smile, *because it was the tube man.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": 0.35,
+      "ey": 1.3,
+      "ez": 0.5,
+      "tx": 0.6,
+      "ty": 4.7,
+      "tz": -6.6,
+      "F": {
+       "ab": [
+        700,
+        1000
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fw": [
+       {
+        "t": 0.5,
+        "col": [
+         255,
+         60,
+         50
+        ],
+        "s": 1.8,
+        "x": -8,
+        "y": 20,
+        "z": -60,
+        "k": 1.6
+       },
+       {
+        "t": 3.3,
+        "col": [
+         255,
+         120,
+         60
+        ],
+        "s": 1.4,
+        "x": 12,
+        "y": 24,
+        "z": -80,
+        "k": 1.2
+       }
+      ],
+      "tmen": [
+       {
+        "x": 0.7,
+        "z": -6.8,
+        "y": 0.0,
+        "yaw": 2,
+        "mode": "dance",
+        "dance": 0.0,
+        "arms": "droop",
+        "air": 0.12,
+        "L": 5.2,
+        "lean": 30.0,
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": 0.45
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_back",
+       "x": 540,
+       "y": 1185,
+       "s": 1.8,
+       "shiver": true,
+       "look": 0.1,
+       "shade_k": 0.45
+      }
+     ],
+     "pace": 0.92,
+     "pad": 0.7,
+     "cam": {
+      "hits": [
+       0.09
+      ]
+     },
+     "sfx": [
+      [
+       "firework",
+       -0.5,
+       {
+        "far": 0.6,
+        "gain": 0.7
+       }
+      ],
+      [
+       "sting",
+       0.55,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "firework",
+       2.3,
+       {
+        "far": 0.8,
+        "gain": 0.5
+       }
+      ],
+      [
+       "nylon",
+       1.2,
+       {
+        "d": 1.4,
+        "n": 4,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Nico grabbed the gas can and crept out the back door.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "door": {
+       "ab": [
+        0.0,
+        1.0
+       ],
+       "t": [
+        0.04,
+        0.26
+       ]
+      },
+      "ex": {
+       "ab": [
+        4.9,
+        4.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.05,
+      "ez": {
+       "ab": [
+        6.9,
+        6.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 2.4,
+      "ty": 1.0,
+      "tz": 3.0,
+      "F": 540,
+      "phone": [
+       {
+        "ab": [
+         1.6,
+         3.2
+        ],
+        "t": [
+         0.24,
+         0.92
+        ],
+        "lin": true
+       },
+       1.0,
+       {
+        "ab": [
+         2.9,
+         3.7
+        ],
+        "t": [
+         0.24,
+         0.45
+        ]
+       },
+       0.6
+      ],
+      "fw": [
+       {
+        "t": 3.8,
+        "col": [
+         255,
+         200,
+         90
+        ],
+        "k": 0.9
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_gascan",
+       "wx": {
+        "ab": [
+         1.5,
+         3.1
+        ],
+        "t": [
+         0.24,
+         0.92
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         2.95,
+         3.6
+        ],
+        "t": [
+         0.24,
+         0.42
+        ]
+       },
+       "wy": 0.0,
+       "face": -1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0.25,
+          0.7
+         ],
+         [
+          0.88,
+          0.7
+         ],
+         [
+          0.93,
+          0
+         ]
+        ]
+       },
+       "eyes": "afraid",
+       "look": -0.6
+      }
+     ],
+     "pace": 1.02,
+     "sfx": [
+      [
+       "creak",
+       0.1,
+       {
+        "d": 1.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "footsteps",
+       1.0,
+       {
+        "n": 5,
+        "gap": 0.42,
+        "heavy": 0.5,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "His hands shook so hard that he spilled half the gas.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": {
+       "ab": [
+        3.62,
+        3.72
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 5.6,
+      "ez": 3.55,
+      "pitch": 89.5,
+      "yaw": {
+       "ab": [
+        -90,
+        -87
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "F": 1250,
+      "spill": {
+       "ab": [
+        0.15,
+        1.0
+       ],
+       "t": [
+        0.1,
+        0.9
+       ]
+      },
+      "fw": [
+       {
+        "t": 1.2,
+        "col": [
+         150,
+         150,
+         255
+        ],
+        "k": 0.9
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_top_pour",
+       "wx": 3.35,
+       "wz": 3.55,
+       "wy": 0.0,
+       "wh": 0.95,
+       "ang": 90,
+       "can_u": 0,
+       "can_v": 62,
+       "shake": 1.0
+      }
+     ],
+     "cam": {
+      "sway": 0.5
+     },
+     "pace": 0.98,
+     "sfx": [
+      [
+       "water",
+       0.3,
+       {
+        "d": 2.6,
+        "gain": 0.35
+       }
+      ],
+      [
+       "breath",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 3,
+        "fast": true,
+        "gain": 0.35
+       }
+      ],
+      [
+       "deepbreath",
+       1.8,
+       {
+        "d": 2.2,
+        "gain": 0.25
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "He pulled the cord, but the engine only coughed and died again.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": 3.2,
+      "ey": 1.05,
+      "ez": 3.15,
+      "tx": 4.05,
+      "ty": 0.2,
+      "tz": 3.6,
+      "F": 520,
+      "spill": 1.0,
+      "cord_pull": {
+       "keys": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.28,
+         0.05
+        ],
+        [
+         0.42,
+         1.0
+        ],
+        [
+         0.5,
+         1.0
+        ],
+        [
+         0.62,
+         0.08
+        ]
+       ]
+      },
+      "pov": {
+       "shake": 1.2
+      },
+      "phone": [
+       3.3,
+       0.9,
+       3.3,
+       0.35
+      ],
+      "fw": [
+       {
+        "t": 2.4,
+        "col": [
+         255,
+         160,
+         80
+        ],
+        "k": 0.7
+       }
+      ]
+     },
+     "cam": {
+      "sway": 0.6,
+      "hits": [
+       0.42
+      ]
+     },
+     "pace": 1.0,
+     "sfx": [
+      [
+       "pullcord",
+       1.05,
+       {
+        "gain": 0.85
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 5,
+        "bpm": 110,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "Then the rustling stopped, and something breathed cold air on his neck.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": 3.15,
+      "ey": 0.8,
+      "ez": {
+       "ab": [
+        6.1,
+        5.8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 3.45,
+      "ty": 1.55,
+      "tz": 3.4,
+      "F": {
+       "ab": [
+        520,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "spill": 1.0,
+      "phone": [
+       3.0,
+       0.05,
+       3.85,
+       0.7
+      ],
+      "fw": [
+       {
+        "t": 0.4,
+        "col": [
+         255,
+         90,
+         70
+        ],
+        "k": 0.7
+       }
+      ],
+      "tmen": [
+       {
+        "x": 9.0,
+        "z": 1.5,
+        "y": 0.0,
+        "mode": "bend",
+        "head": [
+         3.4,
+         {
+          "ab": [
+           3.7,
+           2.05
+          ],
+          "t": [
+           0.08,
+           0.85
+          ]
+         },
+         3.3
+        ],
+        "hdir": [
+         0.0,
+         -1.0,
+         {
+          "ab": [
+           0.0,
+           0.45
+          ],
+          "t": [
+           0.6,
+           0.95
+          ]
+         }
+        ],
+        "h1": 5.0,
+        "h2": 2.6,
+        "yaw": 0,
+        "face_n": [
+         0,
+         {
+          "ab": [
+           0.0,
+           -0.5
+          ],
+          "t": [
+           0.6,
+           0.95
+          ]
+         },
+         1
+        ],
+        "air": 0.25,
+        "arms": "droop",
+        "breath": 1.0,
+        "flutter": 0.3,
+        "zbias": 3.0,
+        "amb_k": 0.6
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_squat",
+       "wx": 3.4,
+       "wz": 3.55,
+       "wy": 0.0,
+       "eyes": "afraid",
+       "look": 0.0,
+       "hands": [
+        [
+         -96,
+         -44
+        ],
+        [
+         -62,
+         -40
+        ]
+       ]
+      }
+     ],
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 1.0,
+        "n": 3,
+        "gain": 0.35
+       }
+      ],
+      [
+       "deepbreath",
+       2.2,
+       {
+        "d": 2.6,
+        "gain": 0.6
+       }
+      ],
+      [
+       "heartbeat",
+       0.8,
+       {
+        "n": 6,
+        "bpm": 120,
+        "gain": 0.55
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Pull the cord one more time, or run for the highway? *Comment A or B.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "heater": 0.0,
+      "ex": 3.4,
+      "ey": 0.95,
+      "ez": 3.62,
+      "pitch": {
+       "ab": [
+        25,
+        -72
+       ],
+       "t": [
+        0.0,
+        0.34
+       ]
+      },
+      "yaw": {
+       "ab": [
+        90,
+        0
+       ],
+       "t": [
+        0.0,
+        0.34
+       ]
+      },
+      "F": {
+       "ab": [
+        520,
+        560
+       ],
+       "t": [
+        0.0,
+        0.34
+       ]
+      },
+      "phone": [
+       3.0,
+       0.05,
+       3.85,
+       0.7
+      ],
+      "fw": [
+       {
+        "t": 1.3,
+        "col": [
+         255,
+         70,
+         60
+        ],
+        "k": 0.7
+       }
+      ],
+      "tmen": [
+       {
+        "x": 9.0,
+        "z": 1.5,
+        "y": 0.0,
+        "mode": "bend",
+        "head": [
+         3.4,
+         {
+          "ab": [
+           2.05,
+           1.88
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         },
+         {
+          "ab": [
+           3.3,
+           3.85
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         }
+        ],
+        "hdir": [
+         0.0,
+         {
+          "ab": [
+           -1.0,
+           -0.6
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         },
+         {
+          "ab": [
+           0.0,
+           0.8
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         }
+        ],
+        "h1": 5.0,
+        "h2": 2.6,
+        "yaw": 0,
+        "face_n": [
+         0,
+         {
+          "ab": [
+           0.0,
+           -0.8
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         },
+         {
+          "ab": [
+           1.0,
+           -0.6
+          ],
+          "t": [
+           0.1,
+           0.38
+          ]
+         }
+        ],
+        "air": 0.3,
+        "arms": "droop",
+        "breath": 1.0,
+        "flutter": 0.3,
+        "amb_k": 0.6
+       }
+      ]
+     },
+     "trans": "blink",
+     "cam": {
+      "sway": 0.4
+     },
+     "pulse": {
+      "bpm": 130,
+      "k": 0.8
+     },
+     "min": 9.0,
+     "pad": 2.8,
+     "freeze": {
+      "from": 0.4
+     },
+     "overlay": [
+      {
+       "type": "choice_clock",
+       "a": "Pull the cord one more time",
+       "b": "Run for the highway",
+       "a_y": 640,
+       "clock_y": 865,
+       "b_y": 1085,
+       "cta_y": 1205,
+       "a_from": 0.46,
+       "b_from": 0.58,
+       "clock_from": 0.42,
+       "seconds": 10,
+       "cta": "COMMENT A OR B",
+       "cta_from": 0.7
+      }
+     ],
+     "sfx": [
+      [
+       "inhale",
+       0.2,
+       {
+        "d": 1.4,
+        "gain": 0.5
+       }
+      ],
+      [
+       "timestop",
+       3.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "tick",
+       4.0,
+       {
+        "n": 8,
+        "gap": 1.0,
+        "gain": 0.45
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pace": 1.0
+    }
+   ]
+  },
+  "endA": {
+   "title": "He got the fan running again... it kept growing (Part 2, Ending A)",
+   "description": "You chose A. \ud83c\udf88 Follow for the next story. #horrorstory #scary #animation #newyearshorror",
+   "shots": [
+    {
+     "set": "stand",
+     "line": "Nico yanked the cord with everything he had, *and the engine roared to life.*",
+     "set_kw": {
+      "lights": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.42,
+         0
+        ],
+        [
+         0.5,
+         1.0
+        ]
+       ]
+      },
+      "wind": 1.0,
+      "gen_run": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.4,
+         0
+        ],
+        [
+         0.45,
+         1
+        ]
+       ]
+      },
+      "heater": 0.0,
+      "ex": 3.2,
+      "ey": 1.05,
+      "ez": 3.15,
+      "tx": 4.05,
+      "ty": 0.2,
+      "tz": 3.6,
+      "F": 520,
+      "spill": 1.0,
+      "cord_pull": {
+       "keys": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.18,
+         0.05
+        ],
+        [
+         0.3,
+         1.0
+        ],
+        [
+         0.36,
+         1.0
+        ],
+        [
+         0.46,
+         0.05
+        ]
+       ]
+      },
+      "pov": {
+       "shake": 1.6
+      },
+      "phone": [
+       3.0,
+       0.05,
+       3.85,
+       0.7
+      ]
+     },
+     "cam": {
+      "sway": 0.6,
+      "hits": [
+       0.3,
+       0.45
+      ]
+     },
+     "pace": 1.1,
+     "lead": 0.2,
+     "sfx": [
+      [
+       "pullcord",
+       0.75,
+       {
+        "catch": true,
+        "gain": 0.9
+       }
+      ],
+      [
+       "gen",
+       2.2,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "The lights blazed on, *and the thing above him was yanked away.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "gen_run": 1.0,
+      "heater": 1.0,
+      "fan": 1.0,
+      "ex": 3.15,
+      "ey": 0.8,
+      "ez": 6.0,
+      "tx": 3.45,
+      "ty": 1.55,
+      "tz": 3.4,
+      "F": 540,
+      "spill": 1.0,
+      "phone": [
+       3.0,
+       0.05,
+       3.85,
+       0.7
+      ],
+      "tmen": [
+       {
+        "x": 9.0,
+        "z": 1.5,
+        "y": 0.0,
+        "mode": "bend",
+        "head": [
+         3.4,
+         {
+          "keys": [
+           [
+            0,
+            2.05
+           ],
+           [
+            0.3,
+            2.05
+           ],
+           [
+            0.5,
+            9.0
+           ]
+          ]
+         },
+         {
+          "keys": [
+           [
+            0,
+            3.3
+           ],
+           [
+            0.3,
+            3.3
+           ],
+           [
+            0.5,
+            0.0
+           ]
+          ]
+         }
+        ],
+        "hdir": [
+         0.0,
+         -1.0,
+         {
+          "keys": [
+           [
+            0,
+            0.0
+           ],
+           [
+            0.3,
+            0.0
+           ],
+           [
+            0.5,
+            1.0
+           ]
+          ]
+         }
+        ],
+        "h1": 5.0,
+        "h2": 2.6,
+        "yaw": 0,
+        "face_n": [
+         0,
+         0,
+         1
+        ],
+        "air": 0.3,
+        "arms": "droop",
+        "breath": 1.0,
+        "flutter": 0.3,
+        "amb_k": 1.0,
+        "zbias": 3.0
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_squat",
+       "wx": 3.4,
+       "wz": 3.55,
+       "wy": 0.0,
+       "eyes": "afraid",
+       "look": 0.0,
+       "hands": [
+        [
+         -96,
+         -44
+        ],
+        [
+         -62,
+         -40
+        ]
+       ]
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.4,
+       "actor": 0,
+       "set": {
+        "eyes": "up"
+       }
+      }
+     ],
+     "pace": 1.0,
+     "cam": {
+      "hits": [
+       0.32
+      ]
+     },
+     "sfx": [
+      [
+       "gen",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "blower",
+       0.2,
+       {
+        "d": 4.5,
+        "start": 0.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "whoosh",
+       1.0,
+       {
+        "d": 0.9,
+        "gain": 0.7
+       }
+      ],
+      [
+       "nylon",
+       1.0,
+       {
+        "d": 1.2,
+        "n": 6,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "When Nico peeked around the stand, *it was dancing on its fan again.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "gen_run": 1.0,
+      "heater": 1.0,
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        3.3,
+        3.45
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.4,
+      "ez": {
+       "ab": [
+        0.55,
+        0.35
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 5.6,
+      "ty": 2.6,
+      "tz": -5.0,
+      "F": {
+       "ab": [
+        660,
+        720
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "speed": 1.25
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_back",
+       "x": 150,
+       "y": 1180,
+       "s": 1.7,
+       "shiver": true,
+       "look": 0.4
+      }
+     ],
+     "pace": 1.0,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.4
+       }
+      ],
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 4.5,
+        "n": 12,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "Mr. Dale texted back, *good, now keep it fed until sunrise.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "ex": -0.6,
+      "ey": 0.9,
+      "ez": 1.35,
+      "tx": -2.6,
+      "ty": 1.75,
+      "tz": 1.35,
+      "F": {
+       "ab": [
+        470,
+        500
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "afraid"
+      }
+     ],
+     "overlay": [
+      {
+       "type": "texts",
+       "x": 360,
+       "y": 420,
+       "s": 0.78,
+       "name": "Mr. Dale",
+       "sub": "1:22 AM",
+       "msgs": [
+        [
+         "ok its running. its back on the fan",
+         "out",
+         0.0
+        ],
+        [
+         "Good. Now keep it fed until sunrise.",
+         "in",
+         0.3
+        ]
+       ],
+       "typing": false
+      }
+     ],
+     "cap_y": 0.1,
+     "pace": 0.97,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "pop",
+       0.0,
+       {
+        "gain": 0.4
+       }
+      ],
+      [
+       "pop",
+       1.2,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "gen",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.2
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Nico watched it dance by the road and wondered what he meant by fed.",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": 1.2,
+      "ey": 1.4,
+      "ez": 0.6,
+      "tx": 5.4,
+      "ty": 2.6,
+      "tz": -5.0,
+      "F": {
+       "ab": [
+        760,
+        840
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "speed": 1.15
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico_back",
+       "x": 260,
+       "y": 1170,
+       "s": 1.7,
+       "shiver": true,
+       "look": 0.3
+      }
+     ],
+     "pace": 0.97,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "nylon",
+       0.1,
+       {
+        "d": 5.5,
+        "n": 12,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "With every gust from the fan, *it danced a little higher.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        -1.6,
+        -2.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.0,
+      "ez": {
+       "ab": [
+        -9.5,
+        -10.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 2.2,
+      "ty": {
+       "ab": [
+        3.0,
+        5.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": -2.0,
+      "F": {
+       "ab": [
+        520,
+        470
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "speed": {
+         "ab": [
+          1.15,
+          0.8
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "L": {
+         "ab": [
+          5.6,
+          10.5
+         ],
+         "t": [
+          0.15,
+          1.0
+         ]
+        },
+        "r": {
+         "ab": [
+          0.27,
+          0.42
+         ],
+         "t": [
+          0.15,
+          1.0
+         ]
+        },
+        "ar": {
+         "ab": [
+          0.11,
+          0.17
+         ],
+         "t": [
+          0.15,
+          1.0
+         ]
+        },
+        "La": {
+         "ab": [
+          2.1,
+          3.6
+         ],
+         "t": [
+          0.15,
+          1.0
+         ]
+        }
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -0.6,
+       "wz": 0.5,
+       "wy": 0.0,
+       "face": 0,
+       "pose": "scared",
+       "eyes": "up",
+       "look": 0.6
+      }
+     ],
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 4.5,
+        "n": 14,
+        "heavy": 1.4,
+        "gain": 0.4
+       }
+      ],
+      [
+       "riser",
+       1.0,
+       {
+        "d": 3.5,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "The fan held its feet to the ground, *but nothing held the rest of it.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        -0.5,
+        -1.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.4,
+      "ez": {
+       "ab": [
+        -12.0,
+        -12.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 5.0,
+      "ty": {
+       "ab": [
+        5.5,
+        8.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": -5.0,
+      "F": 360,
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 0.7,
+        "arms": "flail",
+        "air": 1.0,
+        "speed": 0.7,
+        "L": {
+         "ab": [
+          10.5,
+          16.0
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "r": {
+         "ab": [
+          0.42,
+          0.6
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "ar": 0.2,
+        "La": {
+         "ab": [
+          3.6,
+          4.4
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        }
+       }
+      ]
+     },
+     "pace": 0.93,
+     "pad": 0.55,
+     "cam": {
+      "sway": 0.3
+     },
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 5.5,
+        "n": 14,
+        "heavy": 1.6,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Its long arm slapped down onto the roof, *right above Nico's head.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "ex": {
+       "ab": [
+        -0.6,
+        -0.8
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 0.7,
+      "ez": {
+       "ab": [
+        1.6,
+        1.7
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": -2.4,
+      "ty": 1.7,
+      "tz": 1.4,
+      "F": 480,
+      "roof_dust": {
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0.28,
+         0
+        ],
+        [
+         0.33,
+         1.0
+        ]
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -2.4,
+       "wz": 1.35,
+       "wy": 0.0,
+       "face": 0,
+       "sit_knee": 34,
+       "sit_foot": 96,
+       "pose": "hold",
+       "hold": "phone",
+       "eyes": "afraid"
+      }
+     ],
+     "changes": [
+      {
+       "at": 0.3,
+       "actor": 0,
+       "set": {
+        "eyes": "up",
+        "pose": "cover",
+        "hold": null,
+        "shiver": true
+       }
+      }
+     ],
+     "cam": {
+      "hits": [
+       0.3
+      ]
+     },
+     "pace": 0.97,
+     "sfx": [
+      [
+       "slap",
+       1.4,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "creak",
+       1.6,
+       {
+        "d": 1.4,
+        "gain": 0.6
+       }
+      ],
+      [
+       "gen",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.2
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "Then it bent over the whole lot, *bringing its face down to the window.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": {
+       "ab": [
+        -6.5,
+        -6.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.0,
+      "ez": {
+       "ab": [
+        -10.5,
+        -10.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 1.5,
+      "ty": {
+       "ab": [
+        6.0,
+        3.5
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tz": -2.5,
+      "F": {
+       "ab": [
+        380,
+        420
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "mode": "bend",
+        "head": [
+         {
+          "ab": [
+           4.5,
+           0.0
+          ],
+          "t": [
+           0.0,
+           0.85
+          ]
+         },
+         {
+          "ab": [
+           15.0,
+           0.95
+          ],
+          "t": [
+           0.0,
+           0.85
+          ]
+         },
+         {
+          "ab": [
+           -5.5,
+           -0.75
+          ],
+          "t": [
+           0.0,
+           0.85
+          ]
+         }
+        ],
+        "hdir": [
+         {
+          "ab": [
+           -0.3,
+           0.0
+          ],
+          "t": [
+           0.0,
+           0.85
+          ]
+         },
+         -1.0,
+         {
+          "ab": [
+           0.2,
+           0.0
+          ],
+          "t": [
+           0.0,
+           0.85
+          ]
+         }
+        ],
+        "h1": {
+         "ab": [
+          10.0,
+          9.0
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "h2": {
+         "ab": [
+          3.0,
+          7.0
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "yaw": 20,
+        "face_n": [
+         0,
+         0,
+         1
+        ],
+        "r": {
+         "ab": [
+          0.42,
+          0.5
+         ],
+         "t": [
+          0.0,
+          1.0
+         ]
+        },
+        "ar": 0.17,
+        "La": 3.6,
+        "air": 1.0,
+        "arms": "droop",
+        "dance": 0.3,
+        "breath": 0.6
+       }
+      ]
+     },
+     "pace": 0.95,
+     "pad": 0.5,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "nylon",
+       0.4,
+       {
+        "d": 4.0,
+        "n": 10,
+        "heavy": 1.6,
+        "gain": 0.45
+       }
+      ],
+      [
+       "riser",
+       1.5,
+       {
+        "d": 3.0,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Nico backed up against the shelves of fireworks and tried not to breathe.",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "ex": 0.2,
+      "ey": 1.35,
+      "ez": 0.55,
+      "tx": 0.3,
+      "ty": 1.0,
+      "tz": 2.6,
+      "F": {
+       "ab": [
+        500,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 0.3,
+       "wz": 2.45,
+       "wy": 0.0,
+       "face": 0,
+       "pose": "hush",
+       "eyes": "scared",
+       "mouth": "flat",
+       "shiver": true
+      }
+     ],
+     "pace": 0.95,
+     "pad": 0.5,
+     "pulse": {
+      "bpm": 120,
+      "k": 0.6
+     },
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 8,
+        "bpm": 120,
+        "gain": 0.55
+       }
+      ],
+      [
+       "blower",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Its painted eyes slid across the nylon *until they found him.*",
+     "set_kw": {
+      "lights": 1.0,
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": 0.0,
+      "ey": 1.2,
+      "ez": 0.55,
+      "tx": 0.0,
+      "ty": 1.6,
+      "tz": -1.0,
+      "F": {
+       "ab": [
+        400,
+        440
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "mode": "bend",
+        "head": [
+         0.0,
+         {
+          "ab": [
+           3.4,
+           1.95
+          ],
+          "t": [
+           0.0,
+           0.45
+          ]
+         },
+         -0.85
+        ],
+        "hdir": [
+         0.0,
+         {
+          "ab": [
+           -1.0,
+           1.0
+          ],
+          "t": [
+           0.05,
+           0.5
+          ]
+         },
+         {
+          "keys": [
+           [
+            0,
+            0.01
+           ],
+           [
+            0.27,
+            1.0
+           ],
+           [
+            0.5,
+            -0.3
+           ]
+          ]
+         }
+        ],
+        "h1": 6.5,
+        "h2": {
+         "ab": [
+          4.0,
+          3.2
+         ],
+         "t": [
+          0.0,
+          0.45
+         ]
+        },
+        "face_at": 0.5,
+        "arm_at": 5.0,
+        "yaw": 0,
+        "face_n": [
+         0,
+         0,
+         1
+        ],
+        "r": 0.55,
+        "ar": 0.2,
+        "La": 3.6,
+        "air": 1.0,
+        "arms": "droop",
+        "breath": 0.8,
+        "face": {
+         "look": [
+          0.3,
+          1.2,
+          2.5
+         ],
+         "real": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.45,
+           0.7
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "pace": 0.92,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "nylon",
+       0.0,
+       {
+        "d": 1.8,
+        "n": 6,
+        "heavy": 1.6,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "heartbeat",
+       0.5,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Then its painted smile opened wide, *and it breathed in.*",
+     "set_kw": {
+      "lights": {
+       "keys": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.55,
+         1.0
+        ],
+        [
+         0.6,
+         0.4
+        ],
+        [
+         0.64,
+         1.0
+        ],
+        [
+         0.75,
+         0.3
+        ],
+        [
+         0.8,
+         0.9
+        ]
+       ]
+      },
+      "wind": 1.0,
+      "heater": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "ex": 0.0,
+      "ey": 1.2,
+      "ez": {
+       "ab": [
+        0.55,
+        0.75
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tx": 0.0,
+      "ty": 1.6,
+      "tz": -1.0,
+      "F": {
+       "ab": [
+        440,
+        520
+       ],
+       "t": [
+        0.3,
+        1.0
+       ]
+      },
+      "roof_dust": 0.6,
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "mode": "bend",
+        "head": [
+         0.0,
+         1.95,
+         {
+          "ab": [
+           -0.85,
+           -0.45
+          ],
+          "t": [
+           0.4,
+           0.98
+          ]
+         }
+        ],
+        "hdir": [
+         0.0,
+         1.0,
+         -0.3
+        ],
+        "h1": 6.5,
+        "h2": 3.2,
+        "face_at": 0.5,
+        "arm_at": 5.0,
+        "yaw": 0,
+        "face_n": [
+         0,
+         0,
+         1
+        ],
+        "r": {
+         "ab": [
+          0.55,
+          0.6
+         ],
+         "t": [
+          0.3,
+          0.98
+         ]
+        },
+        "ar": 0.2,
+        "La": 3.6,
+        "air": 1.0,
+        "arms": "droop",
+        "breath": 0.4,
+        "face": {
+         "look": [
+          0.3,
+          1.2,
+          2.5
+         ],
+         "real": 1.0,
+         "open": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.1,
+           0.4
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "pace": 0.92,
+     "pad": 2.0,
+     "min": 6.0,
+     "cam": {
+      "shake": {
+       "ab": [
+        0.0,
+        6.0
+       ],
+       "t": [
+        0.4,
+        1.0
+       ]
+      }
+     },
+     "sfx": [
+      [
+       "inhale",
+       1.5,
+       {
+        "d": 3.0,
+        "big": 1.4,
+        "gain": 0.9
+       }
+      ],
+      [
+       "blower",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.5
+       }
+      ],
+      [
+       "sting",
+       1.6,
+       {
+        "gain": 0.6
+       }
+      ],
+      [
+       "slam",
+       5.2,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "lead": 0.3
+    }
+   ]
+  },
+  "endB": {
+   "title": "He ran for the highway... in the morning the tube man was orange (Part 2, Ending B)",
+   "description": "You chose B. \ud83e\udde1 Follow for the next story. #horrorstory #scary #animation #newyearshorror",
+   "shots": [
+    {
+     "set": "stand",
+     "line": "Nico let go of the cord and ran for the highway as fast as he could.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": 2.0,
+      "ey": 1.0,
+      "ez": {
+       "ab": [
+        -3.2,
+        -10.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "tx": 3.7,
+      "ty": 1.1,
+      "tz": {
+       "ab": [
+        2.6,
+        -6.6
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "F": 560,
+      "fw": [
+       {
+        "t": 1.4,
+        "col": [
+         255,
+         220,
+         120
+        ],
+        "k": 0.9
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": 3.7,
+       "wz": {
+        "ab": [
+         1.2,
+         -6.6
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wy": 0.0,
+       "face": 0,
+       "walk": 1.6,
+       "pose": "scared",
+       "eyes": "afraid",
+       "mouth": "o"
+      }
+     ],
+     "pace": 1.15,
+     "lead": 0.2,
+     "pad": 0.35,
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 12,
+        "gap": 0.32,
+        "gain": 0.55
+       }
+      ],
+      [
+       "breath",
+       0.3,
+       {
+        "d": 4.0,
+        "n": 5,
+        "fast": true,
+        "gain": 0.4
+       }
+      ]
+     ]
+    },
+    {
+     "set": "stand",
+     "line": "Behind him, nylon slapped and dragged through the dry grass.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": {
+       "ab": [
+        -2.2,
+        -3.2
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "ey": 1.55,
+      "ez": {
+       "ab": [
+        -6.0,
+        -8.4
+       ],
+       "t": [
+        0.0,
+        1.0
+       ],
+       "lin": true
+      },
+      "tx": -6.0,
+      "ty": 1.2,
+      "tz": -20.0,
+      "F": 480,
+      "fw": [
+       {
+        "t": 2.0,
+        "col": [
+         120,
+         200,
+         255
+        ],
+        "k": 0.7
+       }
+      ]
+     },
+     "cam": {
+      "sway": 2.2,
+      "shake": 2.5
+     },
+     "pace": 1.1,
+     "pad": 0.35,
+     "sfx": [
+      [
+       "run",
+       0.0,
+       {
+        "n": 10,
+        "gap": 0.3,
+        "gain": 0.5
+       }
+      ],
+      [
+       "nylon",
+       0.4,
+       {
+        "d": 3.0,
+        "n": 10,
+        "heavy": 1.2,
+        "gain": 0.55
+       }
+      ],
+      [
+       "heartbeat",
+       0,
+       {
+        "n": 6,
+        "bpm": 140,
+        "gain": 0.5
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Every flash showed it closer, *folded forward and reaching for him.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -4.4,
+      "ey": 1.2,
+      "ez": -11.0,
+      "tx": -2.0,
+      "ty": 1.6,
+      "tz": -4.0,
+      "F": 520,
+      "fw": [
+       {
+        "t": 0.5,
+        "col": [
+         255,
+         80,
+         60
+        ],
+        "k": 1.2
+       },
+       {
+        "t": 2.4,
+        "col": [
+         255,
+         240,
+         160
+        ],
+        "k": 1.3
+       }
+      ],
+      "tmen": [
+       {
+        "x": {
+         "ab": [
+          3.0,
+          -2.6
+         ],
+         "t": [
+          0.3,
+          0.46
+         ],
+         "lin": true
+        },
+        "z": {
+         "ab": [
+          -2.0,
+          -6.6
+         ],
+         "t": [
+          0.3,
+          0.46
+         ],
+         "lin": true
+        },
+        "y": 0.0,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 0.0,
+        "arms": "reach",
+        "air": 0.25,
+        "L": 5.4,
+        "lean": {
+         "ab": [
+          55,
+          72
+         ],
+         "t": [
+          0.3,
+          0.46
+         ]
+        },
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": 0.0,
+        "arm_k": 1.0,
+        "arm_to": [
+         -3.2,
+         1.1,
+         -9.0
+        ]
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": {
+        "ab": [
+         -2.4,
+         -3.6
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wz": {
+        "ab": [
+         -6.8,
+         -9.2
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "wy": 0.0,
+       "face": 0,
+       "walk": 1.6,
+       "pose": "scared",
+       "eyes": "afraid",
+       "mouth": "o"
+      }
+     ],
+     "pace": 1.0,
+     "pad": 0.45,
+     "sfx": [
+      [
+       "firework",
+       -0.5,
+       {
+        "far": 0.7,
+        "gain": 0.6
+       }
+      ],
+      [
+       "firework",
+       1.4,
+       {
+        "far": 0.7,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       2.5,
+       {
+        "gain": 0.8
+       }
+      ],
+      [
+       "run",
+       0,
+       {
+        "n": 10,
+        "gap": 0.3,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Far down the road, a semi truck's headlights were coming.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -3.8,
+      "ey": 1.5,
+      "ez": -9.4,
+      "tx": -60.0,
+      "ty": 1.0,
+      "tz": -12.2,
+      "F": {
+       "ab": [
+        620,
+        700
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "truck": {
+       "x": {
+        "ab": [
+         -95.0,
+         -70.0
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "z": -12.2,
+       "lights": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -3.6,
+       "wz": -8.8,
+       "wy": 0.0,
+       "face": -1,
+       "pose": "scared",
+       "eyes": "afraid",
+       "shiver": true
+      }
+     ],
+     "pace": 1.0,
+     "sfx": [
+      [
+       "truck",
+       0,
+       {
+        "d": 5.0,
+        "pass_at": 7.5,
+        "gain": 0.4
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "Nico jumped onto the shoulder, waving both arms in the light.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -1.4,
+      "ey": 0.7,
+      "ez": -12.6,
+      "tx": -3.6,
+      "ty": 1.3,
+      "tz": -8.6,
+      "F": {
+       "ab": [
+        520,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "truck": {
+       "x": {
+        "ab": [
+         -60.0,
+         -28.0
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "z": -12.2,
+       "lights": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_wave2",
+       "wx": -3.6,
+       "wz": -8.4,
+       "wy": 0.0,
+       "k": {
+        "ab": [
+         0.0,
+         1.0
+        ],
+        "t": [
+         0.05,
+         0.3
+        ]
+       },
+       "eyes": "afraid",
+       "mouth": "o"
+      }
+     ],
+     "pace": 1.05,
+     "sfx": [
+      [
+       "truck",
+       0,
+       {
+        "d": 5.0,
+        "pass_at": 4.6,
+        "gain": 0.55
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "The truck blasted its horn and roared past without slowing down.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -6.5,
+      "ey": 0.8,
+      "ez": -7.2,
+      "tx": -2.0,
+      "ty": 1.4,
+      "tz": -11.0,
+      "F": 480,
+      "truck": {
+       "x": {
+        "ab": [
+         -30.0,
+         30.0
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "z": -12.2,
+       "lights": 1.0
+      }
+     },
+     "actors": [
+      {
+       "who": "nico_wave2",
+       "wx": -3.6,
+       "wz": -8.4,
+       "wy": 0.0,
+       "k": {
+        "ab": [
+         1.0,
+         0.0
+        ],
+        "t": [
+         0.3,
+         0.6
+        ]
+       },
+       "eyes": "scared",
+       "mouth": "o",
+       "face": 0
+      }
+     ],
+     "cam": {
+      "shake": {
+       "ab": [
+        0.0,
+        5.0
+       ],
+       "t": [
+        0.3,
+        0.55
+       ]
+      }
+     },
+     "pace": 1.05,
+     "sfx": [
+      [
+       "horn",
+       0.6,
+       {
+        "d": 1.6,
+        "gain": 0.9
+       }
+      ],
+      [
+       "truck",
+       0,
+       {
+        "d": 4.5,
+        "pass_at": 1.9,
+        "gain": 0.9
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "Its wind blew straight into the tube man, *and filled it up.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -8.0,
+      "ey": 0.9,
+      "ez": -3.0,
+      "tx": -2.6,
+      "ty": 2.6,
+      "tz": -7.4,
+      "F": {
+       "ab": [
+        470,
+        520
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "truck": {
+       "x": {
+        "ab": [
+         32.0,
+         62.0
+        ],
+        "t": [
+         0.0,
+         1.0
+        ],
+        "lin": true
+       },
+       "z": -12.2,
+       "lights": 1.0
+      },
+      "fw": [
+       {
+        "t": 1.0,
+        "col": [
+         255,
+         200,
+         120
+        ],
+        "k": 1.0
+       }
+      ],
+      "tmen": [
+       {
+        "x": -2.0,
+        "z": -6.6,
+        "y": 0.0,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": {
+         "ab": [
+          0.0,
+          0.8
+         ],
+         "t": [
+          0.3,
+          0.7
+         ]
+        },
+        "arms": "flail",
+        "air": {
+         "ab": [
+          0.2,
+          1.0
+         ],
+         "t": [
+          0.15,
+          0.6
+         ]
+        },
+        "L": {
+         "ab": [
+          5.4,
+          6.2
+         ],
+         "t": [
+          0.15,
+          0.6
+         ]
+        },
+        "lean": {
+         "ab": [
+          60,
+          0
+         ],
+         "t": [
+          0.15,
+          0.65
+         ]
+        },
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": {
+         "ab": [
+          0.4,
+          0.9
+         ],
+         "t": [
+          0.0,
+          0.3
+         ]
+        },
+        "arm_k": {
+         "ab": [
+          0.0,
+          1.0
+         ],
+         "t": [
+          0.2,
+          0.6
+         ]
+        }
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -3.6,
+       "wz": -8.4,
+       "wy": 0.0,
+       "face": 1,
+       "pose": "scared",
+       "eyes": "scared",
+       "look": 0.8,
+       "shiver": true
+      }
+     ],
+     "pace": 0.97,
+     "sfx": [
+      [
+       "whoosh",
+       0.3,
+       {
+        "d": 1.2,
+        "gain": 0.8
+       }
+      ],
+      [
+       "nylon",
+       0.4,
+       {
+        "d": 3.0,
+        "n": 14,
+        "heavy": 1.5,
+        "gain": 0.6
+       }
+      ],
+      [
+       "sting",
+       1.4,
+       {
+        "gain": 0.7
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "It stood up tall and full over him, *and its arms went still.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -4.6,
+      "ey": 0.35,
+      "ez": -10.2,
+      "tx": -2.4,
+      "ty": 3.2,
+      "tz": -6.8,
+      "F": 480,
+      "truck": {
+       "x": 60.0,
+       "z": -12.2,
+       "lights": 0.4
+      },
+      "fw": [
+       {
+        "t": 0.3,
+        "col": [
+         255,
+         120,
+         80
+        ],
+        "k": 0.9
+       },
+       {
+        "t": 2.6,
+        "col": [
+         200,
+         160,
+         255
+        ],
+        "k": 0.8
+       }
+      ],
+      "tmen": [
+       {
+        "x": -2.0,
+        "z": -6.6,
+        "y": 0.0,
+        "yaw": 210,
+        "mode": "dance",
+        "dance": {
+         "ab": [
+          0.8,
+          0.0
+         ],
+         "t": [
+          0.3,
+          0.6
+         ]
+        },
+        "arms": "reach",
+        "air": 1.0,
+        "L": 6.2,
+        "lean": {
+         "ab": [
+          0,
+          25
+         ],
+         "t": [
+          0.5,
+          1.0
+         ]
+        },
+        "sway": 1.0,
+        "flutter": 0.4,
+        "breath": 0.0,
+        "amb_k": 1.0,
+        "arm_k": {
+         "ab": [
+          0.0,
+          1.0
+         ],
+         "t": [
+          0.45,
+          0.85
+         ]
+        },
+        "arm_to": [
+         -3.6,
+         1.6,
+         -8.4
+        ],
+        "face": {
+         "real": {
+          "ab": [
+           0.0,
+           1.0
+          ],
+          "t": [
+           0.5,
+           0.8
+          ]
+         },
+         "look": [
+          -3.6,
+          1.5,
+          -8.4
+         ]
+        }
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -3.6,
+       "wz": -8.4,
+       "wy": 0.0,
+       "face": 0,
+       "pose": "scared",
+       "eyes": "up",
+       "shiver": true
+      }
+     ],
+     "pace": 0.93,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "nylon",
+       0,
+       {
+        "d": 2.0,
+        "n": 8,
+        "gain": 0.5
+       }
+      ],
+      [
+       "heartbeat",
+       1.0,
+       {
+        "n": 6,
+        "bpm": 130,
+        "gain": 0.55
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Then it lifted its open end *and slid down over him like a sleeve.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "ex": -7.4,
+      "ey": 2.4,
+      "ez": -11.8,
+      "tx": -3.2,
+      "ty": 1.3,
+      "tz": -8.0,
+      "F": {
+       "ab": [
+        680,
+        740
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "fw": [
+       {
+        "t": 0.4,
+        "col": [
+         255,
+         70,
+         60
+        ],
+        "k": 1.0
+       },
+       {
+        "t": 2.4,
+        "col": [
+         255,
+         200,
+         120
+        ],
+        "k": 0.9
+       }
+      ],
+      "tmen": [
+       {
+        "x": -3.6,
+        "z": -8.4,
+        "y": 0.0,
+        "bx": {
+         "ab": [
+          -1.6,
+          0.25
+         ],
+         "t": [
+          0.0,
+          0.45
+         ]
+        },
+        "bz": {
+         "ab": [
+          1.4,
+          -0.15
+         ],
+         "t": [
+          0.0,
+          0.45
+         ]
+        },
+        "by": {
+         "keys": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.25,
+           2.6
+          ],
+          [
+           0.45,
+           2.6
+          ],
+          [
+           0.92,
+           0.02
+          ]
+         ]
+        },
+        "mode": "bend",
+        "head": [
+         -6.6,
+         0.3,
+         -6.2
+        ],
+        "hdir": [
+         -0.6,
+         -0.5,
+         0.0
+        ],
+        "bdir": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "face_n": [
+         0,
+         -1,
+         0
+        ],
+        "h1": {
+         "ab": [
+          1.0,
+          3.0
+         ],
+         "t": [
+          0.0,
+          0.45
+         ]
+        },
+        "h2": 2.0,
+        "yaw": 200,
+        "air": 1.0,
+        "r": 0.52,
+        "arms": "droop",
+        "open_end": true,
+        "zbias": -10.0,
+        "amb_k": 1.0
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "nico",
+       "wx": -3.6,
+       "wz": -8.4,
+       "wy": 0.0,
+       "face": 0,
+       "pose": "cover",
+       "eyes": "scared",
+       "mouth": "o",
+       "shiver": true
+      }
+     ],
+     "pace": 0.95,
+     "pad": 0.7,
+     "sfx": [
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 3.0,
+        "n": 12,
+        "heavy": 1.5,
+        "gain": 0.6
+       }
+      ],
+      [
+       "slide",
+       2.2,
+       {
+        "d": 1.2,
+        "gain": 0.6
+       }
+      ],
+      [
+       "gasp",
+       2.0,
+       {
+        "gain": 0.6
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "In the morning, Mr. Dale found the generator running *and the fan roaring.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "day": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "stars": 0.0,
+      "pickup": {
+       "x": -6.0,
+       "z": -3.6
+      },
+      "ex": {
+       "ab": [
+        -12.0,
+        -11.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.7,
+      "ez": -11.5,
+      "tx": -2.7,
+      "ty": 1.4,
+      "tz": -1.0,
+      "F": 840,
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "face": {
+         "skin": "nico"
+        },
+        "col": [
+         226,
+         98,
+         42
+        ],
+        "fringe": false
+       }
+      ]
+     },
+     "actors": [
+      {
+       "who": "dale",
+       "wx": {
+        "ab": [
+         -4.6,
+         -2.6
+        ],
+        "t": [
+         0.0,
+         0.8
+        ],
+        "lin": true
+       },
+       "wz": -5.6,
+       "wy": 0.0,
+       "face": 1,
+       "walk": {
+        "keys": [
+         [
+          0,
+          0.7
+         ],
+         [
+          0.78,
+          0.7
+         ],
+         [
+          0.82,
+          0
+         ]
+        ]
+       }
+      }
+     ],
+     "pace": 1.0,
+     "sfx": [
+      [
+       "birds",
+       0,
+       {
+        "d": 5.0,
+        "gain": 0.3
+       }
+      ],
+      [
+       "blower",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.35
+       }
+      ],
+      [
+       "gen",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.25
+       }
+      ]
+     ],
+     "lead": 0.3,
+     "pad": 0.45
+    },
+    {
+     "set": "stand",
+     "line": "His tube man was dancing by the road again, *but now it was orange.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "day": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "stars": 0.0,
+      "pickup": {
+       "x": -6.0,
+       "z": -3.6
+      },
+      "ex": {
+       "ab": [
+        2.4,
+        3.0
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "ey": 1.3,
+      "ez": -11.0,
+      "tx": 5.6,
+      "ty": 3.2,
+      "tz": -5.0,
+      "F": {
+       "ab": [
+        500,
+        560
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "face": {
+         "skin": "nico"
+        },
+        "col": [
+         226,
+         98,
+         42
+        ],
+        "fringe": false
+       }
+      ]
+     },
+     "pace": 0.95,
+     "pad": 0.55,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 5.5,
+        "gain": 0.45
+       }
+      ],
+      [
+       "nylon",
+       0.2,
+       {
+        "d": 5.0,
+        "n": 12,
+        "gain": 0.35
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Good morning, Nico. Keep it dancing.",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "day": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "stars": 0.0,
+      "pickup": {
+       "x": -6.0,
+       "z": -3.6
+      },
+      "ex": -4.0,
+      "ey": 1.4,
+      "ez": -12.5,
+      "tx": 1.4,
+      "ty": 2.6,
+      "tz": -5.0,
+      "F": 480,
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 200,
+        "mode": "dance",
+        "dance": 1.0,
+        "arms": "flail",
+        "air": 1.0,
+        "face": {
+         "skin": "nico"
+        },
+        "col": [
+         226,
+         98,
+         42
+        ],
+        "fringe": false
+       }
+      ]
+     },
+     "voice": "old",
+     "actors": [
+      {
+       "who": "dale",
+       "wx": -2.6,
+       "wz": -5.6,
+       "wy": 0.0,
+       "face": 1,
+       "pose": "wave",
+       "wave": 1.0,
+       "mouth": "smile"
+      }
+     ],
+     "pace": 1.0,
+     "pad": 0.6,
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 4.0,
+        "gain": 0.35
+       }
+      ],
+      [
+       "birds",
+       0,
+       {
+        "d": 4.0,
+        "gain": 0.25
+       }
+      ]
+     ],
+     "lead": 0.3
+    },
+    {
+     "set": "stand",
+     "line": "Its painted smile never moved, *but its eyes were begging for help.*",
+     "set_kw": {
+      "lights": 0.0,
+      "wind": 1.0,
+      "day": 1.0,
+      "gen_run": 1.0,
+      "fan": 1.0,
+      "stars": 0.0,
+      "pickup": {
+       "x": -6.0,
+       "z": -3.6
+      },
+      "ex": 4.9,
+      "ey": 4.2,
+      "ez": -8.6,
+      "tx": 5.5,
+      "ty": 5.0,
+      "tz": -5.0,
+      "F": {
+       "ab": [
+        700,
+        760
+       ],
+       "t": [
+        0.0,
+        1.0
+       ]
+      },
+      "tmen": [
+       {
+        "x": 5.6,
+        "z": -5.0,
+        "y": 0.85,
+        "yaw": 190,
+        "mode": "dance",
+        "dance": {
+         "ab": [
+          0.5,
+          0.1
+         ],
+         "t": [
+          0.0,
+          0.6
+         ]
+        },
+        "arms": "flail",
+        "air": 1.0,
+        "speed": 0.8,
+        "face": {
+         "skin": "nico",
+         "real": 1.0,
+         "look": [
+          {
+           "keys": [
+            [
+             0,
+             2.0
+            ],
+            [
+             0.2,
+             7.0
+            ],
+            [
+             0.4,
+             4.0
+            ],
+            [
+             0.6,
+             4.9
+            ]
+           ]
+          },
+          {
+           "keys": [
+            [
+             0,
+             4.0
+            ],
+            [
+             0.4,
+             4.5
+            ],
+            [
+             0.6,
+             4.2
+            ]
+           ]
+          },
+          {
+           "keys": [
+            [
+             0,
+             -8.0
+            ],
+            [
+             0.6,
+             -8.6
+            ]
+           ]
+          }
+         ],
+         "blink": {
+          "keys": [
+           [
+            0,
+            0
+           ],
+           [
+            0.3,
+            0
+           ],
+           [
+            0.33,
+            1
+           ],
+           [
+            0.36,
+            0
+           ]
+          ]
+         }
+        },
+        "col": [
+         226,
+         98,
+         42
+        ],
+        "fringe": false,
+        "lean": {
+         "keys": [
+          [
+           0,
+           0
+          ],
+          [
+           0.7,
+           0
+          ],
+          [
+           0.95,
+           48
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "cap_y": 0.8,
+     "pace": 0.92,
+     "pad": 1.8,
+     "min": 6.0,
+     "cam": {
+      "hits": [
+       0.9
+      ]
+     },
+     "sfx": [
+      [
+       "blower",
+       0,
+       {
+        "d": 6.0,
+        "gain": 0.45
+       }
+      ],
+      [
+       "sting",
+       4.6,
+       {
+        "gain": 0.9
+       }
+      ],
+      [
+       "whoosh",
+       4.3,
+       {
+        "d": 0.8,
+        "gain": 0.7
+       }
+      ]
+     ],
+     "lead": 0.3
+    }
+   ]
+  }
+ }
+}

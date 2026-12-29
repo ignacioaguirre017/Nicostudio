@@ -885,3 +885,151 @@ def bootslap(n=4, gap=0.62, start="boot", snow=False):
 
 
 SFX["bootslap"] = bootslap
+
+
+# ------------------------------------------------------------------ ep031 'Keep It Dancing' (fireworks stand, tube man)
+def firework(far=1.0, whistle=True, boom_at=1.0, crackle=1.0):
+    """A firework: a thin rising whistle, the boom, then crackling stars falling. far 0 = right here .. 1 = over the town."""
+    d = boom_at + 2.6
+    t = _t(d)
+    out = np.zeros(len(t))
+    if whistle:
+        m = int(boom_at * SR)
+        tt = t[:m]
+        f = 900 + 1700 * (tt / boom_at) ** 1.3
+        w = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.3 + 0.7 * tt / boom_at) * 0.25
+        w += bandpass(_rng.normal(0, 1, m), 2000, 7000) * 0.12 * (tt / boom_at)
+        out[:m] += w * (1 - 0.6 * far)
+    i0 = int(boom_at * SR)
+    n = len(t) - i0
+    tb = np.arange(n) / SR
+    boom = np.sin(2 * np.pi * (48 + 60 * np.exp(-tb * 25)) * tb) * np.exp(-tb * (5 + 3 * far))
+    boom += lowpass(_rng.normal(0, 1, n), 900) * np.exp(-tb * (9 + 4 * far)) * 1.4
+    out[i0:] += boom
+    if crackle > 0:
+        cr = np.zeros(n)
+        k = int(140 * crackle)
+        for _ in range(k):
+            j = int((0.15 + _rng.random() * 1.9) * SR)
+            if j + 300 < n:
+                cr[j:j + 300] += _rng.normal(0, 1, 300) * np.exp(-np.arange(300) / 40) * (0.5 + _rng.random())
+        cr = bandpass(cr, 1500, 8000) * np.exp(-tb * 1.2)
+        out[i0:] += cr * 0.35
+    if far > 0:  # far away: duller, with a slap of echo off the land
+        dull = lowpass(out, 5000 - 3800 * far)
+        echo = np.zeros(len(out))
+        j = int(0.32 * SR)
+        echo[j:] = dull[:-j] * 0.35 * far
+        out = dull + echo
+    return norm(out, 0.85)
+
+
+def nylon(d=1.5, n=8, heavy=1.0):
+    """Big nylon fabric flapping and dragging: irregular snaps and rustles."""
+    t = _t(d)
+    out = bandpass(_rng.normal(0, 1, len(t)), 300, 3000) * (0.25 + 0.25 * np.abs(np.sin(2 * np.pi * 1.3 * t + np.sin(t * 5))))
+    for i in range(n):
+        j = int(_rng.random() * (d - 0.2) * SR)
+        m = int(0.12 * SR)
+        tt = np.arange(m) / SR
+        snap = bandpass(_rng.normal(0, 1, m), 200 + 300 * heavy, 2500) * np.exp(-tt * 30) * (0.8 + _rng.random())
+        out[j:j + m] += snap
+    e = np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.2)
+    return norm(out * e, 0.6)
+
+
+def blower(d=4.0, start=None, stop=None):
+    """The tube man's fan: a steady wind roar with a motor hum. start / stop = seconds where it spins up / winds down."""
+    t = _t(d)
+    k = np.ones(len(t))
+    if start is not None:
+        k = np.clip((t - start) / 0.9, 0, 1) ** 1.5
+    if stop is not None:
+        k = k * np.clip(1 - (t - stop) / 1.6, 0, 1) ** 1.5
+    x = lowpass(_rng.normal(0, 1, len(t)), 700) * 1.2 + bandpass(_rng.normal(0, 1, len(t)), 800, 2500) * 0.3
+    hum = np.sin(2 * np.pi * np.cumsum(60 + 60 * k) / SR) * 0.25
+    e = np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.2)
+    return norm((x + hum) * k * e, 0.5)
+
+
+def gen(d=4.0, stop=None, start=None):
+    """The generator: a small two-stroke chugging. stop = second it coughs and dies, start = second it catches."""
+    t = _t(d)
+    rate = np.full(len(t), 32.0)
+    k = np.ones(len(t))
+    if stop is not None:
+        u = np.clip((t - stop) / 1.6, 0, 1)
+        rate = 32 * (1 - 0.8 * u)
+        k = (1 - u) * (np.sin(2 * np.pi * 4 * t) > -0.6 + 1.4 * u * u)
+    if start is not None:
+        u = np.clip((t - start) / 0.5, 0, 1)
+        rate = rate * (0.3 + 0.7 * u)
+        k = k * (t > start)
+    ph = 2 * np.pi * np.cumsum(rate) / SR
+    x = signal.sawtooth(ph) * (0.7 + 0.3 * np.sin(ph * 0.5))
+    x = lowpass(x + _rng.normal(0, 0.4, len(t)), 700)
+    e = np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.15)
+    return norm(x * k * e, 0.55)
+
+
+def pullcord(catch=False):
+    """Yanking a recoil starter: the rope zips out, the engine turns over (and coughs, or catches and roars)."""
+    d = 2.6 if catch else 1.4
+    t = _t(d)
+    out = np.zeros(len(t))
+    m = int(0.32 * SR)
+    tt = np.arange(m) / SR
+    zipn = bandpass(_rng.normal(0, 1, m), 900, 5000) * np.sin(np.pi * tt / 0.32) ** 0.5
+    out[:m] += zipn * 0.7
+    j = int(0.08 * SR)
+    m2 = int(0.5 * SR)
+    t2 = np.arange(m2) / SR
+    turn = signal.sawtooth(2 * np.pi * np.cumsum(14 + 30 * t2) / SR) * np.exp(-t2 * 5)
+    out[j:j + m2] += lowpass(turn, 500) * 0.8
+    if catch:
+        g = gen(d - 0.35)
+        out[int(0.35 * SR):int(0.35 * SR) + len(g)] += g * 1.2
+    else:
+        m3 = int(0.4 * SR)
+        t3 = np.arange(m3) / SR
+        cough = lowpass(_rng.normal(0, 1, m3), 400) * np.exp(-t3 * 9) * 1.2
+        out[int(0.42 * SR):int(0.42 * SR) + m3] += cough
+    return norm(out, 0.8)
+
+
+def truck(d=4.0, pass_at=2.0):
+    """A semi truck coming down the highway and blowing past: rising engine, the roar and wind at pass_at, then gone."""
+    t = _t(d)
+    u = t - pass_at
+    amp = 1.0 / (1.0 + (u / 0.55) ** 2)
+    f = 48 * (1 + 0.08 * np.tanh(-u * 3))  # a little doppler drop
+    eng = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * 0.5 + lowpass(_rng.normal(0, 1, len(t)), 400)
+    wind = bandpass(_rng.normal(0, 1, len(t)), 200, 4000) * np.exp(-(u / 0.35) ** 2) * 1.6
+    x = lowpass(eng, 900) * amp + wind
+    e = np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.4)
+    return norm(x * e, 0.9)
+
+
+def horn(d=1.4):
+    """A truck's air horn: two low brassy tones together."""
+    t = _t(d)
+    x = signal.sawtooth(2 * np.pi * 155 * t) + signal.sawtooth(2 * np.pi * 196 * t) * 0.8
+    x = bandpass(x, 120, 2500)
+    e = np.minimum(1, t / 0.04) * np.minimum(1, (d - t) / 0.12)
+    return norm(x * e, 0.8)
+
+
+def inhale(d=2.0, big=1.0):
+    """Air being sucked in hard through a big opening (the tube man breathing in)."""
+    t = _t(d)
+    k = np.clip(t / d, 0, 1)
+    lo = bandpass(_rng.normal(0, 1, len(t)), 150, 1200)
+    hi = bandpass(_rng.normal(0, 1, len(t)), 600, 3800)
+    x = (lo * (1 - k) + hi * k) * (k ** 1.5)
+    x += lowpass(_rng.normal(0, 1, len(t)), 250) * k * big
+    e = np.minimum(1, (d - t) / 0.08)
+    return norm(x * e, 0.8)
+
+
+SFX.update({"firework": firework, "nylon": nylon, "blower": blower, "gen": gen, "pullcord": pullcord, "truck": truck,
+            "horn": horn, "inhale": inhale})
