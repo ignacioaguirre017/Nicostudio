@@ -1033,3 +1033,40 @@ def inhale(d=2.0, big=1.0):
 
 SFX.update({"firework": firework, "nylon": nylon, "blower": blower, "gen": gen, "pullcord": pullcord, "truck": truck,
             "horn": horn, "inhale": inhale})
+
+
+def churchbell(n=3, gap=2.2, far=1.0, f0=220.0):
+    """A church bell tolling across the town (ep032): inharmonic bell partials, long decay, softened by distance."""
+    d = n * gap + 5.0
+    out = np.zeros(int(d * SR))
+    m = int(5.0 * SR)
+    t = np.arange(m) / SR
+    one = np.zeros(m)
+    for ratio, amp, dec in ((0.5, .5, 3.5), (1.0, 1.0, 2.6), (1.19, .55, 1.8), (1.5, .4, 1.5), (2.0, .45, 1.1), (2.74, .22, .7), (3.0, .15, .5)):
+        one += amp * np.sin(2 * np.pi * f0 * ratio * t + ratio) * np.exp(-t / dec)
+    one += bandpass(_rng.normal(0, 1, m), 1500, 5000) * np.exp(-t * 40) * .4  # the clapper's strike
+    if far > 0:
+        one = lowpass(one, 4000 - 2600 * far)
+    for i in range(n):
+        i0 = int(i * gap * SR)
+        out[i0:i0 + m] += one
+    return norm(out, 0.8)
+
+
+def flap(open_=True):
+    """A brass letterbox flap pushed open (a squeal of the hinge, a small metal knock) or snapping shut."""
+    d = .7
+    t = _t(d)
+    f = 1400 + 700 * np.sin(2 * np.pi * 1.3 * t) if open_ else 900 + 0 * t
+    sq = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * np.exp(-((t - .25) / .16) ** 2) * (.5 if open_ else .1)
+    m = int(.12 * SR)
+    tk = np.arange(m) / SR
+    clink = (np.sin(2 * np.pi * 1900 * tk) + .6 * np.sin(2 * np.pi * 3150 * tk)) * np.exp(-tk * 45)
+    x = bandpass(sq, 700, 5000)
+    i0 = int((.45 if open_ else .02) * SR)
+    x[i0:i0 + m] += clink
+    return norm(x, .5)
+
+
+SFX["churchbell"] = churchbell
+SFX["flap"] = flap

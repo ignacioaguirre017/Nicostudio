@@ -333,3 +333,20 @@ Rules that come with it (all of them must be true before pushing):
   point) / `heap` (`fall` collapses it), `air` (empty and creased .. full), arms droop / flail / reach / spread, painted face (`real` pupils
   that look, `blink`, `open`, `skin: nico` = Nico's face and cap), `open_end`, `amb_k` (only the flashes light it). Actors `nico_squat`,
   `nico_top_pour`, `nico_wave2`, `nico_gascan`, `dale`. Sfx `firework`, `nylon`, `blower`, `gen`, `pullcord`, `truck`, `horn`, `inhale`.
+
+## New Year's Eve toolkit (ep032-033, Dec 30, 2026)
+
+- `engine/sets_terrace.py`, set `terrace`: a snowy terraced street in one 3D world (Grandpa's row: front wall z 0, houses 4.6 m wide, house i
+  door centre x -0.55 + 4.6 i; the row across: front wall z -11, door centre x -0.85 + 4.6 j). `dark` = {"o0": k, "s2": k} lights out house by
+  house, `open` = {"o0": k} a door across swings in (whoever walks through it is only seen through the doorway). Grandpa's hall (front door
+  with frosted panes that blur whoever stands outside, letterbox `slot` + `eyes`, peephole: use shot `"peephole"` with the camera at
+  x -0.55, y 1.5, z -0.06) and front room (window, `curtain` 0..1, `part` = one curtain held aside). `leg` = {"k", "path", "toes"}: a long
+  black-trousered leg with a pale bare foot coming in through the letterbox along a 3D path, a knee at every bend. Set `ffloor`: first person
+  looking down at his sneakers, `toes` = {"k"} (the foot comes down the runner, its toes curl round his right ankle), `yank`.
+- `engine/sets_recap.py`, set `recroom`: Nico's bedroom + the dark hall (bed with `sleeper` = sleep / sit / pov / none, attic `hatch` with a
+  swinging `cord` and `crack`, night window with `refl` = actors drawn faintly in the glass at the mirrored z = 8.4 - z, `phone` and `flash`
+  lights, `fw` distant fireworks). Set `recap`: the phone in his hands showing the 2026 Recap (`slide` kinds title / stat / time / grid / photo
+  / notif). Photos in it are real renders of the room (`PHOTOS` cameras, cached) or the drawn close-up `thumb`.
+- `engine/chars_nye.py`: `footman` (rear / front, `yaw` = a real 3D head turn incl. all the way round, `knock` + `raps` = shared knock times,
+  `bend`, `disguise: "grandpa"`), `grandpa`, `reid`, `guest` (pose photo / screen, `reach_r`), `cover` (his hand over the lens), `pov_recap`.
+- Sfx `churchbell`, `flap` (letterbox). Note: a 2-number list is read as [start, end]: give `raps` 3+ times.
