@@ -262,7 +262,7 @@ def nico_top(d, c, x, y, t=0.0, s=1.0, walk=0.0, ang=0.0, hold="monitor"):
         rect(d, c, mx - 12 * s, my - 8 * s, mx + 12 * s, my + 8 * s, fill=(170, 210, 170), w=0)
         for side in (-1, 1):
             circ(d, c, *P(side * 16 * s, 36 * s), 6 * s, fill=SKIN, w=2 * s)
-    else:
+    elif hold != "free":  # "free": the caller draws the arms (ep034: both hands on a scraper pole)
         for side, k in ((-1, -1), (1, 1)):
             a0, a1 = P(side * 44 * s, 0), P(side * 48 * s, k * ph * 30 * s)
             line(d, c, [a0, a1], w=19 * s, fill=OUT)

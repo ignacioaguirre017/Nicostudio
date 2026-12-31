@@ -1070,3 +1070,93 @@ def flap(open_=True):
 
 SFX["churchbell"] = churchbell
 SFX["flap"] = flap
+
+
+def skate(n=3, gap=0.8, d=0.55, close=1.0):
+    """Ice skate blades (ep034): each stroke is a long, hissing carve that bites in and fades, with the faint crunch of shavings.
+    close 0 = far across the ice (duller, softer) .. 1 = right here."""
+    out = np.zeros(int((n * gap + d + .3) * SR))
+    for i in range(n):
+        m = int(d * SR)
+        tt = np.arange(m) / SR
+        ev = np.sin(np.pi * np.minimum(1, tt / d)) ** .7 * (1 - .25 * (i % 2))
+        x = _rng.normal(0, 1, m)
+        x = bandpass(x, 1800 + 600 * close, 7500 if close > .5 else 4200)
+        grit = (_rng.random(m) > .985) * _rng.normal(0, 3, m)
+        sweep = np.sin(2 * np.pi * np.cumsum(2600 - 900 * tt / d) / SR) * .12
+        y = (x + bandpass(grit, 1500, 6000) * .6 + sweep) * ev
+        if close < .5:
+            y = lowpass(y, 3200)
+        i0 = int(i * gap * SR * (1 + .06 * np.sin(i * 1.7)))
+        out[i0:i0 + m] += y
+    return norm(out, .55 * (.5 + .5 * close))
+
+
+def waltz(d=10.0, start=0.0, wow=1.0, fade_out=0.8):
+    """An old record of a slow, sad waltz (an original tune in A minor) played through the rink's tinny loudspeakers, with
+    crackle and a warble. start = seconds into the tune."""
+    beat = .58
+    # melody (note, beats): A minor, 3/4
+    mel = [("E5", 3), ("C5", 2), ("D5", 1), ("E5", 2), ("A4", 1), ("B4", 3), ("C5", 2), ("B4", 1), ("A4", 3), ("E4", 3),
+           ("F4", 3), ("A4", 2), ("C5", 1), ("E5", 2), ("D5", 1), ("C5", 3), ("B4", 2), ("G#4", 1), ("A4", 6)]
+    bass = ["A2", "A2", "E2", "E2", "A2", "A2", "D3", "D3", "A2", "E2", "A2", "A2"]
+    names = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
+
+    def hz(nm):
+        k = names[nm[0]] + (1 if "#" in nm else 0)
+        octv = int(nm[-1])
+        return 440.0 * 2 ** ((k + (octv - 4) * 12) / 12)
+    tot = int((d + 1) * SR)
+    out = np.zeros(tot)
+    tune_len = sum(b for _, b in mel) * beat
+    def note(t0, f, dur, amp, bright):
+        if t0 + dur < 0 or t0 > d:
+            return
+        m = int(dur * SR)
+        tt = np.arange(m) / SR
+        w = 1 + .004 * wow * np.sin(2 * np.pi * .55 * (t0 + tt))     # the record warbles
+        ph = 2 * np.pi * f * np.cumsum(w) / SR
+        x = np.sin(ph) + bright * .5 * np.sin(2 * ph) + bright * .25 * np.sin(3 * ph)
+        x *= np.minimum(1, tt / .02) * np.exp(-tt / max(.25, dur * .7))
+        i0 = int(t0 * SR)
+        if i0 < 0:
+            x = x[-i0:]
+            i0 = 0
+        j = min(tot, i0 + len(x))
+        out[i0:j] += x[: j - i0] * amp
+    loops = int((d + start) / tune_len) + 2
+    for L in range(loops):
+        t = L * tune_len - start
+        for nm, b in mel:
+            note(t, hz(nm), b * beat * .95, .5, .8)
+            t += b * beat
+        t = L * tune_len - start
+        for bar, bn in enumerate(bass * 2):
+            if bar * 3 * beat >= tune_len:
+                break
+            t0 = t + bar * 3 * beat
+            note(t0, hz(bn), beat * .9, .45, .4)
+            for k in (1, 2):  # oom-pah-pah
+                for chord in (2 ** (3 / 12), 2 ** (7 / 12)):
+                    note(t0 + k * beat, hz(bn) * 2 * chord, beat * .5, .12, .3)
+    x = bandpass(out, 380, 3400)                                  # a tinny old horn speaker
+    x += bandpass(_rng.normal(0, 1, tot), 1000, 8000) * .02       # hiss
+    x += (_rng.random(tot) > .9994) * _rng.normal(0, 1.2, tot)    # crackle
+    x = x[: int(d * SR)]
+    fade = np.minimum(1, np.arange(len(x)) / (.4 * SR))
+    if fade_out:
+        fade = fade * np.minimum(1, (len(x) - np.arange(len(x))) / (fade_out * SR))
+    return norm(x * fade, .5)
+
+
+def thud(heavy=1.0):
+    """A body slamming into the rink boards: a hollow wooden boom and a rattle."""
+    m = int(1.0 * SR)
+    tt = np.arange(m) / SR
+    boom = np.sin(2 * np.pi * (70 + 30 * np.exp(-tt * 20)) * tt) * np.exp(-tt * 7)
+    knock = bandpass(_rng.normal(0, 1, m), 150, 1200) * np.exp(-tt * 18)
+    rattle = bandpass(_rng.normal(0, 1, m), 2000, 6000) * np.exp(-tt * 9) * .25
+    return norm(boom * heavy + knock * .8 + rattle, .8)
+
+
+SFX.update({"skate": skate, "waltz": waltz, "thud": thud})

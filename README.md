@@ -350,3 +350,24 @@ Rules that come with it (all of them must be true before pushing):
 - `engine/chars_nye.py`: `footman` (rear / front, `yaw` = a real 3D head turn incl. all the way round, `knock` + `raps` = shared knock times,
   `bend`, `disguise: "grandpa"`), `grandpa`, `reid`, `guest` (pose photo / screen, `reach_r`), `cover` (his hand over the lens), `pov_recap`.
 - Sfx `churchbell`, `flap` (letterbox). Note: a 2-number list is read as [start, end]: give `raps` 3+ times.
+
+## Ice rink toolkit (ep034, Jan 1, 2027)
+
+- `engine/sets_rink.py`, set `rink`: Holly Square's outdoor holiday rink in one 3D world (ice x -11..11, z 0..11, rounded corners, boards
+  1.07 m with yellow kick plate + red cap, gate in the near boards at x -8.4..-7.4 (`gate` 0..1 swings out, `chain` 1 = locked / .5 =
+  hanging open), skate hut, light poles (`rl` floods 0..1) + PA horn, strings of coloured bulbs, the big Christmas tree, brick shops round
+  the square). The ice REFLECTS everything above it (a mirrored render pasted on the ice, strong on clean `lanes`, faint on `dust`):
+  world actors take `"refl"`: 0 none, 1 real + reflection, 2 ONLY in the reflection, 3 = under the ice (trapped, blue, hands up against
+  it); `"sink"` 0..1 pushes an actor down through the ice (only the part above shows; give the mode-3 copy the same value = feet first).
+  `tracks` = skate marks cut into the ice up to `k` of their length (`pts` smooth path or `spiral` [cx, cz, r0, r1, turns, a0, dir],
+  `spray` shavings at the blade, `pair` two blade lines (in snow), `w`), `scraper` lying on the ice, `flash`. From straight above
+  (pitch 89.9) the tree turns into rings.
+- Sets `rfeet` (first person looking down at his sneakers on dark glassy ice: `glide`, his reflection `refl` / `rin` / `rsmile`, `grab` = an
+  orange-sleeved hand comes up out of the ice round his ankle) and `rlock` (his hands, the key and the padlock on the gate: `key`, `open`,
+  `shape` = her blurred shape coming over the ice behind).
+- `engine/chars_rink.py`: `skater` (2.3 m, frosted grey face, old ivory skating dress; `skate` real leg strokes + `rate`, profile hands behind
+  the back, `lean`, `tilt`, `crouch`, `smile`, `open_`, `offer` = the hand held out palm up at the camera, `hl`/`hr`/`hl_at`/`hr_at` + `curl`
+  to hold a hand, `arms` False), `skater_top`, `nico_scrape` / `nico_top_scrape` (the snow scraper), `nico_slide` (flat on his chest),
+  `pov_hold` (first person: her long arms from given shoulder points close her hands over his).
+- `{"keys": [...], "lin": true}` = constant speed from key to key (paths round a circle). Sfx `skate` (blade strokes, `close`), `waltz` (an
+  original old-record waltz through tinny speakers: `start`, `fade_out`), `thud` (a body into the boards).
