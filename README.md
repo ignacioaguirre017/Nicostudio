@@ -371,3 +371,37 @@ Rules that come with it (all of them must be true before pushing):
   `pov_hold` (first person: her long arms from given shoulder points close her hands over his).
 - `{"keys": [...], "lin": true}` = constant speed from key to key (paths round a circle). Sfx `skate` (blade strokes, `close`), `waltz` (an
   original old-record waltz through tinny speakers: `start`, `fade_out`), `thud` (a body into the boards).
+
+## Carolers + motel toolkit (ep035-036, Jan 1, 2027)
+
+- `engine/sets_carol.py`, set `carol`: Nico's one-storey house on a snowy street in one 3D world (house x -4..4, z 0..7; front wall z 0).
+  Front door with three small panes (`fbolt`, `dglow` = candle light through the panes) and the doorbell camera on its frame (`DCAM`),
+  front window with curtains (`curtain`), two side windows on x = 4, back door with a glass top half (`bbolt`) and the kitchen window.
+  Inside: tree, couch, coffee table, floor lamp, kitchen counter / sink / fridge (against the back wall: always drawn behind actors),
+  table + chairs; `wet` = melting snowy boot prints ([x, z, yaw], `wet_k`), `cold` 0..1 = frost creeps over every pane and the light
+  turns blue. Outside: porch with posts and roof, path, yard with the carolers' footprints, street, houses across (Mrs. Alvarez's lit
+  window), lamp post with the MISSING poster (`poster_img()`), neighbours, side yard, `ladder`, eave lights half taken down (`lights_k`).
+  Actors outside the walls are seen through the real window / door glass from inside; from outside, the lit room shows through the glass.
+  `feed` = {"label", "time", "badge": LIVE | REPLAY, "zoom", "zx", "zy" (digital zoom, continuous softening), "scrub", "poster"}: the
+  whole picture becomes the doorbell camera's fisheye feed (camera at DCAM). `count` = {"pts", "n"} numbers popping over moving heads.
+  Set `cbook`: the members' page of the songbook pressed to the back-door glass (`names`, `ink` = the fresh name, faces blurred behind).
+- `engine/chars_carol.py`: `caroler` (m = lead / bonnet / muff / young / dunn; face 0 / ±1 / "rear"; `hyaw` = a real 3D head turn with
+  the back of the head growing smoothly, `hpitch`; `sing` = the round "oo", `gape`, `eyes` = lid, `walk`, `candle` (a steady flame: it
+  never flickers) / None, `lean`, mode "up" = seen from straight above looking up), `puff` (breath fog: `dir` or screen drift `vx`/`vy`),
+  `stream` (breath pulled from one mouth into another), `dunn_face` (first person: `inhale`, `smile` stretches the head with it,
+  `exhale` = fog rolling out over the bottom of the lens), `nico_c` (Nico with `hl`/`hr` so `hl_at`/`hr_at` work), `nico_lights`.
+- Sfx (`audio/sfx_carol.py`): `wewish` = 'We Wish You a Merry Christmas' (traditional, public domain) on a soft 'oo' by a small choir
+  (`cut` = every voice stops dead at once, `hum` = one old man humming, `muffle`, `gain_fall`), `breathin`, `exhale_fog`.
+- `engine/sets_motel.py`, set `motel`: room 6 of the Pinecrest Motel, the dark bathroom and the frozen empty room 7 in one 3D world
+  (free camera). Room 6 (x -2.2..2.2, z 0..6.4): two beds with the headboards on the right wall; Dad is drawn by the set (`dad` =
+  {"snore"}) and so is Nico (`nico` = {"mode": sleep / sit / pov / none, `eyes`, `tight`, `up`, `face`}). Connecting door in the left
+  wall (`cdoor`, `bolt` at `BOLT`, `frost` crystals creeping from the gap, `note` = {"k"} slides out under it, `slidephone` = {"k"}),
+  bathroom door in the back wall (`bdoor`, darker as it opens; the camera can watch from inside the bathroom), `knocks` = {"cd", "bd",
+  "hb": [shot seconds]} jolts a door or the headboard, `bfrost`, `lamp`, `curtain`. Room 7 = mirror of room 6 with the window open and
+  snow on the carpet (the camera can lie at its carpet). Outside: numbered rooms, canopy, snowbanks, PINECREST sign with flickering
+  VACANCY, wreaths, `storm`. `phone_pov` = {"x", "y", "s"}: the phone held in first person, the shot's `inset` on its screen.
+  Sets `mnote` (the note in his hands) and `mpov` (from the pillow looking up; top layer `grab`, `frost`).
+- `engine/chars_motel.py`: `robe` (2.4 m pale thing in a motel bathrobe with lapels, belt and PINECREST pocket; modes stand /
+  crawl_front / rise, `bony_arm` with elbow and cuff), `robe_over`, `frozen` (frozen man in a snow-crusted parka, milky eyes, bare grey
+  feet; modes stand / fold = folds in half until his head hangs upside down at the floor), `lhand`, `holding_hand`, `pov_hands`.
+  Sfx `snore`, `paper` (`audio/sfx_motel.py`).

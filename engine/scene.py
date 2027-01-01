@@ -1,7 +1,7 @@
 """Turns one shot description (from a story JSON) into a frame."""
 from PIL import Image, ImageDraw
 from .draw import W, H, SS, Cam, ease, lerp
-from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, sets_bakery, sets_court, sets_garage, sets_stand, sets_terrace, sets_recap, sets_rink, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, chars_perchta as chpe, chars_court as chco, chars_stand as chst, chars_nye as chny, chars_rink as chrk, props, fx
+from . import sets, sets_car, sets_house, sets_camp, sets_laundry, sets_lift, sets_cinema, sets_kitchen, sets_farm, sets_xray, sets_toll, sets_aqua, sets_snow, sets_fun, sets_krampus, sets_paper, sets_yule, sets_pub, sets_xmas, sets_bus, sets_elf, sets_gran, sets_deer, sets_bakery, sets_court, sets_garage, sets_stand, sets_terrace, sets_recap, sets_rink, sets_carol, sets_motel, characters as ch, chars_house as chh, chars_camp as chc, chars_laundry as chl, chars_lift as chli, chars_cinema as chci, chars_dog as chd, chars_farm as chfa, chars_xray as chxr, chars_toll as chto, chars_aqua as chaq, chars_fun as chfu, chars_krampus as chkr, chars_mari as chma, chars_xmas as chxm, chars_bus as chbu, chars_elf as chel, chars_gran as chgr, chars_deer as chde, chars_perchta as chpe, chars_court as chco, chars_stand as chst, chars_nye as chny, chars_rink as chrk, chars_carol as chca, chars_motel as chmo, props, fx
 
 sets.SETS.update(sets_car.SETS)
 sets.SETS.update(sets_house.SETS)
@@ -32,6 +32,8 @@ sets.SETS.update(sets_stand.SETS)
 sets.SETS.update(sets_terrace.SETS)
 sets.SETS.update(sets_recap.SETS)
 sets.SETS.update(sets_rink.SETS)
+sets.SETS.update(sets_carol.SETS)
+sets.SETS.update(sets_motel.SETS)
 WORLD = dict(sets_farm.WORLD)  # sets whose actors can stand at world coordinates (wx, wz, wy)
 WORLD.update(sets_xray.WORLD)
 WORLD.update(sets_toll.WORLD)
@@ -54,7 +56,9 @@ WORLD.update(sets_stand.WORLD)
 WORLD.update(sets_terrace.WORLD)
 WORLD.update(sets_recap.WORLD)
 WORLD.update(sets_rink.WORLD)
-LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS, **sets_bakery.LIGHTS, **sets_court.LIGHTS, **sets_garage.LIGHTS, **sets_stand.LIGHTS, **sets_terrace.LIGHTS, **sets_recap.LIGHTS, **sets_rink.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
+WORLD.update(sets_carol.WORLD)
+WORLD.update(sets_motel.WORLD)
+LIGHTS = dict(sets_xray.LIGHTS, **sets_toll.LIGHTS, **sets_aqua.LIGHTS, **sets_snow.LIGHTS, **sets_fun.LIGHTS, **sets_krampus.LIGHTS, **sets_paper.LIGHTS, **sets_yule.LIGHTS, **sets_pub.LIGHTS, **sets_xmas.LIGHTS, **sets_bus.LIGHTS, **sets_elf.LIGHTS, **sets_gran.LIGHTS, **sets_deer.LIGHTS, **sets_bakery.LIGHTS, **sets_court.LIGHTS, **sets_garage.LIGHTS, **sets_stand.LIGHTS, **sets_terrace.LIGHTS, **sets_recap.LIGHTS, **sets_rink.LIGHTS, **sets_carol.LIGHTS, **sets_motel.LIGHTS)  # sets that light their actors: fn(set_kw) -> fn(x, y, z) -> (r, g, b) factor
 
 # the shot being drawn right now (sets that render a film inside the scene need its progress)
 CUR = {"p": 0.0, "lt": 0.0, "dur": 4.0}
@@ -275,6 +279,10 @@ def draw_actor(d, c, a, t, p):
         chgr.ACTORS[who](d, c, x, y, t, **a)
     elif who in chco.ACTORS:
         chco.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chca.ACTORS:
+        chca.ACTORS[who](d, c, x, y, t, **a)
+    elif who in chmo.ACTORS:
+        chmo.ACTORS[who](d, c, x, y, t, **a)
     elif who in chrk.ACTORS:
         chrk.ACTORS[who](d, c, x, y, t, **a)
     elif who in chny.ACTORS:

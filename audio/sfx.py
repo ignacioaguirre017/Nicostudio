@@ -1160,3 +1160,7 @@ def thud(heavy=1.0):
 
 
 SFX.update({"skate": skate, "waltz": waltz, "thud": thud})
+
+
+# ------------------------------------------------------------------ ep035 / ep036 (separate modules, they add to SFX)
+from . import sfx_carol, sfx_motel  # noqa: E402,F401
