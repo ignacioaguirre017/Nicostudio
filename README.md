@@ -40,6 +40,9 @@ stories/epXXX.json  ──►  render.yml (GitHub Actions)  ──►  private d
   `narrator_woman` (warm, close woman), `narrator_british` (dry British man). One narrator per story, in all of its videos;
   a different one from the story before. Leave it out = `narrator`. Creature voices still go in the shot's `"voice"`;
   avoid `old` (British) next to `narrator_british`, and `woman` next to `narrator_woman`.
+- **Owner's verdict after hearing the samples (Jan 1, 2027), overrides any other list of voices:** use `narrator_british`
+  (his favorite, use it most often), `narrator_woman` and the original `narrator`. Do NOT use `narrator_deep`: he did not pick it.
+  Still never the same narrator two stories in a row.
 - `metrics.json`: real numbers of every post, saved once a day by the Publish workflow.
 
 ## Render locally
