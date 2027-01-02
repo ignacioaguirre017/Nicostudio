@@ -1,1 +1,553 @@
-{}
+{
+ "updated": "2027-01-01",
+ "episodes": {
+  "ep001": {
+   "title": "The Radio in the Closet",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 8
+   },
+   "part1_tiktok": {
+    "reactions": 17,
+    "comments": 2,
+    "engagementRate": 6.33,
+    "views": 316,
+    "shares": 1,
+    "reach": 261,
+    "totalTimeWatched": 105.92,
+    "averageTimeWatched": 18.05
+   },
+   "ending_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 3
+   },
+   "ending_tiktok": {
+    "reactions": 8,
+    "comments": 0,
+    "engagementRate": 2.7,
+    "views": 296,
+    "shares": 0,
+    "reach": 269,
+    "totalTimeWatched": 66.12,
+    "averageTimeWatched": 11.7
+   }
+  },
+  "ep002": {
+   "title": "NightDriver",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 9
+   },
+   "part1_tiktok": {
+    "reactions": 27,
+    "comments": 1,
+    "engagementRate": 4.41,
+    "views": 658,
+    "shares": 1,
+    "reach": 629,
+    "totalTimeWatched": 220.15,
+    "averageTimeWatched": 18.07
+   }
+  },
+  "ep003": {
+   "title": "The Elevator Game",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 13
+   },
+   "part1_tiktok": {
+    "reactions": 47,
+    "comments": 0,
+    "engagementRate": 6.68,
+    "views": 704,
+    "shares": 0,
+    "reach": 655,
+    "totalTimeWatched": 258.83,
+    "averageTimeWatched": 20.52
+   }
+  },
+  "ep004": {
+   "title": "Old Mill Road",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 1
+   },
+   "part1_tiktok": {
+    "reactions": 17,
+    "comments": 2,
+    "engagementRate": 6.83,
+    "views": 278,
+    "shares": 0,
+    "reach": 254,
+    "totalTimeWatched": 91.95,
+    "averageTimeWatched": 17.57
+   },
+   "ending_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 1
+   },
+   "ending_tiktok": {
+    "reactions": 56,
+    "comments": 0,
+    "engagementRate": 9.34,
+    "views": 610,
+    "shares": 1,
+    "reach": 591,
+    "totalTimeWatched": 116.03,
+    "averageTimeWatched": 10.47
+   }
+  },
+  "ep005": {
+   "title": "Say Cheese",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 9
+   },
+   "part1_tiktok": {
+    "reactions": 3,
+    "comments": 0,
+    "engagementRate": 3.26,
+    "views": 92,
+    "shares": 0,
+    "reach": 80,
+    "totalTimeWatched": 30.4,
+    "averageTimeWatched": 18.61
+   }
+  },
+  "ep006": {
+   "title": "Lake Marrow",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 1
+   },
+   "part1_tiktok": {
+    "reactions": 6,
+    "comments": 0,
+    "engagementRate": 6,
+    "views": 100,
+    "shares": 0,
+    "reach": 100,
+    "totalTimeWatched": 29.3,
+    "averageTimeWatched": 15.29
+   }
+  },
+  "ep007": {
+   "title": "The Baby Monitor",
+   "part1_youtube": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 33.33,
+    "views": 3
+   },
+   "part1_tiktok": {
+    "reactions": 2,
+    "comments": 0,
+    "engagementRate": 5.56,
+    "views": 54,
+    "shares": 1,
+    "reach": 49,
+    "totalTimeWatched": 15.98,
+    "averageTimeWatched": 16.25
+   },
+   "ending_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 9
+   },
+   "ending_tiktok": {
+    "reactions": 5,
+    "comments": 0,
+    "engagementRate": 4.72,
+    "views": 106,
+    "shares": 0,
+    "reach": 100,
+    "totalTimeWatched": 26.12,
+    "averageTimeWatched": 13.63
+   }
+  },
+  "ep008": {
+   "title": "Trail Cam",
+   "part1_youtube": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 7.69,
+    "views": 13
+   },
+   "part1_tiktok": {
+    "reactions": 22,
+    "comments": 1,
+    "engagementRate": 8.08,
+    "views": 297,
+    "shares": 1,
+    "reach": 281,
+    "totalTimeWatched": 100.8,
+    "averageTimeWatched": 18.72
+   }
+  },
+  "ep009": {
+   "title": "Dryer Nine",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0
+   },
+   "part1_tiktok": {
+    "reactions": 3,
+    "comments": 0,
+    "engagementRate": 5.56,
+    "views": 54,
+    "shares": 0,
+    "reach": 47,
+    "totalTimeWatched": 15.67,
+    "averageTimeWatched": 16.49
+   }
+  },
+  "ep010": {
+   "title": "Last Chair",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 2
+   },
+   "part1_tiktok": {
+    "reactions": 6,
+    "comments": 2,
+    "engagementRate": 4.65,
+    "views": 172,
+    "shares": 0,
+    "reach": 156,
+    "totalTimeWatched": 68.45,
+    "averageTimeWatched": 21.5
+   },
+   "ending_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 22
+   },
+   "ending_tiktok": {
+    "reactions": 17,
+    "comments": 0,
+    "engagementRate": 6.36,
+    "views": 283,
+    "shares": 1,
+    "reach": 256,
+    "totalTimeWatched": 90.93,
+    "averageTimeWatched": 17.05
+   }
+  },
+  "ep011": {
+   "title": "Seat H13",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0
+   },
+   "part1_tiktok": {
+    "reactions": 37,
+    "comments": 0,
+    "engagementRate": 8.39,
+    "views": 453,
+    "shares": 1,
+    "reach": 422,
+    "totalTimeWatched": 149.83,
+    "averageTimeWatched": 18.73
+   }
+  },
+  "ep012": {
+   "title": "Biscuit",
+   "part1_youtube": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 14.29,
+    "views": 7
+   },
+   "part1_tiktok": {
+    "reactions": 18,
+    "comments": 1,
+    "engagementRate": 5.83,
+    "views": 326,
+    "shares": 0,
+    "reach": 303,
+    "totalTimeWatched": 83.68,
+    "averageTimeWatched": 14.3
+   }
+  },
+  "ep013": {
+   "title": "They Face Her",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0
+   },
+   "part1_tiktok": {
+    "reactions": 11,
+    "comments": 0,
+    "engagementRate": 8.03,
+    "views": 137,
+    "shares": 0,
+    "reach": 120,
+    "totalTimeWatched": 50.73,
+    "averageTimeWatched": 20.43
+   },
+   "ending_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 47
+   },
+   "ending_tiktok": {
+    "reactions": 33,
+    "comments": 0,
+    "engagementRate": 11.21,
+    "views": 321,
+    "shares": 3,
+    "reach": 315,
+    "totalTimeWatched": 136.27,
+    "averageTimeWatched": 22.46
+   }
+  },
+  "ep014": {
+   "title": "Hold Still",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0
+   },
+   "part1_tiktok": {
+    "reactions": 23,
+    "comments": 0,
+    "engagementRate": 5.87,
+    "views": 426,
+    "shares": 2,
+    "reach": 390,
+    "totalTimeWatched": 203.03,
+    "averageTimeWatched": 27.38
+   }
+  },
+  "ep016": {
+   "title": "Two Divers",
+   "part1_tiktok": {
+    "reactions": 8,
+    "comments": 2,
+    "engagementRate": 3.55,
+    "views": 310,
+    "shares": 1,
+    "reach": 285,
+    "totalTimeWatched": 119.75,
+    "averageTimeWatched": 21.84
+   },
+   "ending_tiktok": {
+    "reactions": 15,
+    "comments": 2,
+    "engagementRate": 5.76,
+    "views": 295,
+    "shares": 0,
+    "reach": 279,
+    "totalTimeWatched": 154.35,
+    "averageTimeWatched": 28.41
+   }
+  },
+  "ep017": {
+   "title": "Who Built the Snowman?",
+   "part1_youtube": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 3
+   },
+   "part1_tiktok": {
+    "reactions": 59,
+    "comments": 1,
+    "engagementRate": 7.24,
+    "views": 856,
+    "shares": 2,
+    "reach": 819,
+    "totalTimeWatched": 342.85,
+    "averageTimeWatched": 22.43
+   }
+  },
+  "ep018": {
+   "title": "Ready or Not",
+   "part1_tiktok": {
+    "reactions": 40,
+    "comments": 0,
+    "engagementRate": 6.01,
+    "views": 666,
+    "shares": 0,
+    "reach": 607,
+    "totalTimeWatched": 253.45,
+    "averageTimeWatched": 21.24
+   }
+  },
+  "ep019": {
+   "title": "Thirteen Came Back",
+   "part1_tiktok": {
+    "reactions": 87,
+    "comments": 5,
+    "engagementRate": 5.19,
+    "views": 1810,
+    "shares": 2,
+    "reach": 1630,
+    "totalTimeWatched": 978.48,
+    "averageTimeWatched": 31
+   },
+   "ending_tiktok": {
+    "reactions": 49,
+    "comments": 0,
+    "engagementRate": 2.85,
+    "views": 1718,
+    "shares": 0,
+    "reach": 1711,
+    "totalTimeWatched": 1150.42,
+    "averageTimeWatched": 34.63
+   }
+  },
+  "ep020": {
+   "title": "Door 24",
+   "part1_tiktok": {
+    "reactions": 15,
+    "comments": 1,
+    "engagementRate": 7.69,
+    "views": 247,
+    "shares": 3,
+    "reach": 246,
+    "totalTimeWatched": 87.98,
+    "averageTimeWatched": 18.72
+   }
+  },
+  "ep021": {
+   "title": "The Yule Cat",
+   "part1_tiktok": {
+    "reactions": 27,
+    "comments": 0,
+    "engagementRate": 8.54,
+    "views": 316,
+    "shares": 0,
+    "reach": 296,
+    "totalTimeWatched": 111.98,
+    "averageTimeWatched": 19.48
+   }
+  },
+  "ep022": {
+   "title": "Sing It Back",
+   "part1_tiktok": {
+    "reactions": 20,
+    "comments": 1,
+    "engagementRate": 6.98,
+    "views": 301,
+    "shares": 0,
+    "reach": 292,
+    "totalTimeWatched": 117.17,
+    "averageTimeWatched": 20.09
+   },
+   "ending_tiktok": {
+    "reactions": 24,
+    "comments": 0,
+    "engagementRate": 8.45,
+    "views": 284,
+    "shares": 0,
+    "reach": 277,
+    "totalTimeWatched": 121.7,
+    "averageTimeWatched": 22.33
+   }
+  },
+  "ep023": {
+   "title": "Santa Is in Your House",
+   "part1_tiktok": {
+    "reactions": 21,
+    "comments": 0,
+    "engagementRate": 6.8,
+    "views": 309,
+    "shares": 0,
+    "reach": 286,
+    "totalTimeWatched": 175.02,
+    "averageTimeWatched": 29.17
+   }
+  },
+  "ep026": {
+   "title": "Merry Christmas from the Hollises",
+   "part1_tiktok": {
+    "reactions": 18,
+    "comments": 1,
+    "engagementRate": 7.69,
+    "views": 247,
+    "shares": 0,
+    "reach": 244,
+    "totalTimeWatched": 100.77,
+    "averageTimeWatched": 20.92
+   }
+  },
+  "ep028": {
+   "title": "Leave Her the Bowl",
+   "part1_tiktok": {
+    "reactions": 14,
+    "comments": 0,
+    "engagementRate": 10.77,
+    "views": 130,
+    "shares": 0,
+    "reach": 127,
+    "totalTimeWatched": 30.53,
+    "averageTimeWatched": 12.63
+   },
+   "ending_tiktok": {
+    "reactions": 7,
+    "comments": 0,
+    "engagementRate": 4.43,
+    "views": 158,
+    "shares": 0,
+    "reach": 151,
+    "totalTimeWatched": 45.87,
+    "averageTimeWatched": 15.38
+   }
+  },
+  "ep029": {
+   "title": "Not Me",
+   "part1_tiktok": {
+    "reactions": 99,
+    "comments": 0,
+    "engagementRate": 15.83,
+    "views": 733,
+    "shares": 17,
+    "reach": 661,
+    "totalTimeWatched": 261.8,
+    "averageTimeWatched": 19.64
+   }
+  },
+  "ep032": {
+   "title": "First Foot",
+   "part1_tiktok": {
+    "reactions": 100,
+    "comments": 0,
+    "engagementRate": 14.7,
+    "views": 694,
+    "shares": 2,
+    "reach": 0,
+    "totalTimeWatched": 350.6,
+    "averageTimeWatched": 26.87
+   }
+  }
+ }
+}
