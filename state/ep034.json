@@ -13,5 +13,14 @@
       "tiktok": "6b3883c95491fab35086c74f"
     }
   },
-  "ending_at": "2027-01-02T10:50:00.000Z"
+  "ending_at": "2027-01-02T10:50:00.000Z",
+  "ending": {
+    "winner": "B",
+    "votes": null,
+    "posts": {
+      "tiktok": "6b38e34a57624d7ef74b3e06"
+    },
+    "at": "2027-01-02T11:45:11.000Z",
+    "youtube_due": null
+  }
 }
