@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "episodes": {
   "ep001": {
    "title": "The Radio in the Closet",
@@ -71,7 +71,7 @@
     "shares": 0,
     "reach": 655,
     "totalTimeWatched": 258.83,
-    "averageTimeWatched": 20.52
+    "averageTimeWatched": 20.49
    }
   },
   "ep004": {
@@ -235,8 +235,8 @@
     "views": 172,
     "shares": 0,
     "reach": 156,
-    "totalTimeWatched": 68.45,
-    "averageTimeWatched": 21.5
+    "totalTimeWatched": 68.48,
+    "averageTimeWatched": 21.4
    },
    "ending_youtube": {
     "reactions": 0,
@@ -308,8 +308,8 @@
     "views": 137,
     "shares": 0,
     "reach": 120,
-    "totalTimeWatched": 50.73,
-    "averageTimeWatched": 20.43
+    "totalTimeWatched": 50.8,
+    "averageTimeWatched": 20.32
    },
    "ending_youtube": {
     "reactions": 0,
@@ -343,8 +343,8 @@
     "views": 426,
     "shares": 2,
     "reach": 390,
-    "totalTimeWatched": 203.03,
-    "averageTimeWatched": 27.38
+    "totalTimeWatched": 203.13,
+    "averageTimeWatched": 27.33
    }
   },
   "ep016": {
@@ -366,8 +366,8 @@
     "views": 295,
     "shares": 0,
     "reach": 279,
-    "totalTimeWatched": 154.35,
-    "averageTimeWatched": 28.41
+    "totalTimeWatched": 155.03,
+    "averageTimeWatched": 28.45
    }
   },
   "ep017": {
@@ -381,8 +381,8 @@
    "part1_tiktok": {
     "reactions": 59,
     "comments": 1,
-    "engagementRate": 7.24,
-    "views": 856,
+    "engagementRate": 7.23,
+    "views": 857,
     "shares": 2,
     "reach": 819,
     "totalTimeWatched": 342.85,
@@ -407,22 +407,22 @@
    "part1_tiktok": {
     "reactions": 87,
     "comments": 5,
-    "engagementRate": 5.19,
-    "views": 1810,
+    "engagementRate": 5.11,
+    "views": 1841,
     "shares": 2,
-    "reach": 1630,
-    "totalTimeWatched": 978.48,
-    "averageTimeWatched": 31
+    "reach": 1723,
+    "totalTimeWatched": 914.98,
+    "averageTimeWatched": 27.14
    },
    "ending_tiktok": {
     "reactions": 49,
     "comments": 0,
     "engagementRate": 2.85,
-    "views": 1718,
+    "views": 1719,
     "shares": 0,
-    "reach": 1711,
-    "totalTimeWatched": 1150.42,
-    "averageTimeWatched": 34.63
+    "reach": 1718,
+    "totalTimeWatched": 997.05,
+    "averageTimeWatched": 29.88
    }
   },
   "ep020": {
@@ -433,9 +433,9 @@
     "engagementRate": 7.69,
     "views": 247,
     "shares": 3,
-    "reach": 246,
-    "totalTimeWatched": 87.98,
-    "averageTimeWatched": 18.72
+    "reach": 247,
+    "totalTimeWatched": 88.27,
+    "averageTimeWatched": 18.71
    }
   },
   "ep021": {
@@ -446,7 +446,7 @@
     "engagementRate": 8.54,
     "views": 316,
     "shares": 0,
-    "reach": 296,
+    "reach": 312,
     "totalTimeWatched": 111.98,
     "averageTimeWatched": 19.48
    }
@@ -495,7 +495,7 @@
     "engagementRate": 7.69,
     "views": 247,
     "shares": 0,
-    "reach": 244,
+    "reach": 247,
     "totalTimeWatched": 100.77,
     "averageTimeWatched": 20.92
    }
@@ -528,25 +528,51 @@
    "part1_tiktok": {
     "reactions": 99,
     "comments": 0,
-    "engagementRate": 15.83,
-    "views": 733,
+    "engagementRate": 15.78,
+    "views": 735,
     "shares": 17,
-    "reach": 661,
-    "totalTimeWatched": 261.8,
-    "averageTimeWatched": 19.64
+    "reach": 683,
+    "totalTimeWatched": 262.97,
+    "averageTimeWatched": 19.67
    }
   },
   "ep032": {
    "title": "First Foot",
    "part1_tiktok": {
-    "reactions": 100,
+    "reactions": 111,
     "comments": 0,
-    "engagementRate": 14.7,
-    "views": 694,
+    "engagementRate": 15.61,
+    "views": 724,
     "shares": 2,
+    "reach": 402,
+    "totalTimeWatched": 376.12,
+    "averageTimeWatched": 27.52
+   }
+  },
+  "ep034": {
+   "title": "Couples Skate",
+   "part1_tiktok": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0,
+    "shares": 0,
     "reach": 0,
-    "totalTimeWatched": 350.6,
-    "averageTimeWatched": 26.87
+    "totalTimeWatched": 0,
+    "averageTimeWatched": 0
+   }
+  },
+  "ep035": {
+   "title": "We Won't Go",
+   "part1_tiktok": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 0,
+    "shares": 0,
+    "reach": 0,
+    "totalTimeWatched": 0,
+    "averageTimeWatched": 0
    }
   }
  }
