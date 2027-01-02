@@ -71,6 +71,12 @@ def _resample(x, sr):
 # and a leveler that keeps the end of every sentence as loud as the start.
 NARRATOR = {"ref": os.path.join(os.path.dirname(__file__), "voices", "narrator_ref.wav"),
             "exaggeration": 0.42, "cfg_weight": 0.5, "temperature": 0.6, "tempo": 1.0, "takes": 3}
+# Jan 1, 2027: owner asked for more variety. A story picks ONE narrator for all of its videos with the top-level
+# story field "narrator"; every shot without a "voice" uses it. Same engine and quality checks, other reference voice.
+NARRATORS = {"narrator": "narrator_ref.wav",       # the original: soft American man
+             "narrator_deep": "deep_ref.wav",      # low, grave man: creatures, folklore, lonely roads
+             "narrator_woman": "woman_ref.wav",    # warm, close woman: homes, families, intimate dread
+             "narrator_british": "british_ref.wav"}  # dry British man: old places, rules, cursed objects
 
 
 def _tempo(x, factor):
@@ -94,7 +100,7 @@ def _frames_rms(x, win=0.05):
     return np.sqrt(np.mean(x[:k * n].reshape(k, n) ** 2, axis=1) + 1e-12)
 
 
-def _take_score(x, words):
+def _take_score(x, words, voice="narrator"):
     """Higher is better. Penalises faded endings, odd speed (babbling / swallowed words) and long gaps."""
     x = _trim(x, 0.02)
     r = _frames_rms(x)
@@ -110,7 +116,7 @@ def _take_score(x, words):
     score -= max(0.0, 0.55 - tail_ratio) * 6  # sentence ends fading out / mumbled
     score -= abs(spw - 0.36) * 4  # too slow = babbling, too fast = swallowed words
     score -= max(0.0, gaps - 0.6) * 2  # strange silences inside the sentence
-    ref, f0 = _ref_pitch(), _pitch(x)
+    ref, f0 = _ref_pitch(voice), _pitch(x)
     if ref and f0:  # Dec 10: owner heard the tone jump between sentences -> keep every take on the same pitch
         score -= max(0.0, abs(np.log(f0 / ref)) - 0.06) * 12
     return score
@@ -138,19 +144,24 @@ def _pitch(x):
     return float(np.median(f0s)) if len(f0s) >= 3 else None
 
 
-_REF_F0 = {}
+# the pitch each cloned voice really speaks at (measured Jan 1, 2027; the clone is a little off its reference)
+_REF_F0 = {"narrator_deep": 86.0, "narrator_woman": 191.0, "narrator_british": 125.0}
 
 
-def _ref_pitch():
-    if "f0" not in _REF_F0:
+def _ref_path(voice="narrator"):
+    return os.path.join(os.path.dirname(__file__), "voices", NARRATORS[voice])
+
+
+def _ref_pitch(voice="narrator"):
+    if voice not in _REF_F0:
         try:
-            y, sr = sf.read(NARRATOR["ref"])
+            y, sr = sf.read(_ref_path(voice))
             if y.ndim > 1:
                 y = y.mean(axis=1)
-            _REF_F0["f0"] = _pitch(_resample(y.astype(np.float64), sr))
+            _REF_F0[voice] = _pitch(_resample(y.astype(np.float64), sr))
         except Exception:
-            _REF_F0["f0"] = None
-    return _REF_F0["f0"]
+            _REF_F0[voice] = None
+    return _REF_F0[voice]
 
 
 def _level(x):
@@ -180,7 +191,7 @@ def _sentences(text):
     return out
 
 
-def _narrator(text):
+def _narrator(text, voice="narrator"):
     if "cb" not in _models:
         import perth
         if getattr(perth, "PerthImplicitWatermarker", None) is None:  # optional dependency missing
@@ -197,10 +208,10 @@ def _narrator(text):
         best, best_score = None, -1e9
         for take in range(NARRATOR["takes"]):
             torch.manual_seed(int(hashlib.sha1(f"{sent}|{take}".encode()).hexdigest()[:8], 16))
-            w = m.generate(sent, audio_prompt_path=NARRATOR["ref"], exaggeration=NARRATOR["exaggeration"],
+            w = m.generate(sent, audio_prompt_path=_ref_path(voice), exaggeration=NARRATOR["exaggeration"],
                            cfg_weight=NARRATOR["cfg_weight"], temperature=NARRATOR["temperature"])
             x = _resample(w.squeeze(0).numpy().astype(np.float64), m.sr)
-            sc = _take_score(x, words)
+            sc = _take_score(x, words, voice)
             if sc > best_score:
                 best, best_score = x, sc
             if sc > -0.8:  # good enough, no need for more takes
@@ -236,8 +247,8 @@ def speak(text, voice="narrator"):
     if os.path.exists(path):
         x, _ = sf.read(path)
         return x
-    if voice == "narrator":
-        x = _narrator(text)
+    if voice in NARRATORS:
+        x = _narrator(text, voice)
     elif voice == "radio":
         x = radio_fx(_kokoro(text, "am_onyx", 0.92))
     elif voice == "old":
@@ -259,3 +270,10 @@ def speak(text, voice="narrator"):
     x = norm(_trim(x), 0.85)
     sf.write(path, x, SR)
     return x
+
+
+def unload():
+    """Free the voice models (about 3 GB) before the frames are drawn, so the GitHub runner does not run out of memory."""
+    import gc
+    _models.clear()
+    gc.collect()

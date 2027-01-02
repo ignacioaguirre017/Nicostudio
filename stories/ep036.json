@@ -1,4 +1,5 @@
 {
+ "narrator": "narrator_british",
  "id": "ep036",
  "title": "Is He Asleep?",
  "for_date": "2027-01-02",
@@ -97,7 +98,7 @@
     },
     {
      "set": "motel",
-     "line": "He and Dad were stuck at a motel, *driving home after the holidays.*",
+     "line": "Nico was stuck in that motel with his dad, *who slept right through it.*",
      "set_kw": {
       "ex": {
        "ab": [

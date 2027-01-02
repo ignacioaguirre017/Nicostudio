@@ -34,6 +34,14 @@ stories/epXXX.json  ──►  render.yml (GitHub Actions)  ──►  private d
 - Each video lasts more than 1 minute (TikTok Creator Rewards requirement).
 - Horror through suspense, never gore (keeps the channel ad-friendly).
 
+## Narrators and learning (Jan 2027)
+
+- Top-level story field `"narrator"`: `narrator` (original soft American man), `narrator_deep` (low, grave man),
+  `narrator_woman` (warm, close woman), `narrator_british` (dry British man). One narrator per story, in all of its videos;
+  a different one from the story before. Leave it out = `narrator`. Creature voices still go in the shot's `"voice"`;
+  avoid `old` (British) next to `narrator_british`, and `woman` next to `narrator_woman`.
+- `metrics.json`: real numbers of every post, saved once a day by the Publish workflow.
+
 ## Render locally
 
 ```

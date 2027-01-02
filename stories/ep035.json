@@ -1,4 +1,5 @@
 {
+ "narrator": "narrator_woman",
  "id": "ep035",
  "title": "We Won't Go",
  "for_date": "2027-01-02",
@@ -10,7 +11,7 @@
    "shots": [
     {
      "set": "carol",
-     "line": "The carolers sang in the cold, *but none of them breathed out fog.*",
+     "line": "Five carolers stood at Nico's door, *and not one of them was breathing.*",
      "set_kw": {
       "ex": {
        "ab": [
@@ -175,7 +176,7 @@
     },
     {
      "set": "carol",
-     "line": "It was long after Christmas. They sang only: *we won't go until we get some.*",
+     "line": "Christmas was over, but they kept singing one line: *we won't go until we get some.*",
      "set_kw": {
       "ex": {
        "ab": [

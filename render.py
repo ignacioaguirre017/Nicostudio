@@ -21,7 +21,7 @@ OUT_W, OUT_H = 1080, 1920
 MIN_LEN = 62.0  # TikTok pays only for videos longer than 1 minute
 
 
-def plan_video(video):
+def plan_video(video, narrator="narrator"):
     """Synthesize voice lines and compute shot timings."""
     t = 0.0
     plan = []
@@ -29,7 +29,7 @@ def plan_video(video):
         lead = shot.get("lead", 0.25)
         voice = None
         if shot.get("line"):
-            voice = tts.speak(shot["line"], shot.get("voice", "narrator"))
+            voice = tts.speak(shot["line"], shot.get("voice") or narrator)
             pace = shot.get("pace", 1.0)  # narrator rhythm for this shot: >1 faster (chases), <1 slower (dread)
             if abs(pace - 1.0) > 0.01:
                 voice = tts._tempo(voice, pace)
@@ -58,7 +58,9 @@ def build_audio(plan, total, out_path, dark=1.0):
 
     def put(bus, x, at, gain=1.0):
         i0 = int(at * SR)
-        if i0 >= n:
+        if i0 < 0:  # a sound that starts before the video: keep the part that is heard
+            x, i0 = x[-i0:], 0
+        if i0 >= n or len(x) == 0:
             return
         j = min(n, i0 + len(x))
         bus[i0:j] += x[: j - i0] * gain
@@ -101,9 +103,10 @@ def caption_at(p, lt):
     return chunks[-1], 1.0
 
 
-def render_video(video, out_dir, name, preview=False):
+def render_video(video, out_dir, name, preview=False, narrator="narrator"):
     os.makedirs(out_dir, exist_ok=True)
-    plan, total = plan_video(video)
+    plan, total = plan_video(video, narrator)
+    tts.unload()
     wav = os.path.join(out_dir, f"{name}.wav")
     build_audio(plan, total, wav)
     silent = os.path.join(out_dir, f"{name}_video.mp4")
@@ -169,7 +172,7 @@ def main():
     for name, video in videos.items():
         if a.only and name != a.only:
             continue
-        path, total, _ = render_video(video, ep_dir, name, a.preview)
+        path, total, _ = render_video(video, ep_dir, name, a.preview, story.get("narrator", "narrator"))
         meta["videos"][name] = {"file": os.path.basename(path), "seconds": round(total, 1),
                                 "title": video.get("title"), "description": video.get("description")}
         print(f"{name}: {path} ({total:.1f}s)", flush=True)

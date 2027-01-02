@@ -363,12 +363,39 @@ def _tiktok_score(pids):
                        {"i": pid})["post"]
         for m in r.get("metrics") or []:
             key = (m.get("type") or m.get("name") or "").lower()
+            if "reaction" in key:  # Buffer's name for likes on some networks
+                key = "like"
             for k in tot:
                 if k.rstrip("s") in key:
                     tot[k] += m["value"] or 0
     v = tot["views"]
     score = math.log10(1 + v) + 10 * (tot["likes"] + 2 * tot["comments"] + 3 * tot["shares"]) / max(v, 50)
     return score, tot
+
+
+def cmd_metrics():
+    """Once a day: save the real numbers of every post in metrics.json, so the writer can learn what works."""
+    path = os.path.join(ROOT, "metrics.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    today = dt.datetime.now(ZoneInfo(CONFIG["timezone"])).date().isoformat()
+    if old.get("updated") == today:
+        return
+    eps = old.get("episodes", {})
+    for ep, st in _states():
+        rec = {"title": st.get("title")}
+        for part in ("part1", "ending"):
+            for svc, pid in ((st.get(part) or {}).get("posts") or {}).items():
+                if svc not in ("tiktok", "youtube"):
+                    continue
+                try:
+                    r = buffer.gql("query($i: PostId!) { post(input: {id: $i}) { status metrics { name type value } } }",
+                                   {"i": pid})["post"]
+                    rec[f"{part}_{svc}"] = {(m.get("type") or m.get("name")): m["value"] for m in r.get("metrics") or []}
+                except Exception as e:  # noqa
+                    print(f"metrics {ep} {part} {svc}: {e}")
+        eps[ep] = {**eps.get(ep, {}), **rec}
+    json.dump({"updated": today, "episodes": eps}, open(path, "w"), indent=1)
+    print(json.dumps(eps))
 
 
 def _yt_meta(ep, story, name):
@@ -592,6 +619,8 @@ def main():
         cmd_mutations()
     elif cmd == "status":
         cmd_status()
+    elif cmd == "metrics":
+        cmd_metrics()
     elif cmd == "sync":
         cmd_sync()
     elif cmd == "ending":

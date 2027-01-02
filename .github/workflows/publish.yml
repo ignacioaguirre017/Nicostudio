@@ -65,11 +65,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # newest state: two approvals in a row must not get the same slot
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Episode id
         id: ep
-        run: echo "id=$(echo '${{ github.event.issue.title }}' | grep -oE 'ep[0-9]+' | head -1)" >> $GITHUB_OUTPUT
+        env: { TITLE: "${{ github.event.issue.title }}" }  # via env: an apostrophe in a title broke the script
+        run: echo "id=$(printf '%s' "$TITLE" | grep -oE 'ep[0-9]+' | head -1)" >> $GITHUB_OUTPUT
       - name: Make the videos downloadable for Buffer
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release edit "${{ steps.ep.outputs.id }}" --draft=false --title "${{ steps.ep.outputs.id }} — approved"
@@ -81,7 +83,7 @@ jobs:
         run: |
           git config user.name "nicostudio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/ && git commit -m "Approve ${{ steps.ep.outputs.id }}" && git push || true
+          git add state/ && git commit -m "Approve ${{ steps.ep.outputs.id }}" && git pull --rebase origin main && git push || true
       - name: Reply on the issue
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -98,20 +100,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # newest state: two approvals in a row must not get the same slot
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Choose the ending
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TITLE: ${{ github.event.issue.title }}
+          COMMENT: ${{ github.event.comment.body }}
         run: |
-          ep=$(echo '${{ github.event.issue.title }}' | grep -oE 'ep[0-9]+' | head -1)
-          letter=$(echo '${{ github.event.comment.body }}' | grep -oiE '\b[AB]\b' | head -1)
+          ep=$(printf '%s' "$TITLE" | grep -oE 'ep[0-9]+' | head -1)
+          letter=$(printf '%s' "$COMMENT" | grep -oiE '\b[AB]\b' | head -1)
           python -m publisher.publish ending "$ep" "$letter" | tee result.txt
       - name: Save state
         run: |
           git config user.name "nicostudio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/ && git commit -m "Choose ending" && git push || true
+          git add state/ && git commit -m "Choose ending" && git pull --rebase origin main && git push || true
       - name: Reply on the issue
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -122,6 +127,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # newest state: two approvals in a row must not get the same slot
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Post winning endings that are due
@@ -133,8 +139,13 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python -m publisher.publish youtube
+      - name: Save the real numbers of every post (once a day)
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m publisher.publish metrics
       - name: Save state
         run: |
           git config user.name "nicostudio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/ 2>/dev/null && git commit -m "Post endings / YouTube pick" && git push || true
+          git add state/ metrics.json 2>/dev/null && git commit -m "Post endings / YouTube pick" && git pull --rebase origin main && git push || true
